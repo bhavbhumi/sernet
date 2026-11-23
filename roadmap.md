@@ -1,5 +1,12 @@
 # Roadmap
 
+## Draft cover and review batch
+- [x] Confirm the approved 28 drafts and preserve dates/publication status
+- [x] Add distinct recurring-series covers and 17 unique one-off covers
+- [x] Check article tables and repair weekly trigger footnotes without changing source figures
+- [x] Verify all 28 covers and formatted content in authorized Posts review
+- [x] Batch ready in Posts → Draft → Actions → Review; none published
+
 ## Gradient accent rollout (done)
 - [x] Reusable GradientRing/GradientBar component
 - [x] Homepage hero button ring
