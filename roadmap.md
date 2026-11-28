@@ -1,5 +1,12 @@
 # Roadmap
 
+## 28 November draft preparation batch
+- [x] Confirm nine unpublished drafts and preserve their dates/status
+- [x] Assign recurring-series covers and create distinct covers for the remaining drafts
+- [x] Add valid classification, tags, search summaries and required disclosures/CTAs
+- [x] Repair formatting and replace source-image placeholders without inventing figures
+- [x] Verify all nine in authorized Posts review; leave unpublished for user review
+
 ## Draft cover and review batch
 - [x] Confirm the approved 28 drafts and preserve dates/publication status
 - [x] Add distinct recurring-series covers and 17 unique one-off covers
