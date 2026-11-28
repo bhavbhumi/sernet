@@ -1,5 +1,11 @@
 # Roadmap
 
+## SIF vs SIP illustrated guide
+- [x] Edit the source into a balanced investor guide with verified regulatory wording
+- [x] Create a distinct cover and readable decision/threshold visuals
+- [x] Save with Investment classification, tags, sources, calculator links and approved disclosure
+- [x] Verify the complete draft in authorized Posts review; leave unpublished
+
 ## 28 November draft preparation batch
 - [x] Confirm nine unpublished drafts and preserve their dates/status
 - [x] Assign recurring-series covers and create distinct covers for the remaining drafts
