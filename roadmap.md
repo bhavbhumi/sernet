@@ -1,5 +1,11 @@
 # Roadmap
 
+## Topic-only cover cleanup
+- [x] Remove redundant brand and footer captions from all 16 new one-off covers
+- [x] Keep existing topic-only signature series covers unchanged
+- [x] Replace draft covers only and confirm all 23 articles remain unpublished
+- [x] Show the revised covers for review
+
 ## 7 December draft covers
 - [x] Create distinct covers for 16 one-off articles and verify two recurring-series covers
 - [x] Assign covers to the 23 approved drafts without changing content, dates or publication status
