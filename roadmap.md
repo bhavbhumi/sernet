@@ -1,5 +1,10 @@
 # Roadmap
 
+## 7 December draft covers
+- [x] Create distinct covers for 16 one-off articles and verify two recurring-series covers
+- [x] Assign covers to the 23 approved drafts without changing content, dates or publication status
+- [x] Verify covers in authorized Posts review and leave all articles unpublished
+
 ## SIF vs SIP illustrated guide
 - [x] Edit the source into a balanced investor guide with verified regulatory wording
 - [x] Create a distinct cover and readable decision/threshold visuals
