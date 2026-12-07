@@ -1,5 +1,8 @@
 # Roadmap
 
+## Approved December batch publication
+- [x] Publish all 23 prepared drafts with the approved editorial and series covers, preserving dates and content
+
 ## Fresh covers matched to earlier editions
 - [x] Create 16 fresh full-scene topic covers matching the earlier editorial imagery
 - [x] Check every cover and replace only the current draft cover links
