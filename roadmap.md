@@ -1,5 +1,10 @@
 # Roadmap
 
+## Fresh covers matched to earlier editions
+- [x] Create 16 fresh full-scene topic covers matching the earlier editorial imagery
+- [x] Check every cover and replace only the current draft cover links
+- [x] Show the refreshed set; preserve series covers and publication status
+
 ## Topic-only cover cleanup
 - [x] Remove redundant brand and footer captions from all 16 new one-off covers
 - [x] Keep existing topic-only signature series covers unchanged
