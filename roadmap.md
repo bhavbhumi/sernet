@@ -1,5 +1,10 @@
 # Roadmap
 
+## 10 December draft covers
+- [x] Create matching editorial covers for InCred Holdings, Veritas Finance and Milestone Gears
+- [x] Assign the existing Daily Market News signature cover to three new editions
+- [x] Verify all six draft covers and preserve content, dates and publication status
+
 ## Approved December batch publication
 - [x] Publish all 23 prepared drafts with the approved editorial and series covers, preserving dates and content
 
