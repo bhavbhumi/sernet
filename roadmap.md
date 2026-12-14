@@ -1,9 +1,9 @@
 # Roadmap
 
 ## Golden Debt Trap article
-- [x] Prepare the source as a Credit → Loans Against Assets → LAPM draft with all 24 sections
-- [x] Add a topic-only editorial cover, four source charts and two illustrative risk visuals
-- [x] Verify the cover, 24 sections, 17 tables, seven images and draft status in authorized Posts review
+- [x] Condense the approved source into eight unnumbered sections, preserving Credit → Loans Against Assets → LAPM
+- [x] Retain the cover and consolidate visuals into two paired charts, the worked LTV example and editorial Riskometer
+- [x] Verify eight headings, four tables, cover and three inline images in authorized Posts review
 - [ ] Publication waits for management review and verification of the supplied market statistics/current directions
 
 ## 14 December draft covers
