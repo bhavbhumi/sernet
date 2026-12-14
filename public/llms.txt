@@ -21,6 +21,16 @@ The family financial-services practice began in October 1986 with Smt Kiran A Vo
 - [TickFunds](https://tickfunds.sernetindia.com/login) — Mutual fund investment platform
 - [Tushil](https://sernetindia.com/tushil) — Insurance platform
 
+## Insights and Investor Guides
+
+- [SERNET Insights](https://sernetindia.com/insights): Articles on markets, investment, insurance, trading, credit and personal finance.
+- [Investment articles](https://sernetindia.com/insights?tab=investment): Educational guides to mutual funds, bonds and investment choices.
+- [Personal finance articles](https://sernetindia.com/insights?tab=personal-finance): Portfolio review, employee benefits and fraud prevention.
+- [Your CAS, Made Simple](https://sernetindia.com/insights/articles/c7a4d9f2-82e1-4a65-b3d8-6f0b1c9e2026): Consolidated account statements, official portals and privacy safeguards.
+- [The Golden Debt Trap?](https://sernetindia.com/insights/articles/76f22f6b-3258-48ec-8f04-af4d27d68359): Gold-loan collateral risk and household repayment safeguards.
+
+Insights are educational material, not personalised investment advice. SERNET is not a stock broker, registered investment adviser or research analyst. Reported figures and illustrations should be read with each article's dates, sources and qualifications.
+
 ## Key Information
 
 - **Family practice**: Since October 1986

@@ -3,7 +3,9 @@
 - Retire unused CMS tables with a deprecation comment and remove all application reads/writes; this avoids breaking the previously published app during feature removal.
 - Generic CMS lists use declared table-specific sort/date fields; publication status must not imply a `published_at` column, and calendar public views show only CMS rows, never sample fallbacks, so admin and public records remain consistent.
 
-- The site runs on TanStack Start with server rendering; article routes build share/canonical metadata in route `loader` + `head()` from the live CMS row and its own sized cover, so new posts get correct previews on every request without a rebuild.
+- Article SEO prefers saved fields with title/excerpt fallbacks; shared route-head/browser helpers keep metadata consistent and route-managed JSON-LD available without JavaScript.
+- Insights loaders share bounded card queries and validated URL filters with the page; linked pagination preserves discovery without holding the catalogue in server memory.
+- Published-only article queries distinguish missing records from service failures; explicit route states prevent draft exposure and soft-404 indexing.
 - Public pages set server-rendered titles/descriptions via route `head()` (`src/lib/routeHead.ts`); `SEOHead` only syncs the open document after navigation, so new public pages need both.
 - Code rendered during SSR must not touch browser globals (window, localStorage, DOMParser) at render or module scope; guard them or move them into effects, otherwise the page silently falls back to client-only rendering.
 - Keep article media/sidebar independent of heading count with a tablet/desktop two-column layout; short articles must not switch to full-width cover images.

@@ -1,5 +1,6 @@
 import { InlineNewsletter } from '@/components/insights/InlineNewsletter';
 import { useSearchParams } from '@/lib/router-compat';
+import { getRouteApi } from '@tanstack/react-router';
 import { Layout } from '@/components/layout/Layout';
 import { PageHero } from '@/components/layout/PageHero';
 import { SEOHead } from '@/components/shared/SEOHead';
@@ -7,6 +8,7 @@ import { motion } from 'framer-motion';
 import { LayoutGrid, TrendingUp, PiggyBank, ShieldCheck, CandlestickChart, Landmark, Wallet, Newspaper, type LucideIcon } from 'lucide-react';
 import { PostsContent } from '@/components/insights/PostsContent';
 import { BulletinContent } from '@/components/insights/BulletinContent';
+import { insightsPageNumber, insightsPagePath } from '@/lib/insightsPosts';
 import { POST_TYPES, typeSlug, typeFromSlug } from '@/lib/insightsTaxonomy';
 
 // Topic icons tinted with the four logo colours (blue, red, green, yellow), cycling.
@@ -25,25 +27,21 @@ const tabs = [
 ];
 
 const Insights = () => {
-  const [params, setParams] = useSearchParams();
+  const [, setParams] = useSearchParams();
+  const search = getRouteApi('/insights/').useSearch();
+  const params = new URLSearchParams(Object.entries(search).map(([key, value]) => [key, String(value)]));
   const raw = (params.get('tab') ?? 'all').toLowerCase();
   const active = tabs.some((t) => t.slug === raw) ? raw : 'all';
   const activeLabel = tabs.find((t) => t.slug === active)!.label;
+  const page = insightsPageNumber(search.page);
 
   return (
     <Layout>
       <SEOHead
-        title={active === 'all' ? 'Insights' : `${activeLabel} Insights`}
+        title={`${active === 'all' ? 'Insights' : `${activeLabel} Insights`}${page > 1 ? ` — Page ${page}` : ''}`}
         description="Articles and market updates on macro & markets, investment, insurance, trading, credit and personal finance from SERNET Financial Services."
-        path={active === 'all' ? '/insights' : `/insights?tab=${active}`}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'SERNET Insights',
-          url: 'https://sernetindia.com/insights',
-          isPartOf: { '@type': 'WebSite', name: 'SERNET Financial Services', url: 'https://sernetindia.com' },
-          about: [...POST_TYPES],
-        }}
+        path={insightsPagePath(search)}
+        structuredDataManagedByRoute
       />
       <PageHero
         title="Stay ahead with expert"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articlePath, articleShareImage } from './articleMetadata';
+import { articlePath, articleShareImage, articleSeo, articleStructuredData } from './articleMetadata';
 import { articleHead } from './articleRoute';
 
 describe('article sharing metadata', () => {
@@ -22,7 +22,28 @@ describe('article sharing metadata', () => {
     expect(prop('og:image')).toBe('https://sernetindia.com/cover.webp');
     expect(head.links).toEqual([{ rel: 'canonical', href: 'https://sernetindia.com/insights/articles/abc' }]);
   });
-  it('returns no override when the article is missing', () => {
-    expect(articleHead(null)).toEqual({});
+  it('excludes missing articles from indexing', () => {
+    expect(articleHead(null).meta).toContainEqual({ name: 'robots', content: 'noindex, follow' });
+  });
+  it('uses dedicated SEO fields without changing the displayed article title', () => {
+    const article = { id: 'cas', title: 'Full CAS client guide', excerpt: 'Long introduction', thumbnail_url: null, media_url: null, content_type: 'article', meta_title: 'Your CAS, Made Simple', meta_description: 'Choose your CAS.' };
+    expect(articleSeo(article).title).toBe('Your CAS, Made Simple');
+    expect(articleSeo(article).description).toBe('Choose your CAS.');
+    expect(articleStructuredData(article).headline).toBe('Full CAS client guide');
+  });
+  it('falls back for blank SEO fields and bounds search text', () => {
+    const seo = articleSeo({ id: 'abc', title: 'A'.repeat(80), excerpt: '<p>' + 'B'.repeat(200) + '</p>', thumbnail_url: null, media_url: null, content_type: 'article', meta_title: ' ', meta_description: ' ' });
+    expect(seo.title).toHaveLength(58);
+    expect(seo.description).toBe('B'.repeat(160));
+  });
+  it('includes safe Article structured data in the initial head', () => {
+    const head = articleHead({ id: 'abc', title: '</script> Original title', excerpt: 'Report', thumbnail_url: '/cover.webp', media_url: null, content_type: 'analysis', author: 'SERNET Editorial', published_at: '2026-12-14T05:00:00Z', updated_at: '2026-12-14T06:00:00Z' });
+    const script = head.scripts?.[0]?.children;
+    expect(script).not.toContain('</script>');
+    const schema = JSON.parse(script ?? '{}');
+    expect(schema['@type']).toBe('Article');
+    expect(schema.datePublished).toBe('2026-12-14T05:00:00.000Z');
+    expect(schema.mainEntityOfPage['@id']).toBe('https://sernetindia.com/insights/analysis/abc');
+    expect(schema.image).toEqual(['https://sernetindia.com/cover.webp']);
   });
 });

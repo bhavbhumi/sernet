@@ -1,5 +1,16 @@
 # Roadmap
 
+## Insights SEO corrections
+- [x] Use saved SEO fields consistently and include article structured data in the first response
+- [x] Render bounded Insights pages for crawlers with linked pagination and working filters
+- [x] Return proper missing-article responses without hiding service errors
+- [x] Add verified Insights links to the AI summary
+- [x] Verify metadata, catalogue navigation and missing pages with tests and browser checks
+- [ ] Five incomplete reports await real article/PDF sources; keep their content and status unchanged
+- [x] Inspect Google indexing and sitemap status using the selected verified website property
+
+- [ ] Publish the verified website changes to update the live site
+
 ## CAS client guide
 - [x] Add the qualified FY 2024–25 scale snapshot, investor-needs explanation, access map and genuine report extract
 - [x] Verify the updated unpublished guide in authorized Posts review

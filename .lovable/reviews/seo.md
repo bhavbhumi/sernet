@@ -55,3 +55,31 @@ This review does not confirm Google rankings, AI citations, indexing of every ar
 ## Recommendation
 
 The public content is accessible, but **not every item is fully SEO/bot optimised yet**. Correct the shared article/discovery issues first, then review the five incomplete reports and selectively improve metadata. Keep existing article text, approved covers and publication status unchanged unless a specific content correction is approved. Complete a wider live-page/image/link crawl and Google indexing inspection before claiming all-content readiness.
+
+
+## Approved correction results — 14 December 2026
+
+Verified in the local running app; the website changes reach the live site at the next publication. No article rows, dates, text, covers or publication status were changed.
+
+- Article heads and browser navigation now use saved SEO titles/descriptions, with bounded title/excerpt fallbacks.
+- The initial response now includes one Article JSON-LD block, using the real headline, author, dates, canonical URL and cover. Browser navigation does not add a duplicate.
+- Insights now initially renders 12 article cards and crawlable Next/Prev links. Page two points to page three, topic/category filters are preserved, and title search works. Card queries are bounded and exact totals are retained; facet scans keep only category sets/counts.
+- Nonexistent and malformed article IDs return HTTP 404 with noindex. Out-of-range catalogue pages also return 404; temporary service failures are not treated as missing articles.
+- The AI summary now links to Insights, topics and two verified public guides. The existing retention claim was retained because published-claims memory confirms management approval.
+- Seventeen focused tests passed. Initial-response checks and browser navigation/filter/search checks passed. The latest project validation reports build OK.
+
+### Google Search Console evidence
+
+Using the user's selected verified website property, `https://sernetindia.com/`:
+
+- Google reports the existing sitemap has zero errors and zero warnings, and last downloaded it on 12 December 2026. Its reported submitted count is 1,196 at that read, not the live sitemap's current 1,210 total URLs; these are different observations in time. The deprecated indexed-count field was not used.
+- The CAS guide and Golden Debt Trap guide both return **URL is unknown to Google**. This does not establish the reason or prove a crawler block.
+- The older **FPI Selling in India: December 2025 Sectoral Flow Analysis** article returns **Submitted and indexed**, with successful fetching, allowed indexing, matching canonical URLs and a last crawl on 11 November 2026. Google crawled it as mobile. This is one URL's evidence, not a verdict for every article.
+- The stale Search Console setup finding was marked fixed after verifying the existing linked connection, ownership and submitted sitemap. No new sitemap submission or indexing request was made.
+
+### Still open
+
+- Five incomplete reports need real article/PDF sources; they remain unchanged while those sources are requested.
+- Selective content-level SEO field/tag review remains an editorial improvement; no blanket invented metadata or tags were written.
+- No exhaustive all-article image/reference-link crawl, factual verification or Cloudflare-rule review was completed. Google indexing of all 1,176 records and AI citations are not confirmed.
+- Publication of the verified source changes remains required for the live site to receive them.

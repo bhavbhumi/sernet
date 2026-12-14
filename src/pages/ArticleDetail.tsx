@@ -12,7 +12,7 @@ import { motion } from 'framer-motion';
 import { useArticleEngagement } from '@/hooks/useArticleEngagement';
 import { useToast } from '@/hooks/use-toast';
 import { ArticleBodyRenderer, extractToc, TocEntry } from '@/components/shared/ArticleBodyRenderer';
-import { articlePath, articleShareImage } from '@/lib/articleMetadata';
+import { articlePath, articleShareImage, articleSeo } from '@/lib/articleMetadata';
 
 const formatIcons: Record<string, React.ElementType> = {
   Text: FileText,
@@ -210,43 +210,18 @@ export default function ArticleDetail() {
   const mediaFormat = mk === 'audio' ? 'Audio' : mk === 'video' ? 'Video' : article.format;
   const hasMedia = (sidebarImageUrl || (article.media_url && ['Audio', 'Video'].includes(mediaFormat)));
 
-  const publishedIso = (article.item_date || article.published_at)
-    ? new Date((article.item_date || article.published_at)!).toISOString()
-    : undefined;
-  const plainDescription = (article.excerpt || article.title || '')
-    .toString()
-    .replace(/<[^>]+>/g, '')
-    .slice(0, 160);
+  const seo = articleSeo(article);
 
   return (
     <Layout>
       <SEOHead
-        title={article.title}
-        description={plainDescription || `Read ${article.title} on SERNET Insights.`}
+        title={seo.title}
+        exactTitle
+        description={seo.description}
         path={articlePath(article.id, article.content_type)}
         image={articleShareImage(sidebarImageUrl)}
         type="article"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: article.title,
-          description: plainDescription,
-          image: sidebarImageUrl ? [sidebarImageUrl] : undefined,
-          datePublished: publishedIso,
-          dateModified: article.updated_at ? new Date(article.updated_at).toISOString() : publishedIso,
-          author: article.author
-            ? { '@type': 'Person', name: article.author }
-            : { '@type': 'Organization', name: 'SERNET Financial Services' },
-          publisher: {
-            '@type': 'Organization',
-            name: 'SERNET Financial Services',
-            logo: { '@type': 'ImageObject', url: 'https://sernetindia.com/favicon-32x32.png' },
-          },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': `https://sernetindia.com${articlePath(article.id, article.content_type)}`,
-          },
-        }}
+        structuredDataManagedByRoute
       />
       <motion.div
         initial={{ opacity: 0, y: 16 }}

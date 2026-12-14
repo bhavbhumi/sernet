@@ -12,6 +12,8 @@ interface SEOHeadProps {
   path?: string;
   type?: string;
   jsonLd?: JsonLdInput;
+  /** The route already includes structured data in its initial HTML. */
+  structuredDataManagedByRoute?: boolean;
   image?: string;
   /** Adds `robots: noindex, follow` (e.g. the not-found page). */
   noindex?: boolean;
@@ -20,7 +22,7 @@ interface SEOHeadProps {
 const FALLBACK_SITE_NAME = 'SERNET Financial Services';
 const FALLBACK_BASE_URL = 'https://sernetindia.com';
 
-export const SEOHead = ({ title, description, path = '/', type = 'website', jsonLd, image, noindex = false, exactTitle = false }: SEOHeadProps) => {
+export const SEOHead = ({ title, description, path = '/', type = 'website', jsonLd, image, noindex = false, exactTitle = false, structuredDataManagedByRoute = false }: SEOHeadProps) => {
   const { data: settings } = useSiteSettings();
 
   const siteName = settings?.identity?.schema_org_name || FALLBACK_SITE_NAME;
@@ -115,14 +117,14 @@ export const SEOHead = ({ title, description, path = '/', type = 'website', json
     canonical.href = url;
 
     head.querySelectorAll('script[data-seohead]').forEach((el) => el.remove());
-    for (const block of JSON.parse(jsonLdText) as unknown[]) {
+    for (const block of structuredDataManagedByRoute ? [] : JSON.parse(jsonLdText) as unknown[]) {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
       script.dataset.seohead = '1';
       script.textContent = JSON.stringify(block);
       head.appendChild(script);
     }
-  }, [fullTitle, description, url, type, siteName, ogImageUrl, keywords, noindex, jsonLdText]);
+  }, [fullTitle, description, url, type, siteName, ogImageUrl, keywords, noindex, jsonLdText, structuredDataManagedByRoute]);
 
   return null;
 };

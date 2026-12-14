@@ -1,15 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
+import { notFound } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { ARTICLE_SITE, articlePath, articleShareImage } from "@/lib/articleMetadata";
-
-type ArticleRow = {
-  id: string;
-  title: string;
-  excerpt: string | null;
-  thumbnail_url: string | null;
-  media_url: string | null;
-  content_type: string | null;
-};
+import { articleSeo, articleStructuredData, type ArticleMetadataRow } from "@/lib/articleMetadata";
 
 /** Same query ArticleDetail uses, so server-rendered pages hydrate with identical data. */
 export function articleQueryOptions(id: string) {
@@ -21,41 +13,34 @@ export function articleQueryOptions(id: string) {
         .select("*")
         .eq("id", id)
         .eq("status", "published")
-        .single();
+        .maybeSingle();
       if (error) throw error;
+      if (!data) throw notFound();
       return data;
     },
   };
 }
 
 /** Prefetch the article and return only the fields needed for sharing metadata. */
-export async function loadArticleForRoute(queryClient: QueryClient, id: string): Promise<ArticleRow | null> {
-  try {
-    const article = (await queryClient.ensureQueryData(articleQueryOptions(id))) as ArticleRow | null;
-    if (!article) return null;
-    return {
-      id: article.id,
-      title: article.title,
-      excerpt: article.excerpt,
-      thumbnail_url: article.thumbnail_url,
-      media_url: article.media_url,
-      content_type: article.content_type,
-    };
-  } catch {
-    return null;
-  }
+export async function loadArticleForRoute(queryClient: QueryClient, id: string): Promise<ArticleMetadataRow> {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) throw notFound();
+  const article = await queryClient.ensureQueryData(articleQueryOptions(id));
+  return {
+    id: article.id, title: article.title, excerpt: article.excerpt,
+    thumbnail_url: article.thumbnail_url, media_url: article.media_url, content_type: article.content_type,
+    meta_title: article.meta_title, meta_description: article.meta_description, author: article.author,
+    item_date: article.item_date, published_at: article.published_at, updated_at: article.updated_at,
+  };
 }
 
 /** Per-article title, description, canonical and share image, rendered in the first HTML response. */
-export function articleHead(article: ArticleRow | null | undefined) {
-  if (!article) return {};
-  const title = `${article.title} | SERNET Financial Services`;
-  const description = (article.excerpt || article.title).replace(/<[^>]+>/g, "").slice(0, 160);
-  const url = `${ARTICLE_SITE}${articlePath(article.id, article.content_type)}`;
-  const rawImage =
-    article.thumbnail_url ||
-    (/\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(article.media_url || "") ? article.media_url : null);
-  const image = articleShareImage(rawImage);
+export function articleHead(article: ArticleMetadataRow | null | undefined): {
+  meta: Array<Record<string, string>>;
+  links?: Array<{ rel: string; href: string }>;
+  scripts?: Array<{ type: string; children: string }>;
+} {
+  if (!article) return { meta: [{ title: 'Article unavailable | SERNET' }, { name: 'robots', content: 'noindex, follow' }] };
+  const { title, description, url, image } = articleSeo(article);
   const meta: Array<Record<string, string>> = [
     { title },
     { name: "description", content: description },
@@ -75,5 +60,8 @@ export function articleHead(article: ArticleRow | null | undefined) {
       { name: "twitter:image", content: image },
     );
   }
-  return { meta, links: [{ rel: "canonical", href: url }] };
+  return {
+    meta, links: [{ rel: "canonical", href: url }],
+    scripts: [{ type: 'application/ld+json', children: JSON.stringify(articleStructuredData(article)).replace(/</g, '\\u003c') }],
+  };
 }
