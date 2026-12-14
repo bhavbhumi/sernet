@@ -1,5 +1,11 @@
 # Roadmap
 
+## CAS client guide
+- [x] Prepare a source-checked draft with comparison, portal instructions and privacy cautions
+- [x] Create a matching cover and capture eight real public reference screens; use NSDL's official FAQ where login captures were blocked/blank
+- [x] Verify the complete guide, three tables, cover and eight reference screenshots in authorized Posts review; leave unpublished
+- [ ] Publication waits for management review; authenticated portal screens and DigiLocker CAS retrieval are not verified
+
 ## Golden Debt Trap article
 - [x] Condense the approved source into eight unnumbered sections, preserving Credit → Loans Against Assets → LAPM
 - [x] Retain the cover and consolidate visuals into two paired charts, the worked LTV example and editorial Riskometer
