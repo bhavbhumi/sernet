@@ -1,6 +1,8 @@
 # Roadmap
 
 ## CAS client guide
+- [x] Add the qualified FY 2024–25 scale snapshot, investor-needs explanation, access map and genuine report extract
+- [x] Verify the updated unpublished guide in authorized Posts review
 - [x] Prepare a source-checked draft with comparison, portal instructions and privacy cautions
 - [x] Create a matching cover and capture eight real public reference screens; use NSDL's official FAQ where login captures were blocked/blank
 - [x] Verify the complete guide, three tables, cover and eight reference screenshots in authorized Posts review; leave unpublished
