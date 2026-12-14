@@ -1,5 +1,10 @@
 # Roadmap
 
+## 14 December draft covers
+- [x] Create eight topic-specific covers in the approved editorial style
+- [x] Assign matching signature covers to four recurring editions
+- [x] Verify all twelve covers in Posts review, preserving content, dates and status
+
 ## 10 December draft covers
 - [x] Create matching editorial covers for InCred Holdings, Veritas Finance and Milestone Gears
 - [x] Assign the existing Daily Market News signature cover to three new editions
