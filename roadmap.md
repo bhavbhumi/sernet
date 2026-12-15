@@ -9,7 +9,8 @@
 - [x] Apply and verify the approved Fraud & Safety cover; text, dates, status and other media preserved
 - [x] Prepare the bright Life Insurance cover sample
 - [x] Apply and verify the approved Life Insurance cover; article content, dates and status preserved
-- [ ] Continue remaining categories individually in ascending count order after each review
+- [x] Refresh all 17 remaining covers across six categories with 2–5 articles; verify loaded full-image framing on every article, preserving bodies, dates, status and media
+- [ ] Continue categories above five articles only after further approval
 
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
