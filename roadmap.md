@@ -1,5 +1,11 @@
 # Roadmap
 
+## Other Insights category covers
+- [x] Count current categories and order remaining cover work from smallest to largest
+- [x] Prepare a bright Budgeting & Money Management sample (one article)
+- [ ] Replace the first category cover after sample approval; preserve content, dates and status
+- [ ] Continue remaining categories individually in ascending count order after each review
+
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
 - [x] Correct stale publication notes, example labels, rounding, reserve references, tax-table heading and horizon wording
