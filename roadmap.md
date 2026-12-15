@@ -1,5 +1,14 @@
 # Roadmap
 
+## Real estate draft quality and cover review
+- [x] Audit all 15 drafts for evidence gaps, article depth and visual usefulness
+- [x] Prepare two brighter, brand-aligned cover samples for approval
+- [x] Replace all 23 Real Estate covers (15 drafts and 8 published) in the approved bright illustrated style
+- [ ] Upgrade all 15 drafts with verified data and contextual visuals in three review batches; retain draft status
+  - [ ] Batch 1: income, buy/lease, farmland, stress and valuation
+  - [ ] Batch 2: token diligence, micro-market, ownership/exit, construction readiness and leases
+  - [ ] Batch 3: family balance sheet, NRI/OCI, climate, business premises and ownership routes
+
 ## Eight additional property guides
 - [x] Prepare eight detailed drafts with unique covers, contextual visuals, tables, examples and references
 - [x] Save SEO summaries and verify all eight in authorized Posts review; retain draft status and actual dates
