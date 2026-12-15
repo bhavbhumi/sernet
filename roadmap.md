@@ -3,7 +3,7 @@
 ## Insights classification correction
 - [x] Audit all 1,199 article titles/excerpts and verify ambiguous topics against article bodies
 - [x] Correct clear subject/category/subcategory mismatches and missing subject tabs; preserve content, covers, dates, status and URLs
-- [ ] Validate the saved catalogue and check corrected public listings and article pages
+- [x] Validate all 1,199 classifications and preservation hashes; check all 277 corrected article pages plus 10 category searches in preview and on the published website
 
 ## Markets and Stocks cover refresh
 - [x] Inventory remaining Markets 33 and Stocks 77 articles; preserve the 241 completed Markets recurring editions
