@@ -2,8 +2,8 @@
 
 ## Markets and Stocks cover refresh
 - [x] Inventory remaining Markets 33 and Stocks 77 articles; preserve the 241 completed Markets recurring editions
-- [ ] Generate and review topic covers; spending approved up to 25 credits
-- [ ] Apply covers only and verify all 110 article fields and preview pages
+- [x] Generate and review 90 new designs plus 11 matching existing-cover assignments; spending approved up to 25 credits
+- [x] Apply covers only and verify all 110 preserved-field hashes and preview pages; five published samples load and all 241 earlier recurring covers remain intact
 
 ## Mutual Funds cover refresh
 - [x] Inventory all 174 articles and capture non-cover field hashes
@@ -27,7 +27,7 @@
 - [x] Refresh all 17 remaining covers across six categories with 2–5 articles; verify loaded full-image framing on every article, preserving bodies, dates, status and media
 - [x] Generate 40 covers for 41 articles across Bonds & Fixed Income, Industry and Precious Metals; batch spending approved
 - [x] Apply and verify all 41 covers in the approved 6–50 category batch; full-image containment checked on every article, with content/dates/status/media preserved
-- [ ] Remaining category covers wait for approval: Markets 33, Stocks 77, IPO 187, Macro 403
+- [ ] Remaining category covers wait for approval: IPO 187, Macro 403
 
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
