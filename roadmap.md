@@ -5,7 +5,7 @@
 - [x] Separate 169 identified historical daily-news editions into a URL-linked archive; keep public article URLs, dates and sitemap access
 - [x] Prepare all 22 categories’ structural and sampled editorial audit; distinguish recommendations from completed rewrites
 - [x] Run 22 formatting/archive regression tests, all 22 category samples and desktop/tablet/mobile checks; build OK
-- [ ] Five bodyless published reports require original source files or an explicit retirement decision; do not fabricate replacements
+- [x] Delete only the five bodyless placeholder reports authorised by the owner; all five missing-article pages and sitemap removal checked; all 1,194 other records unchanged
 
 ## Remaining Stocks covers
 - [x] Refresh only the 60 older Stocks covers in the approved bright style

@@ -80,3 +80,7 @@ New topic research and article rewrites are not included in this screening. Any 
 ## Verification
 
 22 focused regression tests passed. Representative article pages from all 22 categories passed preview checks for one page title, matching unique section anchors, left sidebar placement and no horizontal overflow. Desktop archive pagination and original article access, active index links, tablet layout and mobile expanded index passed browser checks. The latest app build was clean. No stored article rows were modified. Publication of these presentation/selection changes remains separate.
+
+## Owner-authorised report removal
+
+The owner chose complete deletion rather than supplying replacement files. All five named bodyless reports were deleted on 15 December 2026 using exact ID/title matching and empty-body/placeholder-link guards. Post-deletion checks found zero remaining targets and 1,194 unchanged other records (full-row aggregate hash `ea602672a6eb459d89d291a08a34a7a2`). All five article URLs show the missing-article screen in preview and no longer appear in the sitemap. The reading library now contains 1,025 records; the daily archive remains 169. Earlier inventory tables document the pre-deletion audit, not current totals. No media assets were deleted.
