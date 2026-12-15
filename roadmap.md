@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Real estate beyond ownership article
+- [x] Add the focused real-world ecosystem section, participant/risk table and cash-flow graphic; keep the broader ecosystem guide a separate editorial topic
 - [x] Prepare an unnumbered illustrated Investment → Real Estate → Tax & Regulatory Intelligence draft
 - [x] Create the editorial cover and five contextual graphics, with qualified calculations and regulatory references
 - [x] Verify the full draft in authorized Posts review: twelve sections, six tables and all six images; leave unpublished
