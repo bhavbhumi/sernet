@@ -1,5 +1,11 @@
 # Roadmap
 
+## SIF full-source follow-up
+- [x] Map all 78 pages to the series and distinguish educational gaps from deliberate exclusions
+- [x] Restore strategy comparisons, glossary, learning checks, practical worksheets and tax-timing examples
+- [x] Audit all nine covers and six inline graphics; correct six serif covers and add two explanatory visuals
+- [x] Verify all nine revised articles in desktop/mobile and on the live website, preserving dates and unrelated articles
+
 ## SIF investor-book series
 - [x] Validate the full 78-page supplied book and record corrections, topic boundaries and evidence gaps
 - [x] Prepare six complementary articles with six new covers, three educational diagrams and 20 checked numerical illustrations; preserve existing covers
