@@ -8,7 +8,7 @@
 - [x] Prepare Fraud & Safety cyber-fraud sample
 - [x] Apply and verify the approved Fraud & Safety cover; text, dates, status and other media preserved
 - [x] Prepare the bright Life Insurance cover sample
-- [ ] Apply Life Insurance cover after sample review; preserve article content and dates
+- [x] Apply and verify the approved Life Insurance cover; article content, dates and status preserved
 - [ ] Continue remaining categories individually in ascending count order after each review
 
 ## Real estate audit corrections and publication
