@@ -227,6 +227,9 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
     const matchPostType = filterPostType === 'all' || a.post_type === filterPostType;
     return matchSearch && matchStatus && matchCat && matchType && matchPostType;
   });
+  if (filterCategory === 'Specialized Investment Funds (SIF)' || /^sif (investor )?playbook/i.test(search.trim())) {
+    filtered.sort((a, b) => a.title.localeCompare(b.title));
+  }
 
   const categoryOptions = ['all', ...(filterPostType === 'all' ? Array.from(new Set(items.map(a => a.category).filter(Boolean))).sort() : categoriesFor(filterPostType))];
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);

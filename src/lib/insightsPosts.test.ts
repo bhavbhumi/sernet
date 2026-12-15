@@ -42,6 +42,22 @@ describe('Insights public pagination', () => {
     vi.mocked(supabase.from).mockReturnValueOnce(failed as never);
     await expect(insightsQueryOptions({}).queryFn()).rejects.toThrow('Service unavailable');
   });
+  it('orders the SIF Playbook by numbered title before pagination without changing publication dates', async () => {
+    const cards = builder({ data: [], count: 15, error: null });
+    const facets = builder({ data: [], error: null });
+    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
+    await insightsQueryOptions({ category: 'Specialized Investment Funds (SIF)' }).queryFn();
+    expect(cards['order']).toHaveBeenNthCalledWith(1, 'title', { ascending: true });
+    expect(cards['order']).toHaveBeenNthCalledWith(2, 'id');
+    expect(cards['range']).toHaveBeenCalledWith(0, 11);
+  });
+  it('keeps other category listings in publication chronology', async () => {
+    const cards = builder({ data: [], count: 1, error: null });
+    const facets = builder({ data: [], error: null });
+    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
+    await insightsQueryOptions({ category: 'Mutual Funds' }).queryFn();
+    expect(cards['order']).toHaveBeenNthCalledWith(1, 'published_at', { ascending: false, nullsFirst: false });
+  });
   it('keeps archive scope in pagination and rejects unknown collection values', () => {
     expect(insightsPagePath({ collection: 'archive' }, 2)).toBe('/insights?collection=archive&page=2');
     expect(validateInsightsSearch({ collection: 'private' })).toEqual({});

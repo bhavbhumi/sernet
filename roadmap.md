@@ -1,5 +1,12 @@
 # Roadmap
 
+## SIF Investor Playbook expansion
+- [x] Organise fifteen distinct lessons, preserve source coverage and remove unnecessary duplication
+- [x] Prepare six new substantive lessons with concept/flow visuals and educational examples
+- [x] Label all fifteen covers with series name, part number and topic; retain bright sans-serif direction
+- [x] Verify all fifteen current published lessons; synchronise titles, today’s edition dates and reading links following the owner’s latest instruction
+
+
 ## SIF full-source follow-up
 - [x] Map all 78 pages to the series and distinguish educational gaps from deliberate exclusions
 - [x] Restore strategy comparisons, glossary, learning checks, practical worksheets and tax-timing examples

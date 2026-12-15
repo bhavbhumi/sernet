@@ -65,7 +65,10 @@ export function insightsQueryOptions(search: InsightsSearch) {
       if (sub) query = query.eq('sub_category', sub);
       if (search.tag) query = query.contains('tags', [search.tag]);
       if (search.q?.trim()) query = query.ilike('title', `%${search.q.trim().replace(/[\\%_]/g, '\\$&')}%`);
-      const { data, count, error } = await query.order('published_at', { ascending: false, nullsFirst: false }).order('id')
+      const ordered = category === 'Specialized Investment Funds (SIF)'
+        ? query.order('title', { ascending: true })
+        : query.order('published_at', { ascending: false, nullsFirst: false });
+      const { data, count, error } = await ordered.order('id')
         .range((page - 1) * INSIGHTS_PAGE_SIZE, page * INSIGHTS_PAGE_SIZE - 1);
       if (page > 1 && error?.code === 'PGRST103') throw notFound();
       if (error) throw error;
