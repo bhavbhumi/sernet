@@ -2,8 +2,8 @@
 
 ## IPO cover refresh
 - [x] Confirm current IPO workload: 188 articles with 188 distinct existing covers
-- [ ] Refresh IPO covers in the approved bright style; awaits spending approval for up to 20 credits
-- [ ] Verify cover loading and preservation of all non-cover article details
+- [x] Refresh all 188 IPO covers in the approved bright style; spending approved up to 20 credits
+- [x] Verify all 188 preview article pages and preserved-field hashes; eight published samples and IPO search listings passed
 
 ## Insights classification correction
 - [x] Audit all 1,199 article titles/excerpts and verify ambiguous topics against article bodies
@@ -37,7 +37,7 @@
 - [x] Refresh all 17 remaining covers across six categories with 2–5 articles; verify loaded full-image framing on every article, preserving bodies, dates, status and media
 - [x] Generate 40 covers for 41 articles across Bonds & Fixed Income, Industry and Precious Metals; batch spending approved
 - [x] Apply and verify all 41 covers in the approved 6–50 category batch; full-image containment checked on every article, with content/dates/status/media preserved
-- [ ] Remaining category covers wait for approval: IPO 187, Macro 403
+- [ ] Remaining category cover rollout waits for separate approval and a fresh inventory after classification corrections
 
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
