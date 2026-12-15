@@ -1,5 +1,10 @@
 # Roadmap
 
+## Mutual Funds cover refresh
+- [x] Inventory all 174 articles and capture non-cover field hashes
+- [ ] Generate and review bright topic-specific covers; waiting for batch-cost approval
+- [ ] Apply covers only, verify preserved fields and check article pages
+
 ## Recurring cover refresh
 - [x] Generate five approved-style signature covers and apply to the 241 matching Markets editions
 - [x] Verify all 241 recurring covers in preview and all five families on published pages; preserve all other article fields
