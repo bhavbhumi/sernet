@@ -1,5 +1,10 @@
 # Roadmap
 
+## Recurring cover refresh
+- [x] Generate five approved-style signature covers and apply to the 241 matching Markets editions
+- [x] Verify all 241 recurring covers in preview and all five families on published pages; preserve all other article fields
+- [x] Count remaining covers: Markets 33, Stocks 77, Mutual Funds 174, IPO 187, Macro 403 (874 total)
+
 ## Other Insights category covers
 - [x] Count current categories and order remaining cover work from smallest to largest
 - [x] Prepare a bright Budgeting & Money Management sample (one article)
@@ -12,7 +17,7 @@
 - [x] Refresh all 17 remaining covers across six categories with 2–5 articles; verify loaded full-image framing on every article, preserving bodies, dates, status and media
 - [x] Generate 40 covers for 41 articles across Bonds & Fixed Income, Industry and Precious Metals; batch spending approved
 - [x] Apply and verify all 41 covers in the approved 6–50 category batch; full-image containment checked on every article, with content/dates/status/media preserved
-- [ ] Categories above 50 articles wait for further approval
+- [ ] Remaining category covers wait for approval: Markets 33, Stocks 77, Mutual Funds 174, IPO 187, Macro 403
 
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
