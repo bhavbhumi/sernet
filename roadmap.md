@@ -6,7 +6,7 @@
 - [x] Apply and verify the approved Budgeting & Money Management cover; content, dates and status preserved
 - [x] Confirm live image cropping is the old unpublished framing; preview uses full-image contain
 - [x] Prepare Fraud & Safety cyber-fraud sample
-- [ ] Apply Fraud & Safety cover after sample review
+- [x] Apply and verify the approved Fraud & Safety cover; text, dates, status and other media preserved
 - [ ] Continue remaining categories individually in ascending count order after each review
 
 ## Real estate audit corrections and publication
