@@ -3,6 +3,7 @@
 ## Remaining Stocks covers
 - [x] Refresh only the 60 older Stocks covers in the approved bright style
 - [x] Verify all 60 updated article pages and preserved fields; 66 completed Stocks covers and all other categories unchanged; seven live samples passed
+- [x] Confirm the refreshed Stocks covers render on the published website; six sampled articles load fully with no page errors
 
 ## Final non-Stocks/non-Macro covers and app publication
 - [x] Refresh the 60 remaining covers across seven categories; leave Stocks and Macro unchanged
@@ -119,7 +120,7 @@
 - [ ] Five incomplete reports await real article/PDF sources; keep their content and status unchanged
 - [x] Inspect Google indexing and sitemap status using the selected verified website property
 
-- [ ] Publish the verified website changes to update the live site
+- [x] Publish the verified website changes to update the live site
 
 ## CAS client guide
 - [x] Add the qualified FY 2024–25 scale snapshot, investor-needs explanation, access map and genuine report extract
