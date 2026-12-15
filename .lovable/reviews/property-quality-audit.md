@@ -109,3 +109,14 @@ Each completed batch should be opened in **Posts → Actions → Review** and ch
 ## Cover direction shown for approval
 
 Two samples use bright flat/isometric architectural illustrations, white/pale-blue backgrounds, navy sans-serif topic text and restrained SERNET accent colours. No dark cinematic scenes, gold luxury styling, SERNET/Insights branding or footer captions. There are **23 Real Estate articles in total: 15 drafts and 8 published**; full replacement remains on hold until the selected scope is confirmed.
+
+## Completed upgrade — 15 December 2026
+
+- The approved bright cover direction is now applied to all **23 Real Estate articles**, with article text, dates and publication status preserved during the cover rollout.
+- All **15 drafts** received the proposed evidence and visual upgrades in three batches. Each now has **11–12 sections and 4–5 inline visuals**, with dated observed evidence distinguished from hypothetical calculations.
+- Added official/current evidence from RBI, India Code, state record systems, MahaRERA, the Supreme Court, NSO, Income Tax Department, Ministry of Jal Shakti/CGWB and SEBI, plus appropriately bounded issuer, JLL, CRISIL, CBRE, ICAR and Indian REITs Association material.
+- Added 33 new charts/diagrams covering real-data context, multi-year cash flow, liquidity runway, crop economics, break-even, valuation, transaction controls, currency and listed investment routes.
+- Independently recomputed the central examples, including the ten-year buy/lease break-even, month-23 cash shortfall, crop budget, valuation waterfall, water balance, industrial break-even and listed-unit total return.
+- Authorized Posts review verified all 15 drafts: every image loads after scrolling, tables and source sections render, and no page errors occurred. All 15 remain unpublished with **15 December 2026** item dates.
+
+Remaining evidence boundaries are stated inside the articles: no matched district farmland dataset is claimed; site-specific climate exposure still needs local records; legal, tax, financing, title and product eligibility remain transaction-specific. No draft was published during the upgrade.
