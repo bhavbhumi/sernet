@@ -3,8 +3,10 @@
 ## Insights listing UI Version 2
 - [x] Replace public collection/subject controls with Format, Category and Subcategory dropdowns while retaining surrounding sections
 - [x] Add expandable article search, category icons, SIF course identification and existing article pagination
-- [ ] Move historical daily news to the real hidden Archived status and make republishing restore normal visibility; code is ready, but the database service reports maintenance until 15:00 UTC
-- [ ] Verify desktop/mobile filters, search, course navigation, public archive exclusion and admin Archived counts; publish after checks
+- [x] Move all 169 historical daily-news editions to the real hidden Archived status; preserve every other article and normal published-only visibility
+- [x] Verify desktop/mobile filters, search, course navigation and public archive exclusion; 176 tests and typecheck pass, database confirms Archived 169 / Published 1,037
+- [ ] Signed-in Posts count check requires an available administrator session; self sign-in has no matching app account
+- [ ] Publish the checked listing changes and confirm deployment
 
 ## SIF ordering and timestamp display
 - [x] Reverse listings to Part 15 through Part 01, retaining dates and in-article reading order; public category/tag/search pagination passed and admin grouping regression passed (signed-in browser check unavailable this turn)
