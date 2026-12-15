@@ -2,8 +2,8 @@
 
 ## Mutual Funds cover refresh
 - [x] Inventory all 174 articles and capture non-cover field hashes
-- [ ] Generate and review bright topic-specific covers; waiting for batch-cost approval
-- [ ] Apply covers only, verify preserved fields and check article pages
+- [x] Generate and review 75 bright covers for all 174 articles; batch spending approved up to 40 credits
+- [x] Apply covers only, verify all 174 preserved-field hashes and preview article pages; five representative published covers also load
 
 ## Recurring cover refresh
 - [x] Generate five approved-style signature covers and apply to the 241 matching Markets editions
@@ -22,7 +22,7 @@
 - [x] Refresh all 17 remaining covers across six categories with 2–5 articles; verify loaded full-image framing on every article, preserving bodies, dates, status and media
 - [x] Generate 40 covers for 41 articles across Bonds & Fixed Income, Industry and Precious Metals; batch spending approved
 - [x] Apply and verify all 41 covers in the approved 6–50 category batch; full-image containment checked on every article, with content/dates/status/media preserved
-- [ ] Remaining category covers wait for approval: Markets 33, Stocks 77, Mutual Funds 174, IPO 187, Macro 403
+- [ ] Remaining category covers wait for approval: Markets 33, Stocks 77, IPO 187, Macro 403
 
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
