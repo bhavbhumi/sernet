@@ -1,5 +1,9 @@
 # Roadmap
 
+## Remaining Stocks covers
+- [x] Refresh only the 60 older Stocks covers in the approved bright style
+- [x] Verify all 60 updated article pages and preserved fields; 66 completed Stocks covers and all other categories unchanged; seven live samples passed
+
 ## Final non-Stocks/non-Macro covers and app publication
 - [x] Refresh the 60 remaining covers across seven categories; leave Stocks and Macro unchanged
 - [x] Verify cover loading and preservation of article details
@@ -42,7 +46,7 @@
 - [x] Refresh all 17 remaining covers across six categories with 2–5 articles; verify loaded full-image framing on every article, preserving bodies, dates, status and media
 - [x] Generate 40 covers for 41 articles across Bonds & Fixed Income, Industry and Precious Metals; batch spending approved
 - [x] Apply and verify all 41 covers in the approved 6–50 category batch; full-image containment checked on every article, with content/dates/status/media preserved
-- [ ] Only Stocks (60 covers) and Macro (284 covers) remain deferred by management
+- [ ] Only Macro remains deferred by management
 
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
