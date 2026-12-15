@@ -1,5 +1,9 @@
 # Roadmap
 
+## Eight additional property guides
+- [x] Prepare eight detailed drafts with unique covers, contextual visuals, tables, examples and references
+- [x] Save SEO summaries and verify all eight in authorized Posts review; retain draft status and actual dates
+
 ## Seven practical property guides
 - [x] Prepare seven detailed, source-backed drafts with topic covers, contextual diagrams, tables and worked examples
 - [x] Verify all seven in authorized Posts review; leave unpublished with 15 December 2026 draft dates
