@@ -1,5 +1,10 @@
 # Roadmap
 
+## Markets and Stocks cover refresh
+- [x] Inventory remaining Markets 33 and Stocks 77 articles; preserve the 241 completed Markets recurring editions
+- [ ] Generate and review topic covers; spending approved up to 25 credits
+- [ ] Apply covers only and verify all 110 article fields and preview pages
+
 ## Mutual Funds cover refresh
 - [x] Inventory all 174 articles and capture non-cover field hashes
 - [x] Generate and review 75 bright covers for all 174 articles; batch spending approved up to 40 credits
