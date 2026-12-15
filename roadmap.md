@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Property buyer-segment series
+- [x] Add one dated editorial geographic visual per guide, with source notes and location-specific explanations
+- [x] Verify all four maps in authorized Posts review; preserve draft status
 - [x] Expand all four existing drafts across residential, commercial, industrial/logistics and agricultural property with reader-specific details
 - [x] Add verified cross-asset evidence, non-Mumbai deal examples and contextual decision/transaction illustrations
 - [x] Recheck expanded drafts in authorized Posts review
