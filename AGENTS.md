@@ -61,3 +61,4 @@
 - Validate Posts hierarchy to prevent invalid saves.
 - Identify daily-news archival membership with the shared editorial series rule in listing, facets and homepage selection; preserve published article access and sitemap links so archive separation never deletes history.
 - Generate article heading anchors and the Topic Index with the same deterministic allocator; retain subsections and practical checklists so navigation cannot silently lose reader content.
+- Admin Posts counts and filters distinguish the public News archive collection from the hidden archived status using the shared editorial series rule; preserving published status keeps historical URLs accessible.

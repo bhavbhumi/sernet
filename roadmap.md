@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Premium Insights reading experience
+- [x] Show a separate News archive counter/filter in Admin Posts without changing article status; 169 editions, pagination and hidden-status distinction verified signed in, with 14 regression tests passing
 - [x] Standardise article spacing, heading hierarchy and desktop/mobile Topic Index without changing stored content or covers
 - [x] Separate 169 identified historical daily-news editions into a URL-linked archive; keep public article URLs, dates and sitemap access
 - [x] Prepare all 22 categories’ structural and sampled editorial audit; distinguish recommendations from completed rewrites
@@ -124,7 +125,7 @@
 - [x] Return proper missing-article responses without hiding service errors
 - [x] Add verified Insights links to the AI summary
 - [x] Verify metadata, catalogue navigation and missing pages with tests and browser checks
-- [ ] Five incomplete reports await real article/PDF sources; keep their content and status unchanged
+- [x] Five incomplete placeholder reports deleted with owner authorisation; their original-source dependency is closed
 - [x] Inspect Google indexing and sitemap status using the selected verified website property
 
 - [x] Publish the verified website changes to update the live site

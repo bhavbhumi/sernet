@@ -8,3 +8,21 @@ export function isDailyNewsArchive(title: string): boolean {
 export function insightsCollection(value?: string): 'library' | 'archive' {
   return value === 'archive' ? 'archive' : 'library';
 }
+
+type EditorialPost = { title: string; status: string };
+
+/** Public news-archive membership is separate from the hidden archived status. */
+export function matchesAdminPostFilter(post: EditorialPost, filter: string): boolean {
+  if (filter === 'news_archive') return post.status === 'published' && isDailyNewsArchive(post.title);
+  return filter === 'all' || post.status === filter;
+}
+
+export function adminPostCounts(posts: readonly EditorialPost[]) {
+  return {
+    all: posts.length,
+    published: posts.filter(post => matchesAdminPostFilter(post, 'published')).length,
+    draft: posts.filter(post => matchesAdminPostFilter(post, 'draft')).length,
+    archived: posts.filter(post => matchesAdminPostFilter(post, 'archived')).length,
+    news_archive: posts.filter(post => matchesAdminPostFilter(post, 'news_archive')).length,
+  };
+}

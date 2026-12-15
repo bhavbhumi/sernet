@@ -20,6 +20,7 @@ import { useQuery } from '@tanstack/react-query';
 import { createTablePasteHandler } from '@/lib/tableUtils';
 import { resolvePublishedAt } from '@/lib/publishedAt';
 import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
+import { adminPostCounts, matchesAdminPostFilter, isDailyNewsArchive } from '@/lib/insightsEditorial';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const PAGE_SIZE = 25;
@@ -220,7 +221,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
 
   const filtered = items.filter(a => {
     const matchSearch = a.title.toLowerCase().includes(search.toLowerCase());
-    const matchStatus = filterStatus === 'all' || a.status === filterStatus;
+    const matchStatus = matchesAdminPostFilter(a, filterStatus);
     const matchCat = filterCategory === 'all' || a.category === filterCategory;
     const matchType = filterContentType === 'all' || mediaGroupOf(a.media_kind).toLowerCase() === filterContentType;
     const matchPostType = filterPostType === 'all' || a.post_type === filterPostType;
@@ -237,12 +238,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const handleFilterCategory = (v: string) => { setFilterCategory(v); setPage(1); };
   const handleFilterContentType = (v: string) => { setFilterContentType(v); setPage(1); };
 
-  const statusCounts = {
-    all: items.length,
-    published: items.filter(a => a.status === 'published').length,
-    draft: items.filter(a => a.status === 'draft').length,
-    archived: items.filter(a => a.status === 'archived').length,
-  };
+  const statusCounts = adminPostCounts(items);
 
   const kindLabel = (k: string | null) => { const m = MEDIA_KINDS.find(x => x.value === k); return m ? `${m.group} · ${m.label}` : 'Read'; };
   const formGroup = mediaGroupOf(form.media_kind);
@@ -257,19 +253,21 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       actions={<Button onClick={openNew} size="sm"><Plus className="h-4 w-4 mr-1.5" /> New Post</Button>}
     >
       {/* Stat chips */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-3">
         {([
           { key: 'all', label: 'Total' },
           { key: 'published', label: 'Published' },
           { key: 'draft', label: 'Draft' },
           { key: 'archived', label: 'Archived' },
+          { key: 'news_archive', label: 'News archive' },
         ] as const).map(({ key, label }) => (
           <button key={key} onClick={() => handleFilterStatus(key)} className={`border rounded-lg p-3 text-left transition-colors ${filterStatus === key ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}>
             <p className="text-xs text-muted-foreground">{label}</p>
-            <p className="text-2xl font-semibold text-foreground">{statusCounts[key]}</p>
+            <p className="text-2xl font-semibold text-foreground">{loading ? '…' : statusCounts[key]}</p>
           </button>
         ))}
       </div>
+      <p className="text-xs text-muted-foreground mb-5">News archive counts historical daily-news editions that remain published with their original links. Archived is a separate status for posts hidden from public view; news editions are also included in Published.</p>
 
       {/* Filters */}
       <div className="flex gap-3 mb-4 flex-wrap items-center">
@@ -298,6 +296,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             <SelectItem value="draft">Draft</SelectItem>
             <SelectItem value="published">Published</SelectItem>
             <SelectItem value="archived">Archived</SelectItem>
+            <SelectItem value="news_archive">News archive</SelectItem>
           </SelectContent>
         </Select>
         <Select value={filterCategory} onValueChange={handleFilterCategory}>
@@ -359,6 +358,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                   <td className="px-4 py-3 text-muted-foreground align-top">{item.author}</td>
                   <td className="px-4 py-3 align-top">
                     <Badge variant={item.status === 'published' ? 'default' : 'secondary'}>{item.status}</Badge>
+                    {item.status === 'published' && isDailyNewsArchive(item.title) && <Badge variant="outline" className="mt-1 whitespace-nowrap">News archive</Badge>}
                   </td>
                   <td className="px-4 py-3 align-top">
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">
