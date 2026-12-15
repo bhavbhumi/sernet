@@ -251,7 +251,7 @@ export default function ArticleDetail() {
                   )}
                   {sidebarImageUrl && (
                     <div className="rounded-xl overflow-hidden border border-border mb-3">
-                      <img src={sidebarImageUrl} alt={article.title} className="w-full aspect-[3/2] object-cover" />
+                      <img src={sidebarImageUrl} alt={article.title} className="w-full aspect-video object-contain" />
                     </div>
                   )}
                 </div>
@@ -267,7 +267,7 @@ export default function ArticleDetail() {
               <div className="md:hidden mb-6">
                 {sidebarImageUrl && (
                   <div className="rounded-xl overflow-hidden border border-border mb-4">
-                    <img src={sidebarImageUrl} alt={article.title} className="w-full object-cover max-h-64" onError={(e) => { const wrapper = (e.target as HTMLElement).closest('.rounded-xl'); if (wrapper) (wrapper as HTMLElement).style.display = 'none'; }} />
+                    <img src={sidebarImageUrl} alt={article.title} className="w-full aspect-video object-contain" onError={(e) => { const wrapper = (e.target as HTMLElement).closest('.rounded-xl'); if (wrapper) (wrapper as HTMLElement).style.display = 'none'; }} />
                   </div>
                 )}
                 {article.media_url && mediaFormat === 'Audio' && (

@@ -3,7 +3,7 @@
 ## Other Insights category covers
 - [x] Count current categories and order remaining cover work from smallest to largest
 - [x] Prepare a bright Budgeting & Money Management sample (one article)
-- [ ] Replace the first category cover after sample approval; preserve content, dates and status
+- [x] Apply and verify the approved Budgeting & Money Management cover; content, dates and status preserved
 - [ ] Continue remaining categories individually in ascending count order after each review
 
 ## Real estate audit corrections and publication
