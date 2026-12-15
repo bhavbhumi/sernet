@@ -1,5 +1,11 @@
 # Roadmap
 
+## Property buyer-segment series
+- [x] Prepare one comparative flagship and three focused companion drafts with sourced evidence and distinct reader contexts
+- [x] Add four topic covers, four historical/demand or hypothetical cash-flow visuals and practical decision frameworks
+- [x] Verify all four complete drafts in authorized Posts review: nine sections each, four/four/three/three tables, cover plus chart, no page errors
+- [ ] Publication waits for management review; original private deeds and investor-specific eligibility remain outside this research
+
 ## Future real estate markets: two focused guides
 - [x] Add four business-model and transaction/operating-flow illustrations with source boundaries and reader explanations
 - [x] Verify both expanded drafts in authorized Posts review: four tables and five images each, all new headings present, no page errors
