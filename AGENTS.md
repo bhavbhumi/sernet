@@ -59,3 +59,5 @@
 - Sales opportunity creation uses the shared master-product/existing-contact dialog and `create_sales_deal`; database triggers enforce initial states, authorised stage changes and atomic history, preventing inline duplicate contacts and bypassed transitions.
 
 - Validate Posts hierarchy to prevent invalid saves.
+- Identify daily-news archival membership with the shared editorial series rule in listing, facets and homepage selection; preserve published article access and sitemap links so archive separation never deletes history.
+- Generate article heading anchors and the Topic Index with the same deterministic allocator; retain subsections and practical checklists so navigation cannot silently lose reader content.

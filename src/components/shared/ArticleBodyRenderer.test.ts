@@ -2,6 +2,23 @@ import { describe, expect, it } from 'vitest';
 import { extractToc, normalizeBody, recoverCollapsedArticle } from './ArticleBodyRenderer';
 
 describe('collapsed article recovery', () => {
+  it('preserves practical checklists rather than mistaking short bullets for a topic index', () => {
+    const body = '## Before investing\n\n- Check fees\n- Read risks\n- Verify eligibility';
+    expect(normalizeBody(body)).toBe(body);
+  });
+  it('preserves subsection hierarchy and generates unique anchors for repeated headings', () => {
+    expect(extractToc('## Risks\n\n### Liquidity\n\n## Risks')).toEqual([
+      { level: 2, text: 'Risks', slug: 'risks' },
+      { level: 3, text: 'Liquidity', slug: 'liquidity' },
+      { level: 2, text: 'Risks', slug: 'risks-2' },
+    ]);
+  });
+  it('preserves subsection hierarchy in HTML imports', () => {
+    expect(extractToc('<h2>Risks</h2><p>Read carefully.</p><h3>Liquidity</h3><p>Exit timing.</p>').map(e => e.level)).toEqual([2, 3]);
+  });
+  it('promotes legacy H3-only sections without flattening genuine subsections', () => {
+    expect(extractToc('### Main section\n\nText.\n\n### Next section').map(e => e.level)).toEqual([2, 2]);
+  });
   it('unwraps a legacy layout table and restores joined section headings', () => {
     const body = '| Fund growth |\n| --- |\n| A LONGER-TERM PERSPECTIVE OF EQUITY FUND GROWTHMutual fund growth has two measures.One captures AUM.RANKING ACTIVE EQUITY FUNDS ON A COMBINED SCOREActive funds were ranked. |';
     const result = normalizeBody(body);

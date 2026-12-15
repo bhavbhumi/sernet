@@ -200,9 +200,7 @@ function stripWordPressHtml(text: string): string {
   // Convert header tags to markdown
   text = text.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, '# $1\n');
   text = text.replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '## $1\n');
-  text = text.replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, '## $1\n');
-  text = text.replace(/<h4[^>]*>([\s\S]*?)<\/h4>/gi, '## $1\n');
-  text = text.replace(/<h5[^>]*>([\s\S]*?)<\/h5>/gi, '## $1\n');
+  text = text.replace(/<h[3-6][^>]*>([\s\S]*?)<\/h[3-6]>/gi, '### $1\n');
 
   // Convert <strong>/<b> to markdown bold
   text = text.replace(/<(?:strong|b)[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, '**$1**');
@@ -290,7 +288,7 @@ export function recoverCollapsedArticle(body: string): string {
   return `## ${title}\n\n${separated}`;
 }
 
-// Normalize body: strip WP HTML, promote ###/####/##### → ##, strip TOC block, remove duplicate plain titles, collapse blank lines
+// Normalize legacy content without flattening section hierarchy or dropping reader checklists.
 export function normalizeBody(body: string): string {
   // First: strip any raw WordPress HTML structures
   let text = stripWordPressHtml(recoverCollapsedArticle(body));
@@ -308,8 +306,10 @@ export function normalizeBody(body: string): string {
   // Merge orphaned list markers: "-" on its own line followed by text
   text = text.replace(/^(-|\*)\s*\n+([^\n-*#|>])/gm, '$1 $2');
 
-  // Promote ### / #### / ##### headings → ##
-  text = text.replace(/^#{3,5}\s+/gm, '## ');
+  // Retain subsections; cap deeper legacy headings at H3.
+  text = text.replace(/^#{4,6}\s+/gm, '### ');
+  // Older imports often use H3 for every section, with no parent heading.
+  if (!/^#{1,2}\s+/m.test(text)) text = text.replace(/^###\s+/gm, '## ');
 
   // Remove "Table of Contents" / "Table of Content" section
   text = text.replace(
@@ -318,13 +318,6 @@ export function normalizeBody(body: string): string {
   );
   text = text.replace(/^(?:Table\s+of\s+Contents?|TOC|Contents)\s*$/gim, '');
 
-  // Remove standalone TOC-like blocks at the very start (3+ short list items, possibly with blank lines)
-  text = text.replace(/^\s*((?:[ \t]*-\s+[^\n]+\n(?:\s*\n)*){3,})/m, (match, tocBlock) => {
-    const items = tocBlock.trim().split('\n').filter((l: string) => l.trim().startsWith('-'));
-    const allShort = items.every((item: string) => item.trim().length < 100);
-    return allShort && items.length >= 3 ? '' : match;
-  });
-
   // Reconstruct flattened tables before other processing
   text = reconstructFlattenedTables(text);
 
@@ -332,7 +325,7 @@ export function normalizeBody(body: string): string {
   const lines = text.split('\n');
   const headingTexts = new Set<string>();
   for (const line of lines) {
-    const m = line.trim().match(/^##\s+(.+)/);
+    const m = line.trim().match(/^#{1,3}\s+(.+)/);
     if (m) headingTexts.add(m[1].trim().toLowerCase());
   }
 
@@ -365,18 +358,27 @@ export function normalizeBody(body: string): string {
   return text.trim();
 }
 
-// Extract headings from raw body text (supports # H1, ## H2)
+function headingSlug(text: string, used: Map<string, number>): string {
+  const base = slugify(text) || 'section';
+  const count = (used.get(base) ?? 0) + 1;
+  used.set(base, count);
+  return count === 1 ? base : `${base}-${count}`;
+}
+
+// Shared, deterministic anchors for both the Topic Index and rendered body.
 export function extractToc(body: string): TocEntry[] {
   const normalized = normalizeBody(body);
   const lines = normalized.split('\n');
   const entries: TocEntry[] = [];
+  const used = new Map<string, number>();
   for (const line of lines) {
     const trimmed = line.trim();
     if (isArtifactLine(trimmed)) continue;
-    const m2 = trimmed.match(/^##\s+(.+)/);
-    const m1 = trimmed.match(/^#\s+(.+)/);
-    if (m2) entries.push({ level: 2, text: m2[1].trim(), slug: slugify(m2[1].trim()) });
-    else if (m1) entries.push({ level: 1, text: m1[1].trim(), slug: slugify(m1[1].trim()) });
+    const heading = trimmed.match(/^(#{1,3})\s+(.+)/);
+    if (heading) {
+      const text = heading[2].trim();
+      entries.push({ level: heading[1].length as 1 | 2 | 3, text, slug: headingSlug(text, used) });
+    }
   }
   return entries;
 }
@@ -437,7 +439,7 @@ function parseTable(lines: string[]): { headers: string[]; rows: string[][] } | 
 }
 
 // Render a single line as a React node
-function renderLine(line: string, index: number): React.ReactNode {
+function renderLine(line: string, index: number, anchor?: string): React.ReactNode {
   const trimmed = line.trim();
 
   // Skip artifact lines
@@ -456,13 +458,17 @@ function renderLine(line: string, index: number): React.ReactNode {
     );
   }
 
-  // H2 (### and #### are already normalized to ## by normalizeBody)
+  const m3 = trimmed.match(/^###\s+(.+)/);
+  if (m3) {
+    return <h3 key={index} id={anchor ?? slugify(m3[1])} className="text-lg font-semibold text-foreground mt-6 mb-2 scroll-mt-28">{renderInline(m3[1])}</h3>;
+  }
+  // H2
   const m2 = trimmed.match(/^##\s+(.+)/);
   if (m2) {
     const text = m2[1].trim();
     return (
-      <h2 key={index} id={slugify(text)} className="text-xl font-bold text-foreground mt-8 mb-3 border-b border-border/60 pb-1.5 scroll-mt-24">
-        {text}
+      <h2 key={index} id={anchor ?? slugify(text)} className="text-xl font-semibold text-foreground mt-8 mb-3 border-b border-border/60 pb-2 scroll-mt-28">
+        {renderInline(text)}
       </h2>
     );
   }
@@ -471,9 +477,9 @@ function renderLine(line: string, index: number): React.ReactNode {
   if (m1) {
     const text = m1[1].trim();
     return (
-      <h1 key={index} id={slugify(text)} className="text-2xl font-extrabold text-foreground mt-10 mb-4 scroll-mt-24">
-        {text}
-      </h1>
+      <h2 key={index} id={anchor ?? slugify(text)} className="text-xl font-semibold text-foreground mt-8 mb-3 scroll-mt-28">
+        {renderInline(text)}
+      </h2>
     );
   }
   // Blockquote
@@ -493,7 +499,7 @@ function renderLine(line: string, index: number): React.ReactNode {
   const mb = trimmed.match(/^[-*]\s+(.+)/);
   if (mb) {
     return (
-      <li key={index} className="ml-5 list-disc text-foreground/90 leading-relaxed my-0.5">
+      <li key={index} className="list-disc text-foreground/90 leading-7">
         {renderInline(mb[1])}
       </li>
     );
@@ -502,18 +508,18 @@ function renderLine(line: string, index: number): React.ReactNode {
   const mn = trimmed.match(/^\d+\.\s+(.+)/);
   if (mn) {
     return (
-      <li key={index} className="ml-5 list-decimal text-foreground/90 leading-relaxed my-0.5">
+      <li key={index} className="list-decimal text-foreground/90 leading-7">
         {renderInline(mn[1])}
       </li>
     );
   }
-  // Empty line = paragraph break
+  // Paragraph margins own the spacing; blank source lines must not add visual breaks.
   if (trimmed === '') {
-    return <br key={index} />;
+    return null;
   }
   // Regular paragraph with inline formatting
   return (
-    <p key={index} className="text-foreground/90 leading-relaxed my-2">
+    <p key={index} className="text-foreground/90 leading-7 my-3">
       {renderInline(trimmed)}
     </p>
   );
@@ -560,6 +566,7 @@ export function ArticleBodyRenderer({ body }: Props) {
   const normalized = normalizeBody(body);
   const lines = normalized.split('\n');
   const elements: React.ReactNode[] = [];
+  const used = new Map<string, number>();
   let i = 0;
 
   while (i < lines.length) {
@@ -594,8 +601,26 @@ export function ArticleBodyRenderer({ body }: Props) {
         });
       }
     } else {
-      elements.push(renderLine(lines[i], i));
-      i++;
+      const heading = lines[i].trim().match(/^#{1,3}\s+(.+)/);
+      if (heading) {
+        elements.push(renderLine(lines[i], i, headingSlug(heading[1].trim(), used)));
+        i++;
+      } else if (lineT && !/^(?:#|[-*]\s|\d+\.\s|>|!\[|---+$)/.test(lineT) && !isArtifactLine(lineT)) {
+        // Soft line wraps belong to one paragraph, not separate visual blocks.
+        const start = i;
+        const paragraph = [lines[i].trim()];
+        i++;
+        while (i < lines.length) {
+          const next = lines[i].trim();
+          if (!next || /^(?:#|[-*]\s|\d+\.\s|>|!\[|---+$)/.test(next) || next.includes('|') || next.includes('\t') || isArtifactLine(next)) break;
+          paragraph.push(next);
+          i++;
+        }
+        elements.push(renderLine(paragraph.join(' '), start));
+      } else {
+        elements.push(renderLine(lines[i], i));
+        i++;
+      }
     }
   }
 
@@ -607,13 +632,14 @@ export function ArticleBodyRenderer({ body }: Props) {
   const flushList = () => {
     if (listBuffer.length > 0 && listType) {
       const Tag = listType;
-      wrapped.push(<Tag key={`list-${listBuffer[0].key}`} className={listType === 'ol' ? 'list-decimal pl-5 my-3 space-y-0.5' : 'list-disc pl-5 my-3 space-y-0.5'}>{listBuffer}</Tag>);
+      wrapped.push(<Tag key={`list-${listBuffer[0].key}`} className={listType === 'ol' ? 'list-decimal pl-5 my-4 space-y-1' : 'list-disc pl-5 my-4 space-y-1'}>{listBuffer}</Tag>);
       listBuffer = [];
       listType = null;
     }
   };
 
   for (const el of elements) {
+    if (el === null) continue;
     if (React.isValidElement(el) && el.type === 'li') {
       const cls = (el.props as { className?: string }).className || '';
       const currentType = cls.includes('list-decimal') ? 'ol' : 'ul';
@@ -627,5 +653,5 @@ export function ArticleBodyRenderer({ body }: Props) {
   }
   flushList();
 
-  return <div className="space-y-0 [overflow-wrap:anywhere]">{wrapped}</div>;
+  return <div className="text-base [overflow-wrap:anywhere] [&>h2:first-child]:mt-0 [&>h3:first-child]:mt-0">{wrapped}</div>;
 }

@@ -10,6 +10,7 @@ import { PostsContent } from '@/components/insights/PostsContent';
 import { BulletinContent } from '@/components/insights/BulletinContent';
 import { insightsPageNumber, insightsPagePath } from '@/lib/insightsPosts';
 import { POST_TYPES, typeSlug, typeFromSlug } from '@/lib/insightsTaxonomy';
+import { insightsCollection } from '@/lib/insightsEditorial';
 
 // Topic icons tinted with the four logo colours (blue, red, green, yellow), cycling.
 const TOPIC_ICON: Record<string, { icon: LucideIcon; tone: string }> = {
@@ -34,19 +35,20 @@ const Insights = () => {
   const active = tabs.some((t) => t.slug === raw) ? raw : 'all';
   const activeLabel = tabs.find((t) => t.slug === active)!.label;
   const page = insightsPageNumber(search.page);
+  const archive = insightsCollection(search.collection) === 'archive';
 
   return (
     <Layout>
       <SEOHead
-        title={`${active === 'all' ? 'Insights' : `${activeLabel} Insights`}${page > 1 ? ` — Page ${page}` : ''}`}
-        description="Articles and market updates on macro & markets, investment, insurance, trading, credit and personal finance from SERNET Financial Services."
+        title={`${archive ? 'News Archive' : active === 'all' ? 'Insights' : `${activeLabel} Insights`}${page > 1 ? ` — Page ${page}` : ''}`}
+        description="Guides, explainers and market analysis from SERNET, with historical daily news preserved in a separate archive."
         path={insightsPagePath(search)}
         structuredDataManagedByRoute
       />
       <PageHero
         title="Stay ahead with expert"
         highlight="Insights"
-        description="Markets, investment, insurance, trading, credit and personal finance — organised so you can find what matters."
+        description="Guides, explainers and considered analysis — organised to help you understand what matters and make informed decisions."
       />
 
       <div className="border-b border-border sticky top-16 z-20 bg-background/95 backdrop-blur-xs">
@@ -57,7 +59,7 @@ const Insights = () => {
                 key={tab.slug}
                 role="tab"
                 aria-selected={active === tab.slug}
-                onClick={() => setParams(tab.slug === 'all' ? {} : { tab: tab.slug })}
+                onClick={() => setParams({ ...(tab.slug === 'all' ? {} : { tab: tab.slug }), ...(archive && tab.slug !== 'bulletin' ? { collection: 'archive' } : {}) })}
                 className={`pb-3.5 pt-4 text-[1.0625rem] transition-colors relative whitespace-nowrap inline-flex items-center gap-2 ${
                   active === tab.slug ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'
                 }`}

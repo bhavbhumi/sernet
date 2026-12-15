@@ -5,6 +5,7 @@ import { getRouteApi, Link as PageLink } from '@tanstack/react-router';
 import { Calendar, Search, ChevronLeft, ChevronRight, ArrowRight, BookOpen, PlayCircle, Headphones, Star } from 'lucide-react';
 import { insightsQueryOptions, INSIGHTS_PAGE_SIZE } from '@/lib/insightsPosts';
 import { Input } from '@/components/ui/input';
+import { insightsCollection } from '@/lib/insightsEditorial';
 import { POST_TYPES, postPath, mediaGroupOf, MEDIA_GROUPS, type PostType, type MediaGroup } from '@/lib/insightsTaxonomy';
 
 const FORMAT_ICON: Record<MediaGroup, typeof BookOpen> = { Read: BookOpen, Watch: PlayCircle, Listen: Headphones };
@@ -35,6 +36,7 @@ export function PostsContent({ type }: { type: PostType | 'All' }) {
   const fmtRaw = params.get('format');
   const format = (MEDIA_GROUPS as readonly string[]).includes(fmtRaw ?? '') ? (fmtRaw as MediaGroup) : 'All';
   const q = params.get('q') ?? '';
+  const archive = insightsCollection(search.collection) === 'archive';
   const { data } = useSuspenseQuery(insightsQueryOptions(search));
   const { posts: shown, total, picks, categories, subs, formatCounts, page } = data;
   const totalPages = Math.ceil(total / PAGE_SIZE);
@@ -57,6 +59,14 @@ export function PostsContent({ type }: { type: PostType | 'All' }) {
     <section className="section-padding">
       <div className="container-sernet">
         <div className="flex flex-col gap-4 mb-8">
+          <nav aria-label="Insights collection" className="flex flex-wrap gap-2">
+            <PageLink to="/insights" search={{ ...search, collection: undefined, page: undefined }} aria-current={!archive ? 'page' : undefined} className={`rounded-md px-4 py-2 text-sm border ${!archive ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border text-muted-foreground'}`}>Reading library</PageLink>
+            <PageLink to="/insights" search={{ ...search, collection: 'archive', page: undefined }} aria-current={archive ? 'page' : undefined} className={`rounded-md px-4 py-2 text-sm border ${archive ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border text-muted-foreground'}`}>News archive</PageLink>
+          </nav>
+          <div className="max-w-3xl">
+            <h2 className="text-xl font-semibold text-foreground mb-2">{archive ? 'Daily news archive' : 'Explore the reading library'}</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">{archive ? 'Historical daily market editions, preserved with their original dates and links. These describe the period reported, not current market conditions or recommendations.' : 'Explore guides, explainers and market analysis by subject. Historical daily-news editions are available separately in the news archive.'}</p>
+          </div>
           <div className="inline-flex self-start rounded-lg border border-border p-1 bg-muted/30" role="group" aria-label="Format">
             {(['All', ...MEDIA_GROUPS] as const).map((g) => {
               const Icon = g === 'All' ? null : FORMAT_ICON[g];

@@ -1,5 +1,12 @@
 # Roadmap
 
+## Premium Insights reading experience
+- [x] Standardise article spacing, heading hierarchy and desktop/mobile Topic Index without changing stored content or covers
+- [x] Separate 169 identified historical daily-news editions into a URL-linked archive; keep public article URLs, dates and sitemap access
+- [x] Prepare all 22 categories’ structural and sampled editorial audit; distinguish recommendations from completed rewrites
+- [x] Run 22 formatting/archive regression tests, all 22 category samples and desktop/tablet/mobile checks; build OK
+- [ ] Five bodyless published reports require original source files or an explicit retirement decision; do not fabricate replacements
+
 ## Remaining Stocks covers
 - [x] Refresh only the 60 older Stocks covers in the approved bright style
 - [x] Verify all 60 updated article pages and preserved fields; 66 completed Stocks covers and all other categories unchanged; seven live samples passed

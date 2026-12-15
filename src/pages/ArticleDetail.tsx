@@ -13,6 +13,7 @@ import { useArticleEngagement } from '@/hooks/useArticleEngagement';
 import { useToast } from '@/hooks/use-toast';
 import { ArticleBodyRenderer, extractToc, TocEntry } from '@/components/shared/ArticleBodyRenderer';
 import { articlePath, articleShareImage, articleSeo } from '@/lib/articleMetadata';
+import { isDailyNewsArchive } from '@/lib/insightsEditorial';
 
 const formatIcons: Record<string, React.ElementType> = {
   Text: FileText,
@@ -31,27 +32,29 @@ const formatColors: Record<string, string> = {
 // Sticky Table-of-Contents component
 function TableOfContents({ toc, activeSlug }: { toc: TocEntry[]; activeSlug: string }) {
   const activeRef = useRef<HTMLAnchorElement | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (activeRef.current) {
-      activeRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const active = activeRef.current;
+    const container = scrollRef.current;
+    if (active && container) {
+      const item = active.getBoundingClientRect();
+      const bounds = container.getBoundingClientRect();
+      if (item.top < bounds.top) container.scrollTop -= bounds.top - item.top;
+      else if (item.bottom > bounds.bottom) container.scrollTop += item.bottom - bounds.bottom;
     }
   }, [activeSlug]);
 
   if (!toc.length) return null;
 
   return (
-    <motion.aside
-      initial={{ opacity: 0, x: -10 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.4, delay: 0.3 }}
-    >
-      <div className="sticky top-24 bg-muted/40 border border-border/60 rounded-lg p-4 w-full max-h-[calc(100vh-8rem)] overflow-y-auto" style={{ scrollbarWidth: 'thin' }}>
-        <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-foreground">
+    <aside className="min-h-0 flex flex-col rounded-lg border border-border/60 bg-muted/30 overflow-hidden">
+        <div className="flex items-center gap-2 p-4 pb-3 text-sm font-semibold text-foreground shrink-0">
           <List className="h-4 w-4 text-primary" />
           Topic Index
         </div>
-        <nav className="space-y-0.5">
+        <div ref={scrollRef} className="min-h-0 overflow-y-auto px-3 pb-3" style={{ scrollbarWidth: 'thin' }}>
+        <nav aria-label="Topic Index" className="space-y-1">
           {toc.map((entry) => {
             const isActive = activeSlug === entry.slug;
             return (
@@ -59,7 +62,8 @@ function TableOfContents({ toc, activeSlug }: { toc: TocEntry[]; activeSlug: str
                 key={entry.slug}
                 ref={isActive ? activeRef : undefined}
                 href={`#${entry.slug}`}
-                className={`block text-xs leading-snug py-1.5 transition-colors rounded px-2 ${
+                aria-current={isActive ? 'location' : undefined}
+                className={`block text-sm leading-snug py-2 transition-colors rounded px-2 focus-visible:outline-2 focus-visible:outline-primary ${
                   entry.level === 1 ? 'font-semibold' : entry.level === 2 ? 'pl-3' : 'pl-5 text-muted-foreground'
                 } ${
                   isActive
@@ -72,8 +76,8 @@ function TableOfContents({ toc, activeSlug }: { toc: TocEntry[]; activeSlug: str
             );
           })}
         </nav>
-      </div>
-    </motion.aside>
+        </div>
+    </aside>
   );
 }
 
@@ -103,22 +107,22 @@ export default function ArticleDetail() {
   // Extract TOC from article body
   const toc: TocEntry[] = article?.body ? extractToc(article.body) : [];
   // Only these headings become chips in the mobile topic index
-  const mobileToc = toc.filter((entry) => entry.level <= 2);
+  const mobileToc = toc;
 
   // Intersection observer to highlight active TOC section
   useEffect(() => {
     if (!toc.length) return;
     const headingEls = toc.map(({ slug }) => document.getElementById(slug)).filter(Boolean) as HTMLElement[];
     if (!headingEls.length) return;
+    setActiveSlug(headingEls[0].id);
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) {
-          setActiveSlug(visible[0].target.id);
-        }
+        if (!entries.length) return;
+        const passed = headingEls.filter(el => el.getBoundingClientRect().top <= 140);
+        setActiveSlug((passed.at(-1) ?? headingEls[0]).id);
       },
-      { rootMargin: '-80px 0px -60% 0px', threshold: 0 }
+      { rootMargin: '-100px 0px -65% 0px', threshold: 0 }
     );
     headingEls.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -227,18 +231,18 @@ export default function ArticleDetail() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="container-sernet py-10 max-w-6xl mx-auto"
+        className="container-sernet py-8 md:py-10 max-w-6xl mx-auto"
       >
         <PostBreadcrumb post={article} />
 
         {/* Two-column layout: TOC sidebar + main content */}
-        <div className="flex gap-8 items-start">
+        <div className={`grid gap-6 lg:gap-8 items-start ${(hasMedia || toc.length > 0) ? 'md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)]' : ''}`}>
           {/* LEFT: TOC sidebar (only shown when there are 2+ headings) */}
           {(hasMedia || toc.length > 0) && (
-            <div className="w-52 lg:w-64 shrink-0 hidden md:block sticky top-24 self-start">
+            <div className="hidden md:flex flex-col gap-3 sticky top-24 self-start max-h-[calc(100dvh-8rem)] min-h-0 overflow-hidden" data-testid="article-sidebar">
               {/* Media / thumbnail at top of sidebar column */}
               {hasMedia && (
-                <div className="w-full mb-4">
+                <div className="w-full shrink-0">
                   {article.media_url && mediaFormat === 'Audio' && (
                     <div className="p-3 bg-muted/40 rounded-xl border border-border mb-3">
                       <audio controls className="w-full" src={article.media_url} />
@@ -251,7 +255,7 @@ export default function ArticleDetail() {
                   )}
                   {sidebarImageUrl && (
                     <div className="rounded-xl overflow-hidden border border-border mb-3">
-                      <img src={sidebarImageUrl} alt={article.title} className="w-full aspect-video object-contain" />
+                      <img src={sidebarImageUrl} alt={article.title} width={1792} height={1008} fetchPriority="high" className="w-full aspect-video object-contain" />
                     </div>
                   )}
                 </div>
@@ -261,13 +265,13 @@ export default function ArticleDetail() {
           )}
 
           {/* MAIN: Article content */}
-          <article className="flex-1 min-w-0">
+          <article className="min-w-0 w-full max-w-3xl" data-testid="article-content">
             {/* Mobile: image + TOC at top before everything else */}
             {(hasMedia || toc.length > 0) && (
               <div className="md:hidden mb-6">
                 {sidebarImageUrl && (
                   <div className="rounded-xl overflow-hidden border border-border mb-4">
-                    <img src={sidebarImageUrl} alt={article.title} className="w-full aspect-video object-contain" onError={(e) => { const wrapper = (e.target as HTMLElement).closest('.rounded-xl'); if (wrapper) (wrapper as HTMLElement).style.display = 'none'; }} />
+                    <img src={sidebarImageUrl} alt={article.title} width={1792} height={1008} className="w-full aspect-video object-contain" onError={(e) => { const wrapper = (e.target as HTMLElement).closest('.rounded-xl'); if (wrapper) (wrapper as HTMLElement).style.display = 'none'; }} />
                   </div>
                 )}
                 {article.media_url && mediaFormat === 'Audio' && (
@@ -281,24 +285,32 @@ export default function ArticleDetail() {
                   </div>
                 )}
                 {mobileToc.length > 0 && (
-                  <div className="bg-muted/40 border border-border/60 rounded-xl p-4">
-                    <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-foreground">
-                      <List className="h-4 w-4 text-primary" />
-                      Topic Index
-                    </div>
-                    <div className="flex gap-2 overflow-x-auto pb-2" style={{ scrollbarWidth: 'thin' }}>
+                  <details className="bg-muted/30 border border-border/60 rounded-lg p-4">
+                    <summary className="cursor-pointer text-sm font-semibold text-foreground">
+                      <span className="inline-flex items-center gap-2"><List className="h-4 w-4 text-primary" />Topic Index</span>
+                    </summary>
+                    <nav aria-label="Mobile Topic Index" className="mt-3 max-h-72 overflow-y-auto space-y-1">
                       {mobileToc.map((entry) => (
                         <a
                           key={entry.slug}
                           href={`#${entry.slug}`}
-                          className="text-xs px-3 py-1.5 rounded-full bg-background border border-border text-muted-foreground hover:text-primary hover:border-primary transition-colors whitespace-nowrap shrink-0"
+                          aria-current={activeSlug === entry.slug ? 'location' : undefined}
+                          className={`block text-sm py-2 text-muted-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary ${entry.level === 3 ? 'pl-4' : ''}`}
                         >
                           {entry.text}
                         </a>
                       ))}
-                    </div>
-                  </div>
+                    </nav>
+                  </details>
                 )}
+              </div>
+            )}
+
+            {isDailyNewsArchive(article.title) && (
+              <div className="mb-5 rounded-lg border border-border bg-muted/30 p-4 text-sm leading-relaxed text-muted-foreground">
+                <p className="font-semibold text-foreground mb-1">From the daily news archive</p>
+                <p>This edition describes its original reporting period, not current market conditions or recommendations. Its original date and content are preserved.</p>
+                <Link to="/insights?collection=archive" className="inline-block mt-2 text-primary underline underline-offset-4">Browse the news archive</Link>
               </div>
             )}
 
@@ -314,7 +326,7 @@ export default function ArticleDetail() {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl font-bold text-foreground leading-tight mb-4">{article.title}</h1>
+            <h1 className="text-2xl md:text-3xl font-semibold text-foreground leading-tight mb-4 break-words">{article.title}</h1>
 
             {/* Meta + Engagement row */}
             <div className="flex items-center justify-between mb-6 flex-wrap gap-3">

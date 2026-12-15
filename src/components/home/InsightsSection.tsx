@@ -8,6 +8,7 @@ import { GradientBar } from '@/components/ui/GradientRing';
 import { supabase } from '@/integrations/supabase/client';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
+import { DAILY_NEWS_TITLE_PATTERN } from '@/lib/insightsEditorial';
 
 interface InsightCard {
   id: string; content_type: string; post_type: string | null; category: string; sub_category: string | null;
@@ -19,12 +20,13 @@ const FORMAT_ICON: Record<MediaGroup, typeof BookOpen> = { Read: BookOpen, Watch
 // Latest posts using the current posting structure: one per Type (newest first), Editor's Picks preferred.
 function useLatestInsights() {
   return useQuery({
-    queryKey: ['home-insights-v2'],
+    queryKey: ['home-insights-library-v3'],
     queryFn: async (): Promise<InsightCard[]> => {
       const { data, error } = await supabase
         .from('articles')
         .select('id, content_type, post_type, category, sub_category, title, excerpt, item_date, published_at, read_time, thumbnail_url, media_url, media_kind, is_featured')
         .eq('status', 'published')
+        .not('title', 'ilike', DAILY_NEWS_TITLE_PATTERN)
         .not('post_type', 'is', null)
         .order('published_at', { ascending: false, nullsFirst: false })
         .limit(60);

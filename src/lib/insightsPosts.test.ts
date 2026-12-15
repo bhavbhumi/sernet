@@ -6,7 +6,7 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }
 
 function builder(result: object) {
   const chain: Record<string, ReturnType<typeof vi.fn>> = {};
-  for (const method of ['select', 'eq', 'in', 'or', 'contains', 'ilike', 'order', 'range', 'limit']) chain[method] = vi.fn().mockReturnValue(chain);
+  for (const method of ['select', 'eq', 'in', 'not', 'or', 'contains', 'ilike', 'order', 'range', 'limit']) chain[method] = vi.fn().mockReturnValue(chain);
   chain['then'] = vi.fn((resolve) => Promise.resolve(result).then(resolve));
   return chain;
 }
@@ -30,6 +30,8 @@ describe('Insights public pagination', () => {
     const data = await insightsQueryOptions({ page: '2', tab: 'investment', category: 'Mutual Funds', tag: 'SIP' }).queryFn();
     expect(cards['range']).toHaveBeenCalledWith(12, 23);
     expect(cards['eq']).toHaveBeenCalledWith('status', 'published');
+    expect(cards['not']).toHaveBeenCalledWith('title', 'ilike', 'Daily Market News Update%');
+    expect(facets['not']).toHaveBeenCalledWith('title', 'ilike', 'Daily Market News Update%');
     expect(cards['eq']).toHaveBeenCalledWith('post_type', 'Investment');
     expect(cards['contains']).toHaveBeenCalledWith('tags', ['SIP']);
     expect(data.total).toBe(30);
@@ -39,6 +41,21 @@ describe('Insights public pagination', () => {
     const failed = builder({ data: null, count: null, error: new Error('Service unavailable') });
     vi.mocked(supabase.from).mockReturnValueOnce(failed as never);
     await expect(insightsQueryOptions({}).queryFn()).rejects.toThrow('Service unavailable');
+  });
+  it('keeps archive scope in pagination and rejects unknown collection values', () => {
+    expect(insightsPagePath({ collection: 'archive' }, 2)).toBe('/insights?collection=archive&page=2');
+    expect(validateInsightsSearch({ collection: 'private' })).toEqual({});
+  });
+  it('reads historical daily news separately and never promotes archive entries as picks', async () => {
+    const cards = builder({ data: [], count: 169, error: null });
+    const facets = builder({ data: [{ category: 'Markets', media_kind: 'text' }], error: null });
+    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
+    const data = await insightsQueryOptions({ collection: 'archive' }).queryFn();
+    expect(cards['ilike']).toHaveBeenCalledWith('title', 'Daily Market News Update%');
+    expect(facets['ilike']).toHaveBeenCalledWith('title', 'Daily Market News Update%');
+    expect(data.total).toBe(169);
+    expect(data.picks).toEqual([]);
+    expect(supabase.from).toHaveBeenCalledTimes(2);
   });
   it('returns not found rather than an indexable empty page beyond the last page', async () => {
     const cards = builder({ data: [], count: 12, error: null });
