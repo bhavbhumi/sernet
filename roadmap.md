@@ -1,5 +1,11 @@
 # Roadmap
 
+## Category quality pilot: Specialized Investment Funds
+- [x] Fully read the three existing SIF articles and verify material regulatory claims against primary sources
+- [x] Give the articles distinct roles: product due diligence, long-short risk mechanics, and SIF/SIP threshold and transaction decisions
+- [x] Improve all three with dated review notes, practical examples and cross-links; preserve covers, URLs, publication dates and status
+- [x] Verify saved content, preserved fields and all three preview/live reader pages; record the category coverage and evidence limits for review
+
 ## Premium Insights reading experience
 - [x] Show a separate News archive counter/filter in Admin Posts without changing article status; 169 editions, pagination and hidden-status distinction verified signed in, with 14 regression tests passing
 - [x] Standardise article spacing, heading hierarchy and desktop/mobile Topic Index without changing stored content or covers
