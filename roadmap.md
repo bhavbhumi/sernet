@@ -1,5 +1,10 @@
 # Roadmap
 
+## Seven practical property guides
+- [x] Prepare seven detailed, source-backed drafts with topic covers, contextual diagrams, tables and worked examples
+- [x] Verify all seven in authorized Posts review; leave unpublished with 15 December 2026 draft dates
+- [x] Recommend eight further useful topics; defer recurring editions and never invent historical publication dates
+
 ## Property buyer-segment series
 - [x] Add dated sentiment/trend/momentum evidence, defined horizons and reader-specific scenarios to all four live guides
 - [x] Add explanatory outlook graphics and a housing-only geographic evidence map; verify all four in Posts review/public browser and primary-domain HTML, preserving dates/status
