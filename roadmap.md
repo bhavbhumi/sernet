@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Future real estate markets: two focused guides
+- [x] Add four business-model and transaction/operating-flow illustrations with source boundaries and reader explanations
+- [x] Verify both expanded drafts in authorized Posts review: four tables and five images each, all new headings present, no page errors
 - [x] Verify international property-rights and tokenisation models, separating operating frameworks from pilots and proposals
 - [x] Prepare two Investment → Real Estate → Investment Ecosystem drafts with source tables, concept diagrams, data visuals and distinct covers
 - [x] Verify both drafts in authorized Posts review: nine/ten sections, four tables each, three images each; no page errors
