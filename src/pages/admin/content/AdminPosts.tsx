@@ -21,6 +21,7 @@ import { createTablePasteHandler } from '@/lib/tableUtils';
 import { resolvePublishedAt } from '@/lib/publishedAt';
 import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
 import { adminPostCounts, matchesAdminPostFilter, isDailyNewsArchive } from '@/lib/insightsEditorial';
+import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from '@/lib/sifPlaybook';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const PAGE_SIZE = 25;
@@ -46,6 +47,7 @@ interface Post {
   status: string;
   published_at: string | null;
   created_at: string;
+  updated_at: string | null;
   body: string | null;
   media_url: string | null;
   thumbnail_url: string | null;
@@ -219,17 +221,14 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
     fetchItems();
   };
 
-  const filtered = items.filter(a => {
+  const filtered = orderAdminPosts(items.filter(a => {
     const matchSearch = a.title.toLowerCase().includes(search.toLowerCase());
     const matchStatus = matchesAdminPostFilter(a, filterStatus);
     const matchCat = filterCategory === 'all' || a.category === filterCategory;
     const matchType = filterContentType === 'all' || mediaGroupOf(a.media_kind).toLowerCase() === filterContentType;
     const matchPostType = filterPostType === 'all' || a.post_type === filterPostType;
     return matchSearch && matchStatus && matchCat && matchType && matchPostType;
-  });
-  if (filterCategory === 'Specialized Investment Funds (SIF)' || /^sif (investor )?playbook/i.test(search.trim())) {
-    filtered.sort((a, b) => a.title.localeCompare(b.title));
-  }
+  }), isSifReadingOrder({ category: filterCategory, q: search }));
 
   const categoryOptions = ['all', ...(filterPostType === 'all' ? Array.from(new Set(items.map(a => a.category).filter(Boolean))).sort() : categoriesFor(filterPostType))];
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
@@ -318,10 +317,10 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       {/* Table */}
       <div className="bg-card border border-border rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[1100px] text-sm">
             <thead>
               <tr className="border-b border-border bg-muted/30">
-                <th className="px-4 py-3 text-left font-medium text-muted-foreground">Title</th>
+                <th className="px-4 py-3 text-left font-medium text-muted-foreground min-w-[300px]">Title</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-32">Format</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-28">Date</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-40">Type / Category</th>
@@ -340,7 +339,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
               ) : paginated.map(item => (
                 <tr key={item.id} className="hover:bg-muted/20">
                   <td className="px-4 py-3 align-top">
-                    <p className="font-medium text-foreground line-clamp-1">{item.title}</p>
+                    <p className="font-medium text-foreground break-words">{item.title}</p>
                     <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{item.excerpt}</p>
                     <div className="flex items-center gap-0.5 mt-1.5 flex-nowrap">
                       <RowActions actions={[
@@ -356,6 +355,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                     {(item.item_date || item.published_at)
                       ? new Date(item.item_date ?? item.published_at!).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
                       : '—'}
+                    {sifUpdateLabel(item.title, item.updated_at) && <span className="block mt-1 whitespace-nowrap">{sifUpdateLabel(item.title, item.updated_at)}</span>}
                   </td>
                   <td className="px-4 py-3 text-muted-foreground align-top text-xs"><span className="text-foreground">{item.post_type ?? "—"}</span><br />{item.category}{item.sub_category ? ` › ${item.sub_category}` : ""}</td>
                   <td className="px-4 py-3 text-muted-foreground align-top">{item.author}</td>

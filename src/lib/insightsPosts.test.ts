@@ -58,6 +58,14 @@ describe('Insights public pagination', () => {
     await insightsQueryOptions({ category: 'Mutual Funds' }).queryFn();
     expect(cards['order']).toHaveBeenNthCalledWith(1, 'published_at', { ascending: false, nullsFirst: false });
   });
+  it.each([{ tag: 'SIF Investor Playbook' }, { q: 'SIF Investor Playbook' }])('orders series tag/search before pagination: %j', async (search) => {
+    const cards = builder({ data: [], count: 15, error: null });
+    const facets = builder({ data: [], error: null });
+    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
+    await insightsQueryOptions({ ...search, page: 2 }).queryFn();
+    expect(cards['order']).toHaveBeenNthCalledWith(1, 'title', { ascending: true });
+    expect(cards['range']).toHaveBeenCalledWith(12, 23);
+  });
   it('keeps archive scope in pagination and rejects unknown collection values', () => {
     expect(insightsPagePath({ collection: 'archive' }, 2)).toBe('/insights?collection=archive&page=2');
     expect(validateInsightsSearch({ collection: 'private' })).toEqual({});

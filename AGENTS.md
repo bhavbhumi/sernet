@@ -63,3 +63,4 @@
 - Generate article heading anchors and the Topic Index with the same deterministic allocator; retain subsections and practical checklists so navigation cannot silently lose reader content.
 - Admin Posts counts and filters distinguish the public News archive collection from the hidden archived status using the shared editorial series rule; preserving published status keeps historical URLs accessible.
 - Order the SIF category by zero-padded part titles before pagination; keep original publication timestamps separate from editorial edition dates so learning order never requires fabricated history.
+- Use the shared SIF Playbook helper for admin grouping, category/tag/search order and IST update labels; course order must not depend on fabricated publication timestamps.

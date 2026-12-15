@@ -14,6 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ArticleBodyRenderer, extractToc, TocEntry } from '@/components/shared/ArticleBodyRenderer';
 import { articlePath, articleShareImage, articleSeo } from '@/lib/articleMetadata';
 import { isDailyNewsArchive } from '@/lib/insightsEditorial';
+import { sifUpdateLabel } from '@/lib/sifPlaybook';
 
 const formatIcons: Record<string, React.ElementType> = {
   Text: FileText,
@@ -333,6 +334,7 @@ export default function ArticleDetail() {
               <div className="flex items-center gap-5 text-sm text-muted-foreground flex-wrap">
                 <span className="flex items-center gap-1.5"><User className="h-4 w-4" />{article.author}</span>
                 {dateStr && <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{dateStr}</span>}
+                {sifUpdateLabel(article.title, article.updated_at) && <time dateTime={article.updated_at ?? undefined}>{sifUpdateLabel(article.title, article.updated_at)}</time>}
                 {article.read_time && <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{article.read_time}</span>}
               </div>
               <div className="flex items-center gap-3">

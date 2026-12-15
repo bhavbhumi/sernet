@@ -6,6 +6,7 @@ import { Calendar, Search, ChevronLeft, ChevronRight, ArrowRight, BookOpen, Play
 import { insightsQueryOptions, INSIGHTS_PAGE_SIZE } from '@/lib/insightsPosts';
 import { Input } from '@/components/ui/input';
 import { insightsCollection } from '@/lib/insightsEditorial';
+import { sifUpdateLabel } from '@/lib/sifPlaybook';
 import { POST_TYPES, postPath, mediaGroupOf, MEDIA_GROUPS, type PostType, type MediaGroup } from '@/lib/insightsTaxonomy';
 
 const FORMAT_ICON: Record<MediaGroup, typeof BookOpen> = { Read: BookOpen, Watch: PlayCircle, Listen: Headphones };
@@ -158,8 +159,9 @@ export function PostsContent({ type }: { type: PostType | 'All' }) {
                         </div>
                       )}
                       <div className="mt-auto flex items-center justify-between pt-3 border-t border-border/40 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
+                        <span className="flex flex-col gap-1">
                           {d && <><Calendar className="h-3 w-3" />{new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</>}
+                          {sifUpdateLabel(p.title, p.updated_at) && <time dateTime={p.updated_at ?? undefined}>{sifUpdateLabel(p.title, p.updated_at)}</time>}
                         </span>
                         <Link to={href} aria-label={`${grp === 'Read' ? 'Read' : grp === 'Watch' ? 'Watch' : 'Listen to'} ${p.title}`} className="flex items-center gap-1 text-primary text-sm font-medium hover:underline">{grp === 'Read' ? 'Read' : grp === 'Watch' ? 'Watch' : 'Listen'} <ArrowRight className="h-4 w-4" /></Link>
                       </div>

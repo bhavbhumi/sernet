@@ -2,15 +2,16 @@ import { supabase } from '@/integrations/supabase/client';
 import { notFound } from '@tanstack/react-router';
 import { typeFromSlug, mediaGroupOf } from '@/lib/insightsTaxonomy';
 import { DAILY_NEWS_TITLE_PATTERN, insightsCollection } from '@/lib/insightsEditorial';
+import { isSifReadingOrder } from '@/lib/sifPlaybook';
 
 export const INSIGHTS_PAGE_SIZE = 12;
 export type InsightsSearch = { tab?: string; category?: string; sub?: string; tag?: string; format?: string; page?: string | number; q?: string; collection?: string };
 export type InsightsPost = {
   id: string; title: string; excerpt: string | null; category: string; sub_category: string | null;
   tags: string[]; post_type: string | null; content_type: string; thumbnail_url: string | null;
-  media_url: string | null; media_kind: string | null; is_featured: boolean | null; item_date: string | null; published_at: string | null; read_time: string | null;
+  media_url: string | null; media_kind: string | null; is_featured: boolean | null; item_date: string | null; published_at: string | null; updated_at: string | null; read_time: string | null;
 };
-const COLUMNS = 'id,title,excerpt,category,sub_category,tags,post_type,content_type,thumbnail_url,media_url,media_kind,is_featured,item_date,published_at,read_time';
+const COLUMNS = 'id,title,excerpt,category,sub_category,tags,post_type,content_type,thumbnail_url,media_url,media_kind,is_featured,item_date,published_at,updated_at,read_time';
 
 export function validateInsightsSearch(raw: Record<string, unknown>): InsightsSearch {
   const out: InsightsSearch = {};
@@ -65,7 +66,7 @@ export function insightsQueryOptions(search: InsightsSearch) {
       if (sub) query = query.eq('sub_category', sub);
       if (search.tag) query = query.contains('tags', [search.tag]);
       if (search.q?.trim()) query = query.ilike('title', `%${search.q.trim().replace(/[\\%_]/g, '\\$&')}%`);
-      const ordered = category === 'Specialized Investment Funds (SIF)'
+      const ordered = isSifReadingOrder(search)
         ? query.order('title', { ascending: true })
         : query.order('published_at', { ascending: false, nullsFirst: false });
       const { data, count, error } = await ordered.order('id')

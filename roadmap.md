@@ -1,5 +1,10 @@
 # Roadmap
 
+## SIF ordering and timestamp display
+- [x] Keep all fifteen lessons together in the default Posts list and in category/tag/search reading order
+- [x] Show today's editorial date and the actual IST update time without fabricating publication history
+- [x] Verify default admin, public pagination and all fifteen articles; publication requested for display changes (deployment completion not yet confirmed)
+
 ## SIF Investor Playbook expansion
 - [x] Organise fifteen distinct lessons, preserve source coverage and remove unnecessary duplication
 - [x] Prepare six new substantive lessons with concept/flow visuals and educational examples
