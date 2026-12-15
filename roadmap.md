@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Real estate ecosystem companion guide
+- [x] Add dated REIT history, geographical housing comparisons, demand checks and participation/due-diligence sections with source boundaries
+- [x] Verify the expanded guide and both new charts in authorized Posts review: fourteen sections, eight tables, six images; no page errors
 - [x] Prepare the separate Investment → Real Estate → Investment Ecosystem guide with dated industry scale, verified route examples, entry requirements, costs and exit mechanics
 - [x] Add a distinct cover, ecosystem map, scale snapshot, cash-flow example and exit graphic; verify thirteen sections, five tables and five images in Posts review
 - [ ] Publication waits for management review; leave both real estate articles unpublished
