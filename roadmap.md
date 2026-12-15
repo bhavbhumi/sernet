@@ -4,6 +4,9 @@
 - [x] Count current categories and order remaining cover work from smallest to largest
 - [x] Prepare a bright Budgeting & Money Management sample (one article)
 - [x] Apply and verify the approved Budgeting & Money Management cover; content, dates and status preserved
+- [x] Confirm live image cropping is the old unpublished framing; preview uses full-image contain
+- [x] Prepare Fraud & Safety cyber-fraud sample
+- [ ] Apply Fraud & Safety cover after sample review
 - [ ] Continue remaining categories individually in ascending count order after each review
 
 ## Real estate audit corrections and publication
