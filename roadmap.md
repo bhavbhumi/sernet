@@ -10,7 +10,9 @@
 - [x] Prepare the bright Life Insurance cover sample
 - [x] Apply and verify the approved Life Insurance cover; article content, dates and status preserved
 - [x] Refresh all 17 remaining covers across six categories with 2–5 articles; verify loaded full-image framing on every article, preserving bodies, dates, status and media
-- [ ] Continue categories above five articles only after further approval
+- [x] Generate 40 covers for 41 articles across Bonds & Fixed Income, Industry and Precious Metals; batch spending approved
+- [x] Apply and verify all 41 covers in the approved 6–50 category batch; full-image containment checked on every article, with content/dates/status/media preserved
+- [ ] Categories above 50 articles wait for further approval
 
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
