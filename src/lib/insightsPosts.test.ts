@@ -30,8 +30,8 @@ describe('Insights public pagination', () => {
     const data = await insightsQueryOptions({ page: '2', tab: 'investment', category: 'Mutual Funds', tag: 'SIP' }).queryFn();
     expect(cards['range']).toHaveBeenCalledWith(12, 23);
     expect(cards['eq']).toHaveBeenCalledWith('status', 'published');
-    expect(cards['not']).toHaveBeenCalledWith('title', 'ilike', 'Daily Market News Update%');
-    expect(facets['not']).toHaveBeenCalledWith('title', 'ilike', 'Daily Market News Update%');
+    expect(cards['not']).not.toHaveBeenCalledWith('title', 'ilike', 'Daily Market News Update%');
+    expect(facets['not']).not.toHaveBeenCalledWith('title', 'ilike', 'Daily Market News Update%');
     expect(cards['eq']).toHaveBeenCalledWith('post_type', 'Investment');
     expect(cards['contains']).toHaveBeenCalledWith('tags', ['SIP']);
     expect(data.total).toBe(30);
@@ -66,20 +66,15 @@ describe('Insights public pagination', () => {
     expect(cards['order']).toHaveBeenNthCalledWith(1, 'title', { ascending: false });
     expect(cards['range']).toHaveBeenCalledWith(12, 23);
   });
-  it('keeps archive scope in pagination and rejects unknown collection values', () => {
-    expect(insightsPagePath({ collection: 'archive' }, 2)).toBe('/insights?collection=archive&page=2');
-    expect(validateInsightsSearch({ collection: 'private' })).toEqual({});
-  });
-  it('reads historical daily news separately and never promotes archive entries as picks', async () => {
-    const cards = builder({ data: [], count: 169, error: null });
-    const facets = builder({ data: [{ category: 'Markets', media_kind: 'text' }], error: null });
+  it('drops the retired public collection parameter and keeps status as the only visibility boundary', async () => {
+    expect(validateInsightsSearch({ collection: 'archive' })).toEqual({});
+    expect(insightsPagePath({}, 2)).toBe('/insights?page=2');
+    const cards = builder({ data: [], count: 1, error: null });
+    const facets = builder({ data: [], error: null });
     vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
-    const data = await insightsQueryOptions({ collection: 'archive' }).queryFn();
-    expect(cards['ilike']).toHaveBeenCalledWith('title', 'Daily Market News Update%');
-    expect(facets['ilike']).toHaveBeenCalledWith('title', 'Daily Market News Update%');
-    expect(data.total).toBe(169);
-    expect(data.picks).toEqual([]);
-    expect(supabase.from).toHaveBeenCalledTimes(2);
+    await insightsQueryOptions({}).queryFn();
+    expect(cards['ilike']).not.toHaveBeenCalledWith('title', 'Daily Market News Update%');
+    expect(facets['ilike']).not.toHaveBeenCalledWith('title', 'Daily Market News Update%');
   });
   it('returns not found rather than an indexable empty page beyond the last page', async () => {
     const cards = builder({ data: [], count: 12, error: null });

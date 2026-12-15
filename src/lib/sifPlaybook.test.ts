@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from './sifPlaybook';
+import { isSifReadingOrder, orderAdminPosts, sifPartNumber, sifUpdateLabel } from './sifPlaybook';
 
 const post = (part: string, created_at: string) => ({ id: part, title: `SIF Investor Playbook — Part ${part}: Lesson`, created_at });
 describe('SIF course presentation', () => {
@@ -14,6 +14,11 @@ describe('SIF course presentation', () => {
     const input = [post('02', '2026-12-15'), { id: 'new', title: 'New article', created_at: '2026-12-16' }, post('01', '2025-12-01')];
     expect(orderAdminPosts(input).map(p => p.id)).toEqual(['new', '02', '01']);
     expect(input.map(p => p.id)).toEqual(['02', 'new', '01']);
+  });
+  it('derives the visible course badge only from numbered Playbook lessons', () => {
+    expect(sifPartNumber(post('15', '').title)).toBe(15);
+    expect(sifPartNumber(post('01', '').title)).toBe(1);
+    expect(sifPartNumber('Other article')).toBeNull();
   });
   it('recognises category, series tag and series search but not unrelated searches', () => {
     expect(isSifReadingOrder({ category: 'Specialized Investment Funds (SIF)' })).toBe(true);

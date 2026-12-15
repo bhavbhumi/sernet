@@ -20,7 +20,7 @@ import { useQuery } from '@tanstack/react-query';
 import { createTablePasteHandler } from '@/lib/tableUtils';
 import { resolvePublishedAt } from '@/lib/publishedAt';
 import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
-import { adminPostCounts, matchesAdminPostFilter, isDailyNewsArchive } from '@/lib/insightsEditorial';
+import { adminPostCounts, matchesAdminPostFilter } from '@/lib/insightsEditorial';
 import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from '@/lib/sifPlaybook';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -255,13 +255,12 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       actions={<Button onClick={openNew} size="sm"><Plus className="h-4 w-4 mr-1.5" /> New Post</Button>}
     >
       {/* Stat chips */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
         {([
           { key: 'all', label: 'Total' },
           { key: 'published', label: 'Published' },
           { key: 'draft', label: 'Draft' },
           { key: 'archived', label: 'Archived' },
-          { key: 'news_archive', label: 'News archive' },
         ] as const).map(({ key, label }) => (
           <button key={key} onClick={() => handleFilterStatus(key)} className={`border rounded-lg p-3 text-left transition-colors ${filterStatus === key ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}>
             <p className="text-xs text-muted-foreground">{label}</p>
@@ -269,7 +268,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground mb-5">News archive counts historical daily-news editions that remain published with their original links. Archived is a separate status for posts hidden from public view; news editions are also included in Published.</p>
+      <p className="text-xs text-muted-foreground mb-5">Archived posts are hidden from public view. Use Publish in a row’s actions to make an archived post visible again.</p>
 
       {/* Filters */}
       <div className="flex gap-3 mb-4 flex-wrap items-center">
@@ -298,7 +297,6 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             <SelectItem value="draft">Draft</SelectItem>
             <SelectItem value="published">Published</SelectItem>
             <SelectItem value="archived">Archived</SelectItem>
-            <SelectItem value="news_archive">News archive</SelectItem>
           </SelectContent>
         </Select>
         <Select value={filterCategory} onValueChange={handleFilterCategory}>
@@ -361,7 +359,6 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                   <td className="px-4 py-3 text-muted-foreground align-top">{item.author}</td>
                   <td className="px-4 py-3 align-top">
                     <Badge variant={item.status === 'published' ? 'default' : 'secondary'}>{item.status}</Badge>
-                    {item.status === 'published' && isDailyNewsArchive(item.title) && <Badge variant="outline" className="mt-1 whitespace-nowrap">News archive</Badge>}
                   </td>
                   <td className="px-4 py-3 align-top">
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Insights listing UI Version 2
+- [x] Replace public collection/subject controls with Format, Category and Subcategory dropdowns while retaining surrounding sections
+- [x] Add expandable article search, category icons, SIF course identification and existing article pagination
+- [ ] Move historical daily news to the real hidden Archived status and make republishing restore normal visibility; code is ready, but the database service reports maintenance until 15:00 UTC
+- [ ] Verify desktop/mobile filters, search, course navigation, public archive exclusion and admin Archived counts; publish after checks
+
 ## SIF ordering and timestamp display
 - [x] Reverse listings to Part 15 through Part 01, retaining dates and in-article reading order; public category/tag/search pagination passed and admin grouping regression passed (signed-in browser check unavailable this turn)
 - [x] Keep all fifteen lessons together in the default Posts list and in category/tag/search reading order

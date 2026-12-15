@@ -1,47 +1,79 @@
-import { startTransition } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from '@/lib/router-compat';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, Link as PageLink } from '@tanstack/react-router';
-import { Calendar, Search, ChevronLeft, ChevronRight, ArrowRight, BookOpen, PlayCircle, Headphones, Star } from 'lucide-react';
+import {
+  AlertTriangle, ArrowRight, Banknote, BookOpen, Briefcase, Building, Calendar,
+  CandlestickChart, ChevronLeft, ChevronRight, Coins, CreditCard, Factory, Globe2,
+  GraduationCap, HandCoins, Headphones, Home, Landmark, Layers, LayoutGrid, LineChart,
+  PieChart, PlayCircle, Rocket, Search, ShieldCheck, TrendingUp, Umbrella, UserCheck,
+  Wallet, X, type LucideIcon,
+} from 'lucide-react';
 import { insightsQueryOptions, INSIGHTS_PAGE_SIZE } from '@/lib/insightsPosts';
 import { Input } from '@/components/ui/input';
-import { insightsCollection } from '@/lib/insightsEditorial';
-import { sifUpdateLabel } from '@/lib/sifPlaybook';
-import { POST_TYPES, postPath, mediaGroupOf, MEDIA_GROUPS, type PostType, type MediaGroup } from '@/lib/insightsTaxonomy';
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { SIF_CATEGORY, SIF_PLAYBOOK, isSifPlaybook, sifPartNumber, sifUpdateLabel } from '@/lib/sifPlaybook';
+import { POST_TYPES, postPath, mediaGroupOf, MEDIA_GROUPS, categoriesFor, type MediaGroup } from '@/lib/insightsTaxonomy';
 
-const FORMAT_ICON: Record<MediaGroup, typeof BookOpen> = { Read: BookOpen, Watch: PlayCircle, Listen: Headphones };
+const FORMAT_ICON: Record<MediaGroup, LucideIcon> = { Read: BookOpen, Watch: PlayCircle, Listen: Headphones };
+const CATEGORY_ICON: Record<string, LucideIcon> = {
+  Macro: Globe2,
+  Markets: TrendingUp,
+  'Mutual Funds': PieChart,
+  'Bonds & Fixed Income': Landmark,
+  'Bank Deposits': Banknote,
+  'Precious Metals': Coins,
+  'Specialized Investment Funds (SIF)': Layers,
+  'Alternative Investment Funds (AIF)': Briefcase,
+  'Real Estate': Home,
+  'Life Insurance': ShieldCheck,
+  'Insurance Industry': Umbrella,
+  Stocks: LineChart,
+  IPO: Rocket,
+  Industry: Factory,
+  Sector: Building,
+  Derivatives: CandlestickChart,
+  'Loans Against Assets': CreditCard,
+  'Credit Counselling': HandCoins,
+  'Budgeting & Money Management': Wallet,
+  'Employee Benefits': UserCheck,
+  'Fraud & Safety': AlertTriangle,
+  'Portfolio Management': GraduationCap,
+};
 
 const PAGE_SIZE = INSIGHTS_PAGE_SIZE;
+const ALL = 'All';
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      className={`px-3.5 py-1.5 text-sm rounded-full whitespace-nowrap transition-colors ${
-        active ? 'bg-primary text-primary-foreground font-medium' : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
-      }`}
-    >
-      {children}
-    </button>
-  );
+function CategoryOption({ category }: { category: string }) {
+  const Icon = CATEGORY_ICON[category] ?? LayoutGrid;
+  return <span className="inline-flex min-w-0 items-center gap-2"><Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /><span className="truncate">{category}</span></span>;
 }
 
-export function PostsContent({ type }: { type: PostType | 'All' }) {
+export function PostsContent() {
   const [, setParams] = useSearchParams();
   const search = getRouteApi('/insights/').useSearch();
   const params = new URLSearchParams(Object.entries(search).map(([key, value]) => [key, String(value)]));
-  const category = params.get('category') ?? 'All';
-  const sub = params.get('sub') ?? 'All';
+  const category = params.get('category') ?? ALL;
+  const sub = params.get('sub') ?? ALL;
   const tag = params.get('tag');
   const fmtRaw = params.get('format');
-  const format = (MEDIA_GROUPS as readonly string[]).includes(fmtRaw ?? '') ? (fmtRaw as MediaGroup) : 'All';
+  const format = (MEDIA_GROUPS as readonly string[]).includes(fmtRaw ?? '') ? (fmtRaw as MediaGroup) : ALL;
   const q = params.get('q') ?? '';
-  const archive = insightsCollection(search.collection) === 'archive';
+  const [searchOpen, setSearchOpen] = useState(Boolean(q));
+  const searchRef = useRef<HTMLInputElement>(null);
   const { data } = useSuspenseQuery(insightsQueryOptions(search));
-  const { posts: shown, total, picks, categories, subs, formatCounts, page } = data;
+  const { posts: shown, total, categories, subs, page } = data;
   const totalPages = Math.ceil(total / PAGE_SIZE);
-  const ql = q.trim().toLowerCase();
+
+  useEffect(() => {
+    if (q) setSearchOpen(true);
+  }, [q]);
+
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.focus();
+  }, [searchOpen]);
+
   const pageSearch = (target: number) => {
     const next = { ...search };
     if (target <= 1) delete next.page;
@@ -51,119 +83,169 @@ export function PostsContent({ type }: { type: PostType | 'All' }) {
 
   const update = (next: Record<string, string | null>) => {
     const p = new URLSearchParams(params);
-    Object.entries(next).forEach(([k, v]) => (v && v !== 'All' ? p.set(k, v) : p.delete(k)));
+    Object.entries(next).forEach(([key, value]) => (value && value !== ALL ? p.set(key, value) : p.delete(key)));
     if (!('page' in next)) p.delete('page');
     startTransition(() => setParams(p, { replace: true }));
   };
 
+  const closeSearch = () => {
+    setSearchOpen(false);
+    if (q) update({ q: null });
+  };
+
+  const showSifCourse = page === 1 && format !== 'Watch' && format !== 'Listen' && total > 0 && (
+    category === SIF_CATEGORY || tag === SIF_PLAYBOOK || /^sif (investor )?playbook/i.test(q.trim())
+  );
+  const courseCover = shown.find(post => isSifPlaybook(post.title))?.thumbnail_url;
+  const groupedCategories = POST_TYPES.map(postType => ({
+    postType,
+    categories: categoriesFor(postType).filter(item => categories.includes(item)),
+  })).filter(group => group.categories.length > 0);
+
   return (
-    <section className="section-padding">
-      <div className="container-sernet">
-        <div className="flex flex-col gap-4 mb-8">
-          <nav aria-label="Insights collection" className="flex flex-wrap gap-2">
-            <PageLink to="/insights" search={{ ...search, collection: undefined, page: undefined }} aria-current={!archive ? 'page' : undefined} className={`rounded-md px-4 py-2 text-sm border ${!archive ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border text-muted-foreground'}`}>Reading library</PageLink>
-            <PageLink to="/insights" search={{ ...search, collection: 'archive', page: undefined }} aria-current={archive ? 'page' : undefined} className={`rounded-md px-4 py-2 text-sm border ${archive ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border text-muted-foreground'}`}>News archive</PageLink>
-          </nav>
-          <div className="max-w-3xl">
-            <h2 className="text-xl font-semibold text-foreground mb-2">{archive ? 'Daily news archive' : 'Explore the reading library'}</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">{archive ? 'Historical daily market editions, preserved with their original dates and links. These describe the period reported, not current market conditions or recommendations.' : 'Explore guides, explainers and market analysis by subject. Historical daily-news editions are available separately in the news archive.'}</p>
+    <section aria-label="Insights articles">
+      <div className="border-b border-border">
+        <div className="container-sernet grid gap-4 py-5 md:grid-cols-[1fr_1.25fr_1fr] md:gap-5">
+          <div>
+            <label htmlFor="insights-format" className="mb-2 block text-xs font-semibold text-muted-foreground">Format</label>
+            <Select value={format} onValueChange={value => update({ format: value, category: null, sub: null })}>
+              <SelectTrigger id="insights-format" className="h-11 bg-background" aria-label="Format">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}><span className="inline-flex items-center gap-2"><LayoutGrid className="h-4 w-4 text-primary" />All formats</span></SelectItem>
+                {MEDIA_GROUPS.map(group => {
+                  const Icon = FORMAT_ICON[group];
+                  return <SelectItem key={group} value={group}><span className="inline-flex items-center gap-2"><Icon className="h-4 w-4 text-primary" />{group}</span></SelectItem>;
+                })}
+              </SelectContent>
+            </Select>
           </div>
-          <div className="inline-flex self-start rounded-lg border border-border p-1 bg-muted/30" role="group" aria-label="Format">
-            {(['All', ...MEDIA_GROUPS] as const).map((g) => {
-              const Icon = g === 'All' ? null : FORMAT_ICON[g];
-              const n = g === 'All' ? null : formatCounts[g] ?? 0;
-              if (n === 0) return null;
-              return (
-                <button key={g} aria-pressed={format === g} onClick={() => update({ format: g === 'All' ? null : g, category: null, sub: null })}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm rounded-md transition-colors ${format === g ? 'bg-background text-foreground font-medium shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>
-                  {Icon && <Icon className="h-4 w-4" />}{g === 'All' ? 'All formats' : g}
-                </button>
-              );
-            })}
+          <div className="min-w-0">
+            <label htmlFor="insights-category" className="mb-2 block text-xs font-semibold text-muted-foreground">Category</label>
+            <Select value={category} onValueChange={value => update({ category: value, sub: null, tab: null })}>
+              <SelectTrigger id="insights-category" className="h-11 bg-background" aria-label="Category">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}><span className="inline-flex items-center gap-2"><LayoutGrid className="h-4 w-4 text-primary" />All categories</span></SelectItem>
+                {groupedCategories.map(group => (
+                  <SelectGroup key={group.postType}>
+                    <SelectLabel>{group.postType}</SelectLabel>
+                    {group.categories.map(item => <SelectItem key={item} value={item}><CategoryOption category={item} /></SelectItem>)}
+                  </SelectGroup>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
-          <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input value={q} onChange={(e) => update({ q: e.target.value })} placeholder="Search posts by title" className="pl-9" aria-label="Search posts" />
+          <div>
+            <label htmlFor="insights-subcategory" className="mb-2 block text-xs font-semibold text-muted-foreground">Subcategory</label>
+            <Select value={sub} onValueChange={value => update({ sub: value })}>
+              <SelectTrigger id="insights-subcategory" className="h-11 bg-background" aria-label="Subcategory">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>All subcategories</SelectItem>
+                {category !== ALL && subs.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
+              </SelectContent>
+            </Select>
           </div>
-          {categories.length > 1 && (
-            <div className="flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }} aria-label="Category">
-              <Chip active={category === 'All'} onClick={() => update({ category: null, sub: null })}>All categories</Chip>
-              {categories.map((c) => <Chip key={c} active={category === c} onClick={() => update({ category: c, sub: null })}>{c}</Chip>)}
-            </div>
-          )}
-          {category !== 'All' && subs.length > 1 && (
-            <div className="flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }} aria-label="Subcategory">
-              <Chip active={sub === 'All'} onClick={() => update({ sub: null })}>All</Chip>
-              {subs.map((s) => <Chip key={s} active={sub === s} onClick={() => update({ sub: s })}>{s}</Chip>)}
-            </div>
-          )}
-          {tag && (
-            <div className="text-sm text-muted-foreground">
-              Tag: <span className="font-medium text-foreground">#{tag}</span>{' '}
-              <button className="text-primary hover:underline ml-2" onClick={() => update({ tag: null })}>Clear</button>
-            </div>
-          )}
+        </div>
+      </div>
+
+      <div className="container-sernet py-6 md:py-8">
+        <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+          <div className="min-w-0">
+            <p className="text-xs text-muted-foreground sm:text-sm">
+              {total > 0 ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total} articles` : 'No articles match these filters'}
+            </p>
+            {tag && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                Collection: <span className="font-medium text-foreground">{tag}</span>{' '}
+                <button className="text-primary hover:underline" onClick={() => update({ tag: null })}>Clear</button>
+              </p>
+            )}
+          </div>
+          <div className="flex min-w-0 items-center justify-end gap-2">
+            {searchOpen && (
+              <Input
+                ref={searchRef}
+                id="insights-article-search"
+                value={q}
+                onChange={event => update({ q: event.target.value })}
+                placeholder="Search articles…"
+                className="h-11 w-[min(52vw,320px)] min-w-0"
+                aria-label="Search articles"
+              />
+            )}
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="h-11 w-11 shrink-0"
+              aria-label={searchOpen ? 'Close search' : 'Open search'}
+              aria-expanded={searchOpen}
+              aria-controls={searchOpen ? 'insights-article-search' : undefined}
+              onClick={searchOpen ? closeSearch : () => setSearchOpen(true)}
+            >
+              {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
+            </Button>
+          </div>
         </div>
 
+        {showSifCourse && (
+          <section aria-labelledby="courses-heading" className="mb-8">
+            <h2 id="courses-heading" className="mb-4 text-xl font-semibold text-foreground">Courses &amp; collections</h2>
+            <div className="surface-elevated grid gap-5 rounded-lg border border-primary/20 bg-primary/5 p-5 sm:grid-cols-[150px_minmax(0,1fr)] sm:items-center lg:grid-cols-[175px_minmax(0,1fr)_auto]">
+              {courseCover && <img src={courseCover} alt="SIF Investor Playbook collection cover" className="aspect-video w-full rounded-md bg-background object-contain sm:w-[150px] lg:w-[175px]" loading="lazy" />}
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">Course · 15 parts</p>
+                <h3 className="mt-2 text-2xl font-semibold text-foreground">{SIF_PLAYBOOK}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">A practical investor guide to SIF structures, strategies, risks and decisions.</p>
+              </div>
+              <Button asChild className="w-full sm:col-span-2 lg:col-span-1 lg:w-auto">
+                <Link to={`/insights?tag=${encodeURIComponent(SIF_PLAYBOOK)}`}>View course <ArrowRight /></Link>
+              </Button>
+            </div>
+          </section>
+        )}
+
+        {total > 0 && <h2 className="mb-4 text-xl font-semibold text-foreground">Articles</h2>}
         {total === 0 ? (
-          <p className="text-center py-20 text-muted-foreground">No posts match these filters.</p>
+          <p className="py-16 text-center text-muted-foreground">Try another format, category or search.</p>
         ) : (
           <>
-            {picks.length > 0 && page === 1 && category === 'All' && !tag && !ql && (
-              <div className="mb-10">
-                <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground mb-4"><Star className="h-5 w-5 text-primary" />Editor's Pick</h2>
-                <div className="grid md:grid-cols-3 gap-4">
-                  {picks.map((p) => (
-                    <Link key={p.id} to={postPath(p)} className="surface-elevated flex gap-3 items-start p-4 rounded-md border border-primary/20 bg-primary/5 hover:border-primary/40 transition-colors">
-                      {p.thumbnail_url && <img src={p.thumbnail_url} alt="" loading="lazy" className="w-20 h-14 object-contain rounded bg-muted/30 shrink-0" />}
-                      <div className="min-w-0">
-                        <span className="text-xs text-primary font-medium">{p.category}</span>
-                        <p className="text-sm font-semibold text-foreground line-clamp-2">{p.title}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-            <p className="text-xs text-muted-foreground mb-4">
-              Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} of {total}
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {shown.map((p) => {
-                const img = p.thumbnail_url || (p.media_url && /\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(p.media_url) ? p.media_url : null);
-                const d = p.item_date || p.published_at;
-                const href = postPath(p);
-                const grp = mediaGroupOf(p.media_kind);
-                const FIcon = FORMAT_ICON[grp];
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {shown.map(post => {
+                const img = post.thumbnail_url || (post.media_url && /\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(post.media_url) ? post.media_url : null);
+                const date = post.item_date || post.published_at;
+                const href = postPath(post);
+                const group = mediaGroupOf(post.media_kind);
+                const FormatIcon = FORMAT_ICON[group];
+                const part = sifPartNumber(post.title);
+                const updated = sifUpdateLabel(post.title, post.updated_at);
                 return (
-                  <article key={p.id} className="bg-card rounded-lg overflow-hidden border border-border/60 hover:shadow-lg transition-shadow flex flex-col">
+                  <article key={post.id} className="flex flex-col overflow-hidden rounded-lg border border-border/60 bg-card transition-shadow hover:shadow-lg">
                     {img && (
                       <Link to={href} className="block aspect-[16/9] bg-muted/30">
-                        <img src={img} alt={p.title} loading="lazy" className="w-full h-full object-contain" />
+                        <img src={img} alt={post.title} loading="lazy" className="h-full w-full object-contain" />
                       </Link>
                     )}
-                    <div className="p-5 flex flex-col flex-1">
-                      <div className="flex flex-wrap gap-1.5 mb-3 text-xs">
-                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-muted text-muted-foreground" title={grp}><FIcon className="h-3.5 w-3.5" />{grp}</span>
-                        {type === 'All' && p.post_type && <span className="px-2.5 py-1 rounded-full bg-muted text-muted-foreground">{p.post_type}</span>}
-                        <span className="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium">{p.category}</span>
-                        {p.sub_category && <span className="px-2.5 py-1 rounded-full bg-muted text-muted-foreground">{p.sub_category}</span>}
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-muted-foreground" title={group}><FormatIcon className="h-3.5 w-3.5" />{group}</span>
+                        <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{post.category}</span>
+                        {post.sub_category && <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">{post.sub_category}</span>}
                       </div>
-                      <Link to={href}><h3 className="text-lg font-semibold text-foreground mb-2 break-words hover:text-primary transition-colors">{p.title}</h3></Link>
-                      {p.excerpt && <p className="text-sm text-muted-foreground mb-3 line-clamp-3">{p.excerpt}</p>}
-                      {p.tags?.length > 0 && (
-                        <div className="flex flex-wrap gap-x-2 gap-y-1 mb-3 text-xs">
-                          {p.tags.slice(0, 4).map((t) => (
-                            <button key={t} onClick={() => update({ tag: t })} className="text-muted-foreground hover:text-primary">#{t}</button>
-                          ))}
+                      {part && <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-primary">{SIF_PLAYBOOK} · Part {part} of 15</p>}
+                      <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{post.title}</h3></Link>
+                      {post.excerpt && <p className="mb-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>}
+                      <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/40 pt-3 text-xs text-muted-foreground">
+                        <div className="min-w-0">
+                          {date && <time dateTime={date} className="flex items-center gap-1.5"><Calendar className="h-3 w-3 shrink-0" />{new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time>}
+                          {updated && <time dateTime={post.updated_at ?? undefined} className="mt-1 block text-[10px] leading-relaxed">{updated}</time>}
                         </div>
-                      )}
-                      <div className="mt-auto flex items-center justify-between pt-3 border-t border-border/40 text-xs text-muted-foreground">
-                        <span className="flex flex-col gap-1">
-                          {d && <><Calendar className="h-3 w-3" />{new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</>}
-                          {sifUpdateLabel(p.title, p.updated_at) && <time dateTime={p.updated_at ?? undefined}>{sifUpdateLabel(p.title, p.updated_at)}</time>}
-                        </span>
-                        <Link to={href} aria-label={`${grp === 'Read' ? 'Read' : grp === 'Watch' ? 'Watch' : 'Listen to'} ${p.title}`} className="flex items-center gap-1 text-primary text-sm font-medium hover:underline">{grp === 'Read' ? 'Read' : grp === 'Watch' ? 'Watch' : 'Listen'} <ArrowRight className="h-4 w-4" /></Link>
+                        <Link to={href} aria-label={`${group === 'Read' ? 'Read' : group === 'Watch' ? 'Watch' : 'Listen to'} ${post.title}`} className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">{group === 'Read' ? 'Read' : group === 'Watch' ? 'Watch' : 'Listen'} <ArrowRight className="h-4 w-4" /></Link>
                       </div>
                     </div>
                   </article>
@@ -171,10 +253,10 @@ export function PostsContent({ type }: { type: PostType | 'All' }) {
               })}
             </div>
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-3 mt-10 text-sm">
-                {page > 1 ? <PageLink to="/insights" search={pageSearch(page - 1)} rel="prev" className="flex items-center gap-1 px-3 py-2 rounded-lg border border-border"><ChevronLeft className="h-4 w-4" />Prev</PageLink> : <span aria-disabled="true" className="flex items-center gap-1 px-3 py-2 rounded-lg border border-border opacity-40"><ChevronLeft className="h-4 w-4" />Prev</span>}
+              <div className="mt-10 flex items-center justify-center gap-3 text-sm">
+                {page > 1 ? <PageLink to="/insights" search={pageSearch(page - 1)} rel="prev" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2"><ChevronLeft className="h-4 w-4" />Previous</PageLink> : <span aria-disabled="true" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 opacity-40"><ChevronLeft className="h-4 w-4" />Previous</span>}
                 <span className="text-muted-foreground">Page {page} of {totalPages}</span>
-                {page < totalPages ? <PageLink to="/insights" search={pageSearch(page + 1)} rel="next" className="flex items-center gap-1 px-3 py-2 rounded-lg border border-border">Next<ChevronRight className="h-4 w-4" /></PageLink> : <span aria-disabled="true" className="flex items-center gap-1 px-3 py-2 rounded-lg border border-border opacity-40">Next<ChevronRight className="h-4 w-4" /></span>}
+                {page < totalPages ? <PageLink to="/insights" search={pageSearch(page + 1)} rel="next" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2">Next<ChevronRight className="h-4 w-4" /></PageLink> : <span aria-disabled="true" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 opacity-40">Next<ChevronRight className="h-4 w-4" /></span>}
               </div>
             )}
           </>
@@ -183,5 +265,3 @@ export function PostsContent({ type }: { type: PostType | 'All' }) {
     </section>
   );
 }
-
-export { POST_TYPES };

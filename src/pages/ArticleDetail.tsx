@@ -13,7 +13,6 @@ import { useArticleEngagement } from '@/hooks/useArticleEngagement';
 import { useToast } from '@/hooks/use-toast';
 import { ArticleBodyRenderer, extractToc, TocEntry } from '@/components/shared/ArticleBodyRenderer';
 import { articlePath, articleShareImage, articleSeo } from '@/lib/articleMetadata';
-import { isDailyNewsArchive } from '@/lib/insightsEditorial';
 import { sifUpdateLabel } from '@/lib/sifPlaybook';
 
 const formatIcons: Record<string, React.ElementType> = {
@@ -304,14 +303,6 @@ export default function ArticleDetail() {
                     </nav>
                   </details>
                 )}
-              </div>
-            )}
-
-            {isDailyNewsArchive(article.title) && (
-              <div className="mb-5 rounded-lg border border-border bg-muted/30 p-4 text-sm leading-relaxed text-muted-foreground">
-                <p className="font-semibold text-foreground mb-1">From the daily news archive</p>
-                <p>This edition describes its original reporting period, not current market conditions or recommendations. Its original date and content are preserved.</p>
-                <Link to="/insights?collection=archive" className="inline-block mt-2 text-primary underline underline-offset-4">Browse the news archive</Link>
               </div>
             )}
 

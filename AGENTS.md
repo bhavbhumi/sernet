@@ -59,8 +59,9 @@
 - Sales opportunity creation uses the shared master-product/existing-contact dialog and `create_sales_deal`; database triggers enforce initial states, authorised stage changes and atomic history, preventing inline duplicate contacts and bypassed transitions.
 
 - Validate Posts hierarchy to prevent invalid saves.
-- Identify daily-news archival membership with the shared editorial series rule in listing, facets and homepage selection; preserve published article access and sitemap links so archive separation never deletes history.
+- Use only the real `archived` status to hide historical daily news; public listings and homepage queries must not filter by title, so republishing restores normal listing, article and sitemap access without deleting history.
 - Generate article heading anchors and the Topic Index with the same deterministic allocator; retain subsections and practical checklists so navigation cannot silently lose reader content.
-- Admin Posts counts and filters distinguish the public News archive collection from the hidden archived status using the shared editorial series rule; preserving published status keeps historical URLs accessible.
+- Admin Posts uses the actual Published, Draft and Archived statuses; archived daily news appears under Archived and returns to Published through the existing row action.
+- Keep the approved Insights listing as Format, Category and Subcategory dropdowns with category icons, expandable search and deliberate course/collection identification; do not change the surrounding header, hero, newsletter or footer for listing work.
 - Order SIF category/tag/search listings by zero-padded part titles descending before pagination, and admin course groups likewise; preserve ascending in-article reading links and original publication timestamps independently of edition dates.
 - Use the shared SIF Playbook helper for admin grouping, category/tag/search order and IST update labels; course order must not depend on fabricated publication timestamps.

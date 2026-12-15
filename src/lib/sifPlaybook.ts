@@ -5,6 +5,11 @@ export function isSifPlaybook(title: string) {
   return /^SIF Investor Playbook — Part \d{2}:/.test(title);
 }
 
+export function sifPartNumber(title: string): number | null {
+  const match = /^SIF Investor Playbook — Part (\d{2}):/.exec(title);
+  return match?.[1] ? Number(match[1]) : null;
+}
+
 export function isSifReadingOrder(search: { category?: string; tag?: string; q?: string }) {
   return search.category === SIF_CATEGORY || search.tag === SIF_PLAYBOOK || /^sif (investor )?playbook/i.test(search.q?.trim() ?? '');
 }
