@@ -1,5 +1,10 @@
 # Roadmap
 
+## Real estate ecosystem companion guide
+- [x] Prepare the separate Investment → Real Estate → Investment Ecosystem guide with dated industry scale, verified route examples, entry requirements, costs and exit mechanics
+- [x] Add a distinct cover, ecosystem map, scale snapshot, cash-flow example and exit graphic; verify thirteen sections, five tables and five images in Posts review
+- [ ] Publication waits for management review; leave both real estate articles unpublished
+
 ## Real estate beyond ownership article
 - [x] Add the focused real-world ecosystem section, participant/risk table and cash-flow graphic; keep the broader ecosystem guide a separate editorial topic
 - [x] Prepare an unnumbered illustrated Investment → Real Estate → Tax & Regulatory Intelligence draft

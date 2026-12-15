@@ -21,7 +21,7 @@ export const TAXONOMY: Record<PostType, Record<string, string[]>> = {
     'Bonds & Fixed Income': ['Corporate', 'Government & Sovereign'],
     'Precious Metals': ['Gold', 'Silver'],
     'Specialized Investment Funds (SIF)': [],
-    'Real Estate': ['Tax & Regulatory Intelligence'],
+    'Real Estate': ['Tax & Regulatory Intelligence', 'Investment Ecosystem'],
   },
   Insurance: { 'Life Insurance': ['Traditional'] },
   Trading: { Stocks: [], IPO: [], Industry: [], Sector: [] },
