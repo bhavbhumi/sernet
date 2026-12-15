@@ -67,7 +67,7 @@ export function insightsQueryOptions(search: InsightsSearch) {
       if (search.tag) query = query.contains('tags', [search.tag]);
       if (search.q?.trim()) query = query.ilike('title', `%${search.q.trim().replace(/[\\%_]/g, '\\$&')}%`);
       const ordered = isSifReadingOrder(search)
-        ? query.order('title', { ascending: true })
+        ? query.order('title', { ascending: false })
         : query.order('published_at', { ascending: false, nullsFirst: false });
       const { data, count, error } = await ordered.order('id')
         .range((page - 1) * INSIGHTS_PAGE_SIZE, page * INSIGHTS_PAGE_SIZE - 1);

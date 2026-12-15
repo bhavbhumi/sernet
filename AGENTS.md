@@ -62,5 +62,5 @@
 - Identify daily-news archival membership with the shared editorial series rule in listing, facets and homepage selection; preserve published article access and sitemap links so archive separation never deletes history.
 - Generate article heading anchors and the Topic Index with the same deterministic allocator; retain subsections and practical checklists so navigation cannot silently lose reader content.
 - Admin Posts counts and filters distinguish the public News archive collection from the hidden archived status using the shared editorial series rule; preserving published status keeps historical URLs accessible.
-- Order the SIF category by zero-padded part titles before pagination; keep original publication timestamps separate from editorial edition dates so learning order never requires fabricated history.
+- Order SIF category/tag/search listings by zero-padded part titles descending before pagination, and admin course groups likewise; preserve ascending in-article reading links and original publication timestamps independently of edition dates.
 - Use the shared SIF Playbook helper for admin grouping, category/tag/search order and IST update labels; course order must not depend on fabricated publication timestamps.

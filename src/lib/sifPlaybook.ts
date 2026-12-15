@@ -13,7 +13,7 @@ export function isSifReadingOrder(search: { category?: string; tag?: string; q?:
 export function orderAdminPosts<T extends { id: string; title: string; created_at: string }>(posts: T[], courseOnly = false): T[] {
   const courseDate = posts.filter(p => isSifPlaybook(p.title)).reduce((latest, p) => p.created_at > latest ? p.created_at : latest, '');
   return [...posts].sort((a, b) => {
-    if (courseOnly || (isSifPlaybook(a.title) && isSifPlaybook(b.title))) return a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
+    if (courseOnly || (isSifPlaybook(a.title) && isSifPlaybook(b.title))) return b.title.localeCompare(a.title) || a.id.localeCompare(b.id);
     const aDate = isSifPlaybook(a.title) ? courseDate : a.created_at;
     const bDate = isSifPlaybook(b.title) ? courseDate : b.created_at;
     return bDate.localeCompare(aDate) || Number(isSifPlaybook(b.title)) - Number(isSifPlaybook(a.title)) || a.id.localeCompare(b.id);

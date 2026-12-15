@@ -1,6 +1,7 @@
 # Roadmap
 
 ## SIF ordering and timestamp display
+- [x] Reverse listings to Part 15 through Part 01, retaining dates and in-article reading order; public category/tag/search pagination passed and admin grouping regression passed (signed-in browser check unavailable this turn)
 - [x] Keep all fifteen lessons together in the default Posts list and in category/tag/search reading order
 - [x] Show today's editorial date and the actual IST update time without fabricating publication history
 - [x] Verify default admin, public pagination and all fifteen articles; publication requested for display changes (deployment completion not yet confirmed)
