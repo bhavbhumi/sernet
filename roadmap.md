@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Property buyer-segment series
+- [x] Add dated sentiment/trend/momentum evidence, defined horizons and reader-specific scenarios to all four live guides
+- [x] Add explanatory outlook graphics and a housing-only geographic evidence map; verify all four in Posts review/public browser and primary-domain HTML, preserving dates/status
 - [x] Add one dated editorial geographic visual per guide, with source notes and location-specific explanations
 - [x] Verify all four maps in authorized Posts review; preserve draft status
 - [x] Expand all four existing drafts across residential, commercial, industrial/logistics and agricultural property with reader-specific details
@@ -11,7 +13,7 @@
 - [x] Prepare one comparative flagship and three focused companion drafts with sourced evidence and distinct reader contexts
 - [x] Add four topic covers, four historical/demand or hypothetical cash-flow visuals and practical decision frameworks
 - [x] Verify all four complete drafts in authorized Posts review: nine sections each, four/four/three/three tables, cover plus chart, no page errors
-- [ ] Publication waits for management review; original private deeds and investor-specific eligibility remain outside this research
+- [x] Confirm all four buyer-segment guides are published; private deeds and investor-specific eligibility remain outside this research
 
 ## Future real estate markets: two focused guides
 - [x] Add four business-model and transaction/operating-flow illustrations with source boundaries and reader explanations
