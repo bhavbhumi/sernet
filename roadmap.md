@@ -1,5 +1,12 @@
 # Roadmap
 
+## Real estate audit corrections and publication
+- [x] Rebuild the five audited charts without changing their calculated values
+- [x] Correct stale publication notes, example labels, rounding, reserve references, tax-table heading and horizon wording
+- [x] Publish all 15 approved Real Estate drafts, preserving their actual dates and bright covers
+- [x] Verify all 23 published articles and corrected images on the primary website; all images load with no page errors
+- [ ] Hiranandani case remains explicitly unverified until the signed order and current status are authenticated
+
 ## Real estate draft quality and cover review
 - [x] Audit all 15 drafts for evidence gaps, article depth and visual usefulness
 - [x] Prepare two brighter, brand-aligned cover samples for approval

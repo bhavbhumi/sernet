@@ -2,6 +2,14 @@
 
 Reviewed 15 December 2026. Scope: all **23 Investment → Real Estate articles** (15 drafts and 8 published), including 108 inline image placements and 103 unique image files. No article text, image, date or publication status has been changed during this audit.
 
+## Approved corrections — 15 December 2026
+
+Following approval, all five charts were rebuilt with separate legend/source bands and clearer labels, retaining the existing model values. Corrected reader-facing wording includes stale publication notes, hypothetical-versus-reported data labels, currency assumptions, the shop reserve reference, independent rounding, horizon endpoints, office-market residual share, QTS expansion, tax-table heading and editorial instructions. All 15 approved drafts are now published with their existing dates and covers; 23 Real Estate articles are published and no drafts remain.
+
+The tax-case discussion retains its explicit unauthenticated-source caveat, rewritten for readers rather than as a prepublication instruction. It is not a verified judicial finding. Optional section consolidation was not applied.
+
+Public-browser verification passed for all 23 articles on sernetindia.com, including every visible cover/inline image and all five replacement charts. The final cash-flow opening labels were separately checked after an additional separation adjustment. No page errors appeared; the latest project check reports build OK. Database checks confirm 23 published Real Estate articles, zero drafts and all 23 original dates preserved.
+
 ## Bottom line
 
 - **No definite arithmetic error was found** in the worked examples. Independent recomputation covered present-cost comparisons, break-even inputs, net operating income, debt coverage, liquidity runway, crop economics, valuation sensitivity, exit waterfalls, currency conversion, tax illustrations, deal totals and reported market shares.
