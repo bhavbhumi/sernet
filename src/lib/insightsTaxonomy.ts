@@ -19,12 +19,14 @@ export const TAXONOMY: Record<PostType, Record<string, string[]>> = {
   Investment: {
     'Mutual Funds': ['Equity', 'Debt', 'Hybrid', 'Other Schemes'],
     'Bonds & Fixed Income': ['Corporate', 'Government & Sovereign'],
-    'Precious Metals': ['Gold', 'Silver'],
+    'Bank Deposits': [],
+    'Precious Metals': ['Gold', 'Silver', 'Gold & Silver'],
     'Specialized Investment Funds (SIF)': [],
+    'Alternative Investment Funds (AIF)': [],
     'Real Estate': ['Tax & Regulatory Intelligence', 'Investment Ecosystem'],
   },
-  Insurance: { 'Life Insurance': ['Traditional'] },
-  Trading: { Stocks: [], IPO: [], Industry: [], Sector: [] },
+  Insurance: { 'Life Insurance': ['Traditional'], 'Insurance Industry': [] },
+  Trading: { Stocks: [], IPO: [], Industry: [], Sector: [], Derivatives: [] },
   Credit: { 'Loans Against Assets': ['LAMF', 'LAS', 'LAPM'], 'Credit Counselling': [] },
   'Personal Finance': { 'Budgeting & Money Management': [], 'Employee Benefits': ['Gratuity'], 'Fraud & Safety': ['Cyber Fraud'], 'Portfolio Management': ['Portfolio Review'] },
 };
@@ -34,6 +36,13 @@ export function categoriesFor(type: string): string[] {
 }
 export function subCategoriesFor(type: string, category: string): string[] {
   return TAXONOMY[type as PostType]?.[category] ?? [];
+}
+
+/** Validate the complete hierarchy; a populated legacy label is not necessarily valid. */
+export function isValidPostClassification(type: string, category: string, subCategory?: string | null): boolean {
+  if (!categoriesFor(type).includes(category)) return false;
+  const options = subCategoriesFor(type, category);
+  return options.length ? options.includes(subCategory ?? '') : !subCategory;
 }
 
 export const MEDIA_GROUPS = ['Read', 'Watch', 'Listen'] as const;

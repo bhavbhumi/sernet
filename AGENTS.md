@@ -57,3 +57,5 @@
 - Store lead permission evidence separately from notes in context, with database-recorded actor/time and handoff enforcement; this prevents qualification from implying consent.
 
 - Sales opportunity creation uses the shared master-product/existing-contact dialog and `create_sales_deal`; database triggers enforce initial states, authorised stage changes and atomic history, preventing inline duplicate contacts and bypassed transitions.
+
+- Validate Posts hierarchy to prevent invalid saves.

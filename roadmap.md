@@ -1,5 +1,10 @@
 # Roadmap
 
+## Insights classification correction
+- [x] Audit all 1,199 article titles/excerpts and verify ambiguous topics against article bodies
+- [x] Correct clear subject/category/subcategory mismatches and missing subject tabs; preserve content, covers, dates, status and URLs
+- [ ] Validate the saved catalogue and check corrected public listings and article pages
+
 ## Markets and Stocks cover refresh
 - [x] Inventory remaining Markets 33 and Stocks 77 articles; preserve the 241 completed Markets recurring editions
 - [x] Generate and review 90 new designs plus 11 matching existing-cover assignments; spending approved up to 25 credits

@@ -9,15 +9,41 @@ describe('insights taxonomy', () => {
   it('other posts keep article URL', () => expect(postPath({ id: 'b', content_type: 'article' })).toBe('/insights/articles/b'));
 });
 
-import { categoriesFor, subCategoriesFor, mediaGroupOf, kindsFor } from './insightsTaxonomy';
+import { categoriesFor, subCategoriesFor, mediaGroupOf, kindsFor, isValidPostClassification } from './insightsTaxonomy';
 describe('approved structure', () => {
   it('Personal Finance includes gratuity under Employee Benefits', () => {
     expect(categoriesFor('Personal Finance')).toContain('Employee Benefits');
     expect(subCategoriesFor('Personal Finance', 'Employee Benefits')).toEqual(['Gratuity']);
   });
-  it('Trading has Stocks, IPO, Industry, Sector', () => expect(categoriesFor('Trading')).toEqual(['Stocks', 'IPO', 'Industry', 'Sector']));
+  it('Trading has Stocks, IPO, Industry, Sector and Derivatives', () => expect(categoriesFor('Trading')).toEqual(['Stocks', 'IPO', 'Industry', 'Sector', 'Derivatives']));
   it('Markets sub categories', () => expect(subCategoriesFor('Macro & Markets', 'Markets')).toEqual(['Updates', 'Market Impact', 'Triggers', 'Outlook']));
   it('Watch holds image, gif, video', () => expect(kindsFor('Watch').map(k => k.value)).toEqual(['image', 'gif', 'video']));
   it('Listen is audio', () => expect(mediaGroupOf('audio')).toBe('Listen'));
   it('Image + Text is Read', () => expect(mediaGroupOf('image_text')).toBe('Read'));
+  it('rejects a mutual fund category under Macro & Markets', () => {
+    expect(isValidPostClassification('Macro & Markets', 'Mutual Funds', 'Equity')).toBe(false);
+    expect(isValidPostClassification('Investment', 'Mutual Funds', 'Equity')).toBe(true);
+  });
+  it('rejects an insurance category under Investment', () => {
+    expect(isValidPostClassification('Investment', 'Life Insurance', 'Traditional')).toBe(false);
+    expect(isValidPostClassification('Insurance', 'Life Insurance', 'Traditional')).toBe(true);
+  });
+  it('requires a valid declared subcategory', () => {
+    expect(isValidPostClassification('Investment', 'Mutual Funds', 'Stocks')).toBe(false);
+    expect(isValidPostClassification('Investment', 'Mutual Funds', null)).toBe(false);
+  });
+  it('keeps IPO reviews independent of issuer industry and rejects stray subcategories', () => {
+    expect(isValidPostClassification('Trading', 'IPO', null)).toBe(true);
+    expect(isValidPostClassification('Trading', 'Stocks', 'Stocks')).toBe(false);
+    expect(isValidPostClassification('', 'Stocks', null)).toBe(false);
+  });
+  it('gives deposits and AIFs distinct Investment homes', () => {
+    expect(isValidPostClassification('Investment', 'Bank Deposits', null)).toBe(true);
+    expect(isValidPostClassification('Investment', 'Alternative Investment Funds (AIF)', null)).toBe(true);
+  });
+  it('supports mixed-metal and cross-policy insurance articles without false narrow labels', () => {
+    expect(isValidPostClassification('Investment', 'Precious Metals', 'Gold & Silver')).toBe(true);
+    expect(isValidPostClassification('Insurance', 'Insurance Industry', null)).toBe(true);
+    expect(isValidPostClassification('Trading', 'Derivatives', null)).toBe(true);
+  });
 });

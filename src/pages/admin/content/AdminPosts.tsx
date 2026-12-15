@@ -1,6 +1,6 @@
 import { useMISAutoRefresh } from '@/hooks/useMISAutoRefresh';
 import { readAllMISRows } from '@/lib/misRefresh';
-import { POST_TYPES, MEDIA_GROUPS, MEDIA_KINDS, kindsFor, mediaGroupOf, categoriesFor, subCategoriesFor, type MediaGroup } from '@/lib/insightsTaxonomy';
+import { POST_TYPES, MEDIA_GROUPS, MEDIA_KINDS, kindsFor, mediaGroupOf, categoriesFor, subCategoriesFor, isValidPostClassification, type MediaGroup } from '@/lib/insightsTaxonomy';
 import { useEffect, useState, useRef } from 'react';
 import { useSearchParams } from '@/lib/router-compat';
 import { AdminLayout } from '@/components/admin/AdminLayout';
@@ -182,9 +182,8 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   };
 
   const handleSave = async () => {
-    const needsSub = subCategoriesFor(form.post_type, form.category).length > 0;
-    if (!form.title || !form.post_type || !form.category || (needsSub && !form.sub_category)) {
-      toast({ title: 'Required fields missing', description: 'Title, Format, Type, Category and Sub Category are required.', variant: 'destructive' });
+    if (!form.title || !isValidPostClassification(form.post_type, form.category, form.sub_category)) {
+      toast({ title: 'Check article classification', description: 'Enter a title and choose a valid Type, Category and Sub Category combination.', variant: 'destructive' });
       return;
     }
     setSaving(true);
