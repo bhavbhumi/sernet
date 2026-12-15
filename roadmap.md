@@ -1,5 +1,11 @@
 # Roadmap
 
+## Real estate beyond ownership article
+- [x] Prepare an unnumbered illustrated Investment → Real Estate → Tax & Regulatory Intelligence draft
+- [x] Create the editorial cover and five contextual graphics, with qualified calculations and regulatory references
+- [x] Verify the full draft in authorized Posts review: twelve sections, six tables and all six images; leave unpublished
+- [ ] Publication waits for management review and independent authentication of the reported tribunal order/current tax treatment
+
 ## Insights SEO corrections
 - [x] Use saved SEO fields consistently and include article structured data in the first response
 - [x] Render bounded Insights pages for crawlers with linked pagination and working filters
