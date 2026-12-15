@@ -1,5 +1,11 @@
 # Roadmap
 
+## Future real estate markets: two focused guides
+- [x] Verify international property-rights and tokenisation models, separating operating frameworks from pilots and proposals
+- [x] Prepare two Investment → Real Estate → Investment Ecosystem drafts with source tables, concept diagrams, data visuals and distinct covers
+- [x] Verify both drafts in authorized Posts review: nine/ten sections, four tables each, three images each; no page errors
+- [ ] Publication waits for management review; current permissions, offering terms and investor-specific legal/cross-border eligibility need final checks
+
 ## Real estate ecosystem companion guide
 - [x] Add dated REIT history, geographical housing comparisons, demand checks and participation/due-diligence sections with source boundaries
 - [x] Verify the expanded guide and both new charts in authorized Posts review: fourteen sections, eight tables, six images; no page errors
