@@ -1,5 +1,11 @@
 # Roadmap
 
+## SIF investor-book series
+- [x] Validate the full 78-page supplied book and record corrections, topic boundaries and evidence gaps
+- [x] Prepare six complementary articles with six new covers, three educational diagrams and 20 checked numerical illustrations; preserve existing covers
+- [x] Publish the verified series today with numbered reading navigation and real publication dates; do not fabricate October–December publication history
+- [x] Verify all nine SIF articles, original-field preservation, category listing, sitemap and live reader access; record unresolved product-data and tax-confirmation limits
+
 ## Category quality pilot: Specialized Investment Funds
 - [x] Fully read the three existing SIF articles and verify material regulatory claims against primary sources
 - [x] Give the articles distinct roles: product due diligence, long-short risk mechanics, and SIF/SIP threshold and transaction decisions
