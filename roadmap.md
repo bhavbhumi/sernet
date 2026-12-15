@@ -1,6 +1,11 @@
 # Roadmap
 
 ## Property buyer-segment series
+- [x] Expand all four existing drafts across residential, commercial, industrial/logistics and agricultural property with reader-specific details
+- [x] Add verified cross-asset evidence, non-Mumbai deal examples and contextual decision/transaction illustrations
+- [x] Recheck expanded drafts in authorized Posts review
+- [x] Process all 28 supplied images (22 unique); include six relevant references and eight corrected deal cases, excluding promotions and uncorroborated claims
+- [ ] Karma Capital clipping is excluded until an identifiable original source/date confirms its claims
 - [x] Prepare one comparative flagship and three focused companion drafts with sourced evidence and distinct reader contexts
 - [x] Add four topic covers, four historical/demand or hypothetical cash-flow visuals and practical decision frameworks
 - [x] Verify all four complete drafts in authorized Posts review: nine sections each, four/four/three/three tables, cover plus chart, no page errors
