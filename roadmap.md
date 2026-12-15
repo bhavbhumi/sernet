@@ -1,5 +1,10 @@
 # Roadmap
 
+## IPO cover refresh
+- [x] Confirm current IPO workload: 188 articles with 188 distinct existing covers
+- [ ] Refresh IPO covers in the approved bright style; awaits spending approval for up to 20 credits
+- [ ] Verify cover loading and preservation of all non-cover article details
+
 ## Insights classification correction
 - [x] Audit all 1,199 article titles/excerpts and verify ambiguous topics against article bodies
 - [x] Correct clear subject/category/subcategory mismatches and missing subject tabs; preserve content, covers, dates, status and URLs
