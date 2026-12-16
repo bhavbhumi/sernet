@@ -1,9 +1,9 @@
 # Roadmap
 
 ## Insights Phase 3: editorial quality and series completion
-- [ ] Add staff-only editorial review states, checklist, notes, reviewer/date, filters and side-by-side comparison
-- [ ] Audit and clean verified recurring series without inferring membership from titles or tags alone
-- [ ] Add automatic parent-collection links and ordered course previous/next navigation
+- [x] Add staff-only editorial review states, checklist, notes, reviewer/date, filters and side-by-side comparison; signed-in temporary workflow passed
+- [x] Audit and clean verified recurring series without inferring membership from titles or tags alone; 40 Impact/Capsule editions and 21 additional IPO members assigned with preserved-field hash
+- [x] Add automatic parent-collection links and ordered course previous/next navigation; desktop/mobile and sitemap checks passed
 - [ ] Review and improve Batch 1: Employee Benefits, Portfolio Management and Bonds & Fixed Income (17 articles)
 - [ ] Review and improve Batch 2: Credit Counselling, Loans Against Assets, Life Insurance and Derivatives (12 articles)
 - [ ] Review and improve Batch 3: AIF, Bank Deposits, Budgeting, Fraud & Safety and Insurance Industry (5 articles)
