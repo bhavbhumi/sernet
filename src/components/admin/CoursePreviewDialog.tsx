@@ -62,7 +62,7 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
             <p className="rounded-lg border border-dashed border-border py-16 text-center text-sm text-muted-foreground">No lessons have been assigned yet.</p>
           ) : (
             <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
-              <nav aria-label={`${collection.title} lessons`} className="space-y-2 rounded-lg border border-border bg-muted/20 p-3 lg:max-h-[70vh] lg:overflow-y-auto">
+              <nav aria-label={`${collection.title} lessons`} className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-border bg-muted/20 p-3 lg:max-h-[70vh]">
                 {lessons.map((article, index) => (
                   <button
                     key={article.id}
