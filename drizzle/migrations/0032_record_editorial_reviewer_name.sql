@@ -1,0 +1,1 @@
+ALTER TABLE public.article_editorial_reviews ADD COLUMN reviewer_name text;

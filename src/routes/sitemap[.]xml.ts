@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { articlePath } from "@/lib/articleMetadata";
+import { PUBLIC_ARTICLE_STATUS } from "@/lib/publicArticles";
 
 const BASE_URL = "https://sernetindia.com";
 
@@ -69,7 +70,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           const { data, error } = await supabase
             .from("articles")
             .select("id, content_type")
-            .eq("status", "published")
+            .eq("status", PUBLIC_ARTICLE_STATUS)
             .order("id")
             .range(offset, offset + pageSize - 1);
           if (error) {

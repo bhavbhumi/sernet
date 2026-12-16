@@ -3,10 +3,9 @@ import { PostBreadcrumb, PostFooter } from '@/components/insights/PostContext';
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from '@/lib/router-compat';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/shared/SEOHead';
-import { ArrowLeft, Calendar, User, Clock, FileText, Image, Headphones, Video, Heart, Share2, List, Download } from 'lucide-react';
+import { ArrowLeft, Calendar, User, Clock, FileText, Image, Headphones, Video, Heart, Share2, List, Download, GraduationCap, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AISummarizer } from '@/components/shared/AISummarizer';
 import { motion } from 'framer-motion';
 import { useArticleEngagement } from '@/hooks/useArticleEngagement';
@@ -14,6 +13,8 @@ import { useToast } from '@/hooks/use-toast';
 import { ArticleBodyRenderer, extractToc, TocEntry } from '@/components/shared/ArticleBodyRenderer';
 import { articlePath, articleShareImage, articleSeo } from '@/lib/articleMetadata';
 import { sifUpdateLabel } from '@/lib/sifPlaybook';
+import { articleQueryOptions } from '@/lib/articleRoute';
+import { articleCollectionNavigationQueryOptions, courseNavigationFor } from '@/lib/articleNavigation';
 
 const formatIcons: Record<string, React.ElementType> = {
   Text: FileText,
@@ -87,19 +88,12 @@ export default function ArticleDetail() {
   const [activeSlug, setActiveSlug] = useState('');
 
   const { data: article, isLoading } = useQuery({
-    queryKey: ['article', id],
-    queryFn: async () => {
-      if (!id) return null;
-      const { data, error } = await supabase
-        .from('articles')
-        .select('*')
-        .eq('id', id)
-        .eq('status', 'published')
-        .single();
-      if (error) throw error;
-      return data;
-    },
+    ...articleQueryOptions(id ?? ''),
     enabled: !!id,
+  });
+  const { data: collectionNavigation } = useQuery({
+    ...articleCollectionNavigationQueryOptions(article?.collection_id ?? null),
+    enabled: !!article,
   });
 
   const { likeCount, liked, shareCount, alreadyShared, toggleLike, recordShare } = useArticleEngagement(id ?? '');
@@ -215,6 +209,10 @@ export default function ArticleDetail() {
   const hasMedia = (sidebarImageUrl || (article.media_url && ['Audio', 'Video'].includes(mediaFormat)));
 
   const seo = articleSeo(article);
+  const isCourseMember = collectionNavigation?.collection.kind === 'course';
+  const courseNavigation = isCourseMember
+    ? courseNavigationFor(article.id, collectionNavigation.lessons)
+    : null;
 
   return (
     <Layout>
@@ -306,6 +304,23 @@ export default function ArticleDetail() {
               </div>
             )}
 
+            {collectionNavigation && (
+              <Link
+                to={`/insights/collections/${collectionNavigation.collection.slug}`}
+                className="mb-5 flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 p-3.5 transition-colors hover:bg-primary/10"
+              >
+                {isCourseMember ? <GraduationCap className="h-5 w-5 shrink-0 text-primary" /> : <Layers className="h-5 w-5 shrink-0 text-primary" />}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-medium uppercase tracking-wide text-primary">Part of {isCourseMember ? 'course' : 'collection'}</span>
+                  <span className="block break-words text-sm font-semibold text-foreground">{collectionNavigation.collection.title}</span>
+                </span>
+                {courseNavigation?.currentPart && (
+                  <span className="shrink-0 text-xs font-medium text-muted-foreground">Part {String(courseNavigation.currentPart).padStart(2, '0')} of {courseNavigation.totalParts}</span>
+                )}
+                <ChevronRight className="h-4 w-4 shrink-0 text-primary" />
+              </Link>
+            )}
+
             {/* Badges */}
             <div className="flex items-center gap-2 mb-4 flex-wrap">
               <span className="px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full">
@@ -375,6 +390,36 @@ export default function ArticleDetail() {
               <div className="text-foreground leading-relaxed">
                 <ArticleBodyRenderer body={article.body} />
               </div>
+            )}
+
+            {collectionNavigation && (
+              <nav aria-label={isCourseMember ? 'Course navigation' : 'Collection navigation'} className="mt-10 border-t border-border pt-6">
+                {isCourseMember && courseNavigation ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {courseNavigation.previous ? (
+                      <Link to={articlePath(courseNavigation.previous.id, courseNavigation.previous.content_type)} className="group rounded-lg border border-border p-4 transition-colors hover:border-primary/40 hover:bg-primary/5">
+                        <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground"><ChevronLeft className="h-4 w-4" />Previous lesson</span>
+                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">Part {String(courseNavigation.previous.collection_part ?? '').padStart(2, '0')}: {courseNavigation.previous.title}</span>
+                      </Link>
+                    ) : <div className="hidden sm:block" />}
+                    {courseNavigation.next ? (
+                      <Link to={articlePath(courseNavigation.next.id, courseNavigation.next.content_type)} className="group rounded-lg border border-border p-4 text-right transition-colors hover:border-primary/40 hover:bg-primary/5">
+                        <span className="flex items-center justify-end gap-1 text-xs font-medium text-muted-foreground">Next lesson<ChevronRight className="h-4 w-4" /></span>
+                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">Part {String(courseNavigation.next.collection_part ?? '').padStart(2, '0')}: {courseNavigation.next.title}</span>
+                      </Link>
+                    ) : (
+                      <Link to={`/insights/collections/${collectionNavigation.collection.slug}`} className="group rounded-lg border border-border p-4 text-right transition-colors hover:border-primary/40 hover:bg-primary/5">
+                        <span className="flex items-center justify-end gap-1 text-xs font-medium text-muted-foreground">Course complete<ChevronRight className="h-4 w-4" /></span>
+                        <span className="mt-2 block text-sm font-semibold text-foreground group-hover:text-primary">Return to the course overview</span>
+                      </Link>
+                    )}
+                  </div>
+                ) : (
+                  <Link to={`/insights/collections/${collectionNavigation.collection.slug}`} className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+                    View full collection<ChevronRight className="h-4 w-4" />
+                  </Link>
+                )}
+              </nav>
             )}
 
             <PostFooter post={article} />

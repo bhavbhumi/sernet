@@ -8,6 +8,7 @@ import { GradientBar } from '@/components/ui/GradientRing';
 import { supabase } from '@/integrations/supabase/client';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
+import { publishedArticles } from '@/lib/publicArticles';
 
 interface InsightCard {
   id: string; content_type: string; post_type: string | null; category: string; sub_category: string | null;
@@ -21,10 +22,9 @@ function useLatestInsights() {
   return useQuery({
     queryKey: ['home-insights-library-v4'],
     queryFn: async (): Promise<InsightCard[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await publishedArticles(supabase
         .from('articles')
-        .select('id, content_type, post_type, category, sub_category, title, excerpt, item_date, published_at, read_time, thumbnail_url, media_url, media_kind, is_featured')
-        .eq('status', 'published')
+        .select('id, content_type, post_type, category, sub_category, title, excerpt, item_date, published_at, read_time, thumbnail_url, media_url, media_kind, is_featured'))
         .is('collection_id', null)
         .not('post_type', 'is', null)
         .order('is_featured', { ascending: false })

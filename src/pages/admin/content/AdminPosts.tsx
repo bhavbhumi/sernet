@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Search, Eye, EyeOff, Upload, X, Loader2, Heart, Share2, ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { Plus, Search, Eye, EyeOff, Upload, X, Loader2, Heart, Share2, ChevronLeft, ChevronRight, Star, ClipboardCheck } from 'lucide-react';
 import { RowActions } from '@/components/admin/RowActions';
 import { FieldInfoTooltip } from '@/components/admin/FieldInfoTooltip';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -30,6 +30,15 @@ import {
 } from '@/lib/insightsEditorial';
 import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from '@/lib/sifPlaybook';
 import { collectionMatchesPost, collectionMembershipError, hasDuplicateCollectionPart, type CollectionClassification } from '@/lib/insightCollections';
+import { EditorialReviewDialog } from '@/components/admin/EditorialReviewDialog';
+import {
+  EDITORIAL_REVIEW_STATUS_LABELS,
+  editorialReviewCounts,
+  editorialReviewStatusOf,
+  matchesEditorialReviewFilter,
+  type EditorialReviewFilter,
+  type EditorialReviewRecord,
+} from '@/lib/editorialReview';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const PAGE_SIZE = 25;
@@ -116,6 +125,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const { toast } = useToast();
   const [items, setItems] = useState<Post[]>([]);
   const [collections, setCollections] = useState<CollectionOption[]>([]);
+  const [editorialReviews, setEditorialReviews] = useState<EditorialReviewRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -123,6 +133,8 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const [filterContentType, setFilterContentType] = useState<string>(searchParams.get('format') ?? 'all');
   const [filterPostType, setFilterPostType] = useState<string>(searchParams.get('type') ?? 'all');
   const [editorPicksOnly, setEditorPicksOnly] = useState(false);
+  const [filterEditorialReview, setFilterEditorialReview] = useState<EditorialReviewFilter>('all');
+  const [editorialReviewItem, setEditorialReviewItem] = useState<Post | null>(null);
   const [page, setPage] = useState(1);
   const [dialogOpen, setDialogOpen] = useState(searchParams.get('action') === 'new');
   const [editItem, setEditItem] = useState<Post | null>(null);
@@ -175,12 +187,14 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const fetchItems = async (initial = false) => {
     if (initial) setLoading(true);
     try {
-      const [data, collectionData] = await Promise.all([
+      const [data, collectionData, reviewData] = await Promise.all([
         readAllMISRows((from, to) => supabase.from('articles').select('*').order('created_at', { ascending: false }).order('id').range(from, to)),
         readAllMISRows((from, to) => supabase.from('content_collections').select('id,slug,title,kind,post_type,category,sub_category').order('title').range(from, to)),
+        readAllMISRows((from, to) => supabase.from('article_editorial_reviews').select('*').order('article_id').range(from, to)),
       ]);
       setItems(data as Post[]);
       setCollections(collectionData as CollectionOption[]);
+      setEditorialReviews(reviewData as EditorialReviewRecord[]);
     } catch {
       toast({ title: 'Content could not be refreshed', variant: 'destructive' });
     } finally { setLoading(false); }
@@ -316,7 +330,8 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
     const matchType = filterContentType === 'all' || mediaGroupOf(a.media_kind).toLowerCase() === filterContentType;
     const matchPostType = filterPostType === 'all' || a.post_type === filterPostType;
     const matchEditorPick = !editorPicksOnly || !!a.is_featured;
-    return matchSearch && matchStatus && matchCat && matchType && matchPostType && matchEditorPick;
+    const matchEditorialReview = matchesEditorialReviewFilter(a.id, filterEditorialReview, editorialReviews);
+    return matchSearch && matchStatus && matchCat && matchType && matchPostType && matchEditorPick && matchEditorialReview;
   }), isSifReadingOrder({ category: filterCategory, q: search.trim() }));
 
   const categoryOptions = ['all', ...(filterPostType === 'all' ? Array.from(new Set(items.map(a => a.category).filter(Boolean))).sort() : categoriesFor(filterPostType))];
@@ -336,6 +351,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const handleFilterContentType = (v: string) => { setFilterContentType(v); setPage(1); };
 
   const statusCounts = adminPostCounts(items);
+  const reviewCounts = editorialReviewCounts(items.map(item => item.id), editorialReviews);
 
   const kindLabel = (k: string | null) => { const m = MEDIA_KINDS.find(x => x.value === k); return m ? `${m.group} · ${m.label}` : 'Read'; };
   const formGroup = mediaGroupOf(form.media_kind);
@@ -356,7 +372,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       actions={<Button onClick={openNew} size="sm"><Plus className="h-4 w-4 mr-1.5" /> New Post</Button>}
     >
       {/* Stat chips */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-3">
+      <div className="grid grid-cols-2 sm:grid-cols-6 gap-3 mb-3">
         {([
           { key: 'all', label: 'Total' },
           { key: 'published', label: 'Published' },
@@ -376,8 +392,16 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           <p className="text-xs text-muted-foreground">Editor’s Picks</p>
           <p className="text-2xl font-semibold text-foreground">{loading ? '…' : `${editorPickCount}/${MAX_EDITOR_PICKS}`}</p>
         </button>
+        <button
+          onClick={() => { setFilterEditorialReview(current => current === 'pending' ? 'all' : 'pending'); setPage(1); }}
+          aria-pressed={filterEditorialReview === 'pending'}
+          className={`border rounded-lg p-3 text-left transition-colors ${filterEditorialReview === 'pending' ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}
+        >
+          <p className="text-xs text-muted-foreground">Review pending</p>
+          <p className="text-2xl font-semibold text-foreground">{loading ? '…' : reviewCounts.pending}</p>
+        </button>
       </div>
-      <p className="text-xs text-muted-foreground mb-5">Archived posts are hidden from public view. Use Publish in a row’s actions to make an archived post visible again. Editor’s Picks are published standalone articles only.</p>
+      <p className="text-xs text-muted-foreground mb-5">Archived posts are hidden from public view. Use Publish in a row’s actions to make an archived post visible again. Editor’s Picks are published standalone articles only. Editorial reviews and notes are staff-only.</p>
 
       {/* Filters */}
       <div className="flex gap-3 mb-4 flex-wrap items-center">
@@ -416,6 +440,17 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             ))}
           </SelectContent>
         </Select>
+        <Select value={filterEditorialReview} onValueChange={value => { setFilterEditorialReview(value as EditorialReviewFilter); setPage(1); }}>
+          <SelectTrigger aria-label="Filter by editorial review" className="w-44"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All review states</SelectItem>
+            <SelectItem value="pending">Review pending</SelectItem>
+            <SelectItem value="not_reviewed">Not reviewed</SelectItem>
+            <SelectItem value="in_review">In review</SelectItem>
+            <SelectItem value="needs_follow_up">Needs follow-up</SelectItem>
+            <SelectItem value="approved">Approved</SelectItem>
+          </SelectContent>
+        </Select>
         <div className="ml-auto">
           <AdminPagination page={page} totalPages={totalPages} total={filtered.length} onPage={handlePage} />
         </div>
@@ -449,12 +484,18 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-medium text-foreground break-words">{item.title}</p>
                       {item.is_featured && <Badge variant="secondary" className="gap-1"><Star className="h-3 w-3 fill-current text-primary" />Editor’s Pick</Badge>}
+                      {editorialReviewStatusOf(item.id, editorialReviews) !== 'not_reviewed' && (
+                        <Badge variant={editorialReviewStatusOf(item.id, editorialReviews) === 'approved' ? 'default' : 'outline'}>
+                          {EDITORIAL_REVIEW_STATUS_LABELS[editorialReviewStatusOf(item.id, editorialReviews)]}
+                        </Badge>
+                      )}
                     </div>
                     <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{item.excerpt}</p>
                     {item.collection_id && <p className="mt-1 text-xs font-medium text-primary">{collections.find(collection => collection.id === item.collection_id)?.title ?? 'Assigned collection'}{item.collection_part ? ` · Part ${String(item.collection_part).padStart(2, '0')}` : ''}</p>}
                     <div className="flex items-center gap-0.5 mt-1.5 flex-nowrap">
                       <RowActions actions={[
                         { label: 'Review', icon: <Eye className="h-3.5 w-3.5" />, onClick: () => setPreviewItem(item) },
+                        { label: 'Editorial review', icon: <ClipboardCheck className="h-3.5 w-3.5" />, onClick: () => setEditorialReviewItem(item) },
                         { label: item.is_featured ? 'Unfeature' : 'Feature', icon: <Star className={`h-3.5 w-3.5 ${item.is_featured ? 'fill-current text-primary' : ''}`} />, onClick: () => toggleEditorPick(item) },
                         { label: item.status === 'published' ? 'Unpublish' : 'Publish', icon: item.status === 'published' ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />, onClick: () => toggleStatus(item) },
                         { label: 'Edit', onClick: () => openEdit(item) },
@@ -490,6 +531,15 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       <div className="mt-4 flex justify-end">
         <AdminPagination page={page} totalPages={totalPages} total={filtered.length} onPage={handlePage} />
       </div>
+
+      <EditorialReviewDialog
+        key={editorialReviewItem?.id ?? 'no-editorial-review'}
+        item={editorialReviewItem}
+        items={items}
+        review={editorialReviewItem ? editorialReviews.find(review => review.article_id === editorialReviewItem.id) : undefined}
+        onClose={() => setEditorialReviewItem(null)}
+        onSaved={fetchItems}
+      />
 
       {/* Create/Edit Dialog */}
       <Dialog open={previewItem !== null} onOpenChange={open => { if (!open) setPreviewItem(null); }}>

@@ -71,6 +71,54 @@ export type Database = {
           },
         ]
       }
+      article_editorial_reviews: {
+        Row: {
+          article_id: string
+          checklist: NonNullable<Json>
+          created_at: string
+          notes: string | null
+          reader_question: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          reviewer_name: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          checklist?: NonNullable<Json>
+          created_at?: string
+          notes?: string | null
+          reader_question?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_name?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          article_id?: string
+          checklist?: NonNullable<Json>
+          created_at?: string
+          notes?: string | null
+          reader_question?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_name?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_editorial_reviews_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: true
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       article_likes: {
         Row: {
           article_id: string
