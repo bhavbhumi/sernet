@@ -54,6 +54,16 @@ export const Route = createFileRoute("/sitemap.xml")({
           auth: { persistSession: false, autoRefreshToken: false },
         });
         const paths = new Set<string>(STATIC_PATHS);
+        const { data: collections, error: collectionsError } = await supabase
+          .from("content_collections")
+          .select("slug")
+          .eq("status", "published")
+          .order("slug");
+        if (collectionsError) {
+          console.error("Sitemap collection query failed", collectionsError);
+          return new Response("Sitemap temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
+        }
+        for (const collection of collections ?? []) paths.add(`/insights/collections/${collection.slug}`);
         const pageSize = 1000;
         for (let offset = 0; ; ) {
           const { data, error } = await supabase

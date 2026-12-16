@@ -108,6 +108,7 @@ import { Route as AdminSupportIssueTypesRouteImport } from './routes/admin/suppo
 import { Route as AdminSupportKnowledgeBaseRouteImport } from './routes/admin/support/knowledge-base'
 import { Route as InsightsAnalysisIdRouteImport } from './routes/insights/analysis/$id'
 import { Route as InsightsArticlesIdRouteImport } from './routes/insights/articles/$id'
+import { Route as InsightsCollectionsSlugRouteImport } from './routes/insights/collections/$slug'
 import { Route as UpdatesModeIdRouteImport } from './routes/updates/$mode/$id'
 import { Route as AdminHrAttendanceIndexRouteImport } from './routes/admin/hr/attendance/index'
 import { Route as AdminHrAttendancePoliciesRouteImport } from './routes/admin/hr/attendance/policies'
@@ -664,6 +665,11 @@ const InsightsArticlesIdRoute = InsightsArticlesIdRouteImport.update({
   path: '/insights/articles/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsCollectionsSlugRoute = InsightsCollectionsSlugRouteImport.update({
+  id: '/insights/collections/$slug',
+  path: '/insights/collections/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UpdatesModeIdRoute = UpdatesModeIdRouteImport.update({
   id: '/updates/$mode/$id',
   path: '/updates/$mode/$id',
@@ -1036,6 +1042,7 @@ export interface FileRoutesByFullPath {
   '/admin/support/knowledge-base': typeof AdminSupportKnowledgeBaseRoute
   '/insights/analysis/$id': typeof InsightsAnalysisIdRoute
   '/insights/articles/$id': typeof InsightsArticlesIdRoute
+  '/insights/collections/$slug': typeof InsightsCollectionsSlugRoute
   '/updates/$mode/$id': typeof UpdatesModeIdRoute
   '/admin/hr/attendance/policies': typeof AdminHrAttendancePoliciesRoute
   '/admin/hr/attendance/report': typeof AdminHrAttendanceReportRoute
@@ -1185,6 +1192,7 @@ export interface FileRoutesByTo {
   '/admin/support/knowledge-base': typeof AdminSupportKnowledgeBaseRoute
   '/insights/analysis/$id': typeof InsightsAnalysisIdRoute
   '/insights/articles/$id': typeof InsightsArticlesIdRoute
+  '/insights/collections/$slug': typeof InsightsCollectionsSlugRoute
   '/updates/$mode/$id': typeof UpdatesModeIdRoute
   '/admin/hr/attendance/policies': typeof AdminHrAttendancePoliciesRoute
   '/admin/hr/attendance/report': typeof AdminHrAttendanceReportRoute
@@ -1335,6 +1343,7 @@ export interface FileRoutesById {
   '/admin/support/knowledge-base': typeof AdminSupportKnowledgeBaseRoute
   '/insights/analysis/$id': typeof InsightsAnalysisIdRoute
   '/insights/articles/$id': typeof InsightsArticlesIdRoute
+  '/insights/collections/$slug': typeof InsightsCollectionsSlugRoute
   '/updates/$mode/$id': typeof UpdatesModeIdRoute
   '/admin/hr/attendance/policies': typeof AdminHrAttendancePoliciesRoute
   '/admin/hr/attendance/report': typeof AdminHrAttendanceReportRoute
@@ -1486,6 +1495,7 @@ export interface FileRouteTypes {
     | '/admin/support/knowledge-base'
     | '/insights/analysis/$id'
     | '/insights/articles/$id'
+    | '/insights/collections/$slug'
     | '/updates/$mode/$id'
     | '/admin/hr/attendance/policies'
     | '/admin/hr/attendance/report'
@@ -1635,6 +1645,7 @@ export interface FileRouteTypes {
     | '/admin/support/knowledge-base'
     | '/insights/analysis/$id'
     | '/insights/articles/$id'
+    | '/insights/collections/$slug'
     | '/updates/$mode/$id'
     | '/admin/hr/attendance/policies'
     | '/admin/hr/attendance/report'
@@ -1784,6 +1795,7 @@ export interface FileRouteTypes {
     | '/admin/support/knowledge-base'
     | '/insights/analysis/$id'
     | '/insights/articles/$id'
+    | '/insights/collections/$slug'
     | '/updates/$mode/$id'
     | '/admin/hr/attendance/policies'
     | '/admin/hr/attendance/report'
@@ -1934,6 +1946,7 @@ export interface RootRouteChildren {
   AdminSupportKnowledgeBaseRoute: typeof AdminSupportKnowledgeBaseRoute
   InsightsAnalysisIdRoute: typeof InsightsAnalysisIdRoute
   InsightsArticlesIdRoute: typeof InsightsArticlesIdRoute
+  InsightsCollectionsSlugRoute: typeof InsightsCollectionsSlugRoute
   UpdatesModeIdRoute: typeof UpdatesModeIdRoute
   AdminHrAttendancePoliciesRoute: typeof AdminHrAttendancePoliciesRoute
   AdminHrAttendanceReportRoute: typeof AdminHrAttendanceReportRoute
@@ -2679,6 +2692,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsArticlesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/insights/collections/$slug': {
+      id: '/insights/collections/$slug'
+      path: '/insights/collections/$slug'
+      fullPath: '/insights/collections/$slug'
+      preLoaderRoute: typeof InsightsCollectionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/updates/$mode/$id': {
       id: '/updates/$mode/$id'
       path: '/updates/$mode/$id'
@@ -3118,6 +3138,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSupportKnowledgeBaseRoute: AdminSupportKnowledgeBaseRoute,
   InsightsAnalysisIdRoute: InsightsAnalysisIdRoute,
   InsightsArticlesIdRoute: InsightsArticlesIdRoute,
+  InsightsCollectionsSlugRoute: InsightsCollectionsSlugRoute,
   UpdatesModeIdRoute: UpdatesModeIdRoute,
   AdminHrAttendancePoliciesRoute: AdminHrAttendancePoliciesRoute,
   AdminHrAttendanceReportRoute: AdminHrAttendanceReportRoute,

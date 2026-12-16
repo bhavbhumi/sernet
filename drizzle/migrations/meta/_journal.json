@@ -176,6 +176,13 @@
       "when": 1794404503839,
       "tag": "0024_make_support_ticket_numbers_unique",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797396306779,
+      "tag": "0025_create_insights_collections",
+      "breakpoints": true
     }
   ]
 }

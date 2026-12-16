@@ -1,16 +1,25 @@
 import { supabase } from '@/integrations/supabase/client';
 import { notFound } from '@tanstack/react-router';
 import { typeFromSlug, mediaGroupOf } from '@/lib/insightsTaxonomy';
-import { isSifReadingOrder, SIF_CATEGORY, SIF_PLAYBOOK } from '@/lib/sifPlaybook';
+import { isSifReadingOrder } from '@/lib/sifPlaybook';
 
 export const INSIGHTS_PAGE_SIZE = 12;
 export type InsightsSearch = { tab?: string; category?: string; sub?: string; tag?: string; format?: string; page?: string | number; q?: string };
+export type InsightsCollection = {
+  id: string; slug: string; title: string; description: string; kind: 'course' | 'collection';
+  post_type: string | null; category: string | null; cover_url: string | null;
+  format: 'Read' | 'Watch' | 'Listen' | 'Mixed'; parts: number;
+};
 export type InsightsPost = {
   id: string; title: string; excerpt: string | null; category: string; sub_category: string | null;
   tags: string[]; post_type: string | null; content_type: string; thumbnail_url: string | null;
   media_url: string | null; media_kind: string | null; is_featured: boolean | null; item_date: string | null; published_at: string | null; updated_at: string | null; read_time: string | null;
+  collection_id: string | null; collection_part: number | null;
+  collection: { slug: string; title: string; kind: 'course' | 'collection' } | null;
 };
-const COLUMNS = 'id,title,excerpt,category,sub_category,tags,post_type,content_type,thumbnail_url,media_url,media_kind,is_featured,item_date,published_at,updated_at,read_time';
+const COLUMNS = 'id,title,excerpt,category,sub_category,tags,post_type,content_type,thumbnail_url,media_url,media_kind,is_featured,item_date,published_at,updated_at,read_time,collection_id,collection_part,collection:content_collections(slug,title,kind)';
+const COLLECTION_COLUMNS = 'id,slug,title,description,kind,post_type,category,cover_url,format';
+type CollectionRow = Omit<InsightsCollection, 'parts'>;
 
 export function validateInsightsSearch(raw: Record<string, unknown>): InsightsSearch {
   const out: InsightsSearch = {};
@@ -38,6 +47,28 @@ export function insightsPagePath(search: InsightsSearch, page = insightsPageNumb
   return `/insights${params.size ? `?${params}` : ''}`;
 }
 
+async function loadCollectionCards(search: InsightsSearch, page: number, format: string, type: string, category: string | null): Promise<InsightsCollection[]> {
+  // Search and tag views intentionally surface matching lessons directly.
+  if (page !== 1 || search.sub || search.tag || search.q?.trim()) return [];
+  let query = supabase.from('content_collections').select(COLLECTION_COLUMNS).eq('status', 'published');
+  if (type !== 'All') query = query.eq('post_type', type);
+  if (category) query = query.eq('category', category);
+  if (format !== 'All') query = query.in('format', [format, 'Mixed']);
+  const { data, error } = await query.order('title');
+  if (error) throw error;
+
+  return Promise.all((data ?? []).map(async row => {
+    const { count, error: countError } = await supabase
+      .from('articles')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'published')
+      .eq('collection_id', row.id);
+    if (countError) throw countError;
+    if (count === null) throw new Error('Collection article count unavailable');
+    return { ...(row as CollectionRow), parts: count };
+  }));
+}
+
 export function insightsQueryOptions(search: InsightsSearch) {
   const page = insightsPageNumber(search.page);
   return {
@@ -45,10 +76,10 @@ export function insightsQueryOptions(search: InsightsSearch) {
     staleTime: 5 * 60_000,
     queryFn: async () => {
       const type = typeFromSlug(search.tab ?? null);
-      const format = ['Read', 'Watch', 'Listen'].includes(search.format ?? '') ? search.format : 'All';
+      const format = ['Read', 'Watch', 'Listen'].includes(search.format ?? '') ? search.format! : 'All';
       const category = search.category && search.category !== 'All' ? search.category : null;
       const sub = search.sub && search.sub !== 'All' ? search.sub : null;
-      const sifCollectionOverview = category === SIF_CATEGORY && !sub && !search.tag && !search.q?.trim() && (format === 'All' || format === 'Read');
+      const directDiscovery = Boolean(search.tag || search.q?.trim());
       const baseQuery = () => {
         let query = supabase.from('articles').select(COLUMNS, { count: 'exact' }).eq('status', 'published');
         if (type !== 'All') query = query.eq('post_type', type);
@@ -58,6 +89,7 @@ export function insightsQueryOptions(search: InsightsSearch) {
         return query;
       };
       let query = baseQuery();
+      if (!directDiscovery) query = query.is('collection_id', null);
       if (category) query = query.eq('category', category);
       if (sub) query = query.eq('sub_category', sub);
       if (search.tag) query = query.contains('tags', [search.tag]);
@@ -66,11 +98,13 @@ export function insightsQueryOptions(search: InsightsSearch) {
         ? query.order('title', { ascending: false })
         : query.order('published_at', { ascending: false, nullsFirst: false });
       const { data, count, error } = await ordered.order('id')
-        .range(sifCollectionOverview ? 0 : (page - 1) * INSIGHTS_PAGE_SIZE, sifCollectionOverview ? 0 : page * INSIGHTS_PAGE_SIZE - 1);
+        .range((page - 1) * INSIGHTS_PAGE_SIZE, page * INSIGHTS_PAGE_SIZE - 1);
       if (page > 1 && error?.code === 'PGRST103') throw notFound();
       if (error) throw error;
       if (count === null) throw new Error('Insights count unavailable');
-      if (page > 1 && (sifCollectionOverview || (page - 1) * INSIGHTS_PAGE_SIZE >= count)) throw notFound();
+      if (page > 1 && (page - 1) * INSIGHTS_PAGE_SIZE >= count) throw notFound();
+
+      const collections = await loadCollectionCards(search, page, format, type, category);
 
       // Scan only small facet batches, retaining sets rather than the whole catalogue.
       const categories = new Set<string>();
@@ -93,22 +127,49 @@ export function insightsQueryOptions(search: InsightsSearch) {
         }
         if (!result.data || result.data.length < 1000) break;
       }
-      const coverPost = data?.[0] as InsightsPost | undefined;
       return {
-        posts: (sifCollectionOverview ? [] : data ?? []) as InsightsPost[],
-        collections: sifCollectionOverview && count > 0 ? [{
-          id: 'sif-investor-playbook',
-          title: SIF_PLAYBOOK,
-          description: 'A practical investor guide to SIF structures, strategies, risks and decisions.',
-          parts: count,
-          cover: coverPost?.thumbnail_url ?? null,
-          tag: SIF_PLAYBOOK,
-        }] : [],
-        total: sifCollectionOverview ? Math.min(count, 1) : count,
+        posts: (data ?? []) as InsightsPost[],
+        collections,
+        total: count,
         categories: [...categories].sort(),
         subcategories: Object.fromEntries([...subcategories].map(([name, options]) => [name, [...options].sort()])),
         page,
       };
+    },
+  };
+}
+
+export function insightsCollectionQueryOptions(slug: string) {
+  return {
+    queryKey: ['insight-collection', slug],
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw notFound();
+      const { data: collection, error } = await supabase
+        .from('content_collections')
+        .select(COLLECTION_COLUMNS)
+        .eq('slug', slug)
+        .eq('status', 'published')
+        .maybeSingle();
+      if (error) throw error;
+      if (!collection) throw notFound();
+
+      const lessons: InsightsPost[] = [];
+      const pageSize = 200;
+      for (let offset = 0; ; offset += pageSize) {
+        const { data, error: lessonsError } = await supabase
+          .from('articles')
+          .select(COLUMNS)
+          .eq('status', 'published')
+          .eq('collection_id', collection.id)
+          .order('collection_part', { ascending: false, nullsFirst: false })
+          .order('id')
+          .range(offset, offset + pageSize - 1);
+        if (lessonsError) throw lessonsError;
+        lessons.push(...((data ?? []) as InsightsPost[]));
+        if (!data || data.length < pageSize) break;
+      }
+      return { collection: { ...(collection as CollectionRow), parts: lessons.length }, lessons };
     },
   };
 }

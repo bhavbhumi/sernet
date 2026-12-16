@@ -1,20 +1,20 @@
 import { Fragment, startTransition, useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from '@/lib/router-compat';
+import { useSearchParams } from '@/lib/router-compat';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, Link as PageLink } from '@tanstack/react-router';
 import {
-  AlertTriangle, ArrowRight, Banknote, BookOpen, Briefcase, Building, Calendar,
-  CandlestickChart, ChevronLeft, ChevronRight, Coins, CornerDownRight, CreditCard, Factory, Globe2,
-  GraduationCap, HandCoins, Headphones, Home, Landmark, Layers, LayoutGrid, LineChart,
-  PieChart, PlayCircle, Rocket, Search, ShieldCheck, TrendingUp, Umbrella, UserCheck,
-  Wallet, X, type LucideIcon,
+  AlertTriangle, Banknote, BookOpen, Briefcase, Building, CandlestickChart, ChevronLeft,
+  ChevronRight, Coins, CornerDownRight, CreditCard, Factory, Globe2, GraduationCap,
+  HandCoins, Headphones, Home, Landmark, Layers, LayoutGrid, LineChart, PieChart,
+  PlayCircle, Rocket, Search, ShieldCheck, TrendingUp, Umbrella, UserCheck, Wallet, X,
+  type LucideIcon,
 } from 'lucide-react';
 import { insightsQueryOptions, INSIGHTS_PAGE_SIZE } from '@/lib/insightsPosts';
+import { InsightArticleCard, InsightCollectionCard } from '@/components/insights/InsightCards';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { SIF_PLAYBOOK, sifPartNumber, sifUpdateLabel } from '@/lib/sifPlaybook';
-import { POST_TYPES, postPath, mediaGroupOf, MEDIA_GROUPS, categoriesFor, type MediaGroup } from '@/lib/insightsTaxonomy';
+import { POST_TYPES, MEDIA_GROUPS, categoriesFor, type MediaGroup } from '@/lib/insightsTaxonomy';
 
 const FORMAT_ICON: Record<MediaGroup, LucideIcon> = { Read: BookOpen, Watch: PlayCircle, Listen: Headphones };
 const CATEGORY_ICON: Record<string, LucideIcon> = {
@@ -44,7 +44,6 @@ const CATEGORY_ICON: Record<string, LucideIcon> = {
 
 const PAGE_SIZE = INSIGHTS_PAGE_SIZE;
 const ALL = 'All';
-
 const ICON_TONES = ['text-primary', 'text-[hsl(var(--sernet-red))]', 'text-success', 'text-stat-purple', 'text-stat-orange', 'text-stat-pink'] as const;
 const SUBCATEGORY_SEPARATOR = '::';
 
@@ -80,8 +79,8 @@ export function PostsContent() {
   const { data } = useSuspenseQuery(insightsQueryOptions(search));
   const { posts: shown, collections, total, categories, subcategories, page } = data;
   const totalPages = Math.ceil(total / PAGE_SIZE);
-  const collectionOnly = collections.length > 0 && shown.length === 0;
-  const courseView = tag === SIF_PLAYBOOK;
+  const hasCollections = collections.length > 0;
+  const hasArticles = total > 0;
 
   useEffect(() => {
     if (q) setSearchOpen(true);
@@ -127,6 +126,13 @@ export function PostsContent() {
       tab: null,
     });
   };
+  const collectionSummary = collections.length === 1
+    ? `1 ${collections[0]?.kind === 'course' ? 'course collection' : 'collection'}`
+    : collections.length > 1 ? `${collections.length} courses & collections` : '';
+  const articleSummary = total > 0
+    ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total.toLocaleString('en-IN')} articles`
+    : '';
+  const resultSummary = [collectionSummary, articleSummary].filter(Boolean).join(' · ') || 'No content matches these filters';
 
   return (
     <section aria-label="Insights articles">
@@ -173,9 +179,7 @@ export function PostsContent() {
       <div className="container-sernet py-6 md:py-8">
         <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground sm:text-sm">
-              {collectionOnly ? '1 course collection' : total > 0 ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total} ${courseView ? 'lessons' : 'articles'}` : 'No articles match these filters'}
-            </p>
+            <p className="text-xs text-muted-foreground sm:text-sm">{resultSummary}</p>
             {tag && (
               <p className="mt-1 text-xs text-muted-foreground">
                 Collection: <span className="font-medium text-foreground">{tag}</span>{' '}
@@ -210,78 +214,32 @@ export function PostsContent() {
           </div>
         </div>
 
-        {total > 0 && <h2 className="mb-4 text-xl font-semibold text-foreground">{collectionOnly ? 'Courses & collections' : courseView ? 'Course lessons' : 'Articles'}</h2>}
-        {total === 0 ? (
+        {!hasCollections && !hasArticles ? (
           <p className="py-16 text-center text-muted-foreground">Try another format, category or search.</p>
         ) : (
           <>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {collections.map(collection => {
-                const href = `/insights?tag=${encodeURIComponent(collection.tag)}`;
-                return (
-                  <article key={collection.id} className="flex flex-col overflow-hidden rounded-lg border border-primary/30 bg-primary/5 transition-shadow hover:shadow-lg">
-                    {collection.cover && (
-                      <Link to={href} aria-label={`View ${collection.title} course`} className="block aspect-[16/9] border-b border-primary/20 bg-muted/30">
-                        <img src={collection.cover} alt={`${collection.title} collection cover`} loading="lazy" className="h-full w-full object-contain" />
-                      </Link>
-                    )}
-                    <div className="flex flex-1 flex-col p-5">
-                      <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary"><GraduationCap className="h-3.5 w-3.5" />Course collection</span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-background px-2.5 py-1 text-muted-foreground"><Layers className="h-3.5 w-3.5" />{collection.parts} parts</span>
-                      </div>
-                      <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{collection.title}</h3></Link>
-                      <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{collection.description}</p>
-                      <div className="mt-auto flex items-end justify-between gap-3 border-t border-primary/20 pt-3 text-xs text-muted-foreground">
-                        <span>Guided learning series</span>
-                        <Link to={href} className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">View course <ArrowRight className="h-4 w-4" /></Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-              {shown.map(post => {
-                const img = post.thumbnail_url || (post.media_url && /\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(post.media_url) ? post.media_url : null);
-                const date = post.item_date || post.published_at;
-                const href = postPath(post);
-                const group = mediaGroupOf(post.media_kind);
-                const FormatIcon = FORMAT_ICON[group];
-                const part = sifPartNumber(post.title);
-                const updated = sifUpdateLabel(post.title, post.updated_at);
-                return (
-                  <article key={post.id} className="flex flex-col overflow-hidden rounded-lg border border-border/60 bg-card transition-shadow hover:shadow-lg">
-                    {img && (
-                      <Link to={href} className="block aspect-[16/9] bg-muted/30">
-                        <img src={img} alt={post.title} loading="lazy" className="h-full w-full object-contain" />
-                      </Link>
-                    )}
-                    <div className="flex flex-1 flex-col p-5">
-                      <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-muted-foreground" title={group}><FormatIcon className="h-3.5 w-3.5" />{group}</span>
-                        <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{post.category}</span>
-                        {post.sub_category && <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">{post.sub_category}</span>}
-                      </div>
-                      {part && <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-primary">{SIF_PLAYBOOK} · Part {part} of 15</p>}
-                      <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{post.title}</h3></Link>
-                      {post.excerpt && <p className="mb-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>}
-                      <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/40 pt-3 text-xs text-muted-foreground">
-                        <div className="min-w-0">
-                          {date && <time dateTime={date} className="flex items-center gap-1.5"><Calendar className="h-3 w-3 shrink-0" />{new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time>}
-                          {updated && <time dateTime={post.updated_at ?? undefined} className="mt-1 block text-[10px] leading-relaxed">{updated}</time>}
-                        </div>
-                        <Link to={href} aria-label={`${group === 'Read' ? 'Read' : group === 'Watch' ? 'Watch' : 'Listen to'} ${post.title}`} className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">{group === 'Read' ? 'Read' : group === 'Watch' ? 'Watch' : 'Listen'} <ArrowRight className="h-4 w-4" /></Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-            {totalPages > 1 && (
-              <div className="mt-10 flex items-center justify-center gap-3 text-sm">
-                {page > 1 ? <PageLink to="/insights" search={pageSearch(page - 1)} rel="prev" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2"><ChevronLeft className="h-4 w-4" />Previous</PageLink> : <span aria-disabled="true" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 opacity-40"><ChevronLeft className="h-4 w-4" />Previous</span>}
-                <span className="text-muted-foreground">Page {page} of {totalPages}</span>
-                {page < totalPages ? <PageLink to="/insights" search={pageSearch(page + 1)} rel="next" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2">Next<ChevronRight className="h-4 w-4" /></PageLink> : <span aria-disabled="true" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 opacity-40">Next<ChevronRight className="h-4 w-4" /></span>}
-              </div>
+            {hasCollections && (
+              <section aria-labelledby="insights-collections-heading">
+                <h2 id="insights-collections-heading" className="mb-4 text-xl font-semibold text-foreground">Courses &amp; Collections</h2>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {collections.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
+                </div>
+              </section>
+            )}
+            {hasArticles && (
+              <section aria-labelledby="insights-articles-heading" className={hasCollections ? 'mt-10' : ''}>
+                <h2 id="insights-articles-heading" className="mb-4 text-xl font-semibold text-foreground">Articles</h2>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {shown.map(post => <InsightArticleCard key={post.id} post={post} />)}
+                </div>
+                {totalPages > 1 && (
+                  <div className="mt-10 flex items-center justify-center gap-3 text-sm">
+                    {page > 1 ? <PageLink to="/insights" search={pageSearch(page - 1)} rel="prev" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2"><ChevronLeft className="h-4 w-4" />Previous</PageLink> : <span aria-disabled="true" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 opacity-40"><ChevronLeft className="h-4 w-4" />Previous</span>}
+                    <span className="text-muted-foreground">Page {page} of {totalPages}</span>
+                    {page < totalPages ? <PageLink to="/insights" search={pageSearch(page + 1)} rel="next" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2">Next<ChevronRight className="h-4 w-4" /></PageLink> : <span aria-disabled="true" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 opacity-40">Next<ChevronRight className="h-4 w-4" /></span>}
+                  </div>
+                )}
+              </section>
             )}
           </>
         )}

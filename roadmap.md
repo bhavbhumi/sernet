@@ -1,5 +1,11 @@
 # Roadmap
 
+## Insights collections foundation
+- [x] Create reusable collection records and explicitly assign all 15 SIF lessons without changing article dates, covers, content or visibility
+- [x] Show relevant collection cards on the unfiltered and category listings while excluding member lessons from ordinary article browsing
+- [x] Add a dedicated SIF course page, preserve the old tag link, include the collection in the sitemap and align homepage article selection
+- [x] Verify direct search, counts, pagination, desktop/mobile presentation and regression tests
+
 ## Insights listing UI Version 2
 - [x] Replace the horizontal SIF banner and duplicate lessons with one vertical collection card; opening the course reveals its ordered lessons
 - [x] Verify the collection card, course view, mobile layout and focused regression tests in the running app

@@ -1,21 +1,47 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { supabase } from '@/integrations/supabase/client';
-import { insightsPageNumber, insightsPagePath, insightsQueryOptions, validateInsightsSearch } from './insightsPosts';
+import {
+  insightsCollectionQueryOptions,
+  insightsPageNumber,
+  insightsPagePath,
+  insightsQueryOptions,
+  validateInsightsSearch,
+} from './insightsPosts';
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
 
-function builder(result: object) {
+function builder(result: { data?: unknown; count?: number | null; error?: unknown }) {
   const chain: Record<string, ReturnType<typeof vi.fn>> = {};
-  for (const method of ['select', 'eq', 'in', 'not', 'or', 'contains', 'ilike', 'order', 'range', 'limit']) chain[method] = vi.fn().mockReturnValue(chain);
+  for (const method of ['select', 'eq', 'in', 'is', 'not', 'or', 'contains', 'ilike', 'order', 'range', 'limit']) chain[method] = vi.fn().mockReturnValue(chain);
+  chain['maybeSingle'] = vi.fn(() => Promise.resolve(result));
   chain['then'] = vi.fn((resolve) => Promise.resolve(result).then(resolve));
   return chain;
 }
 
-describe('Insights public pagination', () => {
+const collectionRow = {
+  id: 'collection-1',
+  slug: 'sif-investor-playbook',
+  title: 'SIF Investor Playbook',
+  description: 'A practical investor guide to SIF structures, strategies, risks and decisions.',
+  kind: 'course',
+  post_type: 'Investment',
+  category: 'Specialized Investment Funds (SIF)',
+  cover_url: 'https://example.com/sif-cover.webp',
+  format: 'Read',
+};
+
+function mockFrom(...builders: ReturnType<typeof builder>[]) {
+  const mocked = vi.mocked(supabase.from).mockReset();
+  for (const item of builders) mocked.mockReturnValueOnce(item as never);
+}
+
+describe('Insights public pagination and collections', () => {
   beforeEach(() => vi.clearAllMocks());
+
   it('keeps topic, category, tag and query in crawlable page links', () => {
     expect(insightsPagePath({ tab: 'investment', category: 'Mutual Funds', tag: 'SIP', q: 'Funds' }, 2)).toBe('/insights?tab=investment&category=Mutual+Funds&tag=SIP&q=Funds&page=2');
   });
+
   it('normalises invalid pages and ignores unrecognised search fields', () => {
     expect(insightsPageNumber('NaN')).toBe(1);
     expect(insightsPageNumber('-2')).toBe(1);
@@ -23,78 +49,111 @@ describe('Insights public pagination', () => {
     expect(validateInsightsSearch({ page: 2, tab: 'investment', private: 'hidden' })).toEqual({ page: 2, tab: 'investment' });
     expect(validateInsightsSearch({ page: '2' }).page).toBe(2);
   });
-  it('reads only one page of cards, uses exact totals and preserves filters', async () => {
+
+  it('reads one page, uses exact totals and preserves direct tag discovery', async () => {
     const cards = builder({ data: [], count: 30, error: null });
     const facets = builder({ data: [{ category: 'Mutual Funds', sub_category: 'Equity', media_kind: 'text' }], error: null });
-    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
+    mockFrom(cards, facets);
     const data = await insightsQueryOptions({ page: '2', tab: 'investment', category: 'Mutual Funds', tag: 'SIP' }).queryFn();
     expect(cards['range']).toHaveBeenCalledWith(12, 23);
     expect(cards['eq']).toHaveBeenCalledWith('status', 'published');
-    expect(cards['not']).not.toHaveBeenCalledWith('title', 'ilike', 'Daily Market News Update%');
-    expect(facets['not']).not.toHaveBeenCalledWith('title', 'ilike', 'Daily Market News Update%');
+    expect(cards['is']).not.toHaveBeenCalled();
     expect(cards['eq']).toHaveBeenCalledWith('post_type', 'Investment');
     expect(cards['contains']).toHaveBeenCalledWith('tags', ['SIP']);
     expect(data.total).toBe(30);
+    expect(data.collections).toEqual([]);
     expect(data.categories).toEqual(['Mutual Funds']);
     expect(data.subcategories).toEqual({ 'Mutual Funds': ['Equity'] });
   });
-  it('does not turn query failures into an empty catalogue', async () => {
-    const failed = builder({ data: null, count: null, error: new Error('Service unavailable') });
-    vi.mocked(supabase.from).mockReturnValueOnce(failed as never);
-    await expect(insightsQueryOptions({}).queryFn()).rejects.toThrow('Service unavailable');
-  });
-  it('represents the SIF category as one collection instead of duplicating its lessons', async () => {
-    const cards = builder({ data: [{ title: 'SIF Investor Playbook — Part 15: Course review', thumbnail_url: 'https://example.com/sif-cover.webp' }], count: 15, error: null });
+
+  it('shows a collection on the overall page while excluding its lessons from standalone articles', async () => {
+    const cards = builder({ data: [], count: 22, error: null });
+    const collections = builder({ data: [collectionRow], error: null });
+    const parts = builder({ data: null, count: 15, error: null });
     const facets = builder({ data: [], error: null });
-    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
-    const data = await insightsQueryOptions({ category: 'Specialized Investment Funds (SIF)' }).queryFn();
-    expect(cards['order']).toHaveBeenNthCalledWith(1, 'title', { ascending: false });
-    expect(cards['order']).toHaveBeenNthCalledWith(2, 'id');
-    expect(cards['range']).toHaveBeenCalledWith(0, 0);
-    expect(data.total).toBe(1);
-    expect(data.posts).toEqual([]);
-    expect(data.collections).toEqual([{
-      id: 'sif-investor-playbook',
-      title: 'SIF Investor Playbook',
-      description: 'A practical investor guide to SIF structures, strategies, risks and decisions.',
-      parts: 15,
-      cover: 'https://example.com/sif-cover.webp',
-      tag: 'SIF Investor Playbook',
-    }]);
+    mockFrom(cards, collections, parts, facets);
+    const data = await insightsQueryOptions({}).queryFn();
+    expect(cards['is']).toHaveBeenCalledWith('collection_id', null);
+    expect(cards['range']).toHaveBeenCalledWith(0, 11);
+    expect(parts['eq']).toHaveBeenCalledWith('collection_id', 'collection-1');
+    expect(data.total).toBe(22);
+    expect(data.collections).toEqual([{ ...collectionRow, parts: 15 }]);
   });
+
+  it('uses the same collection behaviour within the SIF category', async () => {
+    const cards = builder({ data: [], count: 0, error: null });
+    const collections = builder({ data: [collectionRow], error: null });
+    const parts = builder({ data: null, count: 15, error: null });
+    const facets = builder({ data: [], error: null });
+    mockFrom(cards, collections, parts, facets);
+    const data = await insightsQueryOptions({ category: 'Specialized Investment Funds (SIF)' }).queryFn();
+    expect(cards['is']).toHaveBeenCalledWith('collection_id', null);
+    expect(collections['eq']).toHaveBeenCalledWith('category', 'Specialized Investment Funds (SIF)');
+    expect(data.total).toBe(0);
+    expect(data.collections).toHaveLength(1);
+  });
+
   it('keeps other category listings in publication chronology', async () => {
     const cards = builder({ data: [], count: 1, error: null });
+    const collections = builder({ data: [], error: null });
     const facets = builder({ data: [], error: null });
-    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
+    mockFrom(cards, collections, facets);
     await insightsQueryOptions({ category: 'Mutual Funds' }).queryFn();
     expect(cards['order']).toHaveBeenNthCalledWith(1, 'published_at', { ascending: false, nullsFirst: false });
   });
-  it.each([{ tag: 'SIF Investor Playbook' }, { q: 'SIF Investor Playbook' }])('orders series tag/search before pagination: %j', async (search) => {
+
+  it.each([{ tag: 'SIF Investor Playbook' }, { q: 'SIF Investor Playbook' }])('allows direct series discovery in descending part order: %j', async search => {
     const cards = builder({ data: [], count: 15, error: null });
     const facets = builder({ data: [], error: null });
-    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
+    mockFrom(cards, facets);
     await insightsQueryOptions({ ...search, page: 2 }).queryFn();
+    expect(cards['is']).not.toHaveBeenCalled();
     expect(cards['order']).toHaveBeenNthCalledWith(1, 'title', { ascending: false });
     expect(cards['range']).toHaveBeenCalledWith(12, 23);
   });
-  it('drops the retired public collection parameter and keeps status as the only visibility boundary', async () => {
-    expect(validateInsightsSearch({ collection: 'archive' })).toEqual({});
-    expect(insightsPagePath({}, 2)).toBe('/insights?page=2');
+
+  it('does not turn query failures into an empty catalogue', async () => {
+    const failed = builder({ data: null, count: null, error: new Error('Service unavailable') });
+    mockFrom(failed);
+    await expect(insightsQueryOptions({}).queryFn()).rejects.toThrow('Service unavailable');
+  });
+
+  it('keeps publication status as the visibility boundary without title exclusions', async () => {
     const cards = builder({ data: [], count: 1, error: null });
+    const collections = builder({ data: [], error: null });
     const facets = builder({ data: [], error: null });
-    vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
+    mockFrom(cards, collections, facets);
     await insightsQueryOptions({}).queryFn();
     expect(cards['ilike']).not.toHaveBeenCalledWith('title', 'Daily Market News Update%');
     expect(facets['ilike']).not.toHaveBeenCalledWith('title', 'Daily Market News Update%');
   });
+
   it('returns not found rather than an indexable empty page beyond the last page', async () => {
     const cards = builder({ data: [], count: 12, error: null });
-    vi.mocked(supabase.from).mockReturnValueOnce(cards as never);
+    mockFrom(cards);
     await expect(insightsQueryOptions({ page: 2 }).queryFn()).rejects.toMatchObject({ isNotFound: true });
   });
+
   it('recognises an out-of-range response without swallowing other errors', async () => {
     const cards = builder({ data: null, count: null, error: { code: 'PGRST103', message: 'Requested range not satisfiable' } });
-    vi.mocked(supabase.from).mockReturnValueOnce(cards as never);
+    mockFrom(cards);
     await expect(insightsQueryOptions({ page: 99999 }).queryFn()).rejects.toMatchObject({ isNotFound: true });
+  });
+
+  it('loads a published collection with its explicitly numbered lessons', async () => {
+    const collection = builder({ data: collectionRow, error: null });
+    const lessons = builder({ data: [{ id: 'lesson-15', collection_part: 15 }], error: null });
+    mockFrom(collection, lessons);
+    const data = await insightsCollectionQueryOptions('sif-investor-playbook').queryFn();
+    expect(lessons['eq']).toHaveBeenCalledWith('collection_id', 'collection-1');
+    expect(lessons['order']).toHaveBeenNthCalledWith(1, 'collection_part', { ascending: false, nullsFirst: false });
+    expect(data.collection.parts).toBe(1);
+    expect(data.lessons).toHaveLength(1);
+  });
+
+  it('does not expose a missing or unpublished collection', async () => {
+    const collection = builder({ data: null, error: null });
+    mockFrom(collection);
+    await expect(insightsCollectionQueryOptions('sif-investor-playbook').queryFn()).rejects.toMatchObject({ isNotFound: true });
   });
 });

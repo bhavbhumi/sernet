@@ -1,13 +1,19 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { pageHead } from "@/lib/routeHead";
 import Insights from "@/pages/Insights";
 import { insightsQueryOptions, validateInsightsSearch, insightsPagePath, insightsPageNumber } from '@/lib/insightsPosts';
 import { typeFromSlug } from '@/lib/insightsTaxonomy';
+import { SIF_COLLECTION_SLUG, SIF_PLAYBOOK } from '@/lib/sifPlaybook';
 import { ContentRouteError, ArticleNotFound } from '@/components/shared/ContentRouteStates';
 
 export const Route = createFileRoute("/insights/")({
   validateSearch: validateInsightsSearch,
   loaderDeps: ({ search }) => search,
+  beforeLoad: ({ search }) => {
+    if (search.tag === SIF_PLAYBOOK) {
+      throw redirect({ to: '/insights/collections/$slug', params: { slug: SIF_COLLECTION_SLUG }, replace: true });
+    }
+  },
   loader: async ({ context, deps }) => {
     if (deps.tab !== 'bulletin') await context.queryClient.ensureQueryData(insightsQueryOptions(deps));
     return { ready: true };

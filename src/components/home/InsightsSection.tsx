@@ -25,6 +25,7 @@ function useLatestInsights() {
         .from('articles')
         .select('id, content_type, post_type, category, sub_category, title, excerpt, item_date, published_at, read_time, thumbnail_url, media_url, media_kind, is_featured')
         .eq('status', 'published')
+        .is('collection_id', null)
         .not('post_type', 'is', null)
         .order('published_at', { ascending: false, nullsFirst: false })
         .limit(60);

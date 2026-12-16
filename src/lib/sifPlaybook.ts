@@ -1,5 +1,6 @@
 export const SIF_CATEGORY = 'Specialized Investment Funds (SIF)';
 export const SIF_PLAYBOOK = 'SIF Investor Playbook';
+export const SIF_COLLECTION_SLUG = 'sif-investor-playbook';
 
 export function isSifPlaybook(title: string) {
   return /^SIF Investor Playbook — Part \d{2}:/.test(title);
