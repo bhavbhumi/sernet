@@ -1,10 +1,10 @@
-import { startTransition, useEffect, useRef, useState } from 'react';
+import { Fragment, startTransition, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from '@/lib/router-compat';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, Link as PageLink } from '@tanstack/react-router';
 import {
   AlertTriangle, ArrowRight, Banknote, BookOpen, Briefcase, Building, Calendar,
-  CandlestickChart, ChevronLeft, ChevronRight, Coins, CreditCard, Factory, Globe2,
+  CandlestickChart, ChevronLeft, ChevronRight, Coins, CornerDownRight, CreditCard, Factory, Globe2,
   GraduationCap, HandCoins, Headphones, Home, Landmark, Layers, LayoutGrid, LineChart,
   PieChart, PlayCircle, Rocket, Search, ShieldCheck, TrendingUp, Umbrella, UserCheck,
   Wallet, X, type LucideIcon,
@@ -45,9 +45,24 @@ const CATEGORY_ICON: Record<string, LucideIcon> = {
 const PAGE_SIZE = INSIGHTS_PAGE_SIZE;
 const ALL = 'All';
 
-function CategoryOption({ category }: { category: string }) {
-  const Icon = CATEGORY_ICON[category] ?? LayoutGrid;
-  return <span className="inline-flex min-w-0 items-center gap-2"><Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /><span className="truncate">{category}</span></span>;
+const ICON_TONES = ['text-primary', 'text-[hsl(var(--sernet-red))]', 'text-success', 'text-stat-purple', 'text-stat-orange', 'text-stat-pink'] as const;
+const SUBCATEGORY_SEPARATOR = '::';
+
+function optionTone(value: string) {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
+  return ICON_TONES[hash % ICON_TONES.length] ?? 'text-primary';
+}
+
+function CategoryOption({ category, subcategory }: { category: string; subcategory?: string }) {
+  const Icon = subcategory ? CornerDownRight : CATEGORY_ICON[category] ?? LayoutGrid;
+  const label = subcategory ?? category;
+  return (
+    <span className="inline-flex min-w-0 items-center gap-2">
+      <Icon className={`h-4 w-4 shrink-0 ${optionTone(`${category}/${label}`)}`} aria-hidden="true" />
+      <span className="truncate">{label}</span>
+    </span>
+  );
 }
 
 export function PostsContent() {
@@ -63,7 +78,7 @@ export function PostsContent() {
   const [searchOpen, setSearchOpen] = useState(Boolean(q));
   const searchRef = useRef<HTMLInputElement>(null);
   const { data } = useSuspenseQuery(insightsQueryOptions(search));
-  const { posts: shown, total, categories, subs, page } = data;
+  const { posts: shown, total, categories, subcategories, page } = data;
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   useEffect(() => {
@@ -101,55 +116,59 @@ export function PostsContent() {
     postType,
     categories: categoriesFor(postType).filter(item => categories.includes(item)),
   })).filter(group => group.categories.length > 0);
+  const categorySelection = category !== ALL && sub !== ALL ? `${category}${SUBCATEGORY_SEPARATOR}${sub}` : category;
+  const selectCategory = (value: string) => {
+    const separatorAt = value.indexOf(SUBCATEGORY_SEPARATOR);
+    if (separatorAt < 0) {
+      update({ category: value, sub: null, tab: null });
+      return;
+    }
+    update({
+      category: value.slice(0, separatorAt),
+      sub: value.slice(separatorAt + SUBCATEGORY_SEPARATOR.length),
+      tab: null,
+    });
+  };
 
   return (
     <section aria-label="Insights articles">
-      <div className="border-b border-border">
-        <div className="container-sernet grid gap-4 py-5 md:grid-cols-[1fr_1.25fr_1fr] md:gap-5">
-          <div>
-            <label htmlFor="insights-format" className="mb-2 block text-xs font-semibold text-muted-foreground">Format</label>
-            <Select value={format} onValueChange={value => update({ format: value, category: null, sub: null })}>
-              <SelectTrigger id="insights-format" className="h-11 bg-background" aria-label="Format">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}><span className="inline-flex items-center gap-2"><LayoutGrid className="h-4 w-4 text-primary" />All formats</span></SelectItem>
-                {MEDIA_GROUPS.map(group => {
-                  const Icon = FORMAT_ICON[group];
-                  return <SelectItem key={group} value={group}><span className="inline-flex items-center gap-2"><Icon className="h-4 w-4 text-primary" />{group}</span></SelectItem>;
-                })}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="min-w-0">
-            <label htmlFor="insights-category" className="mb-2 block text-xs font-semibold text-muted-foreground">Category</label>
-            <Select value={category} onValueChange={value => update({ category: value, sub: null, tab: null })}>
-              <SelectTrigger id="insights-category" className="h-11 bg-background" aria-label="Category">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}><span className="inline-flex items-center gap-2"><LayoutGrid className="h-4 w-4 text-primary" />All categories</span></SelectItem>
-                {groupedCategories.map(group => (
-                  <SelectGroup key={group.postType}>
-                    <SelectLabel>{group.postType}</SelectLabel>
-                    {group.categories.map(item => <SelectItem key={item} value={item}><CategoryOption category={item} /></SelectItem>)}
-                  </SelectGroup>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <label htmlFor="insights-subcategory" className="mb-2 block text-xs font-semibold text-muted-foreground">Subcategory</label>
-            <Select value={sub} onValueChange={value => update({ sub: value })}>
-              <SelectTrigger id="insights-subcategory" className="h-11 bg-background" aria-label="Subcategory">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>All subcategories</SelectItem>
-                {category !== ALL && subs.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}
-              </SelectContent>
-            </Select>
-          </div>
+      <div className="sticky top-16 z-20 border-b border-border bg-background/95 backdrop-blur-xs">
+        <div className="container-sernet grid gap-3 py-4 sm:grid-cols-2 sm:gap-5">
+          <Select value={format} onValueChange={value => update({ format: value, category: null, sub: null })}>
+            <SelectTrigger id="insights-format" className="h-11 bg-background" aria-label="Format">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL}><span className="inline-flex items-center gap-2"><LayoutGrid className="h-4 w-4 text-primary" />All formats</span></SelectItem>
+              {MEDIA_GROUPS.map(group => {
+                const Icon = FORMAT_ICON[group];
+                return <SelectItem key={group} value={group}><span className="inline-flex items-center gap-2"><Icon className="h-4 w-4 text-primary" />{group}</span></SelectItem>;
+              })}
+            </SelectContent>
+          </Select>
+          <Select value={categorySelection} onValueChange={selectCategory}>
+            <SelectTrigger id="insights-category" className="h-11 min-w-0 bg-background" aria-label="Category and subcategory">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="max-h-[70vh]">
+              <SelectItem value={ALL}><span className="inline-flex items-center gap-2"><LayoutGrid className="h-4 w-4 text-primary" />All categories</span></SelectItem>
+              {groupedCategories.map(group => (
+                <SelectGroup key={group.postType}>
+                  <SelectLabel className="text-xs uppercase tracking-wide text-muted-foreground">{group.postType}</SelectLabel>
+                  {group.categories.map(item => (
+                    <Fragment key={item}>
+                      <SelectItem value={item}><CategoryOption category={item} /></SelectItem>
+                      {(subcategories[item] ?? []).map(option => (
+                        <SelectItem key={option} value={`${item}${SUBCATEGORY_SEPARATOR}${option}`} className="pl-12">
+                          <CategoryOption category={item} subcategory={option} />
+                        </SelectItem>
+                      ))}
+                    </Fragment>
+                  ))}
+                </SelectGroup>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       </div>
 

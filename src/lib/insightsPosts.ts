@@ -73,7 +73,7 @@ export function insightsQueryOptions(search: InsightsSearch) {
 
       // Scan only small facet batches, retaining sets rather than the whole catalogue.
       const categories = new Set<string>();
-      const subs = new Set<string>();
+      const subcategories = new Map<string, Set<string>>();
       for (let offset = 0; ; offset += 1000) {
         let facets = supabase.from('articles').select('category,sub_category,media_kind').eq('status', 'published');
         if (type !== 'All') facets = facets.eq('post_type', type);
@@ -83,12 +83,22 @@ export function insightsQueryOptions(search: InsightsSearch) {
           const group = mediaGroupOf(row.media_kind);
           if (format === 'All' || format === group) {
             categories.add(row.category);
-            if ((!category || row.category === category) && row.sub_category) subs.add(row.sub_category);
+            if (row.sub_category) {
+              const options = subcategories.get(row.category) ?? new Set<string>();
+              options.add(row.sub_category);
+              subcategories.set(row.category, options);
+            }
           }
         }
         if (!result.data || result.data.length < 1000) break;
       }
-      return { posts: (data ?? []) as InsightsPost[], total: count, categories: [...categories].sort(), subs: [...subs].sort(), page };
+      return {
+        posts: (data ?? []) as InsightsPost[],
+        total: count,
+        categories: [...categories].sort(),
+        subcategories: Object.fromEntries([...subcategories].map(([name, options]) => [name, [...options].sort()])),
+        page,
+      };
     },
   };
 }

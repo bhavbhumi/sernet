@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Insights listing UI Version 2
+- [x] Refine the approved listing on 16 December: remove visible filter labels, combine Category/Subcategory into a real nested tree, use stable varied brand-colour icons and match the sticky inner-page tab behaviour
 - [x] Replace public collection/subject controls with Format, Category and Subcategory dropdowns while retaining surrounding sections
 - [x] Add expandable article search, category icons, SIF course identification and existing article pagination
 - [x] Move all 169 historical daily-news editions to the real hidden Archived status; preserve every other article and normal published-only visibility

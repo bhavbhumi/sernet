@@ -36,6 +36,7 @@ describe('Insights public pagination', () => {
     expect(cards['contains']).toHaveBeenCalledWith('tags', ['SIP']);
     expect(data.total).toBe(30);
     expect(data.categories).toEqual(['Mutual Funds']);
+    expect(data.subcategories).toEqual({ 'Mutual Funds': ['Equity'] });
   });
   it('does not turn query failures into an empty catalogue', async () => {
     const failed = builder({ data: null, count: null, error: new Error('Service unavailable') });
