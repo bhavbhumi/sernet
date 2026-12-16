@@ -1,12 +1,13 @@
 # Roadmap
 
 ## Mutual Fund Investor Playbook: draft-first course
-- [ ] Read all 70 source pages and audit the existing Mutual Funds library for overlaps, gaps and consolidation candidates
-- [ ] Verify regulatory, tax, cost, transaction and numerical claims against primary sources; record necessary corrections
-- [ ] Design and write the complete expanded course with distinct lessons, practical worksheets, learning checks and a final glossary/assessment
-- [ ] Create consistent labelled covers and useful data, concept and process visuals; inspect every asset
-- [ ] Add an authorised draft course preview and save the course parent and all lessons as unpublished drafts
-- [ ] Verify every lesson, visual, reading link, review record and public draft exclusion; leave final publication for owner approval
+- [x] Read all 70 source pages and audit the existing Mutual Funds library for overlaps, gaps and consolidation candidates
+- [x] Verify regulatory, tax, cost, transaction and numerical claims against primary sources; record necessary corrections
+- [x] Design and write the complete expanded course with distinct lessons, practical worksheets, learning checks and a final glossary/assessment
+- [x] Create consistent labelled covers and useful data, concept and process visuals; inspect every asset
+- [x] Add an authorised draft course preview and save the course parent and all lessons as unpublished drafts
+- [x] Verify every lesson, visual, reading link, review record and public draft exclusion; leave final publication for owner approval
+- [ ] Owner reviews the private 18-part course and explicitly approves any final publication; staff editorial checklists remain unapproved
 
 ## Insights Phase 3: editorial quality and series completion
 - [x] Add staff-only editorial review states, checklist, notes, reviewer/date, filters and side-by-side comparison; signed-in temporary workflow passed
