@@ -22,6 +22,7 @@ import { resolvePublishedAt } from '@/lib/publishedAt';
 import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
 import { adminPostCounts, matchesAdminPostFilter } from '@/lib/insightsEditorial';
 import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from '@/lib/sifPlaybook';
+import { collectionMatchesPost, collectionMembershipError, hasDuplicateCollectionPart, type CollectionClassification } from '@/lib/insightCollections';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const PAGE_SIZE = 25;
@@ -58,13 +59,18 @@ interface Post {
   tags: string[] | null;
   media_kind: string | null;
   is_featured?: boolean | null;
+  collection_id: string | null;
+  collection_part: number | null;
 }
+
+type CollectionOption = CollectionClassification & { title: string; slug: string };
 
 const emptyForm = {
   title: '', excerpt: '', body: '', author: 'Research Desk',
   content_type: 'article' as ContentType, category: '', sub_category: '',
   media_url: '', status: 'draft', item_date: '', file_url: '', source_url: '',
   post_type: '', tags: '', media_kind: 'image_text', is_featured: false,
+  collection_id: '', collection_part: '',
 };
 
 function AdminPagination({ page, totalPages, total, onPage }: { page: number; totalPages: number; total: number; onPage: (p: number) => void }) {
@@ -102,6 +108,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const [items, setItems] = useState<Post[]>([]);
+  const [collections, setCollections] = useState<CollectionOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -160,8 +167,12 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const fetchItems = async (initial = false) => {
     if (initial) setLoading(true);
     try {
-      const data = await readAllMISRows((from, to) => supabase.from('articles').select('*').order('created_at', { ascending: false }).order('id').range(from, to));
+      const [data, collectionData] = await Promise.all([
+        readAllMISRows((from, to) => supabase.from('articles').select('*').order('created_at', { ascending: false }).order('id').range(from, to)),
+        readAllMISRows((from, to) => supabase.from('content_collections').select('id,slug,title,kind,post_type,category,sub_category').order('title').range(from, to)),
+      ]);
       setItems(data as Post[]);
+      setCollections(collectionData as CollectionOption[]);
     } catch {
       toast({ title: 'Content could not be refreshed', variant: 'destructive' });
     } finally { setLoading(false); }
@@ -180,6 +191,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       file_url: item.file_url ?? '', source_url: item.source_url ?? '',
       post_type: item.post_type ?? '', tags: (item.tags ?? []).join(', '),
       media_kind: item.media_kind ?? 'image_text', is_featured: !!item.is_featured,
+      collection_id: item.collection_id ?? '', collection_part: item.collection_part?.toString() ?? '',
     });
     setDialogOpen(true);
   };
@@ -187,6 +199,25 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const handleSave = async () => {
     if (!form.title || !isValidPostClassification(form.post_type, form.category, form.sub_category)) {
       toast({ title: 'Check article classification', description: 'Enter a title and choose a valid Type, Category and Sub Category combination.', variant: 'destructive' });
+      return;
+    }
+    const selectedCollection = collections.find(collection => collection.id === form.collection_id) ?? null;
+    const collectionPart = form.collection_part.trim() ? Number(form.collection_part) : null;
+    const membershipError = collectionMembershipError(selectedCollection, collectionPart);
+    if ((form.collection_id && !selectedCollection) || membershipError) {
+      toast({ title: 'Check course or collection membership', description: membershipError ?? 'Choose an available parent collection.', variant: 'destructive' });
+      return;
+    }
+    if (selectedCollection && !collectionMatchesPost(selectedCollection, {
+      post_type: form.post_type || null,
+      category: form.category,
+      sub_category: form.sub_category || null,
+    })) {
+      toast({ title: 'Collection classification mismatch', description: 'Choose a collection matching this post’s Type, Category and Subcategory.', variant: 'destructive' });
+      return;
+    }
+    if (selectedCollection && hasDuplicateCollectionPart(items, selectedCollection.id, collectionPart, editItem?.id)) {
+      toast({ title: 'Duplicate part number', description: 'Choose another part number or reorder the course from Courses & Collections.', variant: 'destructive' });
       return;
     }
     setSaving(true);
@@ -199,6 +230,8 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       thumbnail_url: ['audio', 'video'].includes(form.media_kind) ? (editItem?.thumbnail_url ?? null) : (form.media_url || null),
       status: form.status, item_date: form.item_date || null,
       file_url: form.file_url || null, source_url: form.source_url || null,
+      collection_id: selectedCollection?.id ?? null,
+      collection_part: selectedCollection ? collectionPart : null,
       published_at: resolvePublishedAt({ status: form.status, itemDate: form.item_date, existingPublishedAt: editItem?.published_at }),
     };
     const { error } = editItem
@@ -244,6 +277,12 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
 
   const kindLabel = (k: string | null) => { const m = MEDIA_KINDS.find(x => x.value === k); return m ? `${m.group} · ${m.label}` : 'Read'; };
   const formGroup = mediaGroupOf(form.media_kind);
+  const selectedFormCollection = collections.find(collection => collection.id === form.collection_id) ?? null;
+  const availableCollections = collections.filter(collection => collectionMatchesPost(collection, {
+    post_type: form.post_type || null,
+    category: form.category,
+    sub_category: form.sub_category || null,
+  }));
   const catOpts = categoriesFor(form.post_type);
   const subOpts = subCategoriesFor(form.post_type, form.category);
   const mediaAccept = form.media_kind === 'audio' ? 'audio/*' : form.media_kind === 'video' ? 'video/*' : form.media_kind === 'gif' ? 'image/gif' : 'image/*';
@@ -339,6 +378,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                   <td className="px-4 py-3 align-top">
                     <p className="font-medium text-foreground break-words">{item.title}</p>
                     <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{item.excerpt}</p>
+                    {item.collection_id && <p className="mt-1 text-xs font-medium text-primary">{collections.find(collection => collection.id === item.collection_id)?.title ?? 'Assigned collection'}{item.collection_part ? ` · Part ${String(item.collection_part).padStart(2, '0')}` : ''}</p>}
                     <div className="flex items-center gap-0.5 mt-1.5 flex-nowrap">
                       <RowActions actions={[
                         { label: 'Review', icon: <Eye className="h-3.5 w-3.5" />, onClick: () => setPreviewItem(item) },
@@ -434,7 +474,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <Label>Type <span className="text-destructive">*</span></Label>
-              <Select value={form.post_type || undefined} onValueChange={v => setForm(f => ({ ...f, post_type: v, category: '', sub_category: '' }))}>
+              <Select value={form.post_type || undefined} onValueChange={v => setForm(f => ({ ...f, post_type: v, category: '', sub_category: '', collection_id: '', collection_part: '' }))}>
                 <SelectTrigger><SelectValue placeholder="Choose Insights tab" /></SelectTrigger>
                 <SelectContent>
                   {POST_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
@@ -443,7 +483,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <Label>Category <span className="text-destructive">*</span></Label>
-              <Select value={form.category || undefined} disabled={!form.post_type} onValueChange={v => setForm(f => ({ ...f, category: v, sub_category: '' }))}>
+              <Select value={form.category || undefined} disabled={!form.post_type} onValueChange={v => setForm(f => ({ ...f, category: v, sub_category: '', collection_id: '', collection_part: '' }))}>
                 <SelectTrigger><SelectValue placeholder={form.post_type ? 'Choose category' : 'Choose Type first'} /></SelectTrigger>
                 <SelectContent>
                   {form.category && !catOpts.includes(form.category) && <SelectItem value={form.category}>{form.category} (old)</SelectItem>}
@@ -453,13 +493,33 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <Label>Sub Category {subOpts.length > 0 && <span className="text-destructive">*</span>}</Label>
-              <Select value={form.sub_category || undefined} disabled={subOpts.length === 0} onValueChange={v => setForm(f => ({ ...f, sub_category: v }))}>
+              <Select value={form.sub_category || undefined} disabled={subOpts.length === 0} onValueChange={v => setForm(f => ({ ...f, sub_category: v, collection_id: '', collection_part: '' }))}>
                 <SelectTrigger><SelectValue placeholder={subOpts.length ? 'Choose sub category' : 'None for this category'} /></SelectTrigger>
                 <SelectContent>
                   {form.sub_category && !subOpts.includes(form.sub_category) && <SelectItem value={form.sub_category}>{form.sub_category} (old)</SelectItem>}
                   {subOpts.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                 </SelectContent>
               </Select>
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <Label>Course or Collection</Label>
+                <FieldInfoTooltip tip="Standalone is the default. Members disappear from ordinary browsing but remain available through their parent page, direct URLs and search." />
+              </div>
+              <Select value={form.collection_id || 'standalone'} onValueChange={value => setForm(f => ({ ...f, collection_id: value === 'standalone' ? '' : value, collection_part: '' }))}>
+                <SelectTrigger aria-label="Course or Collection"><SelectValue /></SelectTrigger>
+                <SelectContent className="max-h-[50vh]">
+                  <SelectItem value="standalone">Standalone article</SelectItem>
+                  {availableCollections.map(collection => <SelectItem key={collection.id} value={collection.id}>{collection.title} · {collection.kind === 'course' ? 'Course' : 'Collection'}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <Label>Part number {selectedFormCollection?.kind === 'course' && <span className="text-destructive">*</span>}</Label>
+                <FieldInfoTooltip tip="Courses require a unique positive part number. Collection articles may leave this blank. Use Courses & Collections to reorder a course safely." />
+              </div>
+              <Input type="number" min={1} step={1} disabled={!selectedFormCollection} placeholder={selectedFormCollection?.kind === 'course' ? 'Required course part' : 'Optional'} value={form.collection_part} onChange={e => setForm(f => ({ ...f, collection_part: e.target.value }))} />
             </div>
             <div className="space-y-1.5">
               <Label>Tags</Label>

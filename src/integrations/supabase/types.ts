@@ -945,6 +945,7 @@ export type Database = {
           post_type: string | null
           slug: string
           status: string
+          sub_category: string | null
           title: string
           updated_at: string
         }
@@ -960,6 +961,7 @@ export type Database = {
           post_type?: string | null
           slug: string
           status?: string
+          sub_category?: string | null
           title: string
           updated_at?: string
         }
@@ -974,6 +976,7 @@ export type Database = {
           post_type?: string | null
           slug?: string
           status?: string
+          sub_category?: string | null
           title?: string
           updated_at?: string
         }
@@ -5148,7 +5151,25 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      content_collection_public_stats: {
+        Row: {
+          collection_id: string | null
+          has_listen: boolean | null
+          has_read: boolean | null
+          has_watch: boolean | null
+          parts: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "articles_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "content_collections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       can_work_leads: { Args: { _module: string }; Returns: boolean }
@@ -5201,6 +5222,10 @@ export type Database = {
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       remove_like: {
         Args: { _fp: string; _kind: string; _target: string }
+        Returns: undefined
+      }
+      reorder_content_collection: {
+        Args: { _article_ids: string[]; _collection_id: string }
         Returns: undefined
       }
       search_content: {

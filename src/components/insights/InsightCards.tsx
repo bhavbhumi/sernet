@@ -18,7 +18,7 @@ export function InsightCollectionCard({ collection }: { collection: InsightsColl
       )}
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary"><GraduationCap className="h-3.5 w-3.5" />{isCourse ? 'Course collection' : 'Curated collection'}</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{isCourse ? <GraduationCap className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}{isCourse ? 'Course' : 'Collection'}</span>
           <span className="inline-flex items-center gap-1 rounded-full bg-background px-2.5 py-1 text-muted-foreground"><Layers className="h-3.5 w-3.5" />{collection.parts} {isCourse ? 'parts' : 'articles'}</span>
         </div>
         <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{collection.title}</h3></Link>

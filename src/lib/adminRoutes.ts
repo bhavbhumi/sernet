@@ -20,6 +20,7 @@ export const ADMIN_ROUTES = {
     },
     content: {
       posts: '/admin/marketing/content/posts',
+      collections: '/admin/marketing/content/courses-collections',
       articles: '/admin/marketing/content/articles',
       analysis: '/admin/marketing/content/analysis',
       awareness: '/admin/marketing/content/awareness',

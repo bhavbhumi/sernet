@@ -79,6 +79,8 @@ export function PostsContent() {
   const { data } = useSuspenseQuery(insightsQueryOptions(search));
   const { posts: shown, collections, total, categories, subcategories, page } = data;
   const totalPages = Math.ceil(total / PAGE_SIZE);
+  const courses = collections.filter(collection => collection.kind === 'course');
+  const curatedCollections = collections.filter(collection => collection.kind === 'collection');
   const hasCollections = collections.length > 0;
   const hasArticles = total > 0;
 
@@ -126,9 +128,10 @@ export function PostsContent() {
       tab: null,
     });
   };
-  const collectionSummary = collections.length === 1
-    ? `1 ${collections[0]?.kind === 'course' ? 'course collection' : 'collection'}`
-    : collections.length > 1 ? `${collections.length} courses & collections` : '';
+  const collectionSummary = [
+    courses.length ? `${courses.length} ${courses.length === 1 ? 'course' : 'courses'}` : '',
+    curatedCollections.length ? `${curatedCollections.length} ${curatedCollections.length === 1 ? 'collection' : 'collections'}` : '',
+  ].filter(Boolean).join(' · ');
   const articleSummary = total > 0
     ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total.toLocaleString('en-IN')} articles`
     : '';
@@ -218,11 +221,19 @@ export function PostsContent() {
           <p className="py-16 text-center text-muted-foreground">Try another format, category or search.</p>
         ) : (
           <>
-            {hasCollections && (
-              <section aria-labelledby="insights-collections-heading">
-                <h2 id="insights-collections-heading" className="mb-4 text-xl font-semibold text-foreground">Courses &amp; Collections</h2>
+            {courses.length > 0 && (
+              <section aria-labelledby="insights-courses-heading">
+                <h2 id="insights-courses-heading" className="mb-4 text-xl font-semibold text-foreground">Courses</h2>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {collections.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
+                  {courses.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
+                </div>
+              </section>
+            )}
+            {curatedCollections.length > 0 && (
+              <section aria-labelledby="insights-collections-heading" className={courses.length ? 'mt-10' : ''}>
+                <h2 id="insights-collections-heading" className="mb-4 text-xl font-semibold text-foreground">Collections</h2>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {curatedCollections.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
                 </div>
               </section>
             )}

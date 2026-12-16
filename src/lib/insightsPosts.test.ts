@@ -26,9 +26,12 @@ const collectionRow = {
   kind: 'course',
   post_type: 'Investment',
   category: 'Specialized Investment Funds (SIF)',
+  sub_category: null,
   cover_url: 'https://example.com/sif-cover.webp',
-  format: 'Read',
 };
+
+const collectionStatsRow = { parts: 15, has_read: true, has_watch: false, has_listen: false };
+const readStats = { parts: 15, format: 'Read', availableFormats: ['Read'] };
 
 function mockFrom(...builders: ReturnType<typeof builder>[]) {
   const mocked = vi.mocked(supabase.from).mockReset();
@@ -69,7 +72,7 @@ describe('Insights public pagination and collections', () => {
   it('shows a collection on the overall page while excluding its lessons from standalone articles', async () => {
     const cards = builder({ data: [], count: 22, error: null });
     const collections = builder({ data: [collectionRow], error: null });
-    const parts = builder({ data: null, count: 15, error: null });
+    const parts = builder({ data: collectionStatsRow, error: null });
     const facets = builder({ data: [], error: null });
     mockFrom(cards, collections, parts, facets);
     const data = await insightsQueryOptions({}).queryFn();
@@ -77,13 +80,23 @@ describe('Insights public pagination and collections', () => {
     expect(cards['range']).toHaveBeenCalledWith(0, 11);
     expect(parts['eq']).toHaveBeenCalledWith('collection_id', 'collection-1');
     expect(data.total).toBe(22);
-    expect(data.collections).toEqual([{ ...collectionRow, parts: 15 }]);
+    expect(data.collections).toEqual([{ ...collectionRow, ...readStats }]);
+  });
+
+  it('keeps relevant collections visible within a selected subcategory', async () => {
+    const cards = builder({ data: [], count: 0, error: null });
+    const collections = builder({ data: [{ ...collectionRow, category: 'Markets', sub_category: 'Triggers' }], error: null });
+    const parts = builder({ data: collectionStatsRow, error: null });
+    const facets = builder({ data: [], error: null });
+    mockFrom(cards, collections, parts, facets);
+    await insightsQueryOptions({ category: 'Markets', sub: 'Triggers' }).queryFn();
+    expect(collections['eq']).toHaveBeenCalledWith('sub_category', 'Triggers');
   });
 
   it('uses the same collection behaviour within the SIF category', async () => {
     const cards = builder({ data: [], count: 0, error: null });
     const collections = builder({ data: [collectionRow], error: null });
-    const parts = builder({ data: null, count: 15, error: null });
+    const parts = builder({ data: collectionStatsRow, error: null });
     const facets = builder({ data: [], error: null });
     mockFrom(cards, collections, parts, facets);
     const data = await insightsQueryOptions({ category: 'Specialized Investment Funds (SIF)' }).queryFn();
@@ -149,6 +162,15 @@ describe('Insights public pagination and collections', () => {
     expect(lessons['order']).toHaveBeenNthCalledWith(1, 'collection_part', { ascending: false, nullsFirst: false });
     expect(data.collection.parts).toBe(1);
     expect(data.lessons).toHaveLength(1);
+  });
+
+  it('lists recurring collections by publication chronology rather than part number', async () => {
+    const collection = builder({ data: { ...collectionRow, kind: 'collection' }, error: null });
+    const lessons = builder({ data: [{ id: 'latest', media_kind: 'video' }], error: null });
+    mockFrom(collection, lessons);
+    const data = await insightsCollectionQueryOptions('sif-investor-playbook').queryFn();
+    expect(lessons['order']).toHaveBeenNthCalledWith(1, 'published_at', { ascending: false, nullsFirst: false });
+    expect(data.collection.format).toBe('Watch');
   });
 
   it('does not expose a missing or unpublished collection', async () => {

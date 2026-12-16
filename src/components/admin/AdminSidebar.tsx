@@ -11,7 +11,7 @@ import {
   Sparkles, Calculator, UserCheck, CalendarDays, Mail, ScrollText, Scale, Lightbulb,
   TrendingUp, Building2, Gavel, Megaphone, Headphones, Ticket, BookMarked, MessageSquareText, Zap,
   Contact, CalendarClock, Clock, Receipt, Wallet, Lock, KeyRound, Activity, ExternalLink, PanelLeftClose, PanelLeftOpen,
-  Database, MonitorDot, Search, GitBranch, FileArchive, Landmark, TrendingUp as TrendingUpIcon, UserMinus, CreditCard, Award
+  Database, MonitorDot, Search, GitBranch, FileArchive, Landmark, TrendingUp as TrendingUpIcon, UserMinus, CreditCard, Award, Layers
 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import sernetLogo from '@/assets/sernet-logo.webp';
@@ -93,6 +93,7 @@ const departmentGroups: DepartmentGroup[] = [
       {
         label: 'Content Studio', icon: BookOpen, moduleKey: 'marketing/content-studio', children: [
           { label: 'Posts', icon: FileText, href: R.marketing.content.posts },
+          { label: 'Courses & Collections', icon: Layers, href: R.marketing.content.collections },
           { label: 'Feeds', icon: Rss, href: R.marketing.content.feeds },
           { label: 'Bulletin', icon: Bell, href: R.marketing.content.bulletin },
           { label: 'Press & Media', icon: Mic2, href: R.marketing.press },

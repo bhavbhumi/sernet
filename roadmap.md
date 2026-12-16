@@ -1,5 +1,14 @@
 # Roadmap
 
+## Insights Phase 1 completion: formats, collections and admin
+- [x] Separate Courses and Collections in public browsing and support subcategory filtering
+- [x] Derive collection format summaries from member articles; support Read, Watch, Listen and genuinely mixed memberships
+- [x] Add an authorised Courses & Collections manager with classification, cover, status, membership and course-order controls
+- [x] Add collection membership and part assignment to the shared Posts editor, with validation and duplicate-part protection
+- [x] Assign the verified Weekly Market Triggers, Monthly Market Review and IPO Basket collections without altering article content, covers, dates, status or URLs
+- [x] Defer overlapping or unverified series rather than guessing membership
+- [x] Add focused regression tests and verify public/admin behaviour, mobile layout, sitemap and preservation checks; 189 tests and signed-in workflows pass
+
 ## Insights collections foundation
 - [x] Create reusable collection records and explicitly assign all 15 SIF lessons without changing article dates, covers, content or visibility
 - [x] Show relevant collection cards on the unfiltered and category listings while excluding member lessons from ordinary article browsing
@@ -14,7 +23,7 @@
 - [x] Add expandable article search, category icons, SIF course identification and existing article pagination
 - [x] Move all 169 historical daily-news editions to the real hidden Archived status; preserve every other article and normal published-only visibility
 - [x] Verify desktop/mobile filters, search, course navigation and public archive exclusion; 176 tests and typecheck pass, database confirms Archived 169 / Published 1,037
-- [ ] Signed-in Posts count check requires an available administrator session; self sign-in has no matching app account
+- [x] Signed-in Posts counts verified: Total 1,206 / Published 1,037 / Draft 0 / Archived 169
 - [ ] Publish the checked listing changes and confirm deployment
 
 ## SIF ordering and timestamp display

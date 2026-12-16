@@ -131,6 +131,7 @@ import { Route as AdminMarketingContentAnalysisRouteImport } from './routes/admi
 import { Route as AdminMarketingContentArticlesRouteImport } from './routes/admin/marketing/content/articles'
 import { Route as AdminMarketingContentAwarenessRouteImport } from './routes/admin/marketing/content/awareness'
 import { Route as AdminMarketingContentBulletinRouteImport } from './routes/admin/marketing/content/bulletin'
+import { Route as AdminMarketingContentCoursesCollectionsRouteImport } from './routes/admin/marketing/content/courses-collections'
 import { Route as AdminMarketingContentFeedsRouteImport } from './routes/admin/marketing/content/feeds'
 import { Route as AdminMarketingContentImportRouteImport } from './routes/admin/marketing/content/import'
 import { Route as AdminMarketingContentPostsRouteImport } from './routes/admin/marketing/content/posts'
@@ -793,6 +794,12 @@ const AdminMarketingContentBulletinRoute =
     path: '/admin/marketing/content/bulletin',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AdminMarketingContentCoursesCollectionsRoute =
+  AdminMarketingContentCoursesCollectionsRouteImport.update({
+    id: '/admin/marketing/content/courses-collections',
+    path: '/admin/marketing/content/courses-collections',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminMarketingContentFeedsRoute =
   AdminMarketingContentFeedsRouteImport.update({
     id: '/admin/marketing/content/feeds',
@@ -1063,6 +1070,7 @@ export interface FileRoutesByFullPath {
   '/admin/marketing/content/articles': typeof AdminMarketingContentArticlesRoute
   '/admin/marketing/content/awareness': typeof AdminMarketingContentAwarenessRoute
   '/admin/marketing/content/bulletin': typeof AdminMarketingContentBulletinRoute
+  '/admin/marketing/content/courses-collections': typeof AdminMarketingContentCoursesCollectionsRoute
   '/admin/marketing/content/feeds': typeof AdminMarketingContentFeedsRoute
   '/admin/marketing/content/import': typeof AdminMarketingContentImportRoute
   '/admin/marketing/content/posts': typeof AdminMarketingContentPostsRoute
@@ -1213,6 +1221,7 @@ export interface FileRoutesByTo {
   '/admin/marketing/content/articles': typeof AdminMarketingContentArticlesRoute
   '/admin/marketing/content/awareness': typeof AdminMarketingContentAwarenessRoute
   '/admin/marketing/content/bulletin': typeof AdminMarketingContentBulletinRoute
+  '/admin/marketing/content/courses-collections': typeof AdminMarketingContentCoursesCollectionsRoute
   '/admin/marketing/content/feeds': typeof AdminMarketingContentFeedsRoute
   '/admin/marketing/content/import': typeof AdminMarketingContentImportRoute
   '/admin/marketing/content/posts': typeof AdminMarketingContentPostsRoute
@@ -1364,6 +1373,7 @@ export interface FileRoutesById {
   '/admin/marketing/content/articles': typeof AdminMarketingContentArticlesRoute
   '/admin/marketing/content/awareness': typeof AdminMarketingContentAwarenessRoute
   '/admin/marketing/content/bulletin': typeof AdminMarketingContentBulletinRoute
+  '/admin/marketing/content/courses-collections': typeof AdminMarketingContentCoursesCollectionsRoute
   '/admin/marketing/content/feeds': typeof AdminMarketingContentFeedsRoute
   '/admin/marketing/content/import': typeof AdminMarketingContentImportRoute
   '/admin/marketing/content/posts': typeof AdminMarketingContentPostsRoute
@@ -1516,6 +1526,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/content/articles'
     | '/admin/marketing/content/awareness'
     | '/admin/marketing/content/bulletin'
+    | '/admin/marketing/content/courses-collections'
     | '/admin/marketing/content/feeds'
     | '/admin/marketing/content/import'
     | '/admin/marketing/content/posts'
@@ -1666,6 +1677,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/content/articles'
     | '/admin/marketing/content/awareness'
     | '/admin/marketing/content/bulletin'
+    | '/admin/marketing/content/courses-collections'
     | '/admin/marketing/content/feeds'
     | '/admin/marketing/content/import'
     | '/admin/marketing/content/posts'
@@ -1816,6 +1828,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/content/articles'
     | '/admin/marketing/content/awareness'
     | '/admin/marketing/content/bulletin'
+    | '/admin/marketing/content/courses-collections'
     | '/admin/marketing/content/feeds'
     | '/admin/marketing/content/import'
     | '/admin/marketing/content/posts'
@@ -1967,6 +1980,7 @@ export interface RootRouteChildren {
   AdminMarketingContentArticlesRoute: typeof AdminMarketingContentArticlesRoute
   AdminMarketingContentAwarenessRoute: typeof AdminMarketingContentAwarenessRoute
   AdminMarketingContentBulletinRoute: typeof AdminMarketingContentBulletinRoute
+  AdminMarketingContentCoursesCollectionsRoute: typeof AdminMarketingContentCoursesCollectionsRoute
   AdminMarketingContentFeedsRoute: typeof AdminMarketingContentFeedsRoute
   AdminMarketingContentImportRoute: typeof AdminMarketingContentImportRoute
   AdminMarketingContentPostsRoute: typeof AdminMarketingContentPostsRoute
@@ -2853,6 +2867,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminMarketingContentBulletinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/marketing/content/courses-collections': {
+      id: '/admin/marketing/content/courses-collections'
+      path: '/admin/marketing/content/courses-collections'
+      fullPath: '/admin/marketing/content/courses-collections'
+      preLoaderRoute: typeof AdminMarketingContentCoursesCollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/marketing/content/feeds': {
       id: '/admin/marketing/content/feeds'
       path: '/admin/marketing/content/feeds'
@@ -3162,6 +3183,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminMarketingContentArticlesRoute: AdminMarketingContentArticlesRoute,
   AdminMarketingContentAwarenessRoute: AdminMarketingContentAwarenessRoute,
   AdminMarketingContentBulletinRoute: AdminMarketingContentBulletinRoute,
+  AdminMarketingContentCoursesCollectionsRoute:
+    AdminMarketingContentCoursesCollectionsRoute,
   AdminMarketingContentFeedsRoute: AdminMarketingContentFeedsRoute,
   AdminMarketingContentImportRoute: AdminMarketingContentImportRoute,
   AdminMarketingContentPostsRoute: AdminMarketingContentPostsRoute,
