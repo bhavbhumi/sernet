@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Insights listing UI Version 2
+- [x] Replace the horizontal SIF banner and duplicate lessons with one vertical collection card; opening the course reveals its ordered lessons
+- [x] Verify the collection card, course view, mobile layout and focused regression tests in the running app
 - [x] Refine the approved listing on 16 December: remove visible filter labels, combine Category/Subcategory into a real nested tree, use stable varied brand-colour icons and match the sticky inner-page tab behaviour
 - [x] Replace public collection/subject controls with Format, Category and Subcategory dropdowns while retaining surrounding sections
 - [x] Add expandable article search, category icons, SIF course identification and existing article pagination

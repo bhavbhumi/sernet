@@ -13,7 +13,7 @@ import { insightsQueryOptions, INSIGHTS_PAGE_SIZE } from '@/lib/insightsPosts';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { SIF_CATEGORY, SIF_PLAYBOOK, isSifPlaybook, sifPartNumber, sifUpdateLabel } from '@/lib/sifPlaybook';
+import { SIF_PLAYBOOK, sifPartNumber, sifUpdateLabel } from '@/lib/sifPlaybook';
 import { POST_TYPES, postPath, mediaGroupOf, MEDIA_GROUPS, categoriesFor, type MediaGroup } from '@/lib/insightsTaxonomy';
 
 const FORMAT_ICON: Record<MediaGroup, LucideIcon> = { Read: BookOpen, Watch: PlayCircle, Listen: Headphones };
@@ -78,8 +78,10 @@ export function PostsContent() {
   const [searchOpen, setSearchOpen] = useState(Boolean(q));
   const searchRef = useRef<HTMLInputElement>(null);
   const { data } = useSuspenseQuery(insightsQueryOptions(search));
-  const { posts: shown, total, categories, subcategories, page } = data;
+  const { posts: shown, collections, total, categories, subcategories, page } = data;
   const totalPages = Math.ceil(total / PAGE_SIZE);
+  const collectionOnly = collections.length > 0 && shown.length === 0;
+  const courseView = tag === SIF_PLAYBOOK;
 
   useEffect(() => {
     if (q) setSearchOpen(true);
@@ -108,10 +110,6 @@ export function PostsContent() {
     if (q) update({ q: null });
   };
 
-  const showSifCourse = page === 1 && format !== 'Watch' && format !== 'Listen' && total > 0 && (
-    category === SIF_CATEGORY || tag === SIF_PLAYBOOK || /^sif (investor )?playbook/i.test(q.trim())
-  );
-  const courseCover = shown.find(post => isSifPlaybook(post.title))?.thumbnail_url;
   const groupedCategories = POST_TYPES.map(postType => ({
     postType,
     categories: categoriesFor(postType).filter(item => categories.includes(item)),
@@ -176,7 +174,7 @@ export function PostsContent() {
         <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground sm:text-sm">
-              {total > 0 ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total} articles` : 'No articles match these filters'}
+              {collectionOnly ? '1 course collection' : total > 0 ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total} ${courseView ? 'lessons' : 'articles'}` : 'No articles match these filters'}
             </p>
             {tag && (
               <p className="mt-1 text-xs text-muted-foreground">
@@ -212,29 +210,36 @@ export function PostsContent() {
           </div>
         </div>
 
-        {showSifCourse && (
-          <section aria-labelledby="courses-heading" className="mb-8">
-            <h2 id="courses-heading" className="mb-4 text-xl font-semibold text-foreground">Courses &amp; collections</h2>
-            <div className="surface-elevated grid gap-5 rounded-lg border border-primary/20 bg-primary/5 p-5 sm:grid-cols-[150px_minmax(0,1fr)] sm:items-center lg:grid-cols-[175px_minmax(0,1fr)_auto]">
-              {courseCover && <img src={courseCover} alt="SIF Investor Playbook collection cover" className="aspect-video w-full rounded-md bg-background object-contain sm:w-[150px] lg:w-[175px]" loading="lazy" />}
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">Course · 15 parts</p>
-                <h3 className="mt-2 text-2xl font-semibold text-foreground">{SIF_PLAYBOOK}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">A practical investor guide to SIF structures, strategies, risks and decisions.</p>
-              </div>
-              <Button asChild className="w-full sm:col-span-2 lg:col-span-1 lg:w-auto">
-                <Link to={`/insights?tag=${encodeURIComponent(SIF_PLAYBOOK)}`}>View course <ArrowRight /></Link>
-              </Button>
-            </div>
-          </section>
-        )}
-
-        {total > 0 && <h2 className="mb-4 text-xl font-semibold text-foreground">Articles</h2>}
+        {total > 0 && <h2 className="mb-4 text-xl font-semibold text-foreground">{collectionOnly ? 'Courses & collections' : courseView ? 'Course lessons' : 'Articles'}</h2>}
         {total === 0 ? (
           <p className="py-16 text-center text-muted-foreground">Try another format, category or search.</p>
         ) : (
           <>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {collections.map(collection => {
+                const href = `/insights?tag=${encodeURIComponent(collection.tag)}`;
+                return (
+                  <article key={collection.id} className="flex flex-col overflow-hidden rounded-lg border border-primary/30 bg-primary/5 transition-shadow hover:shadow-lg">
+                    {collection.cover && (
+                      <Link to={href} aria-label={`View ${collection.title} course`} className="block aspect-[16/9] border-b border-primary/20 bg-muted/30">
+                        <img src={collection.cover} alt={`${collection.title} collection cover`} loading="lazy" className="h-full w-full object-contain" />
+                      </Link>
+                    )}
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary"><GraduationCap className="h-3.5 w-3.5" />Course collection</span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-background px-2.5 py-1 text-muted-foreground"><Layers className="h-3.5 w-3.5" />{collection.parts} parts</span>
+                      </div>
+                      <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{collection.title}</h3></Link>
+                      <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{collection.description}</p>
+                      <div className="mt-auto flex items-end justify-between gap-3 border-t border-primary/20 pt-3 text-xs text-muted-foreground">
+                        <span>Guided learning series</span>
+                        <Link to={href} className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">View course <ArrowRight className="h-4 w-4" /></Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
               {shown.map(post => {
                 const img = post.thumbnail_url || (post.media_url && /\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(post.media_url) ? post.media_url : null);
                 const date = post.item_date || post.published_at;

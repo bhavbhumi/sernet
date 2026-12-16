@@ -1,7 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import { notFound } from '@tanstack/react-router';
 import { typeFromSlug, mediaGroupOf } from '@/lib/insightsTaxonomy';
-import { isSifReadingOrder } from '@/lib/sifPlaybook';
+import { isSifReadingOrder, SIF_CATEGORY, SIF_PLAYBOOK } from '@/lib/sifPlaybook';
 
 export const INSIGHTS_PAGE_SIZE = 12;
 export type InsightsSearch = { tab?: string; category?: string; sub?: string; tag?: string; format?: string; page?: string | number; q?: string };
@@ -48,6 +48,7 @@ export function insightsQueryOptions(search: InsightsSearch) {
       const format = ['Read', 'Watch', 'Listen'].includes(search.format ?? '') ? search.format : 'All';
       const category = search.category && search.category !== 'All' ? search.category : null;
       const sub = search.sub && search.sub !== 'All' ? search.sub : null;
+      const sifCollectionOverview = category === SIF_CATEGORY && !sub && !search.tag && !search.q?.trim() && (format === 'All' || format === 'Read');
       const baseQuery = () => {
         let query = supabase.from('articles').select(COLUMNS, { count: 'exact' }).eq('status', 'published');
         if (type !== 'All') query = query.eq('post_type', type);
@@ -65,11 +66,11 @@ export function insightsQueryOptions(search: InsightsSearch) {
         ? query.order('title', { ascending: false })
         : query.order('published_at', { ascending: false, nullsFirst: false });
       const { data, count, error } = await ordered.order('id')
-        .range((page - 1) * INSIGHTS_PAGE_SIZE, page * INSIGHTS_PAGE_SIZE - 1);
+        .range(sifCollectionOverview ? 0 : (page - 1) * INSIGHTS_PAGE_SIZE, sifCollectionOverview ? 0 : page * INSIGHTS_PAGE_SIZE - 1);
       if (page > 1 && error?.code === 'PGRST103') throw notFound();
       if (error) throw error;
       if (count === null) throw new Error('Insights count unavailable');
-      if (page > 1 && (page - 1) * INSIGHTS_PAGE_SIZE >= count) throw notFound();
+      if (page > 1 && (sifCollectionOverview || (page - 1) * INSIGHTS_PAGE_SIZE >= count)) throw notFound();
 
       // Scan only small facet batches, retaining sets rather than the whole catalogue.
       const categories = new Set<string>();
@@ -92,9 +93,18 @@ export function insightsQueryOptions(search: InsightsSearch) {
         }
         if (!result.data || result.data.length < 1000) break;
       }
+      const coverPost = data?.[0] as InsightsPost | undefined;
       return {
-        posts: (data ?? []) as InsightsPost[],
-        total: count,
+        posts: (sifCollectionOverview ? [] : data ?? []) as InsightsPost[],
+        collections: sifCollectionOverview && count > 0 ? [{
+          id: 'sif-investor-playbook',
+          title: SIF_PLAYBOOK,
+          description: 'A practical investor guide to SIF structures, strategies, risks and decisions.',
+          parts: count,
+          cover: coverPost?.thumbnail_url ?? null,
+          tag: SIF_PLAYBOOK,
+        }] : [],
+        total: sifCollectionOverview ? Math.min(count, 1) : count,
         categories: [...categories].sort(),
         subcategories: Object.fromEntries([...subcategories].map(([name, options]) => [name, [...options].sort()])),
         page,

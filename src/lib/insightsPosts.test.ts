@@ -43,14 +43,24 @@ describe('Insights public pagination', () => {
     vi.mocked(supabase.from).mockReturnValueOnce(failed as never);
     await expect(insightsQueryOptions({}).queryFn()).rejects.toThrow('Service unavailable');
   });
-  it('orders the SIF Playbook by descending numbered title before pagination without changing publication dates', async () => {
-    const cards = builder({ data: [], count: 15, error: null });
+  it('represents the SIF category as one collection instead of duplicating its lessons', async () => {
+    const cards = builder({ data: [{ title: 'SIF Investor Playbook — Part 15: Course review', thumbnail_url: 'https://example.com/sif-cover.webp' }], count: 15, error: null });
     const facets = builder({ data: [], error: null });
     vi.mocked(supabase.from).mockReturnValueOnce(cards as never).mockReturnValueOnce(facets as never);
-    await insightsQueryOptions({ category: 'Specialized Investment Funds (SIF)' }).queryFn();
+    const data = await insightsQueryOptions({ category: 'Specialized Investment Funds (SIF)' }).queryFn();
     expect(cards['order']).toHaveBeenNthCalledWith(1, 'title', { ascending: false });
     expect(cards['order']).toHaveBeenNthCalledWith(2, 'id');
-    expect(cards['range']).toHaveBeenCalledWith(0, 11);
+    expect(cards['range']).toHaveBeenCalledWith(0, 0);
+    expect(data.total).toBe(1);
+    expect(data.posts).toEqual([]);
+    expect(data.collections).toEqual([{
+      id: 'sif-investor-playbook',
+      title: 'SIF Investor Playbook',
+      description: 'A practical investor guide to SIF structures, strategies, risks and decisions.',
+      parts: 15,
+      cover: 'https://example.com/sif-cover.webp',
+      tag: 'SIF Investor Playbook',
+    }]);
   });
   it('keeps other category listings in publication chronology', async () => {
     const cards = builder({ data: [], count: 1, error: null });
