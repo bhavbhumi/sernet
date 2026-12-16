@@ -4,11 +4,11 @@
 - [x] Add staff-only editorial review states, checklist, notes, reviewer/date, filters and side-by-side comparison; signed-in temporary workflow passed
 - [x] Audit and clean verified recurring series without inferring membership from titles or tags alone; 40 Impact/Capsule editions and 21 additional IPO members assigned with preserved-field hash
 - [x] Add automatic parent-collection links and ordered course previous/next navigation; desktop/mobile and sitemap checks passed
-- [ ] Review and improve Batch 1: Employee Benefits, Portfolio Management and Bonds & Fixed Income (17 articles)
-- [ ] Review and improve Batch 2: Credit Counselling, Loans Against Assets, Life Insurance and Derivatives (12 articles)
-- [ ] Review and improve Batch 3: AIF, Bank Deposits, Budgeting, Fraud & Safety and Insurance Industry (5 articles)
-- [ ] Prepare only evidence-backed cornerstone drafts for genuine remaining reader needs; leave them unpublished
-- [ ] Verify admin permissions/workflows, public desktop/mobile navigation, search, filters, sitemap and preservation checks
+- [x] Review and improve Batch 1: Employee Benefits, Portfolio Management and Bonds & Fixed Income (17 articles); one remains in review and 16 need follow-up
+- [x] Review and improve Batch 2: Credit Counselling, Loans Against Assets, Life Insurance and Derivatives (12 articles); three remain in review and nine need follow-up
+- [x] Review and improve Batch 3: AIF, Bank Deposits, Budgeting, Fraud & Safety and Insurance Industry (5 articles), with evidence follow-ups recorded
+- [x] Prepare three distinct evidence-backed cornerstone drafts with new covers; leave them unpublished and strengthen the existing bancassurance guide instead of duplicating it
+- [x] Verify admin permissions/workflows, public desktop/mobile navigation, search, filters, sitemap and preservation checks; 202 regression tests pass
 
 ## Insights Phase 2: discovery and editorial curation
 - [x] Show only formats with published content, including featured and collection members
@@ -43,7 +43,7 @@
 - [x] Move all 169 historical daily-news editions to the real hidden Archived status; preserve every other article and normal published-only visibility
 - [x] Verify desktop/mobile filters, search, course navigation and public archive exclusion; 176 tests and typecheck pass, database confirms Archived 169 / Published 1,037
 - [x] Signed-in Posts counts verified: Total 1,206 / Published 1,037 / Draft 0 / Archived 169
-- [ ] Publish the checked Phase 1–2 Insights changes and confirm deployment
+- [ ] Publish the checked Phase 1–3 Insights changes and confirm deployment
 
 ## SIF ordering and timestamp display
 - [x] Reverse listings to Part 15 through Part 01, retaining dates and in-article reading order; public category/tag/search pagination passed and admin grouping regression passed (signed-in browser check unavailable this turn)
