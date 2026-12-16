@@ -74,7 +74,11 @@ export function matchesEditorialReviewFilter(
 ): boolean {
   if (filter === 'all') return true;
   const status = editorialReviewStatusOf(articleId, reviews);
-  return filter === 'pending' ? status !== 'approved' : status === filter;
+  return filter === 'pending' ? isOpenEditorialReview(status) : status === filter;
+}
+
+function isOpenEditorialReview(status: EditorialReviewStatus): boolean {
+  return status === 'in_review' || status === 'needs_follow_up';
 }
 
 export function editorialReviewCounts(
@@ -91,7 +95,7 @@ export function editorialReviewCounts(
   for (const articleId of articleIds) {
     const status = editorialReviewStatusOf(articleId, reviews);
     counts[status] += 1;
-    if (status !== 'approved') counts.pending += 1;
+    if (isOpenEditorialReview(status)) counts.pending += 1;
   }
   return counts;
 }

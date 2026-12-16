@@ -17,13 +17,14 @@ const completeChecklist = {
 };
 
 describe('editorial review rules', () => {
-  it('treats articles without a saved review as not reviewed and pending', () => {
+  it('keeps articles without a saved review out of open editorial reviews', () => {
     expect(editorialReviewStatusOf('article-1', [])).toBe('not_reviewed');
-    expect(matchesEditorialReviewFilter('article-1', 'pending', [])).toBe(true);
+    expect(matchesEditorialReviewFilter('article-1', 'pending', [])).toBe(false);
+    expect(matchesEditorialReviewFilter('article-1', 'not_reviewed', [])).toBe(true);
     expect(matchesEditorialReviewFilter('article-1', 'approved', [])).toBe(false);
   });
 
-  it('counts each review state and all unapproved work without double counting', () => {
+  it('counts only in-review and follow-up work as open editorial reviews', () => {
     const reviews = [
       { article_id: 'approved', status: 'approved' },
       { article_id: 'follow-up', status: 'needs_follow_up' },
@@ -42,8 +43,11 @@ describe('editorial review rules', () => {
       needs_follow_up: 1,
       in_review: 1,
       not_reviewed: 1,
-      pending: 3,
+      pending: 2,
     });
+    expect(matchesEditorialReviewFilter('progress', 'pending', reviews)).toBe(true);
+    expect(matchesEditorialReviewFilter('follow-up', 'pending', reviews)).toBe(true);
+    expect(matchesEditorialReviewFilter('approved', 'pending', reviews)).toBe(false);
   });
 
   it('requires a reader question and every checklist item for approval', () => {

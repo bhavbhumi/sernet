@@ -397,10 +397,12 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           aria-pressed={filterEditorialReview === 'pending'}
           className={`border rounded-lg p-3 text-left transition-colors ${filterEditorialReview === 'pending' ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}
         >
-          <p className="text-xs text-muted-foreground">Review pending</p>
+          <p className="text-xs text-muted-foreground">Open editorial reviews</p>
           <p className="text-2xl font-semibold text-foreground">{loading ? '…' : reviewCounts.pending}</p>
+          <p className="text-xs text-muted-foreground">In review + Needs follow-up</p>
         </button>
       </div>
+      {!loading && <p className="text-xs text-muted-foreground mb-2">Editorial states across all posts: {reviewCounts.in_review} In review · {reviewCounts.needs_follow_up} Needs follow-up · {reviewCounts.not_reviewed} Not reviewed · {reviewCounts.approved} Approved. Not reviewed posts are not in the open review queue.</p>}
       <p className="text-xs text-muted-foreground mb-5">Archived posts are hidden from public view. Use Publish in a row’s actions to make an archived post visible again. Editor’s Picks are published standalone articles only. Editorial reviews and notes are staff-only.</p>
 
       {/* Filters */}
@@ -444,7 +446,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           <SelectTrigger aria-label="Filter by editorial review" className="w-44"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All review states</SelectItem>
-            <SelectItem value="pending">Review pending</SelectItem>
+            <SelectItem value="pending">Open editorial reviews</SelectItem>
             <SelectItem value="not_reviewed">Not reviewed</SelectItem>
             <SelectItem value="in_review">In review</SelectItem>
             <SelectItem value="needs_follow_up">Needs follow-up</SelectItem>
