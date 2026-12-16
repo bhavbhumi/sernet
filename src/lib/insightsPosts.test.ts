@@ -67,6 +67,7 @@ describe('Insights public pagination and collections', () => {
     expect(data.collections).toEqual([]);
     expect(data.categories).toEqual(['Mutual Funds']);
     expect(data.subcategories).toEqual({ 'Mutual Funds': ['Equity'] });
+    expect(data.availableFormats).toEqual(['Read']);
   });
 
   it('shows a collection on the overall page while excluding its lessons from standalone articles', async () => {
@@ -74,13 +75,39 @@ describe('Insights public pagination and collections', () => {
     const collections = builder({ data: [collectionRow], error: null });
     const parts = builder({ data: collectionStatsRow, error: null });
     const facets = builder({ data: [], error: null });
-    mockFrom(cards, collections, parts, facets);
+    mockFrom(cards, collections, builder({ data: [], error: null }), parts, facets);
     const data = await insightsQueryOptions({}).queryFn();
     expect(cards['is']).toHaveBeenCalledWith('collection_id', null);
+    expect(cards['eq']).toHaveBeenCalledWith('is_featured', false);
     expect(cards['range']).toHaveBeenCalledWith(0, 11);
     expect(parts['eq']).toHaveBeenCalledWith('collection_id', 'collection-1');
     expect(data.total).toBe(22);
     expect(data.collections).toEqual([{ ...collectionRow, ...readStats }]);
+  });
+
+  it('loads Editor’s Picks separately with the same category and format boundaries', async () => {
+    const cards = builder({ data: [], count: 8, error: null });
+    const collections = builder({ data: [], error: null });
+    const picks = builder({ data: [{ id: 'featured-1', is_featured: true }], error: null });
+    const facets = builder({ data: [{ category: 'Mutual Funds', sub_category: 'Equity', media_kind: 'video' }], error: null });
+    mockFrom(cards, collections, picks, facets);
+    const data = await insightsQueryOptions({ category: 'Mutual Funds', sub: 'Equity', format: 'Watch' }).queryFn();
+    expect(picks['eq']).toHaveBeenCalledWith('is_featured', true);
+    expect(picks['eq']).toHaveBeenCalledWith('category', 'Mutual Funds');
+    expect(picks['eq']).toHaveBeenCalledWith('sub_category', 'Equity');
+    expect(picks['in']).toHaveBeenCalledWith('media_kind', ['image', 'gif', 'video']);
+    expect(data.editorPicks).toHaveLength(1);
+    expect(data.availableFormats).toEqual(['Watch']);
+  });
+
+  it('searches the maintained title, summary and tag text with literal wildcards escaped', async () => {
+    const cards = builder({ data: [], count: 1, error: null });
+    const facets = builder({ data: [], error: null });
+    mockFrom(cards, facets);
+    await insightsQueryOptions({ q: '  CAS_100%  ' }).queryFn();
+    expect(cards['ilike']).toHaveBeenCalledWith('search_text', '%CAS\\_100\\%%');
+    expect(cards['is']).not.toHaveBeenCalledWith('collection_id', null);
+    expect(cards['eq']).not.toHaveBeenCalledWith('is_featured', false);
   });
 
   it('keeps relevant collections visible within a selected subcategory', async () => {
@@ -88,7 +115,7 @@ describe('Insights public pagination and collections', () => {
     const collections = builder({ data: [{ ...collectionRow, category: 'Markets', sub_category: 'Triggers' }], error: null });
     const parts = builder({ data: collectionStatsRow, error: null });
     const facets = builder({ data: [], error: null });
-    mockFrom(cards, collections, parts, facets);
+    mockFrom(cards, collections, builder({ data: [], error: null }), parts, facets);
     await insightsQueryOptions({ category: 'Markets', sub: 'Triggers' }).queryFn();
     expect(collections['eq']).toHaveBeenCalledWith('sub_category', 'Triggers');
   });
@@ -98,7 +125,7 @@ describe('Insights public pagination and collections', () => {
     const collections = builder({ data: [collectionRow], error: null });
     const parts = builder({ data: collectionStatsRow, error: null });
     const facets = builder({ data: [], error: null });
-    mockFrom(cards, collections, parts, facets);
+    mockFrom(cards, collections, builder({ data: [], error: null }), parts, facets);
     const data = await insightsQueryOptions({ category: 'Specialized Investment Funds (SIF)' }).queryFn();
     expect(cards['is']).toHaveBeenCalledWith('collection_id', null);
     expect(collections['eq']).toHaveBeenCalledWith('category', 'Specialized Investment Funds (SIF)');
@@ -110,7 +137,7 @@ describe('Insights public pagination and collections', () => {
     const cards = builder({ data: [], count: 1, error: null });
     const collections = builder({ data: [], error: null });
     const facets = builder({ data: [], error: null });
-    mockFrom(cards, collections, facets);
+    mockFrom(cards, collections, builder({ data: [], error: null }), facets);
     await insightsQueryOptions({ category: 'Mutual Funds' }).queryFn();
     expect(cards['order']).toHaveBeenNthCalledWith(1, 'published_at', { ascending: false, nullsFirst: false });
   });
@@ -135,7 +162,7 @@ describe('Insights public pagination and collections', () => {
     const cards = builder({ data: [], count: 1, error: null });
     const collections = builder({ data: [], error: null });
     const facets = builder({ data: [], error: null });
-    mockFrom(cards, collections, facets);
+    mockFrom(cards, collections, builder({ data: [], error: null }), facets);
     await insightsQueryOptions({}).queryFn();
     expect(cards['ilike']).not.toHaveBeenCalledWith('title', 'Daily Market News Update%');
     expect(facets['ilike']).not.toHaveBeenCalledWith('title', 'Daily Market News Update%');

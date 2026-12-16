@@ -27,10 +27,12 @@ function useLatestInsights() {
         .eq('status', 'published')
         .is('collection_id', null)
         .not('post_type', 'is', null)
+        .order('is_featured', { ascending: false })
         .order('published_at', { ascending: false, nullsFirst: false })
+        .order('id')
         .limit(60);
       if (error) throw error;
-      const rows = [...(data ?? [])].sort((x, y) => Number(!!y.is_featured) - Number(!!x.is_featured));
+      const rows = data ?? [];
       const seen = new Set<string>();
       const cards: InsightCard[] = [];
       for (const a of rows) {

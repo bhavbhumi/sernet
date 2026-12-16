@@ -1,6 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { notFound } from '@tanstack/react-router';
-import { typeFromSlug, mediaGroupOf, type MediaGroup } from '@/lib/insightsTaxonomy';
+import { MEDIA_GROUPS, typeFromSlug, mediaGroupOf, type MediaGroup } from '@/lib/insightsTaxonomy';
 import { isSifReadingOrder } from '@/lib/sifPlaybook';
 import { formatFromGroups, summariseCollectionFormats, type CollectionFormat } from '@/lib/insightCollections';
 
@@ -69,16 +69,37 @@ async function loadCollectionCards(search: InsightsSearch, page: number, format:
   let query = supabase.from('content_collections').select(COLLECTION_COLUMNS).eq('status', 'published');
   if (type !== 'All') query = query.eq('post_type', type);
   if (category) query = query.eq('category', category);
-  if (search.sub) query = query.eq('sub_category', search.sub);
+  if (search.sub && search.sub !== 'All') query = query.eq('sub_category', search.sub);
   const { data, error } = await query.order('title');
   if (error) throw error;
 
   const cards = await Promise.all((data ?? []).map(async row => {
     const stats = await loadCollectionStats(row.id);
+    if (stats.parts === 0) return null;
     if (format !== 'All' && !stats.availableFormats.includes(format as MediaGroup)) return null;
     return { ...(row as CollectionRow), ...stats };
   }));
   return cards.filter((card): card is InsightsCollection => card !== null);
+}
+
+async function loadEditorPicks(search: InsightsSearch, page: number, format: string, type: string, category: string | null, sub: string | null) {
+  if (page !== 1 || search.tag || search.q?.trim()) return [];
+  let query = supabase.from('articles')
+    .select(COLUMNS)
+    .eq('status', 'published')
+    .eq('is_featured', true)
+    .is('collection_id', null);
+  if (type !== 'All') query = query.eq('post_type', type);
+  if (category) query = query.eq('category', category);
+  if (sub) query = query.eq('sub_category', sub);
+  if (format === 'Watch') query = query.in('media_kind', ['image', 'gif', 'video']);
+  else if (format === 'Listen') query = query.eq('media_kind', 'audio');
+  else if (format === 'Read') query = query.or('media_kind.is.null,media_kind.not.in.(image,gif,video,audio)');
+  const { data, error } = await query
+    .order('published_at', { ascending: false, nullsFirst: false })
+    .order('id');
+  if (error) throw error;
+  return (data ?? []) as InsightsPost[];
 }
 
 export function insightsQueryOptions(search: InsightsSearch) {
@@ -101,11 +122,11 @@ export function insightsQueryOptions(search: InsightsSearch) {
         return query;
       };
       let query = baseQuery();
-      if (!directDiscovery) query = query.is('collection_id', null);
+      if (!directDiscovery) query = query.is('collection_id', null).eq('is_featured', false);
       if (category) query = query.eq('category', category);
       if (sub) query = query.eq('sub_category', sub);
       if (search.tag) query = query.contains('tags', [search.tag]);
-      if (search.q?.trim()) query = query.ilike('title', `%${search.q.trim().replace(/[\\%_]/g, '\\$&')}%`);
+      if (search.q?.trim()) query = query.ilike('search_text', `%${search.q.trim().replace(/[\\%_]/g, '\\$&')}%`);
       const ordered = isSifReadingOrder(search)
         ? query.order('title', { ascending: false })
         : query.order('published_at', { ascending: false, nullsFirst: false });
@@ -116,11 +137,15 @@ export function insightsQueryOptions(search: InsightsSearch) {
       if (count === null) throw new Error('Insights count unavailable');
       if (page > 1 && (page - 1) * INSIGHTS_PAGE_SIZE >= count) throw notFound();
 
-      const collections = await loadCollectionCards(search, page, format, type, category);
+      const [collections, editorPicks] = await Promise.all([
+        loadCollectionCards(search, page, format, type, category),
+        loadEditorPicks(search, page, format, type, category, sub),
+      ]);
 
       // Scan only small facet batches, retaining sets rather than the whole catalogue.
       const categories = new Set<string>();
       const subcategories = new Map<string, Set<string>>();
+      const formatSet = new Set<MediaGroup>();
       for (let offset = 0; ; offset += 1000) {
         let facets = supabase.from('articles').select('category,sub_category,media_kind').eq('status', 'published');
         if (type !== 'All') facets = facets.eq('post_type', type);
@@ -128,6 +153,7 @@ export function insightsQueryOptions(search: InsightsSearch) {
         if (result.error) throw result.error;
         for (const row of result.data ?? []) {
           const group = mediaGroupOf(row.media_kind);
+          formatSet.add(group);
           if (format === 'All' || format === group) {
             categories.add(row.category);
             if (row.sub_category) {
@@ -142,9 +168,11 @@ export function insightsQueryOptions(search: InsightsSearch) {
       return {
         posts: (data ?? []) as InsightsPost[],
         collections,
+        editorPicks,
         total: count,
         categories: [...categories].sort(),
         subcategories: Object.fromEntries([...subcategories].map(([name, options]) => [name, [...options].sort()])),
+        availableFormats: MEDIA_GROUPS.filter(group => formatSet.has(group)),
         page,
       };
     },

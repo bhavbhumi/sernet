@@ -1,5 +1,14 @@
 # Roadmap
 
+## Insights Phase 2: discovery and editorial curation
+- [x] Show only formats with published content, including featured and collection members
+- [x] Search database-maintained title, excerpt and tag text with partial, case-insensitive matching and safe wildcard handling
+- [x] Add a distinct Editor’s Picks section with three substantial evergreen guides; exclude picks from ordinary browsing without hiding them from direct search
+- [x] Prefer Editor’s Picks on the homepage while retaining one card per editorial subject
+- [x] Add Posts curation count/filter, row badges, Feature/Unfeature actions, broader admin search and a six-pick authoring limit
+- [x] Clear ineligible picks atomically when posts are unpublished, archived or assigned to collections
+- [x] Verify public desktop/mobile, signed-in create/feature/unfeature/unpublish/delete workflows, database cleanup and all 194 regression tests
+
 ## Insights Phase 1 completion: formats, collections and admin
 - [x] Separate Courses and Collections in public browsing and support subcategory filtering
 - [x] Derive collection format summaries from member articles; support Read, Watch, Listen and genuinely mixed memberships
@@ -24,7 +33,7 @@
 - [x] Move all 169 historical daily-news editions to the real hidden Archived status; preserve every other article and normal published-only visibility
 - [x] Verify desktop/mobile filters, search, course navigation and public archive exclusion; 176 tests and typecheck pass, database confirms Archived 169 / Published 1,037
 - [x] Signed-in Posts counts verified: Total 1,206 / Published 1,037 / Draft 0 / Archived 169
-- [ ] Publish the checked listing changes and confirm deployment
+- [ ] Publish the checked Phase 1–2 Insights changes and confirm deployment
 
 ## SIF ordering and timestamp display
 - [x] Reverse listings to Part 15 through Part 01, retaining dates and in-article reading order; public category/tag/search pagination passed and admin grouping regression passed (signed-in browser check unavailable this turn)

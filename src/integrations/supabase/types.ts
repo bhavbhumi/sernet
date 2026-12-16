@@ -138,6 +138,7 @@ export type Database = {
           post_type: string | null
           published_at: string | null
           read_time: string | null
+          search_text: string | null
           source_url: string | null
           status: Database["public"]["Enums"]["content_status"]
           sub_category: string | null
@@ -169,6 +170,7 @@ export type Database = {
           post_type?: string | null
           published_at?: string | null
           read_time?: string | null
+          search_text?: never
           source_url?: string | null
           status?: Database["public"]["Enums"]["content_status"]
           sub_category?: string | null
@@ -199,6 +201,7 @@ export type Database = {
           post_type?: string | null
           published_at?: string | null
           read_time?: string | null
+          search_text?: never
           source_url?: string | null
           status?: Database["public"]["Enums"]["content_status"]
           sub_category?: string | null
@@ -5172,6 +5175,14 @@ export type Database = {
       }
     }
     Functions: {
+      article_discovery_text: {
+        Args: {
+          article_excerpt: string
+          article_tags: string[]
+          article_title: string
+        }
+        Returns: string
+      }
       can_work_leads: { Args: { _module: string }; Returns: boolean }
       convert_shared_lead: {
         Args: {

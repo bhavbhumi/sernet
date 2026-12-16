@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Calendar, GraduationCap, Headphones, Layers, PlayCircle, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, GraduationCap, Headphones, Layers, PlayCircle, Star, type LucideIcon } from 'lucide-react';
 import { Link } from '@/lib/router-compat';
 import { mediaGroupOf, postPath, type MediaGroup } from '@/lib/insightsTaxonomy';
 import { sifUpdateLabel } from '@/lib/sifPlaybook';
@@ -50,6 +50,7 @@ export function InsightArticleCard({ post }: { post: InsightsPost }) {
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
           <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-muted-foreground" title={group}><FormatIcon className="h-3.5 w-3.5" />{group}</span>
+          {post.is_featured && <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary"><Star className="h-3.5 w-3.5 fill-current" />Editor’s Pick</span>}
           <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{post.category}</span>
           {post.sub_category && <span className="rounded-full bg-muted px-2 py-1 text-muted-foreground">{post.sub_category}</span>}
         </div>

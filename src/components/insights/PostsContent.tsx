@@ -6,7 +6,7 @@ import {
   AlertTriangle, Banknote, BookOpen, Briefcase, Building, CandlestickChart, ChevronLeft,
   ChevronRight, Coins, CornerDownRight, CreditCard, Factory, Globe2, GraduationCap,
   HandCoins, Headphones, Home, Landmark, Layers, LayoutGrid, LineChart, PieChart,
-  PlayCircle, Rocket, Search, ShieldCheck, TrendingUp, Umbrella, UserCheck, Wallet, X,
+  PlayCircle, Rocket, Search, ShieldCheck, Star, TrendingUp, Umbrella, UserCheck, Wallet, X,
   type LucideIcon,
 } from 'lucide-react';
 import { insightsQueryOptions, INSIGHTS_PAGE_SIZE } from '@/lib/insightsPosts';
@@ -77,12 +77,14 @@ export function PostsContent() {
   const [searchOpen, setSearchOpen] = useState(Boolean(q));
   const searchRef = useRef<HTMLInputElement>(null);
   const { data } = useSuspenseQuery(insightsQueryOptions(search));
-  const { posts: shown, collections, total, categories, subcategories, page } = data;
+  const { posts: shown, collections, editorPicks, total, categories, subcategories, availableFormats, page } = data;
   const totalPages = Math.ceil(total / PAGE_SIZE);
   const courses = collections.filter(collection => collection.kind === 'course');
   const curatedCollections = collections.filter(collection => collection.kind === 'collection');
+  const hasPicks = editorPicks.length > 0;
   const hasCollections = collections.length > 0;
   const hasArticles = total > 0;
+  const selectableFormats = MEDIA_GROUPS.filter(group => availableFormats.includes(group) || group === format);
 
   useEffect(() => {
     if (q) setSearchOpen(true);
@@ -129,6 +131,7 @@ export function PostsContent() {
     });
   };
   const collectionSummary = [
+    hasPicks ? `${editorPicks.length} ${editorPicks.length === 1 ? 'Editor’s Pick' : 'Editor’s Picks'}` : '',
     courses.length ? `${courses.length} ${courses.length === 1 ? 'course' : 'courses'}` : '',
     curatedCollections.length ? `${curatedCollections.length} ${curatedCollections.length === 1 ? 'collection' : 'collections'}` : '',
   ].filter(Boolean).join(' · ');
@@ -147,9 +150,10 @@ export function PostsContent() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}><span className="inline-flex items-center gap-2"><LayoutGrid className="h-4 w-4 text-primary" />All formats</span></SelectItem>
-              {MEDIA_GROUPS.map(group => {
+              {selectableFormats.map(group => {
                 const Icon = FORMAT_ICON[group];
-                return <SelectItem key={group} value={group}><span className="inline-flex items-center gap-2"><Icon className="h-4 w-4 text-primary" />{group}</span></SelectItem>;
+                const unavailable = !availableFormats.includes(group);
+                return <SelectItem key={group} value={group} disabled={unavailable}><span className="inline-flex items-center gap-2"><Icon className="h-4 w-4 text-primary" />{group}{unavailable ? ' (no content)' : ''}</span></SelectItem>;
               })}
             </SelectContent>
           </Select>
@@ -217,12 +221,20 @@ export function PostsContent() {
           </div>
         </div>
 
-        {!hasCollections && !hasArticles ? (
+        {!hasPicks && !hasCollections && !hasArticles ? (
           <p className="py-16 text-center text-muted-foreground">Try another format, category or search.</p>
         ) : (
           <>
+            {hasPicks && (
+              <section aria-labelledby="insights-editor-picks-heading">
+                <h2 id="insights-editor-picks-heading" className="mb-4 flex items-center gap-2 text-xl font-semibold text-foreground"><Star className="h-5 w-5 fill-primary text-primary" />Editor’s Picks</h2>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {editorPicks.map(post => <InsightArticleCard key={post.id} post={post} />)}
+                </div>
+              </section>
+            )}
             {courses.length > 0 && (
-              <section aria-labelledby="insights-courses-heading">
+              <section aria-labelledby="insights-courses-heading" className={hasPicks ? 'mt-10' : ''}>
                 <h2 id="insights-courses-heading" className="mb-4 text-xl font-semibold text-foreground">Courses</h2>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {courses.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
@@ -230,7 +242,7 @@ export function PostsContent() {
               </section>
             )}
             {curatedCollections.length > 0 && (
-              <section aria-labelledby="insights-collections-heading" className={courses.length ? 'mt-10' : ''}>
+              <section aria-labelledby="insights-collections-heading" className={hasPicks || courses.length ? 'mt-10' : ''}>
                 <h2 id="insights-collections-heading" className="mb-4 text-xl font-semibold text-foreground">Collections</h2>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {curatedCollections.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
@@ -238,7 +250,7 @@ export function PostsContent() {
               </section>
             )}
             {hasArticles && (
-              <section aria-labelledby="insights-articles-heading" className={hasCollections ? 'mt-10' : ''}>
+              <section aria-labelledby="insights-articles-heading" className={hasPicks || hasCollections ? 'mt-10' : ''}>
                 <h2 id="insights-articles-heading" className="mb-4 text-xl font-semibold text-foreground">Articles</h2>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {shown.map(post => <InsightArticleCard key={post.id} post={post} />)}

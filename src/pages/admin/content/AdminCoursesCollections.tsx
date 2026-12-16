@@ -248,10 +248,10 @@ export default function AdminCoursesCollections() {
     const nextPart = manageItem.kind === 'course'
       ? Math.max(0, ...manageMembers.map(article => article.collection_part ?? 0)) + 1
       : null;
-    const { error } = await supabase.from('articles').update({ collection_id: manageItem.id, collection_part: nextPart }).eq('id', selectedArticle);
+    const { error } = await supabase.from('articles').update({ collection_id: manageItem.id, collection_part: nextPart, is_featured: false }).eq('id', selectedArticle);
     if (error) toast({ title: 'Article could not be added', description: error.message, variant: 'destructive' });
     else {
-      toast({ title: 'Article added to collection' });
+      toast({ title: 'Article added to collection', description: 'Any Editor’s Pick selection was removed because picks are standalone articles.' });
       setSelectedArticle('');
       await fetchItems();
     }

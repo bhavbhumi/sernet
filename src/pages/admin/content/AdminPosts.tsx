@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Search, Eye, EyeOff, Upload, X, Loader2, Heart, Share2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Plus, Search, Eye, EyeOff, Upload, X, Loader2, Heart, Share2, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { RowActions } from '@/components/admin/RowActions';
 import { FieldInfoTooltip } from '@/components/admin/FieldInfoTooltip';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -20,7 +20,14 @@ import { useQuery } from '@tanstack/react-query';
 import { createTablePasteHandler } from '@/lib/tableUtils';
 import { resolvePublishedAt } from '@/lib/publishedAt';
 import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
-import { adminPostCounts, matchesAdminPostFilter } from '@/lib/insightsEditorial';
+import {
+  activeEditorPickCount,
+  adminPostCounts,
+  editorPickRejection,
+  matchesAdminPostFilter,
+  matchesAdminPostSearch,
+  MAX_EDITOR_PICKS,
+} from '@/lib/insightsEditorial';
 import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from '@/lib/sifPlaybook';
 import { collectionMatchesPost, collectionMembershipError, hasDuplicateCollectionPart, type CollectionClassification } from '@/lib/insightCollections';
 
@@ -115,6 +122,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const [filterCategory, setFilterCategory] = useState('all');
   const [filterContentType, setFilterContentType] = useState<string>(searchParams.get('format') ?? 'all');
   const [filterPostType, setFilterPostType] = useState<string>(searchParams.get('type') ?? 'all');
+  const [editorPicksOnly, setEditorPicksOnly] = useState(false);
   const [page, setPage] = useState(1);
   const [dialogOpen, setDialogOpen] = useState(searchParams.get('action') === 'new');
   const [editItem, setEditItem] = useState<Post | null>(null);
@@ -220,11 +228,26 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       toast({ title: 'Duplicate part number', description: 'Choose another part number or reorder the course from Courses & Collections.', variant: 'destructive' });
       return;
     }
+    const requestedEditorPick = form.is_featured && form.status === 'published' && !selectedCollection;
+    if (requestedEditorPick) {
+      const rejection = editorPickRejection({
+        id: editItem?.id,
+        title: form.title,
+        status: form.status,
+        is_featured: editItem?.is_featured ?? false,
+        collection_id: null,
+      }, items);
+      if (rejection) {
+        toast({ title: 'Editor’s Pick could not be saved', description: rejection, variant: 'destructive' });
+        return;
+      }
+    }
+    const clearsEditorPick = form.is_featured && !requestedEditorPick;
     setSaving(true);
     const payload: any = {
       title: form.title, excerpt: form.excerpt || null, body: form.body || null, author: form.author,
       content_type: form.content_type, category: form.category, sub_category: form.sub_category || null,
-      post_type: form.post_type || null, media_kind: form.media_kind, is_featured: form.is_featured,
+      post_type: form.post_type || null, media_kind: form.media_kind, is_featured: requestedEditorPick,
       tags: form.tags.split(',').map(t => t.trim()).filter(Boolean),
       media_url: form.media_url || null,
       thumbnail_url: ['audio', 'video'].includes(form.media_kind) ? (editItem?.thumbnail_url ?? null) : (form.media_url || null),
@@ -238,7 +261,14 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       ? await supabase.from('articles').update(payload).eq('id', editItem.id)
       : await supabase.from('articles').insert([payload]);
     if (error) toast({ title: 'Error', description: error.message, variant: 'destructive' });
-    else { toast({ title: editItem ? 'Post updated' : 'Post created' }); setDialogOpen(false); fetchItems(); }
+    else {
+      toast({
+        title: editItem ? 'Post updated' : 'Post created',
+        description: clearsEditorPick ? 'Editor’s Pick was removed because only published standalone articles are eligible.' : undefined,
+      });
+      setDialogOpen(false);
+      fetchItems();
+    }
     setSaving(false);
   };
 
@@ -250,22 +280,54 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
 
   const toggleStatus = async (item: Post) => {
     const newStatus = item.status === 'published' ? 'draft' : 'published';
-    await supabase.from('articles').update({ status: newStatus, published_at: resolvePublishedAt({ status: newStatus, itemDate: item.item_date, existingPublishedAt: item.published_at }) }).eq('id', item.id);
-    fetchItems();
+    const { error } = await supabase.from('articles').update({
+      status: newStatus,
+      is_featured: newStatus === 'published' ? (item.is_featured ?? false) : false,
+      published_at: resolvePublishedAt({ status: newStatus, itemDate: item.item_date, existingPublishedAt: item.published_at }),
+    }).eq('id', item.id);
+    if (error) toast({ title: 'Status could not be changed', description: error.message, variant: 'destructive' });
+    else {
+      toast({ title: newStatus === 'published' ? 'Post published' : 'Post unpublished', description: newStatus !== 'published' && item.is_featured ? 'Editor’s Pick was also removed.' : undefined });
+      fetchItems();
+    }
+  };
+
+  const toggleEditorPick = async (item: Post) => {
+    if (!item.is_featured) {
+      const rejection = editorPickRejection(item, items);
+      if (rejection) {
+        toast({ title: 'Cannot add Editor’s Pick', description: rejection, variant: 'destructive' });
+        return;
+      }
+    }
+    const next = !item.is_featured;
+    const { error } = await supabase.from('articles').update({ is_featured: next }).eq('id', item.id);
+    if (error) toast({ title: 'Editor’s Pick could not be changed', description: error.message, variant: 'destructive' });
+    else {
+      toast({ title: next ? 'Added to Editor’s Picks' : 'Removed from Editor’s Picks' });
+      await fetchItems();
+    }
   };
 
   const filtered = orderAdminPosts(items.filter(a => {
-    const matchSearch = a.title.toLowerCase().includes(search.toLowerCase());
+    const matchSearch = matchesAdminPostSearch(a, search);
     const matchStatus = matchesAdminPostFilter(a, filterStatus);
     const matchCat = filterCategory === 'all' || a.category === filterCategory;
     const matchType = filterContentType === 'all' || mediaGroupOf(a.media_kind).toLowerCase() === filterContentType;
     const matchPostType = filterPostType === 'all' || a.post_type === filterPostType;
-    return matchSearch && matchStatus && matchCat && matchType && matchPostType;
-  }), isSifReadingOrder({ category: filterCategory, q: search }));
+    const matchEditorPick = !editorPicksOnly || !!a.is_featured;
+    return matchSearch && matchStatus && matchCat && matchType && matchPostType && matchEditorPick;
+  }), isSifReadingOrder({ category: filterCategory, q: search.trim() }));
 
   const categoryOptions = ['all', ...(filterPostType === 'all' ? Array.from(new Set(items.map(a => a.category).filter(Boolean))).sort() : categoriesFor(filterPostType))];
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const editorPickCount = activeEditorPickCount(items);
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  useEffect(() => {
+    const lastPage = Math.max(1, totalPages);
+    if (page > lastPage) setPage(lastPage);
+  }, [page, totalPages]);
 
   const handlePage = (p: number) => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const handleFilterStatus = (v: string) => { setFilterStatus(v); setPage(1); };
@@ -294,7 +356,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       actions={<Button onClick={openNew} size="sm"><Plus className="h-4 w-4 mr-1.5" /> New Post</Button>}
     >
       {/* Stat chips */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-3">
         {([
           { key: 'all', label: 'Total' },
           { key: 'published', label: 'Published' },
@@ -306,14 +368,22 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             <p className="text-2xl font-semibold text-foreground">{loading ? '…' : statusCounts[key]}</p>
           </button>
         ))}
+        <button
+          onClick={() => { setEditorPicksOnly(current => !current); setPage(1); }}
+          aria-pressed={editorPicksOnly}
+          className={`border rounded-lg p-3 text-left transition-colors ${editorPicksOnly ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}
+        >
+          <p className="text-xs text-muted-foreground">Editor’s Picks</p>
+          <p className="text-2xl font-semibold text-foreground">{loading ? '…' : `${editorPickCount}/${MAX_EDITOR_PICKS}`}</p>
+        </button>
       </div>
-      <p className="text-xs text-muted-foreground mb-5">Archived posts are hidden from public view. Use Publish in a row’s actions to make an archived post visible again.</p>
+      <p className="text-xs text-muted-foreground mb-5">Archived posts are hidden from public view. Use Publish in a row’s actions to make an archived post visible again. Editor’s Picks are published standalone articles only.</p>
 
       {/* Filters */}
       <div className="flex gap-3 mb-4 flex-wrap items-center">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search posts..." className="pl-9" value={search} onChange={e => handleSearch(e.target.value)} />
+          <Input aria-label="Search posts" placeholder="Search posts..." className="pl-9" value={search} onChange={e => handleSearch(e.target.value)} />
         </div>
         <Select value={filterContentType} onValueChange={handleFilterContentType}>
           <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
@@ -376,12 +446,16 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
               ) : paginated.map(item => (
                 <tr key={item.id} className="hover:bg-muted/20">
                   <td className="px-4 py-3 align-top">
-                    <p className="font-medium text-foreground break-words">{item.title}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-medium text-foreground break-words">{item.title}</p>
+                      {item.is_featured && <Badge variant="secondary" className="gap-1"><Star className="h-3 w-3 fill-current text-primary" />Editor’s Pick</Badge>}
+                    </div>
                     <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{item.excerpt}</p>
                     {item.collection_id && <p className="mt-1 text-xs font-medium text-primary">{collections.find(collection => collection.id === item.collection_id)?.title ?? 'Assigned collection'}{item.collection_part ? ` · Part ${String(item.collection_part).padStart(2, '0')}` : ''}</p>}
                     <div className="flex items-center gap-0.5 mt-1.5 flex-nowrap">
                       <RowActions actions={[
                         { label: 'Review', icon: <Eye className="h-3.5 w-3.5" />, onClick: () => setPreviewItem(item) },
+                        { label: item.is_featured ? 'Unfeature' : 'Feature', icon: <Star className={`h-3.5 w-3.5 ${item.is_featured ? 'fill-current text-primary' : ''}`} />, onClick: () => toggleEditorPick(item) },
                         { label: item.status === 'published' ? 'Unpublish' : 'Publish', icon: item.status === 'published' ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />, onClick: () => toggleStatus(item) },
                         { label: 'Edit', onClick: () => openEdit(item) },
                         { label: 'Delete', onClick: () => handleDelete(item.id), variant: 'destructive', separator: true },
@@ -453,7 +527,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                 <Label>Title <span className="text-destructive">*</span></Label>
                 <FieldInfoTooltip tip="The main headline. Keep it concise and descriptive for SEO." />
               </div>
-              <Input placeholder="Post title" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
+              <Input aria-label="Title" placeholder="Post title" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
@@ -475,7 +549,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             <div className="space-y-1.5">
               <Label>Type <span className="text-destructive">*</span></Label>
               <Select value={form.post_type || undefined} onValueChange={v => setForm(f => ({ ...f, post_type: v, category: '', sub_category: '', collection_id: '', collection_part: '' }))}>
-                <SelectTrigger><SelectValue placeholder="Choose Insights tab" /></SelectTrigger>
+                <SelectTrigger aria-label="Type"><SelectValue placeholder="Choose Insights tab" /></SelectTrigger>
                 <SelectContent>
                   {POST_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
                 </SelectContent>
@@ -484,7 +558,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             <div className="space-y-1.5">
               <Label>Category <span className="text-destructive">*</span></Label>
               <Select value={form.category || undefined} disabled={!form.post_type} onValueChange={v => setForm(f => ({ ...f, category: v, sub_category: '', collection_id: '', collection_part: '' }))}>
-                <SelectTrigger><SelectValue placeholder={form.post_type ? 'Choose category' : 'Choose Type first'} /></SelectTrigger>
+                <SelectTrigger aria-label="Category"><SelectValue placeholder={form.post_type ? 'Choose category' : 'Choose Type first'} /></SelectTrigger>
                 <SelectContent>
                   {form.category && !catOpts.includes(form.category) && <SelectItem value={form.category}>{form.category} (old)</SelectItem>}
                   {catOpts.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
@@ -494,7 +568,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             <div className="space-y-1.5">
               <Label>Sub Category {subOpts.length > 0 && <span className="text-destructive">*</span>}</Label>
               <Select value={form.sub_category || undefined} disabled={subOpts.length === 0} onValueChange={v => setForm(f => ({ ...f, sub_category: v, collection_id: '', collection_part: '' }))}>
-                <SelectTrigger><SelectValue placeholder={subOpts.length ? 'Choose sub category' : 'None for this category'} /></SelectTrigger>
+                <SelectTrigger aria-label="Sub Category"><SelectValue placeholder={subOpts.length ? 'Choose sub category' : 'None for this category'} /></SelectTrigger>
                 <SelectContent>
                   {form.sub_category && !subOpts.includes(form.sub_category) && <SelectItem value={form.sub_category}>{form.sub_category} (old)</SelectItem>}
                   {subOpts.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
@@ -506,7 +580,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                 <Label>Course or Collection</Label>
                 <FieldInfoTooltip tip="Standalone is the default. Members disappear from ordinary browsing but remain available through their parent page, direct URLs and search." />
               </div>
-              <Select value={form.collection_id || 'standalone'} onValueChange={value => setForm(f => ({ ...f, collection_id: value === 'standalone' ? '' : value, collection_part: '' }))}>
+              <Select value={form.collection_id || 'standalone'} onValueChange={value => setForm(f => ({ ...f, collection_id: value === 'standalone' ? '' : value, collection_part: '', is_featured: value === 'standalone' ? f.is_featured : false }))}>
                 <SelectTrigger aria-label="Course or Collection"><SelectValue /></SelectTrigger>
                 <SelectContent className="max-h-[50vh]">
                   <SelectItem value="standalone">Standalone article</SelectItem>
@@ -523,11 +597,17 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <Label>Tags</Label>
-              <Input placeholder="Comma separated, e.g. Nifty, RBI Policy" value={form.tags} onChange={e => setForm(f => ({ ...f, tags: e.target.value }))} />
+              <Input aria-label="Tags" placeholder="Comma separated, e.g. Nifty, RBI Policy" value={form.tags} onChange={e => setForm(f => ({ ...f, tags: e.target.value }))} />
             </div>
-            <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={form.is_featured} onChange={e => setForm(f => ({ ...f, is_featured: e.target.checked }))} className="h-4 w-4 accent-primary" />
-              Editor's Pick (show in the highlighted row on Insights)
+            <label className={`flex items-center gap-2 text-sm ${form.status === 'published' && !selectedFormCollection ? 'cursor-pointer' : 'cursor-not-allowed opacity-60'}`}>
+              <input
+                type="checkbox"
+                checked={form.is_featured}
+                disabled={(form.status !== 'published' || !!selectedFormCollection) && !form.is_featured}
+                onChange={e => setForm(f => ({ ...f, is_featured: e.target.checked }))}
+                className="h-4 w-4 accent-primary"
+              />
+              Editor’s Pick ({editorPickCount}/{MAX_EDITOR_PICKS}; published standalone articles only)
             </label>
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
@@ -548,8 +628,8 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                 <Label>Status</Label>
                 <FieldInfoTooltip tip="Draft keeps the post hidden. Published makes it live. Archived removes from public view." />
               </div>
-              <Select value={form.status} onValueChange={v => setForm(f => ({ ...f, status: v }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+              <Select value={form.status} onValueChange={v => setForm(f => ({ ...f, status: v, is_featured: v === 'published' ? f.is_featured : false }))}>
+                <SelectTrigger aria-label="Status"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="draft">Draft</SelectItem>
                   <SelectItem value="published">Published</SelectItem>
@@ -573,7 +653,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                 <Label>Excerpt</Label>
                 <FieldInfoTooltip tip="A short 2–3 sentence summary shown on the card." />
               </div>
-              <Textarea placeholder="Short summary..." rows={2} value={form.excerpt} onChange={e => setForm(f => ({ ...f, excerpt: e.target.value }))} />
+              <Textarea aria-label="Excerpt" placeholder="Short summary..." rows={2} value={form.excerpt} onChange={e => setForm(f => ({ ...f, excerpt: e.target.value }))} />
             </div>
 
             {form.content_type !== 'report' && (
