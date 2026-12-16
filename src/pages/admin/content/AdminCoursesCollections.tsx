@@ -317,7 +317,7 @@ export default function AdminCoursesCollections() {
         {([
           ['all', 'Total'], ['course', 'Courses'], ['collection', 'Collections'], ['published', 'Published'],
         ] as const).map(([key, label]) => (
-          <button key={key} onClick={() => { if (key === 'published') setFilterStatus('published'); else { setFilterKind(key); setFilterStatus('all'); } }} className={`rounded-lg border p-3 text-left ${(key === 'published' ? filterStatus === 'published' : filterKind === key && filterStatus === 'all') ? 'border-primary bg-primary/5' : 'border-border'}`}>
+          <button key={key} onClick={() => { setSearch(''); setFilterKind(key === 'published' ? 'all' : key); setFilterStatus(key === 'published' ? 'published' : 'all'); }} className={`rounded-lg border p-3 text-left ${(key === 'published' ? filterStatus === 'published' : filterKind === key && filterStatus === 'all') ? 'border-primary bg-primary/5' : 'border-border'}`}>
             <p className="text-xs text-muted-foreground">{label}</p>
             <p className="text-2xl font-semibold text-foreground">{loading ? '…' : counts[key]}</p>
           </button>

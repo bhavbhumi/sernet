@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   activeEditorPickCount,
+  adminCounterFilters,
   adminPostCounts,
   editorPickRejection,
   isDailyNewsArchive,
@@ -22,6 +23,13 @@ describe('Daily-news archive identity', () => {
 
 describe('Admin discovery and Editor’s Picks', () => {
   const eligible = { id: 'pick', title: 'Bond guide', status: 'published', is_featured: true, collection_id: null };
+
+  it('opens each counter as a complete list without inherited search or filters', () => {
+    expect(adminCounterFilters('picks')).toEqual({ search: '', status: 'all', category: 'all', format: 'all', postType: 'all', editorPicksOnly: true, editorialReview: 'all', page: 1 });
+    expect(adminCounterFilters('reviews')).toEqual({ search: '', status: 'all', category: 'all', format: 'all', postType: 'all', editorPicksOnly: false, editorialReview: 'pending', page: 1 });
+    expect(adminCounterFilters('archived')).toEqual({ search: '', status: 'archived', category: 'all', format: 'all', postType: 'all', editorPicksOnly: false, editorialReview: 'all', page: 1 });
+    expect(adminCounterFilters('all').status).toBe('all');
+  });
 
   it('searches trimmed titles, summaries and tags without relying on title wording', () => {
     expect(matchesAdminPostSearch({ title: 'Portfolio review', excerpt: 'Understand your CAS', tags: ['KFintech'], status: 'published' }, '  cas  ')).toBe(true);

@@ -22,6 +22,7 @@ import { resolvePublishedAt } from '@/lib/publishedAt';
 import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
 import {
   activeEditorPickCount,
+  adminCounterFilters,
   adminPostCounts,
   editorPickRejection,
   matchesAdminPostFilter,
@@ -349,6 +350,17 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const handleSearch = (v: string) => { setSearch(v); setPage(1); };
   const handleFilterCategory = (v: string) => { setFilterCategory(v); setPage(1); };
   const handleFilterContentType = (v: string) => { setFilterContentType(v); setPage(1); };
+  const openCounter = (counter: Parameters<typeof adminCounterFilters>[0]) => {
+    const filters = adminCounterFilters(counter);
+    setSearch(filters.search);
+    setFilterStatus(filters.status);
+    setFilterCategory(filters.category);
+    setFilterContentType(filters.format);
+    setFilterPostType(filters.postType);
+    setEditorPicksOnly(filters.editorPicksOnly);
+    setFilterEditorialReview(filters.editorialReview);
+    setPage(filters.page);
+  };
 
   const statusCounts = adminPostCounts(items);
   const reviewCounts = editorialReviewCounts(items.map(item => item.id), editorialReviews);
@@ -379,13 +391,13 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           { key: 'draft', label: 'Draft' },
           { key: 'archived', label: 'Archived' },
         ] as const).map(({ key, label }) => (
-          <button key={key} onClick={() => handleFilterStatus(key)} className={`border rounded-lg p-3 text-left transition-colors ${filterStatus === key ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}>
+          <button key={key} onClick={() => openCounter(key)} className={`border rounded-lg p-3 text-left transition-colors ${filterStatus === key && !editorPicksOnly && filterEditorialReview === 'all' ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}>
             <p className="text-xs text-muted-foreground">{label}</p>
             <p className="text-2xl font-semibold text-foreground">{loading ? '…' : statusCounts[key]}</p>
           </button>
         ))}
         <button
-          onClick={() => { setEditorPicksOnly(current => !current); setPage(1); }}
+          onClick={() => openCounter('picks')}
           aria-pressed={editorPicksOnly}
           className={`border rounded-lg p-3 text-left transition-colors ${editorPicksOnly ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}
         >
@@ -393,7 +405,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           <p className="text-2xl font-semibold text-foreground">{loading ? '…' : `${editorPickCount}/${MAX_EDITOR_PICKS}`}</p>
         </button>
         <button
-          onClick={() => { setFilterEditorialReview(current => current === 'pending' ? 'all' : 'pending'); setPage(1); }}
+          onClick={() => openCounter('reviews')}
           aria-pressed={filterEditorialReview === 'pending'}
           className={`border rounded-lg p-3 text-left transition-colors ${filterEditorialReview === 'pending' ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}
         >

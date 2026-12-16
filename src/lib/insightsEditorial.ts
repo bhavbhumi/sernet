@@ -15,6 +15,19 @@ type EditorialPost = {
 
 export const MAX_EDITOR_PICKS = 6;
 
+export function adminCounterFilters(counter: 'all' | 'published' | 'draft' | 'archived' | 'picks' | 'reviews') {
+  return {
+    search: '',
+    status: counter === 'picks' || counter === 'reviews' ? 'all' : counter,
+    category: 'all',
+    format: 'all',
+    postType: 'all',
+    editorPicksOnly: counter === 'picks',
+    editorialReview: counter === 'reviews' ? 'pending' as const : 'all' as const,
+    page: 1,
+  };
+}
+
 export function matchesAdminPostFilter(post: EditorialPost, filter: string): boolean {
   return filter === 'all' || post.status === filter;
 }

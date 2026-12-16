@@ -67,4 +67,5 @@
 - Courses use unique positive parts, descending cards and ascending reading links; collections use chronology and member-derived formats. Content Studio manages metadata/membership/order without altering dates.
 - Show only available formats and search `articles.search_text`; Editor’s Picks are published standalone articles capped at six and database-cleared when ineligible.
 - Keep editorial notes in admin-only `article_editorial_reviews`; approval needs a reader question, complete checklist and genuine reviewer identity, while AI-assisted audits remain in review or follow-up.
+- Content Studio global counters reset unrelated list filters before selecting their scope, so the resulting list matches the displayed count.
 - Share public article visibility rules and prefetch parent navigation through the article route; course members use ascending previous/next links and collection members link to their published parent without changing URLs.
