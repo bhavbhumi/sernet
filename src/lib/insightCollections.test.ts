@@ -4,6 +4,7 @@ import {
   collectionMembershipError,
   collectionSlug,
   hasDuplicateCollectionPart,
+  isValidCollectionClassification,
   summariseCollectionFormats,
   type CollectionClassification,
 } from './insightCollections';
@@ -35,6 +36,13 @@ describe('Insights collection formats and membership', () => {
   it('allows unnumbered collection members but not orphan parts', () => {
     expect(collectionMembershipError({ ...course, kind: 'collection' }, null)).toBeNull();
     expect(collectionMembershipError(null, 2)).toMatch('requires a parent');
+  });
+
+  it('allows category-wide courses while rejecting invalid classifications', () => {
+    expect(isValidCollectionClassification('Investment', 'Mutual Funds', null)).toBe(true);
+    expect(isValidCollectionClassification('Investment', 'Mutual Funds', 'Equity')).toBe(true);
+    expect(isValidCollectionClassification('Investment', 'Mutual Funds', 'Stocks')).toBe(false);
+    expect(isValidCollectionClassification('Macro & Markets', 'Mutual Funds', null)).toBe(false);
   });
 
   it('keeps classification boundaries when assigning articles', () => {

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { RowActions } from '@/components/admin/RowActions';
 import { FieldInfoTooltip } from '@/components/admin/FieldInfoTooltip';
+import { CoursePreviewDialog } from '@/components/admin/CoursePreviewDialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -15,13 +16,13 @@ import { supabase } from '@/integrations/supabase/client';
 import {
   collectionMatchesPost,
   collectionSlug,
+  isValidCollectionClassification,
   summariseCollectionFormats,
   type CollectionKind,
 } from '@/lib/insightCollections';
 import {
   POST_TYPES,
   categoriesFor,
-  isValidPostClassification,
   mediaGroupOf,
   subCategoriesFor,
 } from '@/lib/insightsTaxonomy';
@@ -61,6 +62,9 @@ interface CollectionRow {
 interface ArticleRow {
   id: string;
   title: string;
+  excerpt: string | null;
+  body: string | null;
+  thumbnail_url: string | null;
   status: string;
   post_type: string | null;
   category: string;
@@ -97,6 +101,7 @@ export default function AdminCoursesCollections() {
   const [saving, setSaving] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
   const [manageItem, setManageItem] = useState<CollectionRow | null>(null);
+  const [previewItem, setPreviewItem] = useState<CollectionRow | null>(null);
   const [selectedArticle, setSelectedArticle] = useState('');
   const [membershipSaving, setMembershipSaving] = useState(false);
   const coverInputRef = useRef<HTMLInputElement>(null);
@@ -106,7 +111,7 @@ export default function AdminCoursesCollections() {
     try {
       const [collectionRows, articleRows] = await Promise.all([
         readAllMISRows((from, to) => supabase.from('content_collections').select('*').order('created_at', { ascending: false }).order('id').range(from, to)),
-        readAllMISRows((from, to) => supabase.from('articles').select('id,title,status,post_type,category,sub_category,media_kind,collection_id,collection_part').order('created_at', { ascending: false }).order('id').range(from, to)),
+        readAllMISRows((from, to) => supabase.from('articles').select('id,title,excerpt,body,thumbnail_url,status,post_type,category,sub_category,media_kind,collection_id,collection_part').order('created_at', { ascending: false }).order('id').range(from, to)),
       ]);
       setCollections(collectionRows as CollectionRow[]);
       setArticles(articleRows as ArticleRow[]);
@@ -180,8 +185,8 @@ export default function AdminCoursesCollections() {
       toast({ title: 'Complete the collection details', description: 'Title, description and a readable URL slug are required.', variant: 'destructive' });
       return;
     }
-    if (!isValidPostClassification(form.post_type, form.category, form.sub_category || null)) {
-      toast({ title: 'Check the classification', description: 'Choose a valid Type, Category and Subcategory combination.', variant: 'destructive' });
+    if (!isValidCollectionClassification(form.post_type, form.category, form.sub_category || null)) {
+      toast({ title: 'Check the classification', description: 'Choose a valid Type and Category, with an optional valid Subcategory.', variant: 'destructive' });
       return;
     }
     if (editItem) {
@@ -361,6 +366,7 @@ export default function AdminCoursesCollections() {
                           <p className="font-medium text-foreground">{item.title}</p>
                           <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{item.description}</p>
                           <div className="mt-1.5"><RowActions actions={[
+                            { label: 'Preview', icon: <Eye className="h-3.5 w-3.5" />, onClick: () => setPreviewItem(item) },
                             { label: 'Manage articles', icon: <Layers className="h-3.5 w-3.5" />, onClick: () => openManage(item) },
                             { label: 'Edit', onClick: () => openEdit(item) },
                             { label: item.status === 'published' ? 'Unpublish' : 'Publish', icon: item.status === 'published' ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />, onClick: () => toggleStatus(item) },
@@ -378,6 +384,13 @@ export default function AdminCoursesCollections() {
         </div>
       </div>
 
+      <CoursePreviewDialog
+        key={previewItem?.id ?? 'no-course-preview'}
+        collection={previewItem}
+        articles={previewItem ? membersFor(previewItem.id) : []}
+        onClose={() => setPreviewItem(null)}
+      />
+
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
           <DialogHeader><DialogTitle>{editItem ? `Edit ${editItem.kind === 'course' ? 'Course' : 'Collection'}` : 'New Course or Collection'}</DialogTitle></DialogHeader>
@@ -389,7 +402,7 @@ export default function AdminCoursesCollections() {
             <div className="space-y-1.5"><Label>Status *</Label><Select value={form.status} onValueChange={status => setForm(current => ({ ...current, status }))}><SelectTrigger aria-label="Collection status"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="archived">Archived</SelectItem></SelectContent></Select></div>
             <div className="space-y-1.5"><Label>Type *</Label><Select value={form.post_type || undefined} onValueChange={value => setForm(current => ({ ...current, post_type: value, category: '', sub_category: '' }))}><SelectTrigger aria-label="Collection type"><SelectValue placeholder="Choose Type" /></SelectTrigger><SelectContent>{POST_TYPES.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}</SelectContent></Select></div>
             <div className="space-y-1.5"><Label>Category *</Label><Select value={form.category || undefined} disabled={!form.post_type} onValueChange={value => setForm(current => ({ ...current, category: value, sub_category: '' }))}><SelectTrigger aria-label="Collection category"><SelectValue placeholder="Choose Category" /></SelectTrigger><SelectContent>{catOpts.map(category => <SelectItem key={category} value={category}>{category}</SelectItem>)}</SelectContent></Select></div>
-            <div className="space-y-1.5 sm:col-span-2"><Label>Subcategory {subOpts.length > 0 && '*'}</Label><Select value={form.sub_category || undefined} disabled={!subOpts.length} onValueChange={value => setForm(current => ({ ...current, sub_category: value }))}><SelectTrigger><SelectValue placeholder={subOpts.length ? 'Choose Subcategory' : 'None for this category'} /></SelectTrigger><SelectContent>{subOpts.map(subcategory => <SelectItem key={subcategory} value={subcategory}>{subcategory}</SelectItem>)}</SelectContent></Select></div>
+            <div className="space-y-1.5 sm:col-span-2"><Label>Subcategory <span className="font-normal text-muted-foreground">(optional)</span></Label><Select value={form.sub_category || 'all'} disabled={!subOpts.length} onValueChange={value => setForm(current => ({ ...current, sub_category: value === 'all' ? '' : value }))}><SelectTrigger aria-label="Collection subcategory"><SelectValue placeholder={subOpts.length ? 'All subcategories' : 'None for this category'} /></SelectTrigger><SelectContent>{subOpts.length > 0 && <SelectItem value="all">All subcategories</SelectItem>}{subOpts.map(subcategory => <SelectItem key={subcategory} value={subcategory}>{subcategory}</SelectItem>)}</SelectContent></Select><p className="text-xs text-muted-foreground">Use All subcategories for a category-wide course or collection.</p></div>
             <div className="space-y-1.5 sm:col-span-2"><div className="flex items-center gap-1.5"><Label>Cover image</Label><FieldInfoTooltip tip="Used on the vertical collection card and public collection page. The parent format is derived from member articles." /></div>{form.cover_url ? <div className="flex items-center gap-3 rounded-lg border border-border p-3"><img src={form.cover_url} alt="Collection cover preview" className="h-20 w-32 rounded bg-muted object-contain" /><span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{form.cover_url}</span><Button type="button" variant="ghost" size="sm" aria-label="Remove cover" onClick={() => setForm(current => ({ ...current, cover_url: '' }))}><X className="h-4 w-4" /></Button></div> : <div className="flex gap-2"><Input placeholder="Paste an image URL or upload…" value={form.cover_url} onChange={event => setForm(current => ({ ...current, cover_url: event.target.value }))} /><Button type="button" variant="outline" size="icon" aria-label="Upload collection cover" disabled={uploadingCover} onClick={() => coverInputRef.current?.click()}>{uploadingCover ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}</Button><input ref={coverInputRef} type="file" accept="image/*" className="hidden" onChange={event => event.target.files?.[0] && uploadCover(event.target.files[0])} /></div>}</div>
           </div>
           <div className="mt-4 flex justify-end gap-2"><Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button><Button onClick={handleSave} disabled={saving}>{saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />}{editItem ? 'Update' : 'Create'}</Button></div>

@@ -1,4 +1,4 @@
-import { MEDIA_GROUPS, mediaGroupOf, type MediaGroup } from '@/lib/insightsTaxonomy';
+import { MEDIA_GROUPS, categoriesFor, mediaGroupOf, subCategoriesFor, type MediaGroup } from '@/lib/insightsTaxonomy';
 
 export type CollectionKind = 'course' | 'collection';
 export type CollectionFormat = MediaGroup | 'Mixed';
@@ -22,6 +22,12 @@ export function summariseCollectionFormats(mediaKinds: Array<string | null>): {
   const present = new Set(mediaKinds.map(mediaGroupOf));
   const availableFormats = MEDIA_GROUPS.filter(group => present.has(group));
   return { format: formatFromGroups(availableFormats), availableFormats };
+}
+
+/** Collections may cover one subcategory or the whole valid parent category. */
+export function isValidCollectionClassification(type: string, category: string, subCategory?: string | null): boolean {
+  if (!categoriesFor(type).includes(category)) return false;
+  return !subCategory || subCategoriesFor(type, category).includes(subCategory);
 }
 
 export function collectionMatchesPost(
