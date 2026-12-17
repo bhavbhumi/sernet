@@ -1,5 +1,11 @@
 # Roadmap
 
+## Series visibility check
+- [x] Confirm all three published Series and compare preview/admin with the older live interface
+- [x] Make publication types directly visible in Posts; verify Series filtering and all three Series in management
+- [x] Verify preview public Series and reload persistence; 221 regression tests pass
+- [ ] The updated live interface awaits website publication approval
+
 ## Approved four-type Insights structure
 - [x] Extend types and optional related-publication links; reclassify only approved parents and preserve article identity
 - [x] Update public type/format/category discovery and published-only date calendar with URL filters

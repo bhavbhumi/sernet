@@ -32,6 +32,7 @@ import {
 import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from '@/lib/sifPlaybook';
 import { publicationLabel, collectionMatchesPost, collectionMembershipError, hasDuplicateCollectionPart, type CollectionClassification } from '@/lib/insightCollections';
 import { EditorialReviewDialog } from '@/components/admin/EditorialReviewDialog';
+import { Link } from '@tanstack/react-router';
 import {
   EDITORIAL_REVIEW_STATUS_LABELS,
   editorialReviewCounts,
@@ -387,6 +388,18 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       subtitle="Insights posts — Read, Watch and Listen"
       actions={<Button onClick={openNew} size="sm"><Plus className="h-4 w-4 mr-1.5" /> New Post</Button>}
     >
+      <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="Publication types">
+        {([
+          ['all', 'All types'], ['course', 'Courses'], ['collection', 'Collections'], ['series', 'Series'], ['article', 'Articles'],
+        ] as const).map(([value, label]) => (
+          <Button key={value} size="sm" variant={filterPublicationType === value ? 'default' : 'outline'} aria-pressed={filterPublicationType === value} onClick={() => { openCounter('all'); setFilterPublicationType(value); }}>
+            {label}
+          </Button>
+        ))}
+        <Button asChild variant="link" size="sm">
+          <Link to="/admin/marketing/content/courses-collections">Manage Courses, Collections & Series</Link>
+        </Button>
+      </div>
       {/* Stat chips */}
       <div className="grid grid-cols-2 sm:grid-cols-6 gap-3 mb-3">
         {([
