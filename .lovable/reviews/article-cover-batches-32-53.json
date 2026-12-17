@@ -61,5 +61,17 @@
   "listing_checks": "pending",
   "remaining_categories": {
     "Mutual Funds": 156
-  }
+  },
+  "live_asset_integrity": "All 263 delivered files match reviewed corrected artwork hashes",
+  "cover_text_fit": "All title lines \u2264690 pixels; all subtitle lines \u2264650 pixels",
+  "tablet_listing_check": {
+    "viewport": [
+      905,
+      575
+    ],
+    "cards": 12,
+    "page_errors": 0,
+    "result": "passed"
+  },
+  "earlier_macro_text_fit": "All 26 earlier covers fit the safe text column"
 }
