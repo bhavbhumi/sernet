@@ -56,7 +56,11 @@
   },
   "regression_tests": "227 passed",
   "build": "passed",
-  "preview_article_checks": "running",
+  "preview_article_checks": {
+    "desktop": 263,
+    "mobile": 263,
+    "result": "passed"
+  },
   "live_article_checks": {
     "desktop": 263,
     "mobile": 263,
