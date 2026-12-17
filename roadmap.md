@@ -1,10 +1,10 @@
 # Roadmap
 
 ## Passive Investing course depth and human-centred visuals
-- [ ] Benchmark public course learning design and audit current lessons
-- [ ] Deepen six lessons with Topic → Lesson → Section hierarchy, guided practice and capstone assessment
-- [ ] Replace repeated covers and add distinctive human-centred teaching illustrations
-- [ ] Verify all draft lessons, visual quality, mobile reading and public exclusion; keep unpublished
+- [x] Benchmark public course learning design and audit current lessons
+- [x] Deepen six lessons with Topic → Lesson → Section hierarchy, guided practice and capstone assessment
+- [x] Replace repeated covers and add distinctive human-centred teaching illustrations
+- [x] Verify all draft lessons, visual quality, mobile reading and public exclusion; keep unpublished
 
 
 ## Course programme and Foundations naming

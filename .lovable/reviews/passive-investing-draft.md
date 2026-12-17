@@ -33,3 +33,16 @@ Checked numerical examples: free-float weights 50/25/15/10; ETF premium 0.4% and
 ## Remaining decision
 
 Management reviews this draft course before authorising publication or applying the approach to Behavioural Finance, Financial Planning and Taxation. No publication or site deployment was requested.
+
+
+## Management feedback revision — 17 December 2026
+
+The first draft was not accepted as sufficiently skills-based. This revision retains the six lesson URLs, original dates, membership and Draft status while adding three explicit topics, six lesson headings and consecutive numbered sections (16–17 per lesson). Topic 01 covers exposure and access; Topic 02 covers implementation evidence and look-through risk; Topic 03 covers policy and review. Source and scope notes follow the instructional material.
+
+All six lessons now include a third worked case, deeper applied explanations, guided labs and corrective feedback. The final capstone connects five evidence sheets with a proposed self-study rubric; no certification or personalised suitability approval is implied. Course duration is now estimated at 3–4 hours including practice, replacing the earlier two-hour description.
+
+Seven newly generated, genuinely different human-centred covers replace the repeated scene. Six additional human-led concept illustrations accompany the six retained numerical teaching charts. Illustrated sizes/paths are explicitly not quantitative evidence. Fictional cases, amounts and return assumptions remain labelled.
+
+Learning-design references: Open University OpenLearn Asset allocation in investment (https://www.open.edu/openlearn/mod/oucontent/view.php?id=48678&printable=1), reviewed for learning outcomes, applied activities, investment-policy exercises and feedback; Coursera Securing Investment Returns in the Long Run (https://www.coursera.org/learn/investment-returns-long-run), public module/outcome descriptions. These informed instructional structure only, with no copied lesson text, affiliation or course-equivalence claim. SEBI ETF education and the dated passive-fund circular remain concept references; full current-document and named editorial approval are still pending.
+
+Staff preview now shows the parent cover and groups explicitly marked course lessons under their Topic headings. Existing unmarked publications retain the normal ungrouped navigation. Verified as a temporary staff test user, not the owner's personal account: six lessons, three cases each, three images each, three topic groups, three mobile samples and all signed-out draft/sitemap exclusions. New arithmetic checks cover weighted order-depth execution, entry-premium return and hypothetical switch-cost recovery. No other article hash changed.

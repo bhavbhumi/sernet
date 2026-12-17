@@ -21,3 +21,8 @@ assert isclose(720000/1140000*100,63.1578947368421)
 assert isclose(800000-.6*1200000,80000)
 assert isclose(800000/.6-1200000,133333.3333333333)
 print('All fictional course calculations passed')
+
+assert isclose((20*100.4+40*100.6+40*101)/100,100.72)
+assert 20*100.4+40*100.6+40*101==10072
+assert isclose((108/101-1)*100,6.930693069306931)
+assert 2000/400==5
