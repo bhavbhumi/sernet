@@ -3253,5 +3253,11 @@
     "standalone_articles": 289,
     "collection_members": 0,
     "corrected_current_batch_covers": 263
+  },
+  "visual_review": {
+    "all_rendered_covers": 263,
+    "desktop_batch_samples": 22,
+    "mobile_batch_samples": 22,
+    "result": "passed"
   }
 }
