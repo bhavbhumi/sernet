@@ -1,0 +1,54 @@
+{
+  "category": "Stocks",
+  "batches": {
+    "27": 12,
+    "28": 12,
+    "29": 12,
+    "30": 12,
+    "31": 6
+  },
+  "newly_standardised_covers": 54,
+  "total_standardised_category_covers": 126,
+  "overall_consistency_pass_covers": 341,
+  "cover_format": "WEBP",
+  "cover_dimensions": [1792, 1008],
+  "distinct_cover_files_verified": 54,
+  "preview_article_checks": {
+    "desktop": 54,
+    "mobile": 54,
+    "result": "passed"
+  },
+  "live_article_checks": {
+    "desktop": 54,
+    "mobile": 54,
+    "result": "passed",
+    "domain": "sernetindia.com"
+  },
+  "listing_checks": {
+    "covers_checked": 126,
+    "pages": 11,
+    "desktop": "passed",
+    "mobile": "passed"
+  },
+  "preservation": {
+    "updated_body_hashes_verified": 54,
+    "standardised_database_covers": 126,
+    "unexpected_scope_records": 0,
+    "previous_covers_unchanged": 72,
+    "unchanged_fields": [
+      "body",
+      "title",
+      "category",
+      "content_type",
+      "URL",
+      "published_at",
+      "status"
+    ]
+  },
+  "regression_tests": "227 passed",
+  "typecheck": "passed",
+  "remaining_categories": {
+    "Mutual Funds": 156,
+    "Macro": 263
+  }
+}
