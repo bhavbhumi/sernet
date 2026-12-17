@@ -6,6 +6,25 @@ In the preview app, open **Content Studio → Courses & Collections**, find **Mu
 
 The preview contains the course cover, all 18 ordered lessons, full article formatting, instructional visuals and Previous/Next navigation. It works on desktop and mobile. The course and every lesson remain **Draft**. No AI editorial approval has been recorded.
 
+## 17 December enrichment after management review
+
+Management found the first draft insufficiently visual and short on practical examples. The audit confirmed six lessons had no inline image and twelve had one. The course now has **37 inline visuals**, with a minimum of two per lesson (excluding covers), and **36 new worked cases**, two per lesson. Original lesson text, covers, titles, dates and membership are retained.
+
+Added **25 visuals**: 17 calculation/comparison charts, four labelled process maps and four concept illustrations. Charts have supporting values in text/tables; concepts have a readable text version. All examples distinguish synthetic classroom assumptions from dated source data and avoid promises of returns or recovery. Historical AMFI data in Parts 01 and 09 is clearly labelled March 2025, not current market data.
+
+Find **Worked examples and visual lab** before the practical worksheets in each lesson.
+
+| Parts | New teaching focus |
+|---|---|
+| 01–03 | Pool ownership/loss, AUM versus return, NAV dilution, IDCW conservation, category minimums and overlapping holdings |
+| 04–06 | Duration and credit shocks, gross versus directional exposure, household look-through, ETF spread and tracking measures |
+| 07–09 | Recovery arithmetic, real purchasing power, readiness mismatches, minor-to-major records, loss-making SIP averaging and contribution step-ups |
+| 10–12 | Withdrawal sequence risk, STP redemption consequences, payment versus allotment, unit rounding, double-counted costs and lot-specific loads |
+| 13–15 | Shared equity tax threshold, taxable gains versus withdrawal proceeds, CAGR path, TRI comparison, inflation scenarios and cash-versus-sale rebalancing |
+| 16–18 | Income-loss affordability, replacement costs, urgent incident triage, ledger reconciliation, completed goal worksheet and FIFO gains hidden by zero overall gain |
+
+**Checks:** all 18 lessons viewed signed in with both new cases and every image decoded; desktop charts inspected, four mobile lesson samples passed without article overflow; public course/lesson URLs and sitemap still exclude drafts. All 204 regression tests pass. Course and 18 lessons remain Draft; editorial approval remains with staff/management.
+
 ## Course journey
 
 | Part | Lesson focus |
@@ -45,7 +64,7 @@ Corrections include the SIP exit-load misconception, the old tax formula, unsupp
 ## Verification completed
 
 - 18 unique ordered draft lessons and one draft course parent.
-- 19 consistent covers and 12 instructional diagrams inspected.
+- 19 consistent covers retained; original 12 instructional diagrams plus 25 new instructional visuals inspected.
 - 18 staff editorial-review records, all **In review**, with no reviewer identity or approval.
 - Desktop and mobile staff preview, ordered navigation, images and final workbook passed.
 - Signed-out course and lesson URLs show unpublished not-found states.

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Mutual Fund course: visual and example enrichment
+- [x] Audit all 18 current drafts: six had no inline visual and twelve had only one
+- [x] Add 36 worked cases and 25 new visuals (17 charts, four labelled process maps, four concept illustrations), with source/assumption labels and supporting text/data
+- [x] Verify every lesson and image signed in, four mobile samples, public draft exclusions and all 204 tests; owner publication approval remains pending
+
 ## Mutual Fund Investor Playbook: draft-first course
 - [x] Read all 70 source pages and audit the existing Mutual Funds library for overlaps, gaps and consolidation candidates
 - [x] Verify regulatory, tax, cost, transaction and numerical claims against primary sources; record necessary corrections
