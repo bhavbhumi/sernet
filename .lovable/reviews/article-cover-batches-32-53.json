@@ -3242,5 +3242,11 @@
   "first_live_card_visual_review": {
     "desktop": "passed",
     "mobile": "passed"
+  },
+  "category_scope": {
+    "published_macro_articles": 289,
+    "standalone_articles": 289,
+    "collection_members": 0,
+    "corrected_current_batch_covers": 263
   }
 }
