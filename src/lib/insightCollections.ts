@@ -80,3 +80,13 @@ export function comparePublicationMembers(kind: CollectionKind, a: { title: stri
   const dateDifference = (b.item_date || b.published_at || '').localeCompare(a.item_date || a.published_at || '');
   return dateDifference || a.title.localeCompare(b.title);
 }
+
+/** Topics are explicit editorial metadata; lesson order remains the saved course order. */
+export function courseTopics<T extends { topic_title?: string | null; collection_part: number | null; title: string }>(lessons: T[]) {
+  const groups = new Map<string, T[]>();
+  for (const lesson of [...lessons].sort((a, b) => (a.collection_part ?? Number.MAX_SAFE_INTEGER) - (b.collection_part ?? Number.MAX_SAFE_INTEGER) || a.title.localeCompare(b.title))) {
+    const topic = lesson.topic_title?.trim() || 'Topic not assigned';
+    groups.set(topic, [...(groups.get(topic) ?? []), lesson]);
+  }
+  return [...groups].map(([title, members]) => ({ title, lessons: members }));
+}

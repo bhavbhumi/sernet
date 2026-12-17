@@ -11,17 +11,23 @@ export type InsightsSearch = { tab?: string; category?: string; sub?: string; ta
 export type InsightsCollection = {
   id: string; slug: string; title: string; description: string; kind: CollectionKind;
   post_type: string | null; category: string | null; sub_category: string | null; cover_url: string | null;
+  learning_path?: string | null;
+  estimated_learning_time?: string | null;
+  prerequisites?: string | null;
+  learning_outcomes?: string | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
   related_publication_ids?: string[]; matchingTitle?: string; matchingArticleId?: string; format: CollectionFormat | null; availableFormats: MediaGroup[]; parts: number;
 };
 export type InsightsPost = {
   id: string; title: string; excerpt: string | null; category: string; sub_category: string | null;
   tags: string[]; post_type: string | null; content_type: string; thumbnail_url: string | null;
   media_url: string | null; media_kind: string | null; is_featured: boolean | null; item_date: string | null; published_at: string | null; updated_at: string | null; read_time: string | null;
-  collection_id: string | null; collection_part: number | null;
+  collection_id: string | null; collection_part: number | null; topic_title?: string | null; lesson_title?: string | null;
   collection: { slug: string; title: string; kind: CollectionKind } | null;
 };
-const COLUMNS = 'id,title,excerpt,category,sub_category,tags,post_type,content_type,thumbnail_url,media_url,media_kind,is_featured,item_date,published_at,updated_at,read_time,collection_id,collection_part,collection:content_collections(slug,title,kind)';
-const COLLECTION_COLUMNS = 'id,slug,title,description,kind,post_type,category,sub_category,cover_url,related_publication_ids';
+const COLUMNS = 'id,title,excerpt,category,sub_category,tags,post_type,content_type,thumbnail_url,media_url,media_kind,is_featured,item_date,published_at,updated_at,read_time,collection_id,collection_part,topic_title,lesson_title,collection:content_collections(slug,title,kind)';
+const COLLECTION_COLUMNS = 'id,slug,title,description,kind,post_type,category,sub_category,cover_url,related_publication_ids,learning_path,estimated_learning_time,prerequisites,learning_outcomes,meta_title,meta_description';
 type CollectionRow = Omit<InsightsCollection, 'parts' | 'format' | 'availableFormats'>;
 
 export function validateInsightsSearch(raw: Record<string, unknown>): InsightsSearch {

@@ -239,6 +239,13 @@
       "when": 1797489363120,
       "tag": "0033_extend_insights_publication_types_and_calendar",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797494299618,
+      "tag": "0034_course_learning_metadata_and_topics",
+      "breakpoints": true
     }
   ]
 }

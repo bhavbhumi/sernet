@@ -31,7 +31,7 @@ const formatColors: Record<string, string> = {
 };
 
 // Sticky Table-of-Contents component
-function TableOfContents({ toc, activeSlug }: { toc: TocEntry[]; activeSlug: string }) {
+function TableOfContents({ toc, activeSlug, isCourse = false }: { toc: TocEntry[]; activeSlug: string; isCourse?: boolean }) {
   const activeRef = useRef<HTMLAnchorElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -52,10 +52,10 @@ function TableOfContents({ toc, activeSlug }: { toc: TocEntry[]; activeSlug: str
     <aside className="min-h-0 flex flex-col rounded-lg border border-border/60 bg-muted/30 overflow-hidden">
         <div className="flex items-center gap-2 p-4 pb-3 text-sm font-semibold text-foreground shrink-0">
           <List className="h-4 w-4 text-primary" />
-          Topic Index
+          {isCourse ? 'Section Index' : 'Topic Index'}
         </div>
         <div ref={scrollRef} className="min-h-0 overflow-y-auto px-3 pb-3" style={{ scrollbarWidth: 'thin' }}>
-        <nav aria-label="Topic Index" className="space-y-1">
+        <nav aria-label={isCourse ? 'Section Index' : 'Topic Index'} className="space-y-1">
           {toc.map((entry) => {
             const isActive = activeSlug === entry.slug;
             return (
@@ -99,7 +99,8 @@ export default function ArticleDetail() {
   const { likeCount, liked, shareCount, alreadyShared, toggleLike, recordShare } = useArticleEngagement(id ?? '');
 
   // Extract TOC from article body
-  const toc: TocEntry[] = article?.body ? extractToc(article.body) : [];
+  const allToc: TocEntry[] = article?.body ? extractToc(article.body) : [];
+  const toc = collectionNavigation?.collection.kind === 'course' && article?.topic_title ? allToc.filter(entry => /^Section /i.test(entry.text)) : allToc;
   // Only these headings become chips in the mobile topic index
   const mobileToc = toc;
 
@@ -260,7 +261,7 @@ export default function ArticleDetail() {
                   )}
                 </div>
               )}
-              <TableOfContents toc={toc} activeSlug={activeSlug} />
+              <TableOfContents toc={toc} activeSlug={activeSlug} isCourse={collectionNavigation?.collection.kind === 'course'} />
             </div>
           )}
 
@@ -287,9 +288,9 @@ export default function ArticleDetail() {
                 {mobileToc.length > 0 && (
                   <details className="bg-muted/30 border border-border/60 rounded-lg p-4">
                     <summary className="cursor-pointer text-sm font-semibold text-foreground">
-                      <span className="inline-flex items-center gap-2"><List className="h-4 w-4 text-primary" />Topic Index</span>
+                      <span className="inline-flex items-center gap-2"><List className="h-4 w-4 text-primary" />{isCourseMember ? 'Section Index' : 'Topic Index'}</span>
                     </summary>
-                    <nav aria-label="Mobile Topic Index" className="mt-3 max-h-72 overflow-y-auto space-y-1">
+                    <nav aria-label={isCourseMember ? 'Mobile Section Index' : 'Mobile Topic Index'} className="mt-3 max-h-72 overflow-y-auto space-y-1">
                       {mobileToc.map((entry) => (
                         <a
                           key={entry.slug}
@@ -315,9 +316,10 @@ export default function ArticleDetail() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-medium uppercase tracking-wide text-primary">Part of {parentKind ?? 'collection'}</span>
                   <span className="block break-words text-sm font-semibold text-foreground">{collectionNavigation.collection.title}</span>
+                  {isCourseMember && article.topic_title && <span className="mt-1 block text-xs text-primary">{article.topic_title} → {article.lesson_title || article.title}</span>}
                 </span>
                 {courseNavigation?.currentPart && (
-                  <span className="shrink-0 text-xs font-medium text-muted-foreground">Part {String(courseNavigation.currentPart).padStart(2, '0')} of {courseNavigation.totalParts}</span>
+                  <span className="shrink-0 text-xs font-medium text-muted-foreground">{isCourseMember ? 'Lesson' : 'Part'} {String(courseNavigation.currentPart).padStart(2, '0')} of {courseNavigation.totalParts}</span>
                 )}
                 <ChevronRight className="h-4 w-4 shrink-0 text-primary" />
               </Link>
@@ -335,7 +337,7 @@ export default function ArticleDetail() {
             </div>
 
             {/* Title */}
-            <h1 className="text-2xl md:text-3xl font-semibold text-foreground leading-tight mb-4 break-words">{article.title}</h1>
+            <h1 className="text-2xl md:text-3xl font-semibold text-foreground leading-tight mb-4 break-words">{article.lesson_title || article.title}</h1>
 
             {/* Meta + Engagement row */}
             <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
@@ -401,13 +403,13 @@ export default function ArticleDetail() {
                     {courseNavigation.previous ? (
                       <Link to={articlePath(courseNavigation.previous.id, courseNavigation.previous.content_type)} className="group rounded-lg border border-border p-4 transition-colors hover:border-primary/40 hover:bg-primary/5">
                         <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground"><ChevronLeft className="h-4 w-4" />Previous lesson</span>
-                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">Part {String(courseNavigation.previous.collection_part ?? '').padStart(2, '0')}: {courseNavigation.previous.title}</span>
+                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">{isCourseMember ? 'Lesson' : 'Part'} {String(courseNavigation.previous.collection_part ?? '').padStart(2, '0')}: {courseNavigation.previous.lesson_title || courseNavigation.previous.title}</span>
                       </Link>
                     ) : <div className="hidden sm:block" />}
                     {courseNavigation.next ? (
                       <Link to={articlePath(courseNavigation.next.id, courseNavigation.next.content_type)} className="group rounded-lg border border-border p-4 text-right transition-colors hover:border-primary/40 hover:bg-primary/5">
                         <span className="flex items-center justify-end gap-1 text-xs font-medium text-muted-foreground">Next lesson<ChevronRight className="h-4 w-4" /></span>
-                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">Part {String(courseNavigation.next.collection_part ?? '').padStart(2, '0')}: {courseNavigation.next.title}</span>
+                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">{isCourseMember ? 'Lesson' : 'Part'} {String(courseNavigation.next.collection_part ?? '').padStart(2, '0')}: {courseNavigation.next.lesson_title || courseNavigation.next.title}</span>
                       </Link>
                     ) : (
                       <Link to={`/insights/collections/${collectionNavigation.collection.slug}`} className="group rounded-lg border border-border p-4 text-right transition-colors hover:border-primary/40 hover:bg-primary/5">
@@ -418,7 +420,7 @@ export default function ArticleDetail() {
                   </div>
                 ) : (
                   <Link to={`/insights/collections/${collectionNavigation.collection.slug}`} className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-                    View full collection<ChevronRight className="h-4 w-4" />
+                    View full {isCourseMember ? 'course' : 'collection'}<ChevronRight className="h-4 w-4" />
                   </Link>
                 )}
               </nav>

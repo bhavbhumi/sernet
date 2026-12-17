@@ -69,3 +69,10 @@ describe('Admin archive visibility', () => {
     expect(posts.filter(post => matchesAdminPostFilter(post, 'published'))).toEqual([posts[1], posts[3]]);
   });
 });
+
+it('finds course lessons by their explicit topic or lesson title', () => {
+  const lesson = { title: 'Legacy headline', status: 'draft', topic_title: 'Understand the exposure', lesson_title: 'Choose your benchmark' };
+  expect(matchesAdminPostSearch(lesson, 'exposure')).toBe(true);
+  expect(matchesAdminPostSearch(lesson, 'benchmark')).toBe(true);
+  expect(matchesAdminPostSearch(lesson, 'taxation')).toBe(false);
+});

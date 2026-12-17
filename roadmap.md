@@ -1,5 +1,11 @@
 # Roadmap
 
+## Course structure and presentation correction
+- [x] Save explicit course learning metadata and lesson topic/title fields
+- [x] Align admin tables/editors, private preview and public course/lesson presentation
+- [x] Audit concept captions, preserve fictional example disclosures and verify draft privacy
+- [x] Run hierarchy tests and browser checks: 224 tests, six private lessons, saved fields, public-layout fixture and actual draft exclusions
+
 ## Passive Investing course depth and human-centred visuals
 - [x] Benchmark public course learning design and audit current lessons
 - [x] Deepen six lessons with Topic → Lesson → Section hierarchy, guided practice and capstone assessment

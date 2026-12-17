@@ -7,6 +7,8 @@ export interface ArticleCollectionLesson {
   title: string;
   content_type: string;
   collection_part: number | null;
+  topic_title?: string | null;
+  lesson_title?: string | null;
 }
 
 export interface ArticleCollectionNavigation {
@@ -49,7 +51,7 @@ export function articleCollectionNavigationQueryOptions(collectionId: string | n
       if (kind === 'series') return { collection: { ...collection, kind }, lessons: [] };
 
       const { data: lessons, error: lessonsError } = await publishedArticles(
-        supabase.from('articles').select('id,title,content_type,collection_part'),
+        supabase.from('articles').select('id,title,content_type,collection_part,topic_title,lesson_title'),
       )
         .eq('collection_id', collectionId)
         .order('collection_part', { ascending: true, nullsFirst: false })

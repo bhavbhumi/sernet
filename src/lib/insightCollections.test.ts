@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   comparePublicationMembers,
+  courseTopics,
   isOrderedPublication,
   publicationLabel,
   collectionMatchesPost,
@@ -94,5 +95,20 @@ describe('Admin and preview member order', () => {
   });
   it('uses first-publication time only when an article date is absent', () => {
     expect(comparePublicationMembers('series', { title: 'A', collection_part: null, item_date: null, published_at: '2026-12-17' }, { title: 'B', collection_part: null, item_date: '2026-12-16' })).toBeLessThan(0);
+  });
+});
+
+describe('Explicit course topic hierarchy', () => {
+  it('groups lessons by saved topic while preserving course order', () => {
+    const topics = courseTopics([
+      { title: 'Costs', topic_title: 'Topic 02 · Implementation', collection_part: 3 },
+      { title: 'ETF access', topic_title: 'Topic 01 · Exposure', collection_part: 2 },
+      { title: 'Index', topic_title: 'Topic 01 · Exposure', collection_part: 1 },
+    ]);
+    expect(topics.map(topic => topic.title)).toEqual(['Topic 01 · Exposure', 'Topic 02 · Implementation']);
+    expect(topics[0]?.lessons.map(lesson => lesson.title)).toEqual(['Index', 'ETF access']);
+  });
+  it('does not invent topic membership from a lesson title', () => {
+    expect(courseTopics([{ title: 'Topic 01: Legacy lesson', collection_part: 1 }])[0]?.title).toBe('Topic not assigned');
   });
 });

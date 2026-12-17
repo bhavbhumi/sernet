@@ -1,0 +1,4 @@
+ALTER TABLE public.content_collections ADD COLUMN learning_path text, ADD COLUMN estimated_learning_time text, ADD COLUMN prerequisites text, ADD COLUMN learning_outcomes text, ADD COLUMN meta_title text, ADD COLUMN meta_description text;
+ALTER TABLE public.articles ADD COLUMN topic_title text, ADD COLUMN lesson_title text;
+UPDATE public.articles a SET topic_title=substring(a.body from '(?m)^## (Topic [^\n]+)'), lesson_title=substring(a.body from '(?m)^## Lesson [0-9]+ [·—:] ([^\n]+)') FROM public.content_collections c WHERE a.collection_id=c.id AND c.kind='course' AND a.body ~ '(?m)^## Topic ';
+COMMENT ON COLUMN public.articles.topic_title IS 'Explicit course topic; independent of subject/category classification.';

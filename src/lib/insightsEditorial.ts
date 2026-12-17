@@ -11,6 +11,8 @@ type EditorialPost = {
   status: string;
   is_featured?: boolean | null;
   collection_id?: string | null;
+  topic_title?: string | null;
+  lesson_title?: string | null;
 };
 
 export const MAX_EDITOR_PICKS = 6;
@@ -35,7 +37,7 @@ export function matchesAdminPostFilter(post: EditorialPost, filter: string): boo
 export function matchesAdminPostSearch(post: EditorialPost, search: string): boolean {
   const query = search.trim().toLowerCase();
   if (!query) return true;
-  return [post.title, post.excerpt ?? '', ...(post.tags ?? [])]
+  return [post.title, post.topic_title ?? '', post.lesson_title ?? '', post.excerpt ?? '', ...(post.tags ?? [])]
     .some(value => value.toLowerCase().includes(query));
 }
 

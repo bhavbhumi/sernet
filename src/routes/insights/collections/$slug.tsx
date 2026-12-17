@@ -11,13 +11,14 @@ export const Route = createFileRoute('/insights/collections/$slug')({
     const collection = loaderData?.collection;
     if (!collection) return { meta: [{ title: 'Collection unavailable | SERNET' }, { name: 'robots', content: 'noindex, follow' }] };
     const path = `/insights/collections/${collection.slug}`;
-    const head = pageHead({ title: collection.title, description: collection.description, path });
+    const head = pageHead({ title: collection.meta_title || collection.title, description: collection.meta_description || collection.description, exactTitle: Boolean(collection.meta_title), path });
     const image = collection.cover_url ? new URL(collection.cover_url, 'https://sernetindia.com').href : null;
     const itemList = {
       '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
+      '@type': collection.kind === 'course' ? 'Course' : 'CollectionPage',
       name: collection.title,
       description: collection.description,
+      ...(collection.kind === 'course' && collection.learning_outcomes ? { teaches: collection.learning_outcomes } : {}),
       url: `https://sernetindia.com${path}`,
       mainEntity: {
         '@type': 'ItemList',

@@ -1,7 +1,7 @@
 import { type CollectionKind, comparePublicationMembers } from '@/lib/insightCollections';
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, GraduationCap, Layers } from 'lucide-react';
-import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
+import { extractToc, ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -13,6 +13,10 @@ export interface CoursePreviewCollection {
   kind: CollectionKind;
   status: string;
   cover_url: string | null;
+  learning_path?: string | null;
+  estimated_learning_time?: string | null;
+  prerequisites?: string | null;
+  learning_outcomes?: string | null;
 }
 
 export interface CoursePreviewPost {
@@ -22,6 +26,8 @@ export interface CoursePreviewPost {
   body: string | null;
   status: string;
   collection_part: number | null;
+  topic_title?: string | null;
+  lesson_title?: string | null;
   thumbnail_url: string | null;
   post_type: string | null;
   category: string;
@@ -56,9 +62,10 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
           </DialogHeader>
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant={collection.status === 'published' ? 'default' : 'secondary'}>{collection.status}</Badge>
-            <Badge variant="outline">{lessons.length} {collection.kind === 'course' ? 'parts' : 'articles'}</Badge>
+            <Badge variant="outline">{lessons.length} {collection.kind === 'course' ? 'lessons' : 'articles'}</Badge>
             <span className="text-xs text-muted-foreground">Authorised staff preview. Unpublished content remains private.</span>
           </div>
+          {collection.kind === 'course' && <dl className="grid gap-4 rounded-lg border border-border p-4 sm:grid-cols-2">{[['Learning path', collection.learning_path], ['Estimated learning time', collection.estimated_learning_time], ['Prerequisites', collection.prerequisites], ['Learning outcomes', collection.learning_outcomes]].map(([name, value]) => value && <div key={name}><dt className="text-sm font-semibold">{name}</dt><dd className="mt-1 text-sm text-muted-foreground">{value}</dd></div>)}</dl>}
           {collection.cover_url && <img src={collection.cover_url} alt={`${collection.title} course cover`} width={1600} height={900} className="max-h-64 w-full rounded-md bg-muted object-contain" />}
           {lessons.length === 0 ? (
             <p className="rounded-lg border border-dashed border-border py-16 text-center text-sm text-muted-foreground">No lessons have been assigned yet.</p>
@@ -66,8 +73,8 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
             <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
               <nav aria-label={`${collection.title} lessons`} className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-border bg-muted/20 p-3 lg:max-h-[70vh]">
                 {lessons.map((article, index) => {
-                  const topic = collection.kind === 'course' ? article.body?.match(/^## (Topic [^\n]+)/m)?.[1] : undefined;
-                  const previousTopic = lessons[index - 1]?.body?.match(/^## (Topic [^\n]+)/m)?.[1];
+                  const topic = collection.kind === 'course' ? article.topic_title || article.body?.match(/^## (Topic [^\n]+)/m)?.[1] : undefined;
+                  const previousTopic = lessons[index - 1]?.topic_title || lessons[index - 1]?.body?.match(/^## (Topic [^\n]+)/m)?.[1];
                   return <div key={article.id}>
                     {topic && topic !== previousTopic && <h3 className="mb-2 mt-3 text-xs font-semibold text-primary">{topic}</h3>}
                   <button
@@ -78,10 +85,10 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
                     className={`w-full rounded-md border p-3 text-left text-sm ${selected?.id === article.id ? 'border-primary bg-primary/5' : 'border-border bg-card hover:border-primary/40'}`}
                   >
                     <span className="mb-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      {article.collection_part !== null && <span className="font-medium text-primary">{topic ? 'Lesson' : 'Part'} {String(article.collection_part ?? index + 1).padStart(2, '0')}</span>}
+                      {article.collection_part !== null && <span className="font-medium text-primary">{collection.kind === 'course' ? 'Lesson' : 'Part'} {String(article.collection_part ?? index + 1).padStart(2, '0')}</span>}
                       <span>{article.status}</span>
                     </span>
-                    <span className="block break-words font-medium text-foreground">{article.title}</span>
+                    <span className="block break-words font-medium text-foreground">{article.lesson_title || article.title}</span>
                   </button>
                   </div>;
                 })}
@@ -91,10 +98,14 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
                   <Badge variant="secondary">{selected.status}</Badge>
                   <span>{[selected.post_type, selected.category, selected.sub_category].filter(Boolean).join(' › ')}</span>
                 </div>
-                <h2 className="break-words text-2xl font-semibold text-foreground">{selected.title}</h2>
+                <h2 className="break-words text-2xl font-semibold text-foreground">{selected.lesson_title || selected.title}</h2>
                 {selected.excerpt && <p className="mt-3 text-muted-foreground">{selected.excerpt}</p>}
                 {selected.thumbnail_url && <img src={selected.thumbnail_url} alt={selected.title} width={1600} height={900} loading="lazy" className="mt-5 aspect-video w-full rounded-md bg-muted object-contain" />}
-                <div className="mt-6"><ArticleBodyRenderer body={selected.body ?? ''} /></div>
+                <p className="mt-2 text-xs text-primary">{[collection.title, selected.topic_title, selected.lesson_title || selected.title].filter(Boolean).join(' → ')}</p>
+                <div className="mt-6 grid gap-5 xl:grid-cols-[220px_minmax(0,1fr)]">
+                  <nav aria-label="Lesson Section Index" className="max-h-80 overflow-y-auto rounded-md border border-border bg-muted/20 p-3 xl:sticky xl:top-0 xl:self-start"><h3 className="mb-2 text-sm font-semibold">Section Index</h3>{extractToc(selected.body ?? '').filter(entry => selected.topic_title ? /^Section /i.test(entry.text) : true).map(entry => <a key={entry.slug} href={`#${entry.slug}`} className="block py-2 text-xs text-muted-foreground hover:text-primary">{entry.text}</a>)}</nav>
+                  <div className="min-w-0"><ArticleBodyRenderer body={selected.body ?? ''} /></div>
+                </div>
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                   <Button variant="outline" disabled={selectedIndex === 0} onClick={() => setSelectedId(lessons[selectedIndex - 1]?.id ?? null)}><ArrowLeft className="mr-1.5 h-4 w-4" />Previous lesson</Button>
                   <span className="text-xs text-muted-foreground">{selectedIndex + 1} of {lessons.length}</span>

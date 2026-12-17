@@ -21,7 +21,7 @@ export function InsightCollectionCard({ collection }: { collection: InsightsColl
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
           <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{isCourse ? <GraduationCap className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}{label}</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-background px-2.5 py-1 text-muted-foreground"><Layers className="h-3.5 w-3.5" />{collection.parts} {isCourse ? 'parts' : collection.kind === 'series' ? 'editions' : 'chapters / articles'}</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-background px-2.5 py-1 text-muted-foreground"><Layers className="h-3.5 w-3.5" />{collection.parts} {isCourse ? 'lessons' : collection.kind === 'series' ? 'editions' : 'chapters / articles'}</span>
         </div>
         <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{collection.title}</h3></Link>
         <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{collection.description}</p>
@@ -57,8 +57,8 @@ export function InsightArticleCard({ post }: { post: InsightsPost }) {
           <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{post.category}</span>
           {post.sub_category && <span className="rounded-full bg-muted px-2 py-1 text-muted-foreground">{post.sub_category}</span>}
         </div>
-        {post.collection && <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-primary">{post.collection.title}{part ? ` · Part ${part}` : ''}</p>}
-        <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{post.title}</h3></Link>
+        {post.collection && <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-primary">{post.collection.title}{post.collection.kind === 'course' && post.topic_title ? ` → ${post.topic_title}` : ''}{part ? ` · ${post.collection.kind === 'course' ? 'Lesson' : 'Part'} ${part}` : ''}</p>}
+        <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{post.lesson_title || post.title}</h3></Link>
         {post.excerpt && <p className="mb-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>}
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/40 pt-3 text-xs text-muted-foreground">
           <div className="min-w-0">

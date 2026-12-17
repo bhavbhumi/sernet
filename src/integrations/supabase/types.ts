@@ -179,6 +179,7 @@ export type Database = {
           id: string
           is_featured: boolean
           item_date: string | null
+          lesson_title: string | null
           media_kind: string
           media_url: string | null
           meta_description: string | null
@@ -193,6 +194,7 @@ export type Database = {
           tags: string[]
           thumbnail_url: string | null
           title: string
+          topic_title: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -211,6 +213,7 @@ export type Database = {
           id?: string
           is_featured?: boolean
           item_date?: string | null
+          lesson_title?: string | null
           media_kind?: string
           media_url?: string | null
           meta_description?: string | null
@@ -225,6 +228,7 @@ export type Database = {
           tags?: string[]
           thumbnail_url?: string | null
           title: string
+          topic_title?: string | null
           updated_at?: string
         }
         Update: {
@@ -242,6 +246,7 @@ export type Database = {
           id?: string
           is_featured?: boolean
           item_date?: string | null
+          lesson_title?: string | null
           media_kind?: string
           media_url?: string | null
           meta_description?: string | null
@@ -256,6 +261,7 @@ export type Database = {
           tags?: string[]
           thumbnail_url?: string | null
           title?: string
+          topic_title?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -990,10 +996,16 @@ export type Database = {
           cover_url: string | null
           created_at: string
           description: string
+          estimated_learning_time: string | null
           format: string
           id: string
           kind: string
+          learning_outcomes: string | null
+          learning_path: string | null
+          meta_description: string | null
+          meta_title: string | null
           post_type: string | null
+          prerequisites: string | null
           related_publication_ids: string[]
           slug: string
           status: string
@@ -1007,10 +1019,16 @@ export type Database = {
           cover_url?: string | null
           created_at?: string
           description: string
+          estimated_learning_time?: string | null
           format?: string
           id?: string
           kind: string
+          learning_outcomes?: string | null
+          learning_path?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
           post_type?: string | null
+          prerequisites?: string | null
           related_publication_ids?: string[]
           slug: string
           status?: string
@@ -1023,10 +1041,16 @@ export type Database = {
           cover_url?: string | null
           created_at?: string
           description?: string
+          estimated_learning_time?: string | null
           format?: string
           id?: string
           kind?: string
+          learning_outcomes?: string | null
+          learning_path?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
           post_type?: string | null
+          prerequisites?: string | null
           related_publication_ids?: string[]
           slug?: string
           status?: string

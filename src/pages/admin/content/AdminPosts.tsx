@@ -19,7 +19,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useQuery } from '@tanstack/react-query';
 import { createTablePasteHandler } from '@/lib/tableUtils';
 import { resolvePublishedAt } from '@/lib/publishedAt';
-import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
+import { extractToc, ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
 import {
   activeEditorPickCount,
   adminCounterFilters,
@@ -79,6 +79,10 @@ interface Post {
   is_featured?: boolean | null;
   collection_id: string | null;
   collection_part: number | null;
+  topic_title: string | null;
+  lesson_title: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
 }
 
 type CollectionOption = CollectionClassification & { title: string; slug: string };
@@ -88,7 +92,7 @@ const emptyForm = {
   content_type: 'article' as ContentType, category: '', sub_category: '',
   media_url: '', status: 'draft', item_date: '', file_url: '', source_url: '',
   post_type: '', tags: '', media_kind: 'image_text', is_featured: false,
-  collection_id: '', collection_part: '',
+  collection_id: '', collection_part: '', topic_title: '', lesson_title: '', meta_title: '', meta_description: '', read_time: '',
 };
 
 function AdminPagination({ page, totalPages, total, onPage }: { page: number; totalPages: number; total: number; onPage: (p: number) => void }) {
@@ -217,6 +221,8 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       post_type: item.post_type ?? '', tags: (item.tags ?? []).join(', '),
       media_kind: item.media_kind ?? 'image_text', is_featured: !!item.is_featured,
       collection_id: item.collection_id ?? '', collection_part: item.collection_part?.toString() ?? '',
+      topic_title: item.topic_title ?? '', lesson_title: item.lesson_title ?? '',
+      meta_title: item.meta_title ?? '', meta_description: item.meta_description ?? '', read_time: item.read_time ?? '',
     });
     setDialogOpen(true);
   };
@@ -272,6 +278,9 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       file_url: form.file_url || null, source_url: form.source_url || null,
       collection_id: selectedCollection?.id ?? null,
       collection_part: selectedCollection ? collectionPart : null,
+      topic_title: selectedCollection?.kind === 'course' ? form.topic_title.trim() || null : null,
+      lesson_title: selectedCollection?.kind === 'course' ? form.lesson_title.trim() || null : null,
+      meta_title: form.meta_title.trim() || null, meta_description: form.meta_description.trim() || null, read_time: form.read_time.trim() || null,
       published_at: resolvePublishedAt({ status: form.status, itemDate: form.item_date, existingPublishedAt: editItem?.published_at }),
     };
     const { error } = editItem
@@ -283,8 +292,8 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
         title: editItem ? 'Post updated' : 'Post created',
         description: clearsEditorPick ? 'Editor’s Pick was removed because only published standalone articles are eligible.' : undefined,
       });
+      await fetchItems();
       setDialogOpen(false);
-      fetchItems();
     }
     setSaving(false);
   };
@@ -496,7 +505,8 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           <table className="w-full min-w-[1100px] text-sm">
             <thead>
               <tr className="border-b border-border bg-muted/30">
-                <th className="px-4 py-3 text-left font-medium text-muted-foreground min-w-[300px]">Title</th>
+                <th className="px-4 py-3 text-left font-medium text-muted-foreground min-w-[240px]">Course / Topic</th>
+                <th className="px-4 py-3 text-left font-medium text-muted-foreground min-w-[300px]">{filterPublicationType === 'course' ? 'Lesson title' : 'Title'}</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-32">Format</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-28">Date</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-40">Subject / Category</th>
@@ -508,15 +518,16 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             <tbody className="divide-y divide-border">
               {loading ? (
                 Array(5).fill(0).map((_, i) => (
-                  <tr key={i}><td colSpan={7} className="px-4 py-3"><div className="h-4 bg-muted animate-pulse rounded" /></td></tr>
+                  <tr key={i}><td colSpan={8} className="px-4 py-3"><div className="h-4 bg-muted animate-pulse rounded" /></td></tr>
                 ))
               ) : paginated.length === 0 ? (
-                <tr><td colSpan={7} className="px-4 py-12 text-center text-muted-foreground">No posts found</td></tr>
+                <tr><td colSpan={8} className="px-4 py-12 text-center text-muted-foreground">No posts found</td></tr>
               ) : paginated.map(item => (
                 <tr key={item.id} className="hover:bg-muted/20">
+                  <td className="px-4 py-3 align-top text-xs">{collections.find(collection => collection.id === item.collection_id)?.kind === 'course' ? <><p className="font-medium">{collections.find(collection => collection.id === item.collection_id)?.title}</p><p className="mt-1 text-primary">{item.topic_title || 'Topic not assigned'}</p></> : '—'}</td>
                   <td className="px-4 py-3 align-top">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-medium text-foreground break-words">{item.title}</p>
+                      <p className="font-medium text-foreground break-words">{item.lesson_title || item.title}</p>
                       {item.is_featured && <Badge variant="secondary" className="gap-1"><Star className="h-3 w-3 fill-current text-primary" />Editor’s Pick</Badge>}
                       {editorialReviewStatusOf(item.id, editorialReviews) !== 'not_reviewed' && (
                         <Badge variant={editorialReviewStatusOf(item.id, editorialReviews) === 'approved' ? 'default' : 'outline'}>
@@ -525,7 +536,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{item.excerpt}</p>
-                    {item.collection_id && <p className="mt-1 text-xs font-medium text-primary">{collections.find(collection => collection.id === item.collection_id)?.title ?? 'Assigned collection'}{item.collection_part ? ` · Part ${String(item.collection_part).padStart(2, '0')}` : ''}</p>}
+                    {item.collection_id && <p className="mt-1 text-xs font-medium text-primary">{collections.find(collection => collection.id === item.collection_id)?.title ?? 'Assigned collection'}{collections.find(collection => collection.id === item.collection_id)?.kind === 'course' ? ` → ${item.topic_title || 'Topic not assigned'} → ${item.lesson_title || item.title}` : item.collection_part ? ` · Part ${String(item.collection_part).padStart(2, '0')}` : ''}</p>}
                     <div className="flex items-center gap-0.5 mt-1.5 flex-nowrap">
                       <RowActions actions={[
                         { label: 'Review', icon: <Eye className="h-3.5 w-3.5" />, onClick: () => setPreviewItem(item) },
@@ -591,7 +602,11 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             {previewItem.media_kind === 'video' && previewItem.media_url && <video src={previewItem.media_url} controls className="w-full max-h-80" />}
             {previewItem.media_kind === 'audio' && previewItem.media_url && <audio src={previewItem.media_url} controls className="w-full" />}
             {previewItem.excerpt && <p className="text-muted-foreground">{previewItem.excerpt}</p>}
-            <ArticleBodyRenderer body={previewItem.body || ''} />
+            <p className="text-xs text-primary">{[collections.find(collection => collection.id === previewItem.collection_id)?.title, previewItem.topic_title, previewItem.lesson_title].filter(Boolean).join(' → ')}</p>
+            <div className={previewItem.topic_title ? 'grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]' : ''}>
+              {previewItem.topic_title && <nav aria-label="Lesson Section Index" className="max-h-80 overflow-y-auto rounded-md border border-border p-3 lg:sticky lg:top-0 lg:self-start"><h3 className="mb-2 text-sm font-semibold">Section Index</h3>{extractToc(previewItem.body || '').filter(entry => /^Section /i.test(entry.text)).map(entry => <a key={entry.slug} href={`#${entry.slug}`} className="block py-2 text-xs text-muted-foreground hover:text-primary">{entry.text}</a>)}</nav>}
+              <div className="min-w-0"><ArticleBodyRenderer body={previewItem.body || ''} /></div>
+            </div>
             {previewItem.file_url && <a href={previewItem.file_url} target="_blank" rel="noopener noreferrer" className="text-primary underline">Open attachment</a>}
             <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
               <Button variant="outline" onClick={() => setPreviewItem(null)}>Close</Button>
@@ -613,6 +628,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
               </div>
               <Input aria-label="Title" placeholder="Post title" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
             </div>
+            <div className="col-span-2 space-y-2"><Label>SEO title</Label><Input aria-label="Post SEO title" value={form.meta_title} onChange={e => setForm(f => ({ ...f, meta_title: e.target.value }))} /><Label>SEO description</Label><Textarea aria-label="Post SEO description" value={form.meta_description} onChange={e => setForm(f => ({ ...f, meta_description: e.target.value }))} /><Label>Estimated lesson time</Label><Input aria-label="Estimated lesson time" value={form.read_time} onChange={e => setForm(f => ({ ...f, read_time: e.target.value }))} /></div>
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <Label>Format <span className="text-destructive">*</span></Label>
@@ -674,9 +690,10 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
-                <Label>Part number {selectedFormCollection?.kind === 'course' && <span className="text-destructive">*</span>}</Label>
+                <Label>{selectedFormCollection?.kind === 'course' ? 'Lesson number' : 'Part number'} {selectedFormCollection?.kind === 'course' && <span className="text-destructive">*</span>}</Label>
                 <FieldInfoTooltip tip="Courses require unique positive parts. Collections can keep a chapter sequence; Series follow dates. Use Courses, Collections & Series to reorder a course safely." />
               </div>
+              {selectedFormCollection?.kind === 'course' && <div className="mb-3 grid gap-3"><div><Label>Topic title</Label><Input aria-label="Topic title" value={form.topic_title} onChange={e => setForm(f => ({ ...f, topic_title: e.target.value }))} placeholder="Topic 01 · Understand the exposure" /></div><div><Label>Lesson title</Label><Input aria-label="Lesson title" value={form.lesson_title} onChange={e => setForm(f => ({ ...f, lesson_title: e.target.value }))} /></div></div>}
               <Input type="number" min={1} step={1} disabled={!selectedFormCollection} placeholder={selectedFormCollection?.kind === 'course' ? 'Required course part' : 'Optional'} value={form.collection_part} onChange={e => setForm(f => ({ ...f, collection_part: e.target.value }))} />
             </div>
             <div className="space-y-1.5">
