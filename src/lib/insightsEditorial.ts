@@ -11,7 +11,9 @@ type EditorialPost = {
   status: string;
   is_featured?: boolean | null;
   collection_id?: string | null;
+  topic_number?: number | null;
   topic_title?: string | null;
+  lesson_number?: number | null;
   lesson_title?: string | null;
 };
 
@@ -37,7 +39,7 @@ export function matchesAdminPostFilter(post: EditorialPost, filter: string): boo
 export function matchesAdminPostSearch(post: EditorialPost, search: string): boolean {
   const query = search.trim().toLowerCase();
   if (!query) return true;
-  return [post.title, post.topic_title ?? '', post.lesson_title ?? '', post.excerpt ?? '', ...(post.tags ?? [])]
+  return [post.title, post.topic_number ? `Topic ${post.topic_number}` : '', post.topic_title ?? '', post.topic_number && post.lesson_number ? `Lesson ${post.topic_number}.${post.lesson_number}` : '', post.lesson_title ?? '', post.excerpt ?? '', ...(post.tags ?? [])]
     .some(value => value.toLowerCase().includes(query));
 }
 

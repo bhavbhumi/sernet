@@ -1,3 +1,4 @@
+import { lessonLabel, topicLabel } from '@/lib/insightCollections';
 import { InlineNewsletter } from '@/components/insights/InlineNewsletter';
 import { PostBreadcrumb, PostFooter } from '@/components/insights/PostContext';
 import { useState, useEffect, useRef } from 'react';
@@ -100,7 +101,7 @@ export default function ArticleDetail() {
 
   // Extract TOC from article body
   const allToc: TocEntry[] = article?.body ? extractToc(article.body) : [];
-  const toc = collectionNavigation?.collection.kind === 'course' && article?.topic_title ? allToc.filter(entry => /^Section /i.test(entry.text)) : allToc;
+  const toc = collectionNavigation?.collection.kind === 'course' && (article?.topic_number || article?.topic_title) ? allToc.filter(entry => /^Section /i.test(entry.text)) : allToc;
   // Only these headings become chips in the mobile topic index
   const mobileToc = toc;
 
@@ -316,10 +317,10 @@ export default function ArticleDetail() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-medium uppercase tracking-wide text-primary">Part of {parentKind ?? 'collection'}</span>
                   <span className="block break-words text-sm font-semibold text-foreground">{collectionNavigation.collection.title}</span>
-                  {isCourseMember && article.topic_title && <span className="mt-1 block text-xs text-primary">{article.topic_title} → {article.lesson_title || article.title}</span>}
+                  {isCourseMember && (article.topic_number || article.topic_title) && <span className="mt-1 block text-xs text-primary">{topicLabel(article.topic_number, article.topic_title)} → {[lessonLabel(article), article.lesson_title || article.title].filter(Boolean).join(' · ')}</span>}
                 </span>
                 {courseNavigation?.currentPart && (
-                  <span className="shrink-0 text-xs font-medium text-muted-foreground">{isCourseMember ? 'Lesson' : 'Part'} {String(courseNavigation.currentPart).padStart(2, '0')} of {courseNavigation.totalParts}</span>
+                  <span className="shrink-0 text-xs font-medium text-muted-foreground">{isCourseMember ? `${lessonLabel(article) ?? 'Lesson'} · ${courseNavigation.position ?? courseNavigation.currentPart} of ${courseNavigation.totalParts}` : `Part ${String(courseNavigation.currentPart).padStart(2, '0')} of ${courseNavigation.totalParts}`}</span>
                 )}
                 <ChevronRight className="h-4 w-4 shrink-0 text-primary" />
               </Link>
@@ -403,13 +404,13 @@ export default function ArticleDetail() {
                     {courseNavigation.previous ? (
                       <Link to={articlePath(courseNavigation.previous.id, courseNavigation.previous.content_type)} className="group rounded-lg border border-border p-4 transition-colors hover:border-primary/40 hover:bg-primary/5">
                         <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground"><ChevronLeft className="h-4 w-4" />Previous lesson</span>
-                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">{isCourseMember ? 'Lesson' : 'Part'} {String(courseNavigation.previous.collection_part ?? '').padStart(2, '0')}: {courseNavigation.previous.lesson_title || courseNavigation.previous.title}</span>
+                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">{isCourseMember ? lessonLabel(courseNavigation.previous) ?? 'Lesson' : `Part ${String(courseNavigation.previous.collection_part ?? '').padStart(2, '0')}`}: {courseNavigation.previous.lesson_title || courseNavigation.previous.title}</span>
                       </Link>
                     ) : <div className="hidden sm:block" />}
                     {courseNavigation.next ? (
                       <Link to={articlePath(courseNavigation.next.id, courseNavigation.next.content_type)} className="group rounded-lg border border-border p-4 text-right transition-colors hover:border-primary/40 hover:bg-primary/5">
                         <span className="flex items-center justify-end gap-1 text-xs font-medium text-muted-foreground">Next lesson<ChevronRight className="h-4 w-4" /></span>
-                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">{isCourseMember ? 'Lesson' : 'Part'} {String(courseNavigation.next.collection_part ?? '').padStart(2, '0')}: {courseNavigation.next.lesson_title || courseNavigation.next.title}</span>
+                        <span className="mt-2 block break-words text-sm font-semibold text-foreground group-hover:text-primary">{isCourseMember ? lessonLabel(courseNavigation.next) ?? 'Lesson' : `Part ${String(courseNavigation.next.collection_part ?? '').padStart(2, '0')}`}: {courseNavigation.next.lesson_title || courseNavigation.next.title}</span>
                       </Link>
                     ) : (
                       <Link to={`/insights/collections/${collectionNavigation.collection.slug}`} className="group rounded-lg border border-border p-4 text-right transition-colors hover:border-primary/40 hover:bg-primary/5">

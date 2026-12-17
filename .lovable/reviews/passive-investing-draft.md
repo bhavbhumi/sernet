@@ -56,3 +56,23 @@ Posts has a Course / Topic column followed by the lesson title. Course and lesso
 The six teaching-illustration captions now describe their learning scenes without a generic production suffix. Visual section headings name the concept and chart captions describe scenario comparisons. Fictional household cases, assumed returns and teaching-data disclosures remain in the lessons; this is not a claim that the illustrations are photographs or that the scenarios are historical market results. Images were not regenerated in this correction.
 
 Verification: 224 regression tests passed. Signed-in browser checks exercised all six lesson previews, their exact saved section counts (17/16/16/16/17/17), three worked cases each, three Topic groups, desktop/mobile layouts, the Posts Course / Topic column and topic/lesson/SEO fields. A temporary unpublished course verified learning metadata save/reopen and was removed. Actual unauthenticated course and all six lessons remained not-found and absent from the sitemap. The public course renderer was separately exercised with browser-only substituted draft responses: three Topics with two lessons each, learning metadata, lesson header, left Section Index and anchor navigation, plus mobile outline; no draft was published for that check.
+
+
+## Numbered hierarchy correction — 17 December 2026
+
+The hierarchy is now Course → Topic → Lesson → Section, numbered at each level.
+
+- Topics are numbered under the course: Topic 1 · Understand the exposure, Topic 2 · Evaluate the implementation, Topic 3 · Implement and maintain a policy.
+- Lessons are numbered under their Topic: 1.1, 1.2, 2.1, 2.2, 3.1, 3.2 (previously 01–06 across the course).
+- Sections are numbered under their Lesson: Section 2.1.1 … (previously Section 3.01 …). Cross-references between lessons were updated.
+- The repeated Topic and Lesson headings were removed from lesson text; they now come from the saved Topic number, Topic title and Lesson title.
+- Lesson covers were relabelled "Topic N · Lesson N.N"; artwork unchanged.
+- Posts (Courses view) lists lessons in Course, Topic, Lesson order; the course manager groups lessons under Topic headings and keeps reordering inside a Topic.
+- Verified in the browser: staff preview, course manager, Posts table and editor, and the public renderer using browser-only draft content. 227 tests pass. Course and lessons remain Draft.
+
+### Proposed Topics for Investor Foundations (not applied; live course unchanged)
+
+- Topic 1 · Manage household money — Lesson 1.1 Know Your Household Cash Flow; Lesson 1.2 Build a Budget You Can Sustain
+- Topic 2 · Understand how money changes over time — Lesson 2.1 Understand Inflation and Real Purchasing Power; Lesson 2.2 Use Compounding Without Assuming Returns
+- Topic 3 · Prepare before taking market risk — Lesson 3.1 Establish Reserves, Protection and Debt Readiness; Lesson 3.2 Connect Goals, Risk and Asset Allocation
+- Topic 4 · Invest, review and document — Lesson 4.1 Understand Securities, Institutions and Your Ownership; Lesson 4.2 Review, Protect and Document Your Decisions

@@ -7,7 +7,9 @@ export interface ArticleCollectionLesson {
   title: string;
   content_type: string;
   collection_part: number | null;
+  topic_number?: number | null;
   topic_title?: string | null;
+  lesson_number?: number | null;
   lesson_title?: string | null;
 }
 
@@ -26,6 +28,7 @@ export function courseNavigationFor(articleId: string, lessons: ArticleCollectio
   const current = currentIndex >= 0 ? lessons[currentIndex] : undefined;
   return {
     currentPart: current?.collection_part ?? null,
+    position: currentIndex >= 0 ? currentIndex + 1 : null,
     totalParts: lessons.length,
     previous: currentIndex > 0 ? lessons[currentIndex - 1] ?? null : null,
     next: currentIndex >= 0 ? lessons[currentIndex + 1] ?? null : null,
@@ -51,9 +54,10 @@ export function articleCollectionNavigationQueryOptions(collectionId: string | n
       if (kind === 'series') return { collection: { ...collection, kind }, lessons: [] };
 
       const { data: lessons, error: lessonsError } = await publishedArticles(
-        supabase.from('articles').select('id,title,content_type,collection_part,topic_title,lesson_title'),
+        supabase.from('articles').select('id,title,content_type,collection_part,topic_number,topic_title,lesson_number,lesson_title'),
       )
         .eq('collection_id', collectionId)
+        .order('topic_number', { ascending: true, nullsFirst: false })
         .order('collection_part', { ascending: true, nullsFirst: false })
         .order('id');
       if (lessonsError) throw lessonsError;

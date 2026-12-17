@@ -1,4 +1,4 @@
-import { type CollectionKind, comparePublicationMembers } from '@/lib/insightCollections';
+import { type CollectionKind, comparePublicationMembers, lessonLabel, topicLabel } from '@/lib/insightCollections';
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, GraduationCap, Layers } from 'lucide-react';
 import { extractToc, ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
@@ -26,7 +26,9 @@ export interface CoursePreviewPost {
   body: string | null;
   status: string;
   collection_part: number | null;
+  topic_number?: number | null;
   topic_title?: string | null;
+  lesson_number?: number | null;
   lesson_title?: string | null;
   thumbnail_url: string | null;
   post_type: string | null;
@@ -73,8 +75,9 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
             <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
               <nav aria-label={`${collection.title} lessons`} className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-border bg-muted/20 p-3 lg:max-h-[70vh]">
                 {lessons.map((article, index) => {
-                  const topic = collection.kind === 'course' ? article.topic_title || article.body?.match(/^## (Topic [^\n]+)/m)?.[1] : undefined;
-                  const previousTopic = lessons[index - 1]?.topic_title || lessons[index - 1]?.body?.match(/^## (Topic [^\n]+)/m)?.[1];
+                  const topic = collection.kind === 'course' ? topicLabel(article.topic_number, article.topic_title) : undefined;
+                  const previous = lessons[index - 1];
+                  const previousTopic = previous ? topicLabel(previous.topic_number, previous.topic_title) : undefined;
                   return <div key={article.id}>
                     {topic && topic !== previousTopic && <h3 className="mb-2 mt-3 text-xs font-semibold text-primary">{topic}</h3>}
                   <button
@@ -85,7 +88,7 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
                     className={`w-full rounded-md border p-3 text-left text-sm ${selected?.id === article.id ? 'border-primary bg-primary/5' : 'border-border bg-card hover:border-primary/40'}`}
                   >
                     <span className="mb-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      {article.collection_part !== null && <span className="font-medium text-primary">{collection.kind === 'course' ? 'Lesson' : 'Part'} {String(article.collection_part ?? index + 1).padStart(2, '0')}</span>}
+                      {article.collection_part !== null && <span className="font-medium text-primary">{collection.kind === 'course' ? lessonLabel(article) : `Part ${String(article.collection_part ?? index + 1).padStart(2, '0')}`}</span>}
                       <span>{article.status}</span>
                     </span>
                     <span className="block break-words font-medium text-foreground">{article.lesson_title || article.title}</span>
@@ -101,9 +104,9 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
                 <h2 className="break-words text-2xl font-semibold text-foreground">{selected.lesson_title || selected.title}</h2>
                 {selected.excerpt && <p className="mt-3 text-muted-foreground">{selected.excerpt}</p>}
                 {selected.thumbnail_url && <img src={selected.thumbnail_url} alt={selected.title} width={1600} height={900} loading="lazy" className="mt-5 aspect-video w-full rounded-md bg-muted object-contain" />}
-                <p className="mt-2 text-xs text-primary">{[collection.title, selected.topic_title, selected.lesson_title || selected.title].filter(Boolean).join(' → ')}</p>
+                <p className="mt-2 text-xs text-primary">{collection.kind === 'course' ? [collection.title, topicLabel(selected.topic_number, selected.topic_title), [lessonLabel(selected), selected.lesson_title || selected.title].filter(Boolean).join(' · ')].join(' → ') : collection.title}</p>
                 <div className="mt-6 grid gap-5 xl:grid-cols-[220px_minmax(0,1fr)]">
-                  <nav aria-label="Lesson Section Index" className="max-h-80 overflow-y-auto rounded-md border border-border bg-muted/20 p-3 xl:sticky xl:top-0 xl:self-start"><h3 className="mb-2 text-sm font-semibold">Section Index</h3>{extractToc(selected.body ?? '').filter(entry => selected.topic_title ? /^Section /i.test(entry.text) : true).map(entry => <a key={entry.slug} href={`#${entry.slug}`} className="block py-2 text-xs text-muted-foreground hover:text-primary">{entry.text}</a>)}</nav>
+                  <nav aria-label="Lesson Section Index" className="max-h-80 overflow-y-auto rounded-md border border-border bg-muted/20 p-3 xl:sticky xl:top-0 xl:self-start"><h3 className="mb-2 text-sm font-semibold">Section Index</h3>{extractToc(selected.body ?? '').filter(entry => collection.kind === 'course' && (selected.topic_number || selected.topic_title) ? /^Section /i.test(entry.text) : true).map(entry => <a key={entry.slug} href={`#${entry.slug}`} className="block py-2 text-xs text-muted-foreground hover:text-primary">{entry.text}</a>)}</nav>
                   <div className="min-w-0"><ArticleBodyRenderer body={selected.body ?? ''} /></div>
                 </div>
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">

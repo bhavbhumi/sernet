@@ -179,6 +179,7 @@ export type Database = {
           id: string
           is_featured: boolean
           item_date: string | null
+          lesson_number: number | null
           lesson_title: string | null
           media_kind: string
           media_url: string | null
@@ -194,6 +195,7 @@ export type Database = {
           tags: string[]
           thumbnail_url: string | null
           title: string
+          topic_number: number | null
           topic_title: string | null
           updated_at: string
         }
@@ -213,6 +215,7 @@ export type Database = {
           id?: string
           is_featured?: boolean
           item_date?: string | null
+          lesson_number?: number | null
           lesson_title?: string | null
           media_kind?: string
           media_url?: string | null
@@ -228,6 +231,7 @@ export type Database = {
           tags?: string[]
           thumbnail_url?: string | null
           title: string
+          topic_number?: number | null
           topic_title?: string | null
           updated_at?: string
         }
@@ -246,6 +250,7 @@ export type Database = {
           id?: string
           is_featured?: boolean
           item_date?: string | null
+          lesson_number?: number | null
           lesson_title?: string | null
           media_kind?: string
           media_url?: string | null
@@ -261,6 +266,7 @@ export type Database = {
           tags?: string[]
           thumbnail_url?: string | null
           title?: string
+          topic_number?: number | null
           topic_title?: string | null
           updated_at?: string
         }
@@ -5327,6 +5333,10 @@ export type Database = {
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       remove_like: {
         Args: { _fp: string; _kind: string; _target: string }
+        Returns: undefined
+      }
+      renumber_course_lessons: {
+        Args: { p_collection: string }
         Returns: undefined
       }
       reorder_content_collection: {

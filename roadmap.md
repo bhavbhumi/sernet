@@ -349,3 +349,4 @@
 - [x] Slimmed accents: heading bars 96→64px, CTA underline 160→112px, button ring 3→2px
 - [x] Expanded GradientBar to all public pages via shared PageHero (17 pages)
 - [x] Playwright verification: homepage + Services/About/Calculators, no errors
+- [ ] Propose a numbered Topic grouping for the live Investor Foundations course (8 lessons); apply only after management approval.

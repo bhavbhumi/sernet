@@ -30,7 +30,7 @@ import {
   MAX_EDITOR_PICKS,
 } from '@/lib/insightsEditorial';
 import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from '@/lib/sifPlaybook';
-import { publicationLabel, collectionMatchesPost, collectionMembershipError, hasDuplicateCollectionPart, type CollectionClassification } from '@/lib/insightCollections';
+import { publicationLabel, collectionMatchesPost, collectionMembershipError, hasDuplicateCollectionPart, type CollectionClassification, lessonLabel, topicLabel, courseTopicError, comparePublicationMembers } from '@/lib/insightCollections';
 import { EditorialReviewDialog } from '@/components/admin/EditorialReviewDialog';
 import { Link } from '@tanstack/react-router';
 import {
@@ -79,7 +79,9 @@ interface Post {
   is_featured?: boolean | null;
   collection_id: string | null;
   collection_part: number | null;
+  topic_number: number | null;
   topic_title: string | null;
+  lesson_number: number | null;
   lesson_title: string | null;
   meta_title: string | null;
   meta_description: string | null;
@@ -92,7 +94,7 @@ const emptyForm = {
   content_type: 'article' as ContentType, category: '', sub_category: '',
   media_url: '', status: 'draft', item_date: '', file_url: '', source_url: '',
   post_type: '', tags: '', media_kind: 'image_text', is_featured: false,
-  collection_id: '', collection_part: '', topic_title: '', lesson_title: '', meta_title: '', meta_description: '', read_time: '',
+  collection_id: '', collection_part: '', topic_number: '', topic_title: '', lesson_title: '', meta_title: '', meta_description: '', read_time: '',
 };
 
 function AdminPagination({ page, totalPages, total, onPage }: { page: number; totalPages: number; total: number; onPage: (p: number) => void }) {
@@ -221,7 +223,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       post_type: item.post_type ?? '', tags: (item.tags ?? []).join(', '),
       media_kind: item.media_kind ?? 'image_text', is_featured: !!item.is_featured,
       collection_id: item.collection_id ?? '', collection_part: item.collection_part?.toString() ?? '',
-      topic_title: item.topic_title ?? '', lesson_title: item.lesson_title ?? '',
+      topic_number: item.topic_number?.toString() ?? '', topic_title: item.topic_title ?? '', lesson_title: item.lesson_title ?? '',
       meta_title: item.meta_title ?? '', meta_description: item.meta_description ?? '', read_time: item.read_time ?? '',
     });
     setDialogOpen(true);
@@ -251,6 +253,16 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       toast({ title: 'Duplicate part number', description: 'Choose another part number or reorder the course from Courses, Collections & Series.', variant: 'destructive' });
       return;
     }
+    const isCourseLesson = selectedCollection?.kind === 'course';
+    const topicNumber = isCourseLesson && form.topic_number.trim() ? Number(form.topic_number) : null;
+    if (isCourseLesson && selectedCollection) {
+      const courseUsesTopics = items.some(post => post.collection_id === selectedCollection.id && post.id !== editItem?.id && post.topic_number !== null);
+      const topicError = courseTopicError(topicNumber, form.topic_title, courseUsesTopics);
+      if (topicError) {
+        toast({ title: 'Check the course Topic', description: topicError, variant: 'destructive' });
+        return;
+      }
+    }
     const requestedEditorPick = form.is_featured && form.status === 'published' && !selectedCollection;
     if (requestedEditorPick) {
       const rejection = editorPickRejection({
@@ -278,6 +290,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       file_url: form.file_url || null, source_url: form.source_url || null,
       collection_id: selectedCollection?.id ?? null,
       collection_part: selectedCollection ? collectionPart : null,
+      topic_number: topicNumber,
       topic_title: selectedCollection?.kind === 'course' ? form.topic_title.trim() || null : null,
       lesson_title: selectedCollection?.kind === 'course' ? form.lesson_title.trim() || null : null,
       meta_title: form.meta_title.trim() || null, meta_description: form.meta_description.trim() || null, read_time: form.read_time.trim() || null,
@@ -288,6 +301,12 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       : await supabase.from('articles').insert([payload]);
     if (error) toast({ title: 'Error', description: error.message, variant: 'destructive' });
     else {
+      // A Topic has one title: renaming it on one lesson renames it for every lesson in that Topic.
+      if (selectedCollection && topicNumber !== null && form.topic_title.trim()) {
+        const { error: topicError } = await supabase.from('articles').update({ topic_title: form.topic_title.trim() })
+          .eq('collection_id', selectedCollection.id).eq('topic_number', topicNumber).neq('topic_title', form.topic_title.trim());
+        if (topicError) toast({ title: 'Topic title was not updated on its other lessons', description: topicError.message, variant: 'destructive' });
+      }
       toast({
         title: editItem ? 'Post updated' : 'Post created',
         description: clearsEditorPick ? 'Editor’s Pick was removed because only published standalone articles are eligible.' : undefined,
@@ -335,7 +354,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
     }
   };
 
-  const filtered = orderAdminPosts(items.filter(a => {
+  const filteredByDate = orderAdminPosts(items.filter(a => {
     const matchSearch = matchesAdminPostSearch(a, search);
     const matchStatus = matchesAdminPostFilter(a, filterStatus);
     const matchCat = filterCategory === 'all' || a.category === filterCategory;
@@ -347,6 +366,10 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
     const matchEditorialReview = matchesEditorialReviewFilter(a.id, filterEditorialReview, editorialReviews);
     return matchPublicationType && matchSearch && matchStatus && matchCat && matchType && matchPostType && matchEditorPick && matchEditorialReview;
   }), isSifReadingOrder({ category: filterCategory, q: search.trim() }));
+  // The Courses view reads in learning order: Course, then Topic, then Lesson.
+  const filtered = filterPublicationType === 'course'
+    ? [...filteredByDate].sort((a, b) => (collections.find(collection => collection.id === a.collection_id)?.title ?? '').localeCompare(collections.find(collection => collection.id === b.collection_id)?.title ?? '') || comparePublicationMembers('course', a, b))
+    : filteredByDate;
 
   const categoryOptions = ['all', ...(filterPostType === 'all' ? Array.from(new Set(items.map(a => a.category).filter(Boolean))).sort() : categoriesFor(filterPostType))];
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
@@ -524,7 +547,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                 <tr><td colSpan={8} className="px-4 py-12 text-center text-muted-foreground">No posts found</td></tr>
               ) : paginated.map(item => (
                 <tr key={item.id} className="hover:bg-muted/20">
-                  <td className="px-4 py-3 align-top text-xs">{collections.find(collection => collection.id === item.collection_id)?.kind === 'course' ? <><p className="font-medium">{collections.find(collection => collection.id === item.collection_id)?.title}</p><p className="mt-1 text-primary">{item.topic_title || 'Topic not assigned'}</p></> : '—'}</td>
+                  <td className="px-4 py-3 align-top text-xs">{collections.find(collection => collection.id === item.collection_id)?.kind === 'course' ? <><p className="font-medium">{collections.find(collection => collection.id === item.collection_id)?.title}</p><p className="mt-1 text-primary">{topicLabel(item.topic_number, item.topic_title)}</p><p className="mt-1 text-muted-foreground">{lessonLabel(item) ?? 'Lesson not numbered'}</p></> : '—'}</td>
                   <td className="px-4 py-3 align-top">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-medium text-foreground break-words">{item.lesson_title || item.title}</p>
@@ -536,7 +559,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{item.excerpt}</p>
-                    {item.collection_id && <p className="mt-1 text-xs font-medium text-primary">{collections.find(collection => collection.id === item.collection_id)?.title ?? 'Assigned collection'}{collections.find(collection => collection.id === item.collection_id)?.kind === 'course' ? ` → ${item.topic_title || 'Topic not assigned'} → ${item.lesson_title || item.title}` : item.collection_part ? ` · Part ${String(item.collection_part).padStart(2, '0')}` : ''}</p>}
+                    {item.collection_id && <p className="mt-1 text-xs font-medium text-primary">{collections.find(collection => collection.id === item.collection_id)?.title ?? 'Assigned collection'}{collections.find(collection => collection.id === item.collection_id)?.kind === 'course' ? ` → ${topicLabel(item.topic_number, item.topic_title)} → ${[lessonLabel(item), item.lesson_title || item.title].filter(Boolean).join(' · ')}` : item.collection_part ? ` · Part ${String(item.collection_part).padStart(2, '0')}` : ''}</p>}
                     <div className="flex items-center gap-0.5 mt-1.5 flex-nowrap">
                       <RowActions actions={[
                         { label: 'Review', icon: <Eye className="h-3.5 w-3.5" />, onClick: () => setPreviewItem(item) },
@@ -602,9 +625,9 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             {previewItem.media_kind === 'video' && previewItem.media_url && <video src={previewItem.media_url} controls className="w-full max-h-80" />}
             {previewItem.media_kind === 'audio' && previewItem.media_url && <audio src={previewItem.media_url} controls className="w-full" />}
             {previewItem.excerpt && <p className="text-muted-foreground">{previewItem.excerpt}</p>}
-            <p className="text-xs text-primary">{[collections.find(collection => collection.id === previewItem.collection_id)?.title, previewItem.topic_title, previewItem.lesson_title].filter(Boolean).join(' → ')}</p>
-            <div className={previewItem.topic_title ? 'grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]' : ''}>
-              {previewItem.topic_title && <nav aria-label="Lesson Section Index" className="max-h-80 overflow-y-auto rounded-md border border-border p-3 lg:sticky lg:top-0 lg:self-start"><h3 className="mb-2 text-sm font-semibold">Section Index</h3>{extractToc(previewItem.body || '').filter(entry => /^Section /i.test(entry.text)).map(entry => <a key={entry.slug} href={`#${entry.slug}`} className="block py-2 text-xs text-muted-foreground hover:text-primary">{entry.text}</a>)}</nav>}
+            <p className="text-xs text-primary">{collections.find(collection => collection.id === previewItem.collection_id)?.kind === 'course' ? [collections.find(collection => collection.id === previewItem.collection_id)?.title, topicLabel(previewItem.topic_number, previewItem.topic_title), [lessonLabel(previewItem), previewItem.lesson_title || previewItem.title].filter(Boolean).join(' · ')].join(' → ') : ''}</p>
+            <div className={(previewItem.topic_number || previewItem.topic_title) ? 'grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]' : ''}>
+              {(previewItem.topic_number || previewItem.topic_title) && <nav aria-label="Lesson Section Index" className="max-h-80 overflow-y-auto rounded-md border border-border p-3 lg:sticky lg:top-0 lg:self-start"><h3 className="mb-2 text-sm font-semibold">Section Index</h3>{extractToc(previewItem.body || '').filter(entry => /^Section /i.test(entry.text)).map(entry => <a key={entry.slug} href={`#${entry.slug}`} className="block py-2 text-xs text-muted-foreground hover:text-primary">{entry.text}</a>)}</nav>}
               <div className="min-w-0"><ArticleBodyRenderer body={previewItem.body || ''} /></div>
             </div>
             {previewItem.file_url && <a href={previewItem.file_url} target="_blank" rel="noopener noreferrer" className="text-primary underline">Open attachment</a>}
@@ -690,10 +713,10 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
-                <Label>{selectedFormCollection?.kind === 'course' ? 'Lesson number' : 'Part number'} {selectedFormCollection?.kind === 'course' && <span className="text-destructive">*</span>}</Label>
-                <FieldInfoTooltip tip="Courses require unique positive parts. Collections can keep a chapter sequence; Series follow dates. Use Courses, Collections & Series to reorder a course safely." />
+                <Label>{selectedFormCollection?.kind === 'course' ? 'Position in course' : 'Part number'} {selectedFormCollection?.kind === 'course' && <span className="text-destructive">*</span>}</Label>
+                <FieldInfoTooltip tip="For a course, this is the lesson’s place in the whole course; its number under the Topic (for example Lesson 2.1) is worked out automatically from it. Courses require unique positive positions. Collections can keep a chapter sequence; Series follow dates. Use Courses, Collections & Series to reorder a course safely." />
               </div>
-              {selectedFormCollection?.kind === 'course' && <div className="mb-3 grid gap-3"><div><Label>Topic title</Label><Input aria-label="Topic title" value={form.topic_title} onChange={e => setForm(f => ({ ...f, topic_title: e.target.value }))} placeholder="Topic 01 · Understand the exposure" /></div><div><Label>Lesson title</Label><Input aria-label="Lesson title" value={form.lesson_title} onChange={e => setForm(f => ({ ...f, lesson_title: e.target.value }))} /></div></div>}
+              {selectedFormCollection?.kind === 'course' && <div className="mb-3 grid gap-3"><div><Label>Topic number (within the course)</Label><Input aria-label="Topic number" type="number" min={1} step={1} value={form.topic_number} onChange={e => { const value = e.target.value; const existing = items.find(post => post.collection_id === form.collection_id && post.topic_number === Number(value) && post.topic_title); setForm(f => ({ ...f, topic_number: value, topic_title: existing?.topic_title ?? f.topic_title })); }} placeholder="1" /></div><div><Label>Topic title</Label><Input aria-label="Topic title" value={form.topic_title} onChange={e => setForm(f => ({ ...f, topic_title: e.target.value }))} placeholder="Understand the exposure" /><p className="mt-1 text-xs text-muted-foreground">Renaming a Topic here renames it for every lesson in that Topic.</p></div><div><Label>Lesson title</Label><Input aria-label="Lesson title" value={form.lesson_title} onChange={e => setForm(f => ({ ...f, lesson_title: e.target.value }))} /></div></div>}
               <Input type="number" min={1} step={1} disabled={!selectedFormCollection} placeholder={selectedFormCollection?.kind === 'course' ? 'Required course part' : 'Optional'} value={form.collection_part} onChange={e => setForm(f => ({ ...f, collection_part: e.target.value }))} />
             </div>
             <div className="space-y-1.5">

@@ -22,6 +22,6 @@ describe('course article navigation', () => {
   });
 
   it('does not invent course navigation for an article outside the supplied members', () => {
-    expect(courseNavigationFor('other', lessons)).toEqual({ currentPart: null, totalParts: 3, previous: null, next: null });
+    expect(courseNavigationFor('other', lessons)).toEqual({ currentPart: null, position: null, totalParts: 3, previous: null, next: null });
   });
 });

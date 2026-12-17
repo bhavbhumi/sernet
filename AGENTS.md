@@ -70,3 +70,4 @@
 - Content Studio global counters reset unrelated list filters before selecting their scope, so the resulting list matches the displayed count.
 - Prefetch published parent navigation: Courses/numbered Collections use ascending links; Series link to their parent, preserving URLs.
 - Calendar counts use a security-invoker monthly aggregate with shared filters; related IDs resolve only published parents to exclude drafts.
+- Course lessons store `topic_number`/`topic_title`; a trigger derives `lesson_number` in the topic; label only via `topicLabel`/`lessonLabel`/`courseTopics` so Course → Topic → Lesson numbering never drifts.

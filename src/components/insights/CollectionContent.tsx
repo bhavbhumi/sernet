@@ -7,7 +7,7 @@ import { SEOHead } from '@/components/shared/SEOHead';
 import { InlineNewsletter } from '@/components/insights/InlineNewsletter';
 import { InsightArticleCard } from '@/components/insights/InsightCards';
 import { insightsCollectionQueryOptions } from '@/lib/insightsPosts';
-import { publicationLabel, isOrderedPublication, courseTopics } from '@/lib/insightCollections';
+import { publicationLabel, isOrderedPublication, courseTopics, lessonLabel } from '@/lib/insightCollections';
 import { postPath } from '@/lib/insightsTaxonomy';
 
 export function CollectionContent() {
@@ -38,7 +38,7 @@ export function CollectionContent() {
             <p className="mt-1 text-sm text-muted-foreground">{isCourse ? 'Explore any part independently, or begin at the first lesson for the full learning journey.' : collection.kind === 'series' ? 'Follow dated editions, newest first. Historical editions describe their original period.' : 'Explore this focused subject library; numbered chapters offer a recommended reading sequence.'}</p>
           </div>
           {ordered && firstLesson && (
-            <Link to={postPath(firstLesson)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">Start with {isCourse ? 'Lesson' : 'Part'} {String(firstLesson.collection_part ?? 1).padStart(2, '0')}<ArrowRight className="h-4 w-4" /></Link>
+            <Link to={postPath(firstLesson)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">Start with {isCourse ? lessonLabel(firstLesson) ?? 'Lesson 1' : `Part ${String(firstLesson.collection_part ?? 1).padStart(2, '0')}`}<ArrowRight className="h-4 w-4" /></Link>
           )}
         </div>
         {isCourse && <dl className="mb-8 grid gap-4 rounded-lg border border-border bg-muted/20 p-5 sm:grid-cols-2">
@@ -46,8 +46,8 @@ export function CollectionContent() {
         </dl>}
         {related.length > 0 && <nav aria-label="Related publications" className="mb-6 flex flex-wrap gap-3">{related.map(item => <Link key={item.id} to="/insights/collections/$slug" params={{ slug: item.slug }} className="text-sm text-primary hover:underline">{item.title}</Link>)}</nav>}
         {lessons.length > 0 ? (
-          isCourse ? <div className="space-y-8">{courseTopics(lessons).map(topic => <section key={topic.title} aria-label={topic.title}>
-            <h3 className="mb-4 border-b border-border pb-3 text-lg font-semibold text-primary">{topic.title}</h3>
+          isCourse ? <div className="space-y-8">{courseTopics(lessons).map(topic => <section key={topic.label} aria-label={topic.label}>
+            {(topic.number || topic.title) && <h3 className="mb-4 border-b border-border pb-3 text-lg font-semibold text-primary">{topic.label}</h3>}
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{topic.lessons.map(post => <InsightArticleCard key={post.id} post={post} />)}</div>
           </section>)}</div> : <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {lessons.map(post => <InsightArticleCard key={post.id} post={post} />)}

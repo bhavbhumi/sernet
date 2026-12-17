@@ -1,7 +1,7 @@
 import { ArrowRight, BookOpen, Calendar, GraduationCap, Headphones, Layers, PlayCircle, Star, type LucideIcon } from 'lucide-react';
 import { Link } from '@/lib/router-compat';
 import { mediaGroupOf, postPath, type MediaGroup } from '@/lib/insightsTaxonomy';
-import { publicationLabel } from '@/lib/insightCollections';
+import { publicationLabel, lessonLabel, topicLabel } from '@/lib/insightCollections';
 import { sifUpdateLabel } from '@/lib/sifPlaybook';
 import type { InsightsCollection, InsightsPost } from '@/lib/insightsPosts';
 
@@ -57,7 +57,7 @@ export function InsightArticleCard({ post }: { post: InsightsPost }) {
           <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{post.category}</span>
           {post.sub_category && <span className="rounded-full bg-muted px-2 py-1 text-muted-foreground">{post.sub_category}</span>}
         </div>
-        {post.collection && <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-primary">{post.collection.title}{post.collection.kind === 'course' && post.topic_title ? ` → ${post.topic_title}` : ''}{part ? ` · ${post.collection.kind === 'course' ? 'Lesson' : 'Part'} ${part}` : ''}</p>}
+        {post.collection && <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-primary">{post.collection.title}{post.collection.kind === 'course' ? `${post.topic_number || post.topic_title ? ` → ${topicLabel(post.topic_number, post.topic_title)}` : ''}${lessonLabel(post) ? ` → ${lessonLabel(post)}` : ''}` : part ? ` · Part ${part}` : ''}</p>}
         <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{post.lesson_title || post.title}</h3></Link>
         {post.excerpt && <p className="mb-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>}
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/40 pt-3 text-xs text-muted-foreground">

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { RowActions } from '@/components/admin/RowActions';
 import { FieldInfoTooltip } from '@/components/admin/FieldInfoTooltip';
@@ -21,8 +21,7 @@ import {
   collectionSlug,
   isValidCollectionClassification,
   summariseCollectionFormats,
-  type CollectionKind,
-} from '@/lib/insightCollections';
+  type CollectionKind, lessonLabel, topicLabel } from '@/lib/insightCollections';
 import {
   POST_TYPES,
   categoriesFor,
@@ -83,7 +82,9 @@ interface ArticleRow {
   media_kind: string | null;
   collection_id: string | null;
   collection_part: number | null;
+  topic_number: number | null;
   topic_title: string | null;
+  lesson_number: number | null;
   lesson_title: string | null;
   item_date: string | null;
   published_at: string | null;
@@ -134,7 +135,7 @@ export default function AdminCoursesCollections() {
     try {
       const [collectionRows, articleRows] = await Promise.all([
         readAllMISRows((from, to) => supabase.from('content_collections').select('*').order('created_at', { ascending: false }).order('id').range(from, to)),
-        readAllMISRows((from, to) => supabase.from('articles').select('id,title,excerpt,body,thumbnail_url,status,post_type,category,sub_category,media_kind,collection_id,collection_part,topic_title,lesson_title,item_date,published_at').order('created_at', { ascending: false }).order('id').range(from, to)),
+        readAllMISRows((from, to) => supabase.from('articles').select('id,title,excerpt,body,thumbnail_url,status,post_type,category,sub_category,media_kind,collection_id,collection_part,topic_number,topic_title,lesson_number,lesson_title,item_date,published_at').order('created_at', { ascending: false }).order('id').range(from, to)),
       ]);
       setCollections(collectionRows as CollectionRow[]);
       setArticles(articleRows as ArticleRow[]);
@@ -293,7 +294,9 @@ export default function AdminCoursesCollections() {
     const nextPart = isOrderedPublication(manageItem.kind)
       ? Math.max(0, ...manageMembers.map(article => article.collection_part ?? 0)) + 1
       : null;
-    const { error } = await supabase.from('articles').update({ collection_id: manageItem.id, collection_part: nextPart, is_featured: false }).eq('id', selectedArticle);
+    // A new course lesson joins the last Topic so it is never left outside the Course → Topic → Lesson structure.
+    const lastTopic = manageItem.kind === 'course' ? [...manageMembers].reverse().find(article => article.topic_number !== null) : undefined;
+    const { error } = await supabase.from('articles').update({ collection_id: manageItem.id, collection_part: nextPart, is_featured: false, ...(lastTopic ? { topic_number: lastTopic.topic_number, topic_title: lastTopic.topic_title } : {}) }).eq('id', selectedArticle);
     if (error) toast({ title: 'Article could not be added', description: error.message, variant: 'destructive' });
     else {
       toast({ title: 'Article added to collection', description: 'Any Editor’s Pick selection was removed because picks are standalone articles.' });
@@ -306,7 +309,7 @@ export default function AdminCoursesCollections() {
   const removeMember = async (article: ArticleRow) => {
     if (!manageItem) return;
     setMembershipSaving(true);
-    const { error } = await supabase.from('articles').update({ collection_id: null, collection_part: null }).eq('id', article.id).eq('collection_id', manageItem.id);
+    const { error } = await supabase.from('articles').update({ collection_id: null, collection_part: null, topic_number: null, topic_title: null, lesson_title: null }).eq('id', article.id).eq('collection_id', manageItem.id);
     if (error) toast({ title: 'Article could not be removed', description: error.message, variant: 'destructive' });
     else {
       toast({ title: 'Article is standalone again' });
@@ -472,17 +475,20 @@ export default function AdminCoursesCollections() {
             {availableArticles.length === 0 && <p className="mt-2 text-xs text-muted-foreground">No unassigned, non-archived articles match this classification. Create or edit one in Posts first.</p>}
             <div className="mt-5 space-y-2">
               {manageMembers.length === 0 ? <p className="py-10 text-center text-sm text-muted-foreground">No articles have been assigned yet.</p> : manageMembers.map((article, index) => (
-                <div key={article.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-border p-3">
+                <Fragment key={article.id}>
+                {manageItem.kind === 'course' && (index === 0 || manageMembers[index - 1]?.topic_number !== article.topic_number) && <h3 className="pt-3 text-sm font-semibold text-primary">{topicLabel(article.topic_number, article.topic_title)}</h3>}
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-border p-3">
                   <div className="min-w-0">
-                    <div className="mb-1 flex flex-wrap items-center gap-2"><Badge variant="outline">{isOrderedPublication(manageItem.kind) && article.collection_part ? `${manageItem.kind === 'course' ? 'Lesson' : 'Part'} ${String(article.collection_part ?? index + 1).padStart(2, '0')}` : 'Article'}</Badge><Badge variant="secondary">{mediaGroupOf(article.media_kind)}</Badge><span className="text-xs text-muted-foreground">{article.status}</span></div>
-                    {manageItem.kind === 'course' && <p className="mb-1 text-xs text-primary">{manageItem.title} → {article.topic_title || 'Topic not assigned'}</p>}
+                    <div className="mb-1 flex flex-wrap items-center gap-2"><Badge variant="outline">{isOrderedPublication(manageItem.kind) && article.collection_part ? (manageItem.kind === 'course' ? lessonLabel(article) ?? 'Lesson' : `Part ${String(article.collection_part ?? index + 1).padStart(2, '0')}`) : 'Article'}</Badge><Badge variant="secondary">{mediaGroupOf(article.media_kind)}</Badge><span className="text-xs text-muted-foreground">{article.status}</span></div>
+                    {manageItem.kind === 'course' && <p className="mb-1 text-xs text-primary">{manageItem.title} → {topicLabel(article.topic_number, article.topic_title)}</p>}
                     <p className="break-words text-sm font-medium text-foreground">{article.lesson_title || article.title}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
-                    {isOrderedPublication(manageItem.kind) && <><Button type="button" variant="ghost" size="icon" aria-label={`Move ${article.title} earlier`} disabled={index === 0 || membershipSaving} onClick={() => moveMember(article, -1)}><ArrowUp className="h-4 w-4" /></Button><Button type="button" variant="ghost" size="icon" aria-label={`Move ${article.title} later`} disabled={index === manageMembers.length - 1 || membershipSaving} onClick={() => moveMember(article, 1)}><ArrowDown className="h-4 w-4" /></Button></>}
+                    {isOrderedPublication(manageItem.kind) && <><Button type="button" variant="ghost" size="icon" aria-label={`Move ${article.title} earlier`} disabled={index === 0 || membershipSaving || (manageItem.kind === 'course' && manageMembers[index - 1]?.topic_number !== article.topic_number)} onClick={() => moveMember(article, -1)}><ArrowUp className="h-4 w-4" /></Button><Button type="button" variant="ghost" size="icon" aria-label={`Move ${article.title} later`} disabled={index === manageMembers.length - 1 || membershipSaving || (manageItem.kind === 'course' && manageMembers[index + 1]?.topic_number !== article.topic_number)} onClick={() => moveMember(article, 1)}><ArrowDown className="h-4 w-4" /></Button></>}
                     <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${article.title}`} disabled={membershipSaving} onClick={() => removeMember(article)}><X className="h-4 w-4" /></Button>
                   </div>
                 </div>
+                </Fragment>
               ))}
             </div>
             <div className="mt-5 flex justify-end"><Button variant="outline" onClick={() => setManageItem(null)}>Done</Button></div>
