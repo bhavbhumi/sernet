@@ -23,7 +23,8 @@
 - [x] Verify the new course name, eight lesson titles, page metadata and Start link on preview and live pages
 - [x] Prepare the four-course design outline; Financial Planning combines Basic and Advanced paths
 - [x] Draft and verify the six-lesson Fundamentals of Passive Investing course first: cases, charts, exercises, desktop/mobile previews and public exclusions; all remain Draft
-- [ ] Passive Investing publication and named staff current-rule/editorial approval await management review
+- [x] Publish Passive Investing and all six lessons on management approval; verify three Topics, six lessons, section indexes, Next lesson links and sitemap on preview and live
+- [ ] Named staff current-rule/editorial approval remains pending; publication approval does not imply editorial sign-off
 - [ ] The remaining three courses wait for management review of the Passive Investing approach
 
 ## Series visibility check
