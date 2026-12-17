@@ -1,10 +1,16 @@
 # Roadmap
 
+## Course programme and Foundations naming
+- [x] Rename the Foundations course and lesson metadata; preservation hashes confirm all eight lessons, dates, images and links unchanged
+- [x] Verify the new course name, eight lesson titles, page metadata and Start link on preview and live pages
+- [x] Prepare the four-course design outline; Financial Planning combines Basic and Advanced paths
+- [ ] Full new-course drafting awaits approval of learning outlines and source/review scope; new courses stay Draft
+
 ## Series visibility check
 - [x] Confirm all three published Series and compare preview/admin with the older live interface
 - [x] Make publication types directly visible in Posts; verify Series filtering and all three Series in management
 - [x] Verify preview public Series and reload persistence; 221 regression tests pass
-- [ ] The updated live interface awaits website publication approval
+- [x] The owner published the latest interface; verified live publication types, Series and calendar
 
 ## Approved four-type Insights structure
 - [x] Extend types and optional related-publication links; reclassify only approved parents and preserve article identity
