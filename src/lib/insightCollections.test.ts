@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  comparePublicationMembers,
+  isOrderedPublication,
+  publicationLabel,
   collectionMatchesPost,
   collectionMembershipError,
   collectionSlug,
@@ -60,5 +63,36 @@ describe('Insights collection formats and membership', () => {
 
   it('creates stable readable slugs', () => {
     expect(collectionSlug('Weekly Market Triggers & Outlook')).toBe('weekly-market-triggers-and-outlook');
+  });
+});
+
+describe('Publication structure', () => {
+  it('keeps Courses and Collections ordered, but Series chronological', () => {
+    expect(isOrderedPublication('course')).toBe(true);
+    expect(isOrderedPublication('collection')).toBe(true);
+    expect(isOrderedPublication('series')).toBe(false);
+  });
+  it('allows cross-subject learning without pretending a specific topic', () => {
+    expect(isValidCollectionClassification('', '', null)).toBe(true);
+    expect(isValidCollectionClassification('', 'Mutual Funds', null)).toBe(false);
+    expect(collectionMatchesPost({ id: 'broad', kind: 'course', post_type: null, category: null, sub_category: null }, { post_type: 'Trading', category: 'Stocks', sub_category: null })).toBe(true);
+  });
+  it('allows unnumbered dated series editions and labels all four publication types', () => {
+    expect(collectionMembershipError({ ...course, kind: 'series' }, null)).toBeNull();
+    expect(['course', 'collection', 'series', 'article'].map(kind => publicationLabel(kind as Parameters<typeof publicationLabel>[0]))).toEqual(['Course', 'Collection', 'Series', 'Article']);
+  });
+});
+
+describe('Admin and preview member order', () => {
+  const older = { title: 'Z', collection_part: 1, item_date: '2026-01-01' };
+  const newer = { title: 'A', collection_part: 2, item_date: '2026-12-01' };
+  it('keeps numbered Collection chapters ascending for staff reading', () => {
+    expect([newer, older].sort((a, b) => comparePublicationMembers('collection', a, b))).toEqual([older, newer]);
+  });
+  it('uses edition dates rather than title or part numbers for Series', () => {
+    expect([older, newer].sort((a, b) => comparePublicationMembers('series', a, b))).toEqual([newer, older]);
+  });
+  it('uses first-publication time only when an article date is absent', () => {
+    expect(comparePublicationMembers('series', { title: 'A', collection_part: null, item_date: null, published_at: '2026-12-17' }, { title: 'B', collection_part: null, item_date: '2026-12-16' })).toBeLessThan(0);
   });
 });

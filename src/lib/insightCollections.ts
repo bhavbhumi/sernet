@@ -1,6 +1,9 @@
 import { MEDIA_GROUPS, categoriesFor, mediaGroupOf, subCategoriesFor, type MediaGroup } from '@/lib/insightsTaxonomy';
 
-export type CollectionKind = 'course' | 'collection';
+export type CollectionKind = 'course' | 'collection' | 'series';
+export const publicationLabel = (kind: CollectionKind | 'article') => ({ course: 'Course', collection: 'Collection', series: 'Series', article: 'Article' })[kind];
+export const isOrderedPublication = (kind: CollectionKind) => kind !== 'series';
+
 export type CollectionFormat = MediaGroup | 'Mixed';
 
 export interface CollectionClassification {
@@ -26,6 +29,7 @@ export function summariseCollectionFormats(mediaKinds: Array<string | null>): {
 
 /** Collections may cover one subcategory or the whole valid parent category. */
 export function isValidCollectionClassification(type: string, category: string, subCategory?: string | null): boolean {
+  if (!type) return !category && !subCategory;
   if (!categoriesFor(type).includes(category)) return false;
   return !subCategory || subCategoriesFor(type, category).includes(subCategory);
 }
@@ -65,4 +69,14 @@ export function hasDuplicateCollectionPart(
 
 export function collectionSlug(title: string): string {
   return title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/** Numbered chapters read ascending; dated editions and unnumbered libraries read newest first. */
+export function comparePublicationMembers(kind: CollectionKind, a: { title: string; collection_part: number | null; item_date?: string | null; published_at?: string | null }, b: { title: string; collection_part: number | null; item_date?: string | null; published_at?: string | null }): number {
+  if (isOrderedPublication(kind) && (a.collection_part !== null || b.collection_part !== null)) {
+    const difference = (a.collection_part ?? Number.MAX_SAFE_INTEGER) - (b.collection_part ?? Number.MAX_SAFE_INTEGER);
+    if (difference) return difference;
+  }
+  const dateDifference = (b.item_date || b.published_at || '').localeCompare(a.item_date || a.published_at || '');
+  return dateDifference || a.title.localeCompare(b.title);
 }

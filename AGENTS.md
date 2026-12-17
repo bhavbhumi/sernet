@@ -62,10 +62,11 @@
 - Use only the real `archived` status to hide historical daily news; public listings and homepage queries must not filter by title, so republishing restores normal listing, article and sitemap access without deleting history.
 - Generate article heading anchors and the Topic Index with the same deterministic allocator; retain subsections and practical checklists so navigation cannot silently lose reader content.
 - Admin Posts uses the actual Published, Draft and Archived statuses; archived daily news appears under Archived and returns to Published through the existing row action.
-- Keep the approved Insights listing as Format and combined Category/Subcategory tree dropdowns with varied brand-colour icons, expandable search and deliberate course/collection identification; do not change the surrounding header, hero, newsletter or footer for listing work.
-- Insights shows Courses, Collections, then standalone articles using explicit collection membership; members stay on parent pages/direct search, out of homepage/ordinary browsing and in the sitemap.
-- Courses use unique positive parts, descending cards and ascending reading links; collections use chronology and member-derived formats. Content Studio manages metadata/membership/order without altering dates.
+- Insights filters: Publication Type, Format, Category/Subcategory, calendar/search; preserve surrounding presentation.
+- Insights separates Courses, Collections, Series and Articles by explicit membership; dates deduplicate parents and identify members.
+- Courses need positive parts; numbered Collections keep descending cards/ascending links. Series use edition dates with publication fallback; shared ordering aligns previews.
 - Show only available formats and search `articles.search_text`; Editor’s Picks are published standalone articles capped at six and database-cleared when ineligible.
 - Keep editorial notes in admin-only `article_editorial_reviews`; approval needs a reader question, complete checklist and genuine reviewer identity, while AI-assisted audits remain in review or follow-up.
 - Content Studio global counters reset unrelated list filters before selecting their scope, so the resulting list matches the displayed count.
-- Share public article visibility rules and prefetch parent navigation through the article route; course members use ascending previous/next links and collection members link to their published parent without changing URLs.
+- Prefetch published parent navigation: Courses/numbered Collections use ascending links; Series link to their parent, preserving URLs.
+- Calendar counts use a security-invoker monthly aggregate with shared filters; related IDs resolve only published parents to exclude drafts.

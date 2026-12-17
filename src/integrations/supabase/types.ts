@@ -994,6 +994,7 @@ export type Database = {
           id: string
           kind: string
           post_type: string | null
+          related_publication_ids: string[]
           slug: string
           status: string
           sub_category: string | null
@@ -1010,6 +1011,7 @@ export type Database = {
           id?: string
           kind: string
           post_type?: string | null
+          related_publication_ids?: string[]
           slug: string
           status?: string
           sub_category?: string | null
@@ -1025,6 +1027,7 @@ export type Database = {
           id?: string
           kind?: string
           post_type?: string | null
+          related_publication_ids?: string[]
           slug?: string
           status?: string
           sub_category?: string | null
@@ -5272,6 +5275,25 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      insights_calendar_entries: {
+        Args: {
+          _category?: string
+          _format?: string
+          _kind?: string
+          _month: string
+          _query?: string
+          _sub?: string
+          _subject?: string
+          _tag?: string
+        }
+        Returns: {
+          article_count: number
+          collection_id: string
+          day: string
+          matching_article_id: string
+          matching_title: string
+        }[]
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_sales_supervisor: {

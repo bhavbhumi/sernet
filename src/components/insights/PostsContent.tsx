@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { insightsQueryOptions, INSIGHTS_PAGE_SIZE } from '@/lib/insightsPosts';
+import { PublicationCalendar } from '@/components/insights/PublicationCalendar';
 import { InsightArticleCard, InsightCollectionCard } from '@/components/insights/InsightCards';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -73,6 +74,8 @@ export function PostsContent() {
   const tag = params.get('tag');
   const fmtRaw = params.get('format');
   const format = (MEDIA_GROUPS as readonly string[]).includes(fmtRaw ?? '') ? (fmtRaw as MediaGroup) : ALL;
+  const kind = search.kind ?? ALL;
+  const date = search.date;
   const q = params.get('q') ?? '';
   const [searchOpen, setSearchOpen] = useState(Boolean(q));
   const searchRef = useRef<HTMLInputElement>(null);
@@ -80,6 +83,7 @@ export function PostsContent() {
   const { posts: shown, collections, editorPicks, total, categories, subcategories, availableFormats, page } = data;
   const totalPages = Math.ceil(total / PAGE_SIZE);
   const courses = collections.filter(collection => collection.kind === 'course');
+  const series = collections.filter(collection => collection.kind === 'series');
   const curatedCollections = collections.filter(collection => collection.kind === 'collection');
   const hasPicks = editorPicks.length > 0;
   const hasCollections = collections.length > 0;
@@ -105,7 +109,7 @@ export function PostsContent() {
     const p = new URLSearchParams(params);
     Object.entries(next).forEach(([key, value]) => (value && value !== ALL ? p.set(key, value) : p.delete(key)));
     if (!('page' in next)) p.delete('page');
-    startTransition(() => setParams(p, { replace: true }));
+    startTransition(() => setParams(p, { replace: false }));
   };
 
   const closeSearch = () => {
@@ -133,6 +137,7 @@ export function PostsContent() {
   const collectionSummary = [
     hasPicks ? `${editorPicks.length} ${editorPicks.length === 1 ? 'Editor’s Pick' : 'Editor’s Picks'}` : '',
     courses.length ? `${courses.length} ${courses.length === 1 ? 'course' : 'courses'}` : '',
+    series.length ? `${series.length} series` : '',
     curatedCollections.length ? `${curatedCollections.length} ${curatedCollections.length === 1 ? 'collection' : 'collections'}` : '',
   ].filter(Boolean).join(' · ');
   const articleSummary = total > 0
@@ -143,7 +148,14 @@ export function PostsContent() {
   return (
     <section aria-label="Insights articles">
       <div className="sticky top-16 z-20 border-b border-border bg-background/95 backdrop-blur-xs">
-        <div className="container-sernet grid gap-3 py-4 sm:grid-cols-2 sm:gap-5">
+        <div className="container-sernet grid grid-cols-2 gap-3 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.6fr)_auto_auto]">
+          <Select value={kind} onValueChange={value => update({ kind: value })}>
+            <SelectTrigger className="h-11 min-w-0 bg-background" aria-label="Publication type"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL}>All types</SelectItem>
+              <SelectItem value="course">Courses</SelectItem><SelectItem value="collection">Collections</SelectItem><SelectItem value="series">Series</SelectItem><SelectItem value="article">Articles</SelectItem>
+            </SelectContent>
+          </Select>
           <Select value={format} onValueChange={value => update({ format: value, category: null, sub: null })}>
             <SelectTrigger id="insights-format" className="h-11 bg-background" aria-label="Format">
               <SelectValue />
@@ -180,6 +192,16 @@ export function PostsContent() {
               ))}
             </SelectContent>
           </Select>
+          <div className="flex items-center gap-2 lg:contents">
+            <PublicationCalendar search={search} onSelect={value => update({ date: value })} />
+            <Button type="button" variant="outline" size="icon" className="h-11 w-11 shrink-0" aria-label={searchOpen ? 'Close search' : 'Open search'} aria-expanded={searchOpen} onClick={searchOpen ? closeSearch : () => setSearchOpen(true)}>{searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}</Button>
+          </div>
+          {searchOpen && <Input ref={searchRef} id="insights-article-search" value={q} onChange={event => update({ q: event.target.value })} placeholder="Search articles…" className="col-span-2 h-11 min-w-0 lg:col-span-5" aria-label="Search articles" />}
+          {(date || tag || kind !== ALL || format !== ALL || category !== ALL || q) && <div className="col-span-2 flex flex-wrap items-center gap-2 text-xs lg:col-span-5">
+            {date && <button className="rounded-md border border-border px-2 py-1" aria-label="Remove date filter" onClick={() => update({ date: null })}>{date} ×</button>}
+            {tag && <button className="rounded-md border border-border px-2 py-1" onClick={() => update({ tag: null })}>{tag} ×</button>}
+            <button className="text-primary hover:underline" onClick={() => update({ kind: null, format: null, category: null, sub: null, q: null, date: null, tag: null, tab: null })}>Clear filters</button>
+          </div>}
         </div>
       </div>
 
@@ -189,36 +211,12 @@ export function PostsContent() {
             <p className="text-xs text-muted-foreground sm:text-sm">{resultSummary}</p>
             {tag && (
               <p className="mt-1 text-xs text-muted-foreground">
-                Collection: <span className="font-medium text-foreground">{tag}</span>{' '}
+                Tag: <span className="font-medium text-foreground">{tag}</span>{' '}
                 <button className="text-primary hover:underline" onClick={() => update({ tag: null })}>Clear</button>
               </p>
             )}
           </div>
-          <div className="flex min-w-0 items-center justify-end gap-2">
-            {searchOpen && (
-              <Input
-                ref={searchRef}
-                id="insights-article-search"
-                value={q}
-                onChange={event => update({ q: event.target.value })}
-                placeholder="Search articles…"
-                className="h-11 w-[min(52vw,320px)] min-w-0"
-                aria-label="Search articles"
-              />
-            )}
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="h-11 w-11 shrink-0"
-              aria-label={searchOpen ? 'Close search' : 'Open search'}
-              aria-expanded={searchOpen}
-              aria-controls={searchOpen ? 'insights-article-search' : undefined}
-              onClick={searchOpen ? closeSearch : () => setSearchOpen(true)}
-            >
-              {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
-            </Button>
-          </div>
+
         </div>
 
         {!hasPicks && !hasCollections && !hasArticles ? (
@@ -249,6 +247,10 @@ export function PostsContent() {
                 </div>
               </section>
             )}
+            {series.length > 0 && <section aria-labelledby="insights-series-heading" className={hasPicks || courses.length || curatedCollections.length ? 'mt-10' : ''}>
+              <h2 id="insights-series-heading" className="mb-4 text-xl font-semibold text-foreground">Series</h2>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{series.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}</div>
+            </section>}
             {hasArticles && (
               <section aria-labelledby="insights-articles-heading" className={hasPicks || hasCollections ? 'mt-10' : ''}>
                 <h2 id="insights-articles-heading" className="mb-4 text-xl font-semibold text-foreground">Articles</h2>

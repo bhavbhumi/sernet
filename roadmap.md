@@ -1,5 +1,11 @@
 # Roadmap
 
+## Approved four-type Insights structure
+- [x] Extend types and optional related-publication links; reclassify only approved parents and preserve article identity
+- [x] Update public type/format/category discovery and published-only date calendar with URL filters
+- [x] Align admin labels, counters, membership, ordering and previews across all three parent types
+- [x] Verify rules, regression tests, signed-in administration, public navigation and mobile filters; save changes
+
 ## NISM-led investor education overhaul
 - [x] Audit the 224-page workbook and inventory/triage the 1,058 published Insights articles; distinguish foundational gaps from historical commentary
 - [x] Create an original eight-part Investor Foundations Playbook and five complementary standalone drafts, with 26 cases, 14 covers and 13 teaching visuals

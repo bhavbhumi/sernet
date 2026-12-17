@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { type CollectionKind } from '@/lib/insightCollections';
 import { publishedArticles } from '@/lib/publicArticles';
 
 export interface ArticleCollectionLesson {
@@ -13,7 +14,7 @@ export interface ArticleCollectionNavigation {
     id: string;
     slug: string;
     title: string;
-    kind: 'course' | 'collection';
+    kind: CollectionKind;
   };
   lessons: ArticleCollectionLesson[];
 }
@@ -44,8 +45,8 @@ export function articleCollectionNavigationQueryOptions(collectionId: string | n
       if (error) throw error;
       if (!collection) return null;
       const kind = collection.kind;
-      if (kind !== 'course' && kind !== 'collection') return null;
-      if (kind !== 'course') return { collection: { ...collection, kind }, lessons: [] };
+      if (kind !== 'course' && kind !== 'collection' && kind !== 'series') return null;
+      if (kind === 'series') return { collection: { ...collection, kind }, lessons: [] };
 
       const { data: lessons, error: lessonsError } = await publishedArticles(
         supabase.from('articles').select('id,title,content_type,collection_part'),

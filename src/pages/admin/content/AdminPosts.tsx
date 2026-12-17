@@ -30,7 +30,7 @@ import {
   MAX_EDITOR_PICKS,
 } from '@/lib/insightsEditorial';
 import { isSifReadingOrder, orderAdminPosts, sifUpdateLabel } from '@/lib/sifPlaybook';
-import { collectionMatchesPost, collectionMembershipError, hasDuplicateCollectionPart, type CollectionClassification } from '@/lib/insightCollections';
+import { publicationLabel, collectionMatchesPost, collectionMembershipError, hasDuplicateCollectionPart, type CollectionClassification } from '@/lib/insightCollections';
 import { EditorialReviewDialog } from '@/components/admin/EditorialReviewDialog';
 import {
   EDITORIAL_REVIEW_STATUS_LABELS,
@@ -132,6 +132,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const [filterStatus, setFilterStatus] = useState('all');
   const [filterCategory, setFilterCategory] = useState('all');
   const [filterContentType, setFilterContentType] = useState<string>(searchParams.get('format') ?? 'all');
+  const [filterPublicationType, setFilterPublicationType] = useState('all');
   const [filterPostType, setFilterPostType] = useState<string>(searchParams.get('type') ?? 'all');
   const [editorPicksOnly, setEditorPicksOnly] = useState(false);
   const [filterEditorialReview, setFilterEditorialReview] = useState<EditorialReviewFilter>('all');
@@ -221,14 +222,14 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
 
   const handleSave = async () => {
     if (!form.title || !isValidPostClassification(form.post_type, form.category, form.sub_category)) {
-      toast({ title: 'Check article classification', description: 'Enter a title and choose a valid Type, Category and Sub Category combination.', variant: 'destructive' });
+      toast({ title: 'Check article classification', description: 'Enter a title and choose a valid Subject, Category and Sub Category combination.', variant: 'destructive' });
       return;
     }
     const selectedCollection = collections.find(collection => collection.id === form.collection_id) ?? null;
     const collectionPart = form.collection_part.trim() ? Number(form.collection_part) : null;
     const membershipError = collectionMembershipError(selectedCollection, collectionPart);
     if ((form.collection_id && !selectedCollection) || membershipError) {
-      toast({ title: 'Check course or collection membership', description: membershipError ?? 'Choose an available parent collection.', variant: 'destructive' });
+      toast({ title: 'Check publication membership', description: membershipError ?? 'Choose an available parent collection.', variant: 'destructive' });
       return;
     }
     if (selectedCollection && !collectionMatchesPost(selectedCollection, {
@@ -236,11 +237,11 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       category: form.category,
       sub_category: form.sub_category || null,
     })) {
-      toast({ title: 'Collection classification mismatch', description: 'Choose a collection matching this post’s Type, Category and Subcategory.', variant: 'destructive' });
+      toast({ title: 'Collection classification mismatch', description: 'Choose a collection matching this post’s Subject, Category and Subcategory.', variant: 'destructive' });
       return;
     }
     if (selectedCollection && hasDuplicateCollectionPart(items, selectedCollection.id, collectionPart, editItem?.id)) {
-      toast({ title: 'Duplicate part number', description: 'Choose another part number or reorder the course from Courses & Collections.', variant: 'destructive' });
+      toast({ title: 'Duplicate part number', description: 'Choose another part number or reorder the course from Courses, Collections & Series.', variant: 'destructive' });
       return;
     }
     const requestedEditorPick = form.is_featured && form.status === 'published' && !selectedCollection;
@@ -330,9 +331,11 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
     const matchCat = filterCategory === 'all' || a.category === filterCategory;
     const matchType = filterContentType === 'all' || mediaGroupOf(a.media_kind).toLowerCase() === filterContentType;
     const matchPostType = filterPostType === 'all' || a.post_type === filterPostType;
+    const parentKind = collections.find(collection => collection.id === a.collection_id)?.kind;
+    const matchPublicationType = filterPublicationType === 'all' || (filterPublicationType === 'article' ? !a.collection_id : parentKind === filterPublicationType);
     const matchEditorPick = !editorPicksOnly || !!a.is_featured;
     const matchEditorialReview = matchesEditorialReviewFilter(a.id, filterEditorialReview, editorialReviews);
-    return matchSearch && matchStatus && matchCat && matchType && matchPostType && matchEditorPick && matchEditorialReview;
+    return matchPublicationType && matchSearch && matchStatus && matchCat && matchType && matchPostType && matchEditorPick && matchEditorialReview;
   }), isSifReadingOrder({ category: filterCategory, q: search.trim() }));
 
   const categoryOptions = ['all', ...(filterPostType === 'all' ? Array.from(new Set(items.map(a => a.category).filter(Boolean))).sort() : categoriesFor(filterPostType))];
@@ -352,6 +355,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const handleFilterContentType = (v: string) => { setFilterContentType(v); setPage(1); };
   const openCounter = (counter: Parameters<typeof adminCounterFilters>[0]) => {
     const filters = adminCounterFilters(counter);
+    setFilterPublicationType('all');
     setSearch(filters.search);
     setFilterStatus(filters.status);
     setFilterCategory(filters.category);
@@ -423,6 +427,9 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input aria-label="Search posts" placeholder="Search posts..." className="pl-9" value={search} onChange={e => handleSearch(e.target.value)} />
         </div>
+        <Select value={filterPublicationType} onValueChange={value => { setFilterPublicationType(value); setPage(1); }}>
+          <SelectTrigger aria-label="Filter publication type" className="w-44"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All publication types</SelectItem><SelectItem value="course">Course lessons</SelectItem><SelectItem value="collection">Collection members</SelectItem><SelectItem value="series">Series editions</SelectItem><SelectItem value="article">Standalone articles</SelectItem></SelectContent>
+        </Select>
         <Select value={filterContentType} onValueChange={handleFilterContentType}>
           <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
           <SelectContent>
@@ -433,7 +440,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
         <Select value={filterPostType} onValueChange={v => { setFilterPostType(v); setFilterCategory('all'); setPage(1); }}>
           <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Types</SelectItem>
+            <SelectItem value="all">All Subjects</SelectItem>
             {POST_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
           </SelectContent>
         </Select>
@@ -479,7 +486,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground min-w-[300px]">Title</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-32">Format</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-28">Date</th>
-                <th className="px-4 py-3 text-left font-medium text-muted-foreground w-40">Type / Category</th>
+                <th className="px-4 py-3 text-left font-medium text-muted-foreground w-40">Subject / Category</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-24">Author</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-24">Status</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground w-28">Engagement</th>
@@ -611,9 +618,9 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>Type <span className="text-destructive">*</span></Label>
+              <Label>Subject <span className="text-destructive">*</span></Label>
               <Select value={form.post_type || undefined} onValueChange={v => setForm(f => ({ ...f, post_type: v, category: '', sub_category: '', collection_id: '', collection_part: '' }))}>
-                <SelectTrigger aria-label="Type"><SelectValue placeholder="Choose Insights tab" /></SelectTrigger>
+                <SelectTrigger aria-label="Subject"><SelectValue placeholder="Choose Insights tab" /></SelectTrigger>
                 <SelectContent>
                   {POST_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
                 </SelectContent>
@@ -622,7 +629,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             <div className="space-y-1.5">
               <Label>Category <span className="text-destructive">*</span></Label>
               <Select value={form.category || undefined} disabled={!form.post_type} onValueChange={v => setForm(f => ({ ...f, category: v, sub_category: '', collection_id: '', collection_part: '' }))}>
-                <SelectTrigger aria-label="Category"><SelectValue placeholder={form.post_type ? 'Choose category' : 'Choose Type first'} /></SelectTrigger>
+                <SelectTrigger aria-label="Category"><SelectValue placeholder={form.post_type ? 'Choose category' : 'Choose Subject first'} /></SelectTrigger>
                 <SelectContent>
                   {form.category && !catOpts.includes(form.category) && <SelectItem value={form.category}>{form.category} (old)</SelectItem>}
                   {catOpts.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
@@ -641,21 +648,21 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
-                <Label>Course or Collection</Label>
+                <Label>Publication Type / Parent</Label>
                 <FieldInfoTooltip tip="Standalone is the default. Members disappear from ordinary browsing but remain available through their parent page, direct URLs and search." />
               </div>
               <Select value={form.collection_id || 'standalone'} onValueChange={value => setForm(f => ({ ...f, collection_id: value === 'standalone' ? '' : value, collection_part: '', is_featured: value === 'standalone' ? f.is_featured : false }))}>
-                <SelectTrigger aria-label="Course or Collection"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Parent publication"><SelectValue /></SelectTrigger>
                 <SelectContent className="max-h-[50vh]">
                   <SelectItem value="standalone">Standalone article</SelectItem>
-                  {availableCollections.map(collection => <SelectItem key={collection.id} value={collection.id}>{collection.title} · {collection.kind === 'course' ? 'Course' : 'Collection'}</SelectItem>)}
+                  {availableCollections.map(collection => <SelectItem key={collection.id} value={collection.id}>{collection.title} · {publicationLabel(collection.kind)}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <Label>Part number {selectedFormCollection?.kind === 'course' && <span className="text-destructive">*</span>}</Label>
-                <FieldInfoTooltip tip="Courses require a unique positive part number. Collection articles may leave this blank. Use Courses & Collections to reorder a course safely." />
+                <FieldInfoTooltip tip="Courses require unique positive parts. Collections can keep a chapter sequence; Series follow dates. Use Courses, Collections & Series to reorder a course safely." />
               </div>
               <Input type="number" min={1} step={1} disabled={!selectedFormCollection} placeholder={selectedFormCollection?.kind === 'course' ? 'Required course part' : 'Optional'} value={form.collection_part} onChange={e => setForm(f => ({ ...f, collection_part: e.target.value }))} />
             </div>

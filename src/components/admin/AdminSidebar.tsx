@@ -93,7 +93,7 @@ const departmentGroups: DepartmentGroup[] = [
       {
         label: 'Content Studio', icon: BookOpen, moduleKey: 'marketing/content-studio', children: [
           { label: 'Posts', icon: FileText, href: R.marketing.content.posts },
-          { label: 'Courses & Collections', icon: Layers, href: R.marketing.content.collections },
+          { label: 'Courses, Collections & Series', icon: Layers, href: R.marketing.content.collections },
           { label: 'Feeds', icon: Rss, href: R.marketing.content.feeds },
           { label: 'Bulletin', icon: Bell, href: R.marketing.content.bulletin },
           { label: 'Press & Media', icon: Mic2, href: R.marketing.press },

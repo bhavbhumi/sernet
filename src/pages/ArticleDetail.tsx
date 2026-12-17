@@ -209,8 +209,10 @@ export default function ArticleDetail() {
   const hasMedia = (sidebarImageUrl || (article.media_url && ['Audio', 'Video'].includes(mediaFormat)));
 
   const seo = articleSeo(article);
-  const isCourseMember = collectionNavigation?.collection.kind === 'course';
-  const courseNavigation = isCourseMember
+  const parentKind = collectionNavigation?.collection.kind;
+  const isCourseMember = parentKind === 'course';
+  const isOrderedMember = Boolean(collectionNavigation && parentKind !== 'series' && collectionNavigation.lessons.some(lesson => lesson.collection_part !== null));
+  const courseNavigation = isOrderedMember && collectionNavigation
     ? courseNavigationFor(article.id, collectionNavigation.lessons)
     : null;
 
@@ -311,7 +313,7 @@ export default function ArticleDetail() {
               >
                 {isCourseMember ? <GraduationCap className="h-5 w-5 shrink-0 text-primary" /> : <Layers className="h-5 w-5 shrink-0 text-primary" />}
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-medium uppercase tracking-wide text-primary">Part of {isCourseMember ? 'course' : 'collection'}</span>
+                  <span className="block text-xs font-medium uppercase tracking-wide text-primary">Part of {parentKind ?? 'collection'}</span>
                   <span className="block break-words text-sm font-semibold text-foreground">{collectionNavigation.collection.title}</span>
                 </span>
                 {courseNavigation?.currentPart && (
@@ -394,7 +396,7 @@ export default function ArticleDetail() {
 
             {collectionNavigation && (
               <nav aria-label={isCourseMember ? 'Course navigation' : 'Collection navigation'} className="mt-10 border-t border-border pt-6">
-                {isCourseMember && courseNavigation ? (
+                {isOrderedMember && courseNavigation ? (
                   <div className="grid gap-3 sm:grid-cols-2">
                     {courseNavigation.previous ? (
                       <Link to={articlePath(courseNavigation.previous.id, courseNavigation.previous.content_type)} className="group rounded-lg border border-border p-4 transition-colors hover:border-primary/40 hover:bg-primary/5">
@@ -409,8 +411,8 @@ export default function ArticleDetail() {
                       </Link>
                     ) : (
                       <Link to={`/insights/collections/${collectionNavigation.collection.slug}`} className="group rounded-lg border border-border p-4 text-right transition-colors hover:border-primary/40 hover:bg-primary/5">
-                        <span className="flex items-center justify-end gap-1 text-xs font-medium text-muted-foreground">Course complete<ChevronRight className="h-4 w-4" /></span>
-                        <span className="mt-2 block text-sm font-semibold text-foreground group-hover:text-primary">Return to the course overview</span>
+                        <span className="flex items-center justify-end gap-1 text-xs font-medium text-muted-foreground">{isCourseMember ? 'Course complete' : 'Final chapter'}<ChevronRight className="h-4 w-4" /></span>
+                        <span className="mt-2 block text-sm font-semibold text-foreground group-hover:text-primary">Return to the publication overview</span>
                       </Link>
                     )}
                   </div>

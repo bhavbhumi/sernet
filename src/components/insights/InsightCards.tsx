@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Calendar, GraduationCap, Headphones, Layers, PlayCircle, Star, type LucideIcon } from 'lucide-react';
 import { Link } from '@/lib/router-compat';
 import { mediaGroupOf, postPath, type MediaGroup } from '@/lib/insightsTaxonomy';
+import { publicationLabel } from '@/lib/insightCollections';
 import { sifUpdateLabel } from '@/lib/sifPlaybook';
 import type { InsightsCollection, InsightsPost } from '@/lib/insightsPosts';
 
@@ -8,24 +9,26 @@ const FORMAT_ICON: Record<MediaGroup, LucideIcon> = { Read: BookOpen, Watch: Pla
 
 export function InsightCollectionCard({ collection }: { collection: InsightsCollection }) {
   const href = `/insights/collections/${collection.slug}`;
+  const label = publicationLabel(collection.kind);
   const isCourse = collection.kind === 'course';
   return (
     <article className="flex flex-col overflow-hidden rounded-lg border border-primary/30 bg-primary/5 transition-shadow hover:shadow-lg">
       {collection.cover_url && (
-        <Link to={href} aria-label={`View ${collection.title} ${isCourse ? 'course' : 'collection'}`} className="block aspect-[16/9] border-b border-primary/20 bg-muted/30">
+        <Link to={href} aria-label={`View ${collection.title} ${label.toLowerCase()}`} className="block aspect-[16/9] border-b border-primary/20 bg-muted/30">
           <img src={collection.cover_url} alt={`${collection.title} collection cover`} width={1792} height={1008} loading="lazy" className="h-full w-full object-contain" />
         </Link>
       )}
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{isCourse ? <GraduationCap className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}{isCourse ? 'Course' : 'Collection'}</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-background px-2.5 py-1 text-muted-foreground"><Layers className="h-3.5 w-3.5" />{collection.parts} {isCourse ? 'parts' : 'articles'}</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{isCourse ? <GraduationCap className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}{label}</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-background px-2.5 py-1 text-muted-foreground"><Layers className="h-3.5 w-3.5" />{collection.parts} {isCourse ? 'parts' : collection.kind === 'series' ? 'editions' : 'chapters / articles'}</span>
         </div>
         <Link to={href}><h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">{collection.title}</h3></Link>
         <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{collection.description}</p>
+        {collection.matchingTitle && <p className="mb-3 text-xs text-primary">Matching {collection.kind === 'series' ? 'edition' : 'chapter'}: {collection.matchingTitle}</p>}
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-primary/20 pt-3 text-xs text-muted-foreground">
-          <span>{isCourse ? 'Guided learning series' : 'Curated reading'}</span>
-          <Link to={href} className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">View {isCourse ? 'course' : 'collection'} <ArrowRight className="h-4 w-4" /></Link>
+          <span>{isCourse ? 'Guided learning' : collection.kind === 'series' ? 'Dated editions' : 'Focused playbook / library'}</span>
+          <Link to={href} className="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">View {label.toLowerCase()} <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
     </article>

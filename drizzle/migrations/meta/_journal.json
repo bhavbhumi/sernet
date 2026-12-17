@@ -232,6 +232,13 @@
       "when": 1797414135914,
       "tag": "0032_record_editorial_reviewer_name",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797489363120,
+      "tag": "0033_extend_insights_publication_types_and_calendar",
+      "breakpoints": true
     }
   ]
 }

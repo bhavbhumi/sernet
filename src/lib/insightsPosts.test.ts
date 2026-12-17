@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { supabase } from '@/integrations/supabase/client';
 import {
+  insightsCalendarQueryOptions,
   insightsCollectionQueryOptions,
   insightsPageNumber,
   insightsPagePath,
@@ -8,7 +9,7 @@ import {
   validateInsightsSearch,
 } from './insightsPosts';
 
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn(), rpc: vi.fn() } }));
 
 function builder(result: { data?: unknown; count?: number | null; error?: unknown }) {
   const chain: Record<string, ReturnType<typeof vi.fn>> = {};
@@ -117,7 +118,7 @@ describe('Insights public pagination and collections', () => {
     const facets = builder({ data: [], error: null });
     mockFrom(cards, collections, builder({ data: [], error: null }), parts, facets);
     await insightsQueryOptions({ category: 'Markets', sub: 'Triggers' }).queryFn();
-    expect(collections['eq']).toHaveBeenCalledWith('sub_category', 'Triggers');
+    expect(collections['or']).toHaveBeenCalledWith('sub_category.eq."Triggers",sub_category.is.null');
   });
 
   it('uses the same collection behaviour within the SIF category', async () => {
@@ -128,7 +129,7 @@ describe('Insights public pagination and collections', () => {
     mockFrom(cards, collections, builder({ data: [], error: null }), parts, facets);
     const data = await insightsQueryOptions({ category: 'Specialized Investment Funds (SIF)' }).queryFn();
     expect(cards['is']).toHaveBeenCalledWith('collection_id', null);
-    expect(collections['eq']).toHaveBeenCalledWith('category', 'Specialized Investment Funds (SIF)');
+    expect(collections['or']).toHaveBeenCalledWith('category.eq."Specialized Investment Funds (SIF)",category.is.null');
     expect(data.total).toBe(0);
     expect(data.collections).toHaveLength(1);
   });
@@ -191,12 +192,12 @@ describe('Insights public pagination and collections', () => {
     expect(data.lessons).toHaveLength(1);
   });
 
-  it('lists recurring collections by publication chronology rather than part number', async () => {
-    const collection = builder({ data: { ...collectionRow, kind: 'collection' }, error: null });
+  it('lists series by edition date rather than part number', async () => {
+    const collection = builder({ data: { ...collectionRow, kind: 'series' }, error: null });
     const lessons = builder({ data: [{ id: 'latest', media_kind: 'video' }], error: null });
     mockFrom(collection, lessons);
     const data = await insightsCollectionQueryOptions('sif-investor-playbook').queryFn();
-    expect(lessons['order']).toHaveBeenNthCalledWith(1, 'published_at', { ascending: false, nullsFirst: false });
+    expect(lessons['order']).toHaveBeenNthCalledWith(1, 'item_date', { ascending: false, nullsFirst: false });
     expect(data.collection.format).toBe('Watch');
   });
 
@@ -204,5 +205,55 @@ describe('Insights public pagination and collections', () => {
     const collection = builder({ data: null, error: null });
     mockFrom(collection);
     await expect(insightsCollectionQueryOptions('sif-investor-playbook').queryFn()).rejects.toMatchObject({ isNotFound: true });
+  });
+});
+
+describe('Four publication types and calendar discovery', () => {
+  beforeEach(() => vi.clearAllMocks());
+  it('keeps publication type and valid dates in shareable links', () => {
+    expect(insightsPagePath({ kind: 'series', date: '2026-12-17', format: 'Read' }, 2)).toBe('/insights?format=Read&kind=series&date=2026-12-17&page=2');
+    expect(validateInsightsSearch({ kind: 'series', date: '2026-02-30' })).toEqual({ kind: 'series' });
+    expect(validateInsightsSearch({ kind: 'unknown', date: '2026-12-17' })).toEqual({ date: '2026-12-17' });
+  });
+  it('shows only standalone articles when Article is selected, even in search', async () => {
+    const cards = builder({ data: [], count: 0, error: null });
+    const facets = builder({ data: [], error: null });
+    mockFrom(cards, facets);
+    const result = await insightsQueryOptions({ kind: 'article', q: 'investor' }).queryFn();
+    expect(cards['is']).toHaveBeenCalledWith('collection_id', null);
+    expect(result.collections).toEqual([]);
+  });
+  it('selects only Series parents and does not duplicate editions in ordinary browsing', async () => {
+    const parents = builder({ data: [{ id: 'series-1' }], error: null });
+    const cards = builder({ data: [], count: 0, error: null });
+    const collections = builder({ data: [], error: null });
+    const facets = builder({ data: [], error: null });
+    mockFrom(parents, cards, collections, facets);
+    await insightsQueryOptions({ kind: 'series' }).queryFn();
+    expect(parents['eq']).toHaveBeenCalledWith('kind', 'series');
+    expect(collections['eq']).toHaveBeenCalledWith('kind', 'series');
+    expect(cards['in']).toHaveBeenCalledWith('collection_id', ['00000000-0000-0000-0000-000000000000']);
+    expect(facets['in']).toHaveBeenCalledWith('collection_id', ['series-1']);
+  });
+  it('uses saved dates with publication-time fallback and keeps featured articles on date results', async () => {
+    const cards = builder({ data: [], count: 0, error: null });
+    const facets = builder({ data: [], error: null });
+    mockFrom(cards, facets);
+    await insightsQueryOptions({ kind: 'article', date: '2026-12-31' }).queryFn();
+    expect(cards['or']).toHaveBeenCalledWith('item_date.eq.2026-12-31,and(item_date.is.null,published_at.gte.2026-12-31T00:00:00+05:30,published_at.lt.2027-01-01T00:00:00+05:30)');
+    expect(cards['eq']).not.toHaveBeenCalledWith('is_featured', false);
+  });
+  it('sends all active filters to the database month aggregate, excluding pagination and selected date', async () => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: [{ day: '2026-12-17', article_count: 18 }], error: null } as never);
+    const result = await insightsCalendarQueryOptions({ kind: 'collection', format: 'Read', category: 'Mutual Funds', sub: 'Equity', tag: 'SIP', q: 'cost', date: '2026-12-17', page: 3 }, '2026-12').queryFn();
+    expect(supabase.rpc).toHaveBeenCalledWith('insights_calendar_entries', expect.objectContaining({ _month: '2026-12-01', _kind: 'collection', _format: 'Read', _category: 'Mutual Funds', _sub: 'Equity', _tag: 'SIP', _query: 'cost' }));
+    expect(result[0]?.article_count).toBe(18);
+  });
+  it('keeps numbered Collection chapters in descending cards after reclassification', async () => {
+    const collection = builder({ data: { ...collectionRow, kind: 'collection' }, error: null });
+    const lessons = builder({ data: [{ id: 'chapter-18', collection_part: 18 }], error: null });
+    mockFrom(collection, lessons);
+    await insightsCollectionQueryOptions('mutual-fund-investor-playbook').queryFn();
+    expect(lessons['order']).toHaveBeenNthCalledWith(1, 'collection_part', { ascending: false, nullsFirst: false });
   });
 });

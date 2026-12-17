@@ -1,3 +1,4 @@
+import { type CollectionKind, comparePublicationMembers } from '@/lib/insightCollections';
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, GraduationCap, Layers } from 'lucide-react';
 import { ArticleBodyRenderer } from '@/components/shared/ArticleBodyRenderer';
@@ -9,7 +10,7 @@ export interface CoursePreviewCollection {
   id: string;
   title: string;
   description: string;
-  kind: 'course' | 'collection';
+  kind: CollectionKind;
   status: string;
   cover_url: string | null;
 }
@@ -25,6 +26,8 @@ export interface CoursePreviewPost {
   post_type: string | null;
   category: string;
   sub_category: string | null;
+  item_date?: string | null;
+  published_at?: string | null;
 }
 
 interface CoursePreviewDialogProps {
@@ -35,9 +38,7 @@ interface CoursePreviewDialogProps {
 
 export function CoursePreviewDialog({ collection, articles, onClose }: CoursePreviewDialogProps) {
   const lessons = useMemo(() => [...articles]
-    .sort((a, b) => collection?.kind === 'course'
-      ? (a.collection_part ?? 0) - (b.collection_part ?? 0) || a.title.localeCompare(b.title)
-      : a.title.localeCompare(b.title)), [articles, collection]);
+    .sort((a, b) => collection ? comparePublicationMembers(collection.kind, a, b) : a.title.localeCompare(b.title)), [articles, collection]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selectedIndex = Math.max(0, lessons.findIndex(article => article.id === (selectedId ?? lessons[0]?.id)));
   const selected = lessons[selectedIndex] ?? null;
@@ -72,7 +73,7 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
                     className={`w-full rounded-md border p-3 text-left text-sm ${selected?.id === article.id ? 'border-primary bg-primary/5' : 'border-border bg-card hover:border-primary/40'}`}
                   >
                     <span className="mb-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      {collection.kind === 'course' && <span className="font-medium text-primary">Part {String(article.collection_part ?? index + 1).padStart(2, '0')}</span>}
+                      {article.collection_part !== null && <span className="font-medium text-primary">Part {String(article.collection_part ?? index + 1).padStart(2, '0')}</span>}
                       <span>{article.status}</span>
                     </span>
                     <span className="block break-words font-medium text-foreground">{article.title}</span>

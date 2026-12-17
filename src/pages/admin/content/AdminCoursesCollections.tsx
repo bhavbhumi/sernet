@@ -14,6 +14,9 @@ import { useToast } from '@/hooks/use-toast';
 import { useMISAutoRefresh } from '@/hooks/useMISAutoRefresh';
 import { supabase } from '@/integrations/supabase/client';
 import {
+  comparePublicationMembers,
+  publicationLabel,
+  isOrderedPublication,
   collectionMatchesPost,
   collectionSlug,
   isValidCollectionClassification,
@@ -57,6 +60,7 @@ interface CollectionRow {
   status: string;
   created_at: string;
   updated_at: string;
+  related_publication_ids: string[];
 }
 
 interface ArticleRow {
@@ -72,6 +76,8 @@ interface ArticleRow {
   media_kind: string | null;
   collection_id: string | null;
   collection_part: number | null;
+  item_date: string | null;
+  published_at: string | null;
 }
 
 const emptyForm = {
@@ -84,6 +90,7 @@ const emptyForm = {
   sub_category: '',
   cover_url: '',
   status: 'draft',
+  related_publication_ids: [] as string[],
 };
 
 export default function AdminCoursesCollections() {
@@ -111,7 +118,7 @@ export default function AdminCoursesCollections() {
     try {
       const [collectionRows, articleRows] = await Promise.all([
         readAllMISRows((from, to) => supabase.from('content_collections').select('*').order('created_at', { ascending: false }).order('id').range(from, to)),
-        readAllMISRows((from, to) => supabase.from('articles').select('id,title,excerpt,body,thumbnail_url,status,post_type,category,sub_category,media_kind,collection_id,collection_part').order('created_at', { ascending: false }).order('id').range(from, to)),
+        readAllMISRows((from, to) => supabase.from('articles').select('id,title,excerpt,body,thumbnail_url,status,post_type,category,sub_category,media_kind,collection_id,collection_part,item_date,published_at').order('created_at', { ascending: false }).order('id').range(from, to)),
       ]);
       setCollections(collectionRows as CollectionRow[]);
       setArticles(articleRows as ArticleRow[]);
@@ -128,9 +135,7 @@ export default function AdminCoursesCollections() {
   const membersFor = (collectionId: string) => articles.filter(article => article.collection_id === collectionId);
   const manageMembers = useMemo(() => {
     if (!manageItem) return [];
-    return membersFor(manageItem.id).sort((a, b) => manageItem.kind === 'course'
-      ? (a.collection_part ?? 0) - (b.collection_part ?? 0) || a.title.localeCompare(b.title)
-      : a.title.localeCompare(b.title));
+    return membersFor(manageItem.id).sort((a, b) => comparePublicationMembers(manageItem.kind, a, b));
   }, [articles, manageItem]);
 
   const openNew = () => {
@@ -152,6 +157,7 @@ export default function AdminCoursesCollections() {
       sub_category: item.sub_category ?? '',
       cover_url: item.cover_url ?? '',
       status: item.status,
+      related_publication_ids: item.related_publication_ids ?? [],
     });
     setSlugTouched(true);
     setDialogOpen(true);
@@ -186,15 +192,18 @@ export default function AdminCoursesCollections() {
       return;
     }
     if (!isValidCollectionClassification(form.post_type, form.category, form.sub_category || null)) {
-      toast({ title: 'Check the classification', description: 'Choose a valid Type and Category, with an optional valid Subcategory.', variant: 'destructive' });
+      toast({ title: 'Check the classification', description: 'Choose a valid Subject and Category, or all subjects, with an optional valid Subcategory.', variant: 'destructive' });
       return;
+    }
+    if (editItem && form.kind === 'course' && membersFor(editItem.id).some(article => !article.collection_part)) {
+      toast({ title: 'Course parts required', description: 'Give every lesson a positive part number before changing to Course.', variant: 'destructive' }); return;
     }
     if (editItem) {
       const incompatible = membersFor(editItem.id).find(article => !collectionMatchesPost({
         id: editItem.id,
         kind: form.kind,
-        post_type: form.post_type,
-        category: form.category,
+        post_type: form.post_type || null,
+        category: form.category || null,
         sub_category: form.sub_category || null,
       }, article));
       if (incompatible) {
@@ -209,11 +218,12 @@ export default function AdminCoursesCollections() {
       slug: form.slug,
       description: form.description.trim(),
       kind: form.kind,
-      post_type: form.post_type,
-      category: form.category,
+      post_type: form.post_type || null,
+      category: form.category || null,
       sub_category: form.sub_category || null,
       cover_url: form.cover_url.trim() || null,
       status: form.status,
+      related_publication_ids: form.related_publication_ids.filter(id => id !== editItem?.id),
     };
     const { error } = editItem
       ? await supabase.from('content_collections').update(payload).eq('id', editItem.id)
@@ -250,7 +260,7 @@ export default function AdminCoursesCollections() {
   const addMember = async () => {
     if (!manageItem || !selectedArticle) return;
     setMembershipSaving(true);
-    const nextPart = manageItem.kind === 'course'
+    const nextPart = isOrderedPublication(manageItem.kind)
       ? Math.max(0, ...manageMembers.map(article => article.collection_part ?? 0)) + 1
       : null;
     const { error } = await supabase.from('articles').update({ collection_id: manageItem.id, collection_part: nextPart, is_featured: false }).eq('id', selectedArticle);
@@ -276,7 +286,7 @@ export default function AdminCoursesCollections() {
   };
 
   const moveMember = async (article: ArticleRow, direction: -1 | 1) => {
-    if (!manageItem || manageItem.kind !== 'course') return;
+    if (!manageItem || !isOrderedPublication(manageItem.kind)) return;
     const index = manageMembers.findIndex(member => member.id === article.id);
     const target = index + direction;
     if (index < 0 || target < 0 || target >= manageMembers.length) return;
@@ -290,9 +300,9 @@ export default function AdminCoursesCollections() {
       _collection_id: manageItem.id,
       _article_ids: reordered.map(member => member.id),
     });
-    if (error) toast({ title: 'Course order could not be changed', description: error.message, variant: 'destructive' });
+    if (error) toast({ title: 'Chapter order could not be changed', description: error.message, variant: 'destructive' });
     else {
-      toast({ title: 'Course order updated' });
+      toast({ title: 'Chapter order updated' });
       await fetchItems();
     }
     setMembershipSaving(false);
@@ -306,21 +316,21 @@ export default function AdminCoursesCollections() {
     all: collections.length,
     course: collections.filter(item => item.kind === 'course').length,
     collection: collections.filter(item => item.kind === 'collection').length,
+    series: collections.filter(item => item.kind === 'series').length,
     published: collections.filter(item => item.status === 'published').length,
   };
   const catOpts = categoriesFor(form.post_type);
   const subOpts = subCategoriesFor(form.post_type, form.category);
-  const editMemberCount = editItem ? membersFor(editItem.id).length : 0;
 
   return (
     <AdminLayout
-      title="Courses & Collections"
-      subtitle="Organise guided courses and recurring editorial collections across Read, Watch and Listen formats"
-      actions={<Button onClick={openNew} size="sm"><Plus className="mr-1.5 h-4 w-4" />New Course or Collection</Button>}
+      title="Courses, Collections & Series"
+      subtitle="Organise skill-based courses, focused collections and dated series across Read, Watch and Listen formats"
+      actions={<Button onClick={openNew} size="sm"><Plus className="mr-1.5 h-4 w-4" />New Publication</Button>}
     >
-      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {([
-          ['all', 'Total'], ['course', 'Courses'], ['collection', 'Collections'], ['published', 'Published'],
+          ['all', 'Total'], ['course', 'Courses'], ['collection', 'Collections'], ['series', 'Series'], ['published', 'Published'],
         ] as const).map(([key, label]) => (
           <button key={key} onClick={() => { setSearch(''); setFilterKind(key === 'published' ? 'all' : key); setFilterStatus(key === 'published' ? 'published' : 'all'); }} className={`rounded-lg border p-3 text-left ${(key === 'published' ? filterStatus === 'published' : filterKind === key && filterStatus === 'all') ? 'border-primary bg-primary/5' : 'border-border'}`}>
             <p className="text-xs text-muted-foreground">{label}</p>
@@ -332,11 +342,11 @@ export default function AdminCoursesCollections() {
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label="Search courses and collections" placeholder="Search courses and collections…" className="pl-9" value={search} onChange={event => setSearch(event.target.value)} />
+          <Input aria-label="Search publications" placeholder="Search publications…" className="pl-9" value={search} onChange={event => setSearch(event.target.value)} />
         </div>
         <Select value={filterKind} onValueChange={setFilterKind}>
-          <SelectTrigger aria-label="Filter by kind" className="w-40"><SelectValue /></SelectTrigger>
-          <SelectContent><SelectItem value="all">All kinds</SelectItem><SelectItem value="course">Courses</SelectItem><SelectItem value="collection">Collections</SelectItem></SelectContent>
+          <SelectTrigger aria-label="Filter by publication type" className="w-40"><SelectValue /></SelectTrigger>
+          <SelectContent><SelectItem value="all">All publication types</SelectItem><SelectItem value="course">Courses</SelectItem><SelectItem value="collection">Collections</SelectItem><SelectItem value="series">Series</SelectItem></SelectContent>
         </Select>
         <Select value={filterStatus} onValueChange={setFilterStatus}>
           <SelectTrigger aria-label="Filter by status" className="w-40"><SelectValue /></SelectTrigger>
@@ -349,13 +359,13 @@ export default function AdminCoursesCollections() {
           <table className="w-full min-w-[980px] text-sm">
             <thead><tr className="border-b border-border bg-muted/30">
               <th className="min-w-[300px] px-4 py-3 text-left font-medium text-muted-foreground">Title</th>
-              <th className="px-4 py-3 text-left font-medium text-muted-foreground">Kind</th>
+              <th className="px-4 py-3 text-left font-medium text-muted-foreground">Publication Type</th>
               <th className="px-4 py-3 text-left font-medium text-muted-foreground">Classification</th>
               <th className="px-4 py-3 text-left font-medium text-muted-foreground">Members / formats</th>
               <th className="px-4 py-3 text-left font-medium text-muted-foreground">Status</th>
             </tr></thead>
             <tbody className="divide-y divide-border">
-              {loading ? <tr><td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">Loading courses and collections…</td></tr>
+              {loading ? <tr><td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">Loading publications…</td></tr>
                 : filtered.length === 0 ? <tr><td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">No courses or collections found</td></tr>
                   : filtered.map(item => {
                     const members = membersFor(item.id);
@@ -372,7 +382,7 @@ export default function AdminCoursesCollections() {
                             { label: item.status === 'published' ? 'Unpublish' : 'Publish', icon: item.status === 'published' ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />, onClick: () => toggleStatus(item) },
                           ]} /></div>
                         </td>
-                        <td className="px-4 py-3"><Badge variant="outline" className="gap-1">{item.kind === 'course' ? <GraduationCap className="h-3 w-3" /> : <Layers className="h-3 w-3" />}{item.kind === 'course' ? 'Course' : 'Collection'}</Badge></td>
+                        <td className="px-4 py-3"><Badge variant="outline" className="gap-1">{item.kind === 'course' ? <GraduationCap className="h-3 w-3" /> : <Layers className="h-3 w-3" />}{publicationLabel(item.kind)}</Badge></td>
                         <td className="px-4 py-3 text-xs text-muted-foreground">{[item.post_type, item.category, item.sub_category].filter(Boolean).join(' › ')}</td>
                         <td className="px-4 py-3 text-xs text-muted-foreground"><span className="text-foreground">{members.length}</span> members<br />{stats.format ?? 'No format yet'}</td>
                         <td className="px-4 py-3"><Badge variant={item.status === 'published' ? 'default' : 'secondary'}>{item.status}</Badge>{item.status === 'published' && <a href={`/insights/collections/${item.slug}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title}`} className="mt-2 flex items-center gap-1 text-xs text-primary hover:underline">View public page<ExternalLink className="h-3 w-3" /></a>}</td>
@@ -393,16 +403,17 @@ export default function AdminCoursesCollections() {
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-          <DialogHeader><DialogTitle>{editItem ? `Edit ${editItem.kind === 'course' ? 'Course' : 'Collection'}` : 'New Course or Collection'}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{editItem ? `Edit ${publicationLabel(editItem.kind)}` : 'New Publication'}</DialogTitle></DialogHeader>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5 sm:col-span-2"><Label>Title *</Label><Input aria-label="Collection title" value={form.title} onChange={event => setForm(current => ({ ...current, title: event.target.value, slug: slugTouched || editItem ? current.slug : collectionSlug(event.target.value) }))} /></div>
             <div className="space-y-1.5 sm:col-span-2"><Label>URL slug *</Label><Input value={form.slug} disabled={Boolean(editItem)} onChange={event => { setSlugTouched(true); setForm(current => ({ ...current, slug: collectionSlug(event.target.value) })); }} /><p className="text-xs text-muted-foreground">The public address is /insights/collections/{form.slug || 'your-slug'}. Existing slugs stay fixed to preserve links.</p></div>
             <div className="space-y-1.5 sm:col-span-2"><Label>Description *</Label><Textarea aria-label="Collection description" rows={3} value={form.description} onChange={event => setForm(current => ({ ...current, description: event.target.value }))} /></div>
-            <div className="space-y-1.5"><Label>Kind *</Label><Select value={form.kind} disabled={Boolean(editItem && editMemberCount)} onValueChange={(kind: CollectionKind) => setForm(current => ({ ...current, kind }))}><SelectTrigger aria-label="Course or collection kind"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="course">Course — ordered learning</SelectItem><SelectItem value="collection">Collection — related or recurring content</SelectItem></SelectContent></Select>{Boolean(editItem && editMemberCount) && <p className="text-xs text-muted-foreground">Remove all members before changing the kind.</p>}</div>
+            <div className="space-y-1.5"><Label>Publication Type *</Label><Select value={form.kind} onValueChange={(kind: CollectionKind) => setForm(current => ({ ...current, kind }))}><SelectTrigger aria-label="Publication type"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="course">Course — ordered learning</SelectItem><SelectItem value="collection">Collection — focused playbook or library</SelectItem><SelectItem value="series">Series — dated editions</SelectItem></SelectContent></Select><p className="text-xs text-muted-foreground">Courses need numbered lessons. Collections may be ordered; Series follow edition dates.</p></div>
             <div className="space-y-1.5"><Label>Status *</Label><Select value={form.status} onValueChange={status => setForm(current => ({ ...current, status }))}><SelectTrigger aria-label="Collection status"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="archived">Archived</SelectItem></SelectContent></Select></div>
-            <div className="space-y-1.5"><Label>Type *</Label><Select value={form.post_type || undefined} onValueChange={value => setForm(current => ({ ...current, post_type: value, category: '', sub_category: '' }))}><SelectTrigger aria-label="Collection type"><SelectValue placeholder="Choose Type" /></SelectTrigger><SelectContent>{POST_TYPES.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}</SelectContent></Select></div>
-            <div className="space-y-1.5"><Label>Category *</Label><Select value={form.category || undefined} disabled={!form.post_type} onValueChange={value => setForm(current => ({ ...current, category: value, sub_category: '' }))}><SelectTrigger aria-label="Collection category"><SelectValue placeholder="Choose Category" /></SelectTrigger><SelectContent>{catOpts.map(category => <SelectItem key={category} value={category}>{category}</SelectItem>)}</SelectContent></Select></div>
+            <div className="space-y-1.5"><Label>Subject</Label><Select value={form.post_type || 'all'} onValueChange={value => setForm(current => ({ ...current, post_type: value === 'all' ? '' : value, category: '', sub_category: '' }))}><SelectTrigger aria-label="Publication subject"><SelectValue placeholder="All subjects" /></SelectTrigger><SelectContent><SelectItem value="all">All subjects — cross-asset learning</SelectItem>{POST_TYPES.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}</SelectContent></Select></div>
+            <div className="space-y-1.5"><Label>Category</Label><Select value={form.category || undefined} disabled={!form.post_type} onValueChange={value => setForm(current => ({ ...current, category: value, sub_category: '' }))}><SelectTrigger aria-label="Collection category"><SelectValue placeholder="Choose Category" /></SelectTrigger><SelectContent>{catOpts.map(category => <SelectItem key={category} value={category}>{category}</SelectItem>)}</SelectContent></Select></div>
             <div className="space-y-1.5 sm:col-span-2"><Label>Subcategory <span className="font-normal text-muted-foreground">(optional)</span></Label><Select value={form.sub_category || 'all'} disabled={!subOpts.length} onValueChange={value => setForm(current => ({ ...current, sub_category: value === 'all' ? '' : value }))}><SelectTrigger aria-label="Collection subcategory"><SelectValue placeholder={subOpts.length ? 'All subcategories' : 'None for this category'} /></SelectTrigger><SelectContent>{subOpts.length > 0 && <SelectItem value="all">All subcategories</SelectItem>}{subOpts.map(subcategory => <SelectItem key={subcategory} value={subcategory}>{subcategory}</SelectItem>)}</SelectContent></Select><p className="text-xs text-muted-foreground">Use All subcategories for a category-wide course or collection.</p></div>
+            <fieldset className="space-y-2 sm:col-span-2"><legend className="text-sm font-medium">Related publications (optional)</legend><p className="text-xs text-muted-foreground">Recommend another course, collection or series without copying its articles.</p>{collections.filter(item => item.id !== editItem?.id).map(item => <label key={item.id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.related_publication_ids.includes(item.id)} onChange={event => setForm(current => ({ ...current, related_publication_ids: event.target.checked ? [...current.related_publication_ids, item.id] : current.related_publication_ids.filter(id => id !== item.id) }))} />{item.title} · {publicationLabel(item.kind)} · {item.status}</label>)}</fieldset>
             <div className="space-y-1.5 sm:col-span-2"><div className="flex items-center gap-1.5"><Label>Cover image</Label><FieldInfoTooltip tip="Used on the vertical collection card and public collection page. The parent format is derived from member articles." /></div>{form.cover_url ? <div className="flex items-center gap-3 rounded-lg border border-border p-3"><img src={form.cover_url} alt="Collection cover preview" className="h-20 w-32 rounded bg-muted object-contain" /><span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{form.cover_url}</span><Button type="button" variant="ghost" size="sm" aria-label="Remove cover" onClick={() => setForm(current => ({ ...current, cover_url: '' }))}><X className="h-4 w-4" /></Button></div> : <div className="flex gap-2"><Input placeholder="Paste an image URL or upload…" value={form.cover_url} onChange={event => setForm(current => ({ ...current, cover_url: event.target.value }))} /><Button type="button" variant="outline" size="icon" aria-label="Upload collection cover" disabled={uploadingCover} onClick={() => coverInputRef.current?.click()}>{uploadingCover ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}</Button><input ref={coverInputRef} type="file" accept="image/*" className="hidden" onChange={event => event.target.files?.[0] && uploadCover(event.target.files[0])} /></div>}</div>
           </div>
           <div className="mt-4 flex justify-end gap-2"><Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button><Button onClick={handleSave} disabled={saving}>{saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />}{editItem ? 'Update' : 'Create'}</Button></div>
@@ -413,7 +424,7 @@ export default function AdminCoursesCollections() {
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
           {manageItem && <>
             <DialogHeader><DialogTitle>Manage articles — {manageItem.title}</DialogTitle></DialogHeader>
-            <p className="text-sm text-muted-foreground">{manageItem.kind === 'course' ? 'Arrange the learning sequence below. The public course page keeps the latest part first and offers Part 01 as the starting point.' : 'Collection articles have no required reading sequence. Public listings show their existing dates and formats.'}</p>
+            <p className="text-sm text-muted-foreground">{isOrderedPublication(manageItem.kind) ? 'Arrange the chapter sequence below. Public cards show the highest part first; reading starts at Part 01 with ascending previous/next links.' : 'Series editions follow their saved dates, newest first. Original dates and formats remain unchanged.'}</p>
             <div className="mt-4 flex flex-col gap-2 rounded-lg border border-border p-3 sm:flex-row">
               <Select value={selectedArticle || undefined} onValueChange={setSelectedArticle}>
                 <SelectTrigger aria-label="Article to add" className="flex-1"><SelectValue placeholder="Choose a compatible standalone article…" /></SelectTrigger>
@@ -426,11 +437,11 @@ export default function AdminCoursesCollections() {
               {manageMembers.length === 0 ? <p className="py-10 text-center text-sm text-muted-foreground">No articles have been assigned yet.</p> : manageMembers.map((article, index) => (
                 <div key={article.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-border p-3">
                   <div className="min-w-0">
-                    <div className="mb-1 flex flex-wrap items-center gap-2"><Badge variant="outline">{manageItem.kind === 'course' ? `Part ${String(article.collection_part ?? index + 1).padStart(2, '0')}` : 'Article'}</Badge><Badge variant="secondary">{mediaGroupOf(article.media_kind)}</Badge><span className="text-xs text-muted-foreground">{article.status}</span></div>
+                    <div className="mb-1 flex flex-wrap items-center gap-2"><Badge variant="outline">{isOrderedPublication(manageItem.kind) && article.collection_part ? `Part ${String(article.collection_part ?? index + 1).padStart(2, '0')}` : 'Article'}</Badge><Badge variant="secondary">{mediaGroupOf(article.media_kind)}</Badge><span className="text-xs text-muted-foreground">{article.status}</span></div>
                     <p className="break-words text-sm font-medium text-foreground">{article.title}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
-                    {manageItem.kind === 'course' && <><Button type="button" variant="ghost" size="icon" aria-label={`Move ${article.title} earlier`} disabled={index === 0 || membershipSaving} onClick={() => moveMember(article, -1)}><ArrowUp className="h-4 w-4" /></Button><Button type="button" variant="ghost" size="icon" aria-label={`Move ${article.title} later`} disabled={index === manageMembers.length - 1 || membershipSaving} onClick={() => moveMember(article, 1)}><ArrowDown className="h-4 w-4" /></Button></>}
+                    {isOrderedPublication(manageItem.kind) && <><Button type="button" variant="ghost" size="icon" aria-label={`Move ${article.title} earlier`} disabled={index === 0 || membershipSaving} onClick={() => moveMember(article, -1)}><ArrowUp className="h-4 w-4" /></Button><Button type="button" variant="ghost" size="icon" aria-label={`Move ${article.title} later`} disabled={index === manageMembers.length - 1 || membershipSaving} onClick={() => moveMember(article, 1)}><ArrowDown className="h-4 w-4" /></Button></>}
                     <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${article.title}`} disabled={membershipSaving} onClick={() => removeMember(article)}><X className="h-4 w-4" /></Button>
                   </div>
                 </div>
