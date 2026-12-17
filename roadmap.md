@@ -4,7 +4,9 @@
 - [x] Rename the Foundations course and lesson metadata; preservation hashes confirm all eight lessons, dates, images and links unchanged
 - [x] Verify the new course name, eight lesson titles, page metadata and Start link on preview and live pages
 - [x] Prepare the four-course design outline; Financial Planning combines Basic and Advanced paths
-- [ ] Full new-course drafting awaits approval of learning outlines and source/review scope; new courses stay Draft
+- [x] Draft and verify the six-lesson Fundamentals of Passive Investing course first: cases, charts, exercises, desktop/mobile previews and public exclusions; all remain Draft
+- [ ] Passive Investing publication and named staff current-rule/editorial approval await management review
+- [ ] The remaining three courses wait for management review of the Passive Investing approach
 
 ## Series visibility check
 - [x] Confirm all three published Series and compare preview/admin with the older live interface

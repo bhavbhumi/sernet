@@ -1,0 +1,35 @@
+# Fundamentals of Passive Investing — draft review
+
+## Scope and access
+
+Management chose one completed course for review before applying the approach to the other three proposed courses. The course and all six lessons are Draft, with no publication timestamps. Review in Content Studio → Courses, Collections & Series → search Fundamentals of Passive Investing → Actions → Preview. The lessons also appear in Posts under Draft.
+
+## Learning design
+
+Six lessons: index rules and benchmark identity; index funds/ETF access; tracking and costs; diversification/overlap; implementation policy; review and rebalancing. About two hours including exercises is a suggested estimate, not measured completion time or certification. Each lesson contains explicit outcomes, at least two worked cases, an original teaching chart, an exercise with explanation, a practical worksheet/checklist and source/scope notes. Seven labelled covers and six teaching charts were saved as project assets. Numbers, product labels and the Rao household are fictional.
+
+Outputs: a benchmark identity sheet, matched-product comparison and a written implementation/review policy. The capstone connects portfolio drift, contributions versus sales, costs and a hold/change decision. No completion tracking, certificate or personalised recommendation is introduced.
+
+## Existing-library treatment
+
+The existing Mutual Fund Investor Playbook part 06 already introduces passive funds, ETFs and FoFs. This course adds a skills-based sequence and reproducible investor exercises rather than copying that chapter. Link to that collection and Investor Foundations for prerequisites and specialist depth. Existing historical passive-flow, AUM and folio commentary remains unchanged and is not treated as timeless investment evidence. Existing gold ETF/EGR commentary is not recategorised or merged.
+
+Before/after hash of all existing article rows: `74a6adeff7c6c73e5e79909180afaaea`. All existing rows remain unchanged. The five Foundations companion guides remain untouched Drafts. No other new programme course was created.
+
+## Sources and caveats
+
+Official source searches returned SEBI ETF education and its May 2022 educational presentation, the NSE Indices equity methodology labelled November 2026, NSE total-return index concepts and AMFI tracking-disclosure information. Direct download of the index methodology did not complete, so a full-document regulatory/legal verification is not claimed. Sources are linked in every lesson, with dated/current-document checks required before acting. No current product quotes, fixed tax rates or guaranteed liquidity are asserted.
+
+Tracking difference uses the expressly stated fund-minus-benchmark sign convention; tracking error is periodic active-return variability with a declared annualisation basis. Introductory source summaries must not override that distinction. Expenses already reflected in NAV are not subtracted twice. ETF premium/spread examples assume synchronised quotes and sufficient depth; liquidity and overseas-market timing remain product-specific.
+
+Named staff editorial and current-rule review remains pending. Six editorial-review records are In review without reviewer identity, dates or approved checklists. Proposed quarterly/annual/event-driven maintenance is stated as an editorial choice, not a regulatory deadline or an automated schedule.
+
+## Checks
+
+Authorised browser preview: all six lessons, two worked-case headings per lesson, exercise explanations and both cover/chart images decoded. Desktop article width and mobile samples 1/4/6 showed no horizontal overflow. Signed-out course and all six lesson URLs returned not-found; course and lesson IDs were excluded from the sitemap. No page errors were captured. Regression suite: 221 tests passed across 30 files.
+
+Checked numerical examples: free-float weights 50/25/15/10; ETF premium 0.4% and midpoint spread 0.5994%; 20-year scenario values ₹4,49,133/₹4,01,694; look-through weights 32/26/18/24; FX scenarios −3.4%/13.4%; household stress −18%/−20%; rebalancing transfer ₹48,000 versus new cash ₹80,000. Companion calculation checks are in passive-investing-calculations.py.
+
+## Remaining decision
+
+Management reviews this draft course before authorising publication or applying the approach to Behavioural Finance, Financial Planning and Taxation. No publication or site deployment was requested.
