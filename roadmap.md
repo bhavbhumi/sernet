@@ -1,5 +1,11 @@
 # Roadmap
 
+## Behavioural Finance draft course
+- [x] Draft three Topics and nine substantial lessons with numbered sections, worked cases, exercises and feedback
+- [x] Generate distinct covers and contextual behaviour-section artwork
+- [x] Save the course and lessons as Draft with learning/SEO metadata and open editorial reviews
+- [x] Verify staff previews, artwork, hierarchy, calculations and public draft exclusion
+
 ## Approved live and draft course hierarchy publication
 - [x] Apply four approved Topics to eight live Foundations lessons, with Topic-relative lesson and section numbering and course learning metadata
 - [x] Verify live-course hierarchy, all eight section prefixes, six-lesson draft preview and continued draft exclusion; 227 tests pass
@@ -25,7 +31,7 @@
 - [x] Draft and verify the six-lesson Fundamentals of Passive Investing course first: cases, charts, exercises, desktop/mobile previews and public exclusions; all remain Draft
 - [x] Publish Passive Investing and all six lessons on management approval; verify three Topics, six lessons, section indexes, Next lesson links and sitemap on preview and live
 - [ ] Named staff current-rule/editorial approval remains pending; publication approval does not imply editorial sign-off
-- [ ] The remaining three courses wait for management review of the Passive Investing approach
+- [ ] Financial Planning and Taxation wait for management instructions
 
 ## Series visibility check
 - [x] Confirm all three published Series and compare preview/admin with the older live interface
