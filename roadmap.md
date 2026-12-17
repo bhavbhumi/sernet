@@ -1,5 +1,14 @@
 # Roadmap
 
+## NISM-led investor education overhaul
+- [x] Audit the 224-page workbook and inventory/triage the 1,058 published Insights articles; distinguish foundational gaps from historical commentary
+- [x] Create an original eight-part Investor Foundations Playbook and five complementary standalone drafts, with 26 cases, 14 covers and 13 teaching visuals
+- [x] Record the source/overlap map and prioritised wider-library programme; preserve original URLs, covers and dates
+- [x] Verify all 13 draft previews/images, three mobile parts, calculations, classification, public exclusions and 205 tests
+- [x] Improve eight selected live articles in place and verify them on the published domain; identity and unrelated-article preservation hashes match
+- [ ] New draft publication waits for management approval and named staff current-rule checks
+- [ ] Source-sensitive library revisions (tax data, judicial/AT1 history, repeated CPI title) await primary-source verification; inventory/triage is not a line-by-line approval of every article
+
 ## Mutual Fund Investor Playbook publication (17 December 2026)
 - [x] Receive management's explicit approval to publish the current playbook and all 18 parts
 - [x] Publish the parent and all 18 lessons atomically, preserving other articles and editorial-review records

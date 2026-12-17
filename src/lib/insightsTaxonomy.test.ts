@@ -11,6 +11,11 @@ describe('insights taxonomy', () => {
 
 import { categoriesFor, subCategoriesFor, mediaGroupOf, kindsFor, isValidPostClassification } from './insightsTaxonomy';
 describe('approved structure', () => {
+  it('gives the foundational investor course a distinct Personal Finance home', () => {
+    expect(isValidPostClassification('Personal Finance', 'Investor Foundations', null)).toBe(true);
+    expect(isValidPostClassification('Trading', 'Investor Foundations', null)).toBe(false);
+    expect(isValidPostClassification('Personal Finance', 'Investor Foundations', 'Stocks')).toBe(false);
+  });
   it('Personal Finance includes gratuity under Employee Benefits', () => {
     expect(categoriesFor('Personal Finance')).toContain('Employee Benefits');
     expect(subCategoriesFor('Personal Finance', 'Employee Benefits')).toEqual(['Gratuity']);
