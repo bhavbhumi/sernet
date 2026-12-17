@@ -7,7 +7,7 @@
 - [x] Verify all 13 draft previews/images, three mobile parts, calculations, classification, public exclusions and 205 tests
 - [x] Improve eight selected live articles in place and verify them on the published domain; identity and unrelated-article preservation hashes match
 - [x] Management approved publication of Investor Foundations Playbook and its eight lessons only on 17 December 2026; published atomically with actual first-publication timestamps
-- [ ] Verify signed-out course/lesson navigation, images, sitemap and companion-guide exclusions; deploy the latest saved app
+- [x] Verify signed-out access to all eight lessons/images, Start/Next navigation, mobile layout, sitemap and all five companion-guide exclusions in preview and on sernetindia.com; website deployment requested (completion not yet confirmed)
 - [ ] Five companion guides remain Draft pending separate management approval; named staff current-rule/editorial checks remain open
 - [ ] Source-sensitive library revisions (tax data, judicial/AT1 history, repeated CPI title) await primary-source verification; inventory/triage is not a line-by-line approval of every article
 

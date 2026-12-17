@@ -12,4 +12,6 @@ Management approved publishing the eight-part course only on 17 December 2026. T
 - Regression suite: 205 tests passed across 29 files.
 - Fresh publication security scan: one pre-existing Sales warning, no critical findings returned by that scan. Deep scans remain stale; do not describe the whole app as security-cleared.
 
-Public browser verification and saved-app deployment are recorded below after completion.
+Public browser verification passed at localhost:8080 and sernetindia.com: course page, all eight complete lessons and images, Start/Next links, sitemap inclusion and all five companion-guide exclusions. Mobile course/start navigation passed with no overflow; no page errors.
+
+Website deployment was requested; scheduling is confirmed, deployment completion is not.
