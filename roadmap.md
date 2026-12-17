@@ -4,7 +4,7 @@
 - [x] Receive management's explicit approval to publish the current playbook and all 18 parts
 - [x] Publish the parent and all 18 lessons atomically, preserving other articles and editorial-review records
 - [x] Check signed-out access to every lesson and image, start/next navigation, mobile course layout and sitemap inclusion
-- [ ] Request the latest saved app deployment and verify the published domain
+- [x] Request the latest saved app deployment; verify the published domain serves the course, all 18 lessons/images, navigation and sitemap
 - [ ] Named staff editorial checklists remain open; periodic maintenance and the proposed stability improvements await a separate instruction
 
 ## Mutual Fund course: category depth and investor application

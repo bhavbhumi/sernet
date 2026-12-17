@@ -4,7 +4,7 @@
 
 Management explicitly approved publication of the current playbook with all 18 parts. The course and all lessons are now Published, with first publication timestamps recorded for the lessons. No content, covers, ordering or unrelated articles changed; the unrelated-article full-row hash remains `08ec7933969295ca70ac6ee9a122ef20`.
 
-Signed-out checks at the running app passed for the course, all 18 lessons and every lesson image, Start/Next navigation, mobile course layout and sitemap inclusion. Latest saved app deployment and published-domain verification are pending.
+Signed-out checks at both the running app and `https://sernetindia.com` passed for the course, all 18 lessons and every lesson image, Start/Next navigation, mobile course layout and sitemap inclusion. App publishing was scheduled; successful public-domain checks confirm content availability, not deployment completion. All 204 regression tests passed and the app build reported OK.
 
 Editorial reviews remain In review; management's publication instruction does not fabricate staff approval, reviewer identity or completed checklists. The proposed stability/maintenance improvements were not requested for execution and remain future work. Sections below describe the historical draft preparation and verification.
 
