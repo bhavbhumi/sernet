@@ -48,3 +48,47 @@ The course is original educational writing, not copied lessons or an endorsed/of
 Parent and all nine lessons remain Draft. Nine private editorial records are In review, with no named reviewer or automatic approval. Management must review the content; named staff evidence/current-rule review remains pending. No app deployment or public publication was requested or performed.
 
 Review in Content Studio → Courses, Collections & Series → search Behavioural Finance → Actions → Preview. Existing published content was not edited.
+
+
+## Four-document expansion — 17 December 2026
+
+Management approved the source-led revision. The course now contains three Topics with four lessons each (12 lessons), 171 numbered Sections and approximately 20,140 whitespace-counted words including headings, image syntax and worksheets. Nine retained lessons have 15 Sections each; three new lessons have 12 each. Existing article IDs, URLs, dates and Draft status are preserved. The course and all twelve lessons remain Draft; twelve editorial reviews remain In review without named approval.
+
+### Updated learning path
+
+1. Understand Your Financial Behaviour
+   - 1.1 Mental Shortcuts, Risk and Uncertainty
+   - 1.2 Prospect Theory, Loss Aversion and Framing
+   - 1.3 Mental Accounting, Present Bias and Inertia
+   - 1.4 Goals, Identity, Ownership and Regret (new)
+2. Evaluate Evidence and Social Influence
+   - 2.1 Anchoring, Confirmation and Belief Updating
+   - 2.2 Overconfidence, Attribution, Hindsight and Outcomes
+   - 2.3 Herding, FOMO, Recency and Market Narratives
+   - 2.4 Market Behaviour and the Limits of Exploiting Biases (new)
+3. Build a Repeatable Decision Practice
+   - 3.1 Design Your Decision Environment
+   - 3.2 Household Goals and Behaviourally Sustainable Portfolios
+   - 3.3 Saving, Spending and Life Transitions (new)
+   - 3.4 Market Stress, Assessment and Continuing Review
+
+### Content and visual changes
+
+Added expected-value/preferences and ambiguity experiments; prospect theory, diminishing sensitivity, probability weighting and certainty-effect explanations; endowment, regret and familiarity/home-bias comparisons; dissonance, conservatism and attribution; market-feedback and hard-to-beat-market distinctions; household total exposure, life-cycle saving/spending and a five-dimension final assessment rubric. Retained the existing cases and added six new worked cases, with a continuing fictional Meera/Dev household across motivations, bonus decisions and the final assessment.
+
+Three original six-panel scene sheets supplied three new cover scenes and fifteen contextual illustrations. Existing lesson-cover artwork is retained with updated titles/numbering. Twelve main diagrams and twenty-seven section-specific diagrams were created with deterministic labels and calculations. There are 99 inline visuals in total (81 across nine retained lessons; 18 across three new lessons), plus twelve lesson covers and the existing course cover. All 66 new asset pointers are stored in the existing course-assets folder; no source PDFs or book images were uploaded or embedded. Earlier asset pointers remain available for previous deployments.
+
+Expanded material is placed before worked cases and exercises; one source/maintenance section is last in each lesson. Diagram QA found no clipped labels or chart-axis defects in inspected contact sheets. Course covers and three source scene sheets were visually inspected. Diagram statements are concepts or fictional scenarios, never fabricated empirical measurements. No universal loss-aversion coefficient, demographic diagnosis, guaranteed debiasing, trading edge, certification or personalised allocation is claimed.
+
+### Source handling
+
+- Pompian, Behavioral Finance and Wealth Management, second edition (2012): bias definitions, practical consequences, moderation/adaptation and risk-questionnaire limitations.
+- Statman, Behavioral Finance: The Second Generation (2019): motivations, wants versus errors, behavioural portfolios, life-cycle saving/spending and market-efficiency distinctions.
+- Dahiya/Gupta, supplied twelve-page chapter: supporting saving/investing and bias context, not blanket instrument or demographic rules.
+- Chawda, supplied 18MBA402B notes: conceptual classroom sequence, prospect theory and ambiguity experiments, not an MBA qualification or unquestioned authority.
+
+Chapter/printed-page or supplied-PDF-page references are attached to relevant lesson endings. Original explanations, scenarios and diagrams do not reproduce proprietary investor-type diagnostics, questionnaires, book cases or figures. Primary studies cited within the books have not all been independently validated; named editorial source review remains required.
+
+### Verification
+
+All twelve staff previews passed: three numbered Topics, four lessons each, sequential Section Index labels (15/12 as appropriate), one source section last, and all images decoded (10/7 including the cover). Desktop and mobile captures inspected; anonymity checks returned 404 for every lesson and the course not-found state, and sitemap excluded all twelve. All 227 existing tests passed. Arithmetic script now checks 42 teaching calculations. Course estimate is 6–9 hours including exercises and final assessment, not reading-only time or certification. No public publication was requested.

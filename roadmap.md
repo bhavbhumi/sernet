@@ -1,5 +1,11 @@
 # Roadmap
 
+## Behavioural Finance source-led expansion
+- [x] Expand the nine existing draft lessons and add three new lessons under the approved three Topics
+- [x] Retain useful artwork, create new conceptual visuals and distinct new-lesson covers, and align numbering
+- [x] Update course learning/search metadata and keep all twelve lessons Draft with editorial reviews open
+- [x] Verify all twelve staff previews, sections, visuals, calculations and anonymous exclusion
+
 ## Behavioural Finance draft course
 - [x] Draft three Topics and nine substantial lessons with numbered sections, worked cases, exercises and feedback
 - [x] Generate distinct covers and contextual behaviour-section artwork
