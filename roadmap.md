@@ -4,7 +4,13 @@
 - [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
 - [x] Standardise nine published parent covers and shared card image framing
 - [x] Verify desktop/mobile listings and all replacement covers; preserve article bodies, dates and status
-- [ ] Full standalone-article cover redesign remains a separate category-batch decision
+- [ ] Standardise standalone-article covers in small category batches, retaining suitable artwork and preserving article content
+- [x] Batch 01: Budgeting & Money Management and Insurance Industry (2 covers); desktop/mobile reader checks passed
+- [x] Batch 02: Alternative Investment Funds and Bank Deposits (4 covers); desktop/mobile reader checks passed
+- [x] Batch 03: Credit Counselling and Derivatives (4 covers); desktop/mobile reader checks passed
+- [x] Batch 04: Employee Benefits and Fraud & Safety (4 covers); desktop/mobile reader checks passed
+- [ ] Batch 05: IPO and Life Insurance (6 standalone covers)
+- [ ] Batch 06: Loans Against Assets and Portfolio Management (10 standalone covers)
 
 ## Behavioural Finance publication
 - [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
