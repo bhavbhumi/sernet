@@ -1,5 +1,12 @@
 # Roadmap
 
+## Mutual Fund Investor Playbook publication (17 December 2026)
+- [x] Receive management's explicit approval to publish the current playbook and all 18 parts
+- [x] Publish the parent and all 18 lessons atomically, preserving other articles and editorial-review records
+- [x] Check signed-out access to every lesson and image, start/next navigation, mobile course layout and sitemap inclusion
+- [ ] Request the latest saved app deployment and verify the published domain
+- [ ] Named staff editorial checklists remain open; periodic maintenance and the proposed stability improvements await a separate instruction
+
 ## Mutual Fund course: category depth and investor application
 - [x] Deepen category coverage with 13 equity teaching entries, 17 debt cases, seven hybrid cases, Life Cycle/legacy checks and 17 FoF subtype cases
 - [x] Add the four-choice matrix, category-specific performance scorecards and checked Sharpe/Sortino/Jensen alpha/Information Ratio examples
@@ -18,7 +25,7 @@
 - [x] Create consistent labelled covers and useful data, concept and process visuals; inspect every asset
 - [x] Add an authorised draft course preview and save the course parent and all lessons as unpublished drafts
 - [x] Verify every lesson, visual, reading link, review record and public draft exclusion; leave final publication for owner approval
-- [ ] Owner reviews the private 18-part course and explicitly approves any final publication; staff editorial checklists remain unapproved
+- [x] Owner reviewed the private 18-part course and explicitly approved publication on 17 December 2026; staff editorial checklists remain unapproved
 
 ## Insights Phase 3: editorial quality and series completion
 - [x] Add staff-only editorial review states, checklist, notes, reviewer/date, filters and side-by-side comparison; signed-in temporary workflow passed
