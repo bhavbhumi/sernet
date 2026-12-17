@@ -92,3 +92,10 @@ Chapter/printed-page or supplied-PDF-page references are attached to relevant le
 ### Verification
 
 All twelve staff previews passed: three numbered Topics, four lessons each, sequential Section Index labels (15/12 as appropriate), one source section last, and all images decoded (10/7 including the cover). Desktop and mobile captures inspected; anonymity checks returned 404 for every lesson and the course not-found state, and sitemap excluded all twelve. All 227 existing tests passed. Arithmetic script now checks 42 teaching calculations. Course estimate is 6–9 hours including exercises and final assessment, not reading-only time or certification. No public publication was requested.
+
+
+## Visual identity correction — 17 December 2026
+
+Replaced fifteen contextual human illustrations and three covers in Lessons 1.4, 2.4 and 3.3. The earlier course cover and original lesson scenes were supplied as direct style references. New scenes retain their learning concepts while using paper-grain painted editorial treatment, blue/teal/gold, expressive natural faces and consistent human scale instead of smooth three-dimensional figures. Three dedicated wide cover scenes remove the small inset appearance; shared cover typography and Topic/Lesson labels remain unchanged.
+
+Inspected each six-panel sheet and the twelve-cover contact sheet. All twelve private previews passed, including the exact replacement URLs, all decoded images, sequential section links and mobile anchors. Screenshot checks confirm painted faces and textures in the actual preview. Pre/post content hashes excluding asset URLs match for all twelve lessons; all other non-image field hashes match. Exactly five new inline scenes appear in each affected lesson. All twelve lessons remain Draft and anonymous course/lesson/sitemap exclusion checks pass. Existing diagrams, captions, numerical examples and other nine lessons are unchanged. Earlier assets were retained for historical deployments.

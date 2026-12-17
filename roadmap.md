@@ -1,5 +1,9 @@
 # Roadmap
 
+## Behavioural Finance visual identity
+- [x] Match three newer lessons’ human scenes and covers to established painted artwork
+- [x] Verify replaced visuals in all twelve private previews and preserve lesson text, hierarchy and Draft status
+
 ## Behavioural Finance source-led expansion
 - [x] Expand the nine existing draft lessons and add three new lessons under the approved three Topics
 - [x] Retain useful artwork, create new conceptual visuals and distinct new-lesson covers, and align numbering
