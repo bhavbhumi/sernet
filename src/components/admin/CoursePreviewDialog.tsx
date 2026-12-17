@@ -59,12 +59,17 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
             <Badge variant="outline">{lessons.length} {collection.kind === 'course' ? 'parts' : 'articles'}</Badge>
             <span className="text-xs text-muted-foreground">Authorised staff preview. Unpublished content remains private.</span>
           </div>
+          {collection.cover_url && <img src={collection.cover_url} alt={`${collection.title} course cover`} width={1600} height={900} className="max-h-64 w-full rounded-md bg-muted object-contain" />}
           {lessons.length === 0 ? (
             <p className="rounded-lg border border-dashed border-border py-16 text-center text-sm text-muted-foreground">No lessons have been assigned yet.</p>
           ) : (
             <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
               <nav aria-label={`${collection.title} lessons`} className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-border bg-muted/20 p-3 lg:max-h-[70vh]">
-                {lessons.map((article, index) => (
+                {lessons.map((article, index) => {
+                  const topic = collection.kind === 'course' ? article.body?.match(/^## (Topic [^\n]+)/m)?.[1] : undefined;
+                  const previousTopic = lessons[index - 1]?.body?.match(/^## (Topic [^\n]+)/m)?.[1];
+                  return <div key={article.id}>
+                    {topic && topic !== previousTopic && <h3 className="mb-2 mt-3 text-xs font-semibold text-primary">{topic}</h3>}
                   <button
                     key={article.id}
                     type="button"
@@ -73,12 +78,13 @@ export function CoursePreviewDialog({ collection, articles, onClose }: CoursePre
                     className={`w-full rounded-md border p-3 text-left text-sm ${selected?.id === article.id ? 'border-primary bg-primary/5' : 'border-border bg-card hover:border-primary/40'}`}
                   >
                     <span className="mb-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      {article.collection_part !== null && <span className="font-medium text-primary">Part {String(article.collection_part ?? index + 1).padStart(2, '0')}</span>}
+                      {article.collection_part !== null && <span className="font-medium text-primary">{topic ? 'Lesson' : 'Part'} {String(article.collection_part ?? index + 1).padStart(2, '0')}</span>}
                       <span>{article.status}</span>
                     </span>
                     <span className="block break-words font-medium text-foreground">{article.title}</span>
                   </button>
-                ))}
+                  </div>;
+                })}
               </nav>
               {selected && <article className="min-w-0 rounded-lg border border-border bg-card p-4 sm:p-6">
                 <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
