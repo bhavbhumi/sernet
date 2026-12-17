@@ -25,6 +25,29 @@ Find **Worked examples and visual lab** before the practical worksheets in each 
 
 **Checks:** all 18 lessons viewed signed in with both new cases and every image decoded; desktop charts inspected, four mobile lesson samples passed without article overflow; public course/lesson URLs and sitemap still exclude drafts. All 204 regression tests pass. Course and 18 lessons remain Draft; editorial approval remains with staff/management.
 
+## Category depth and investor application follow-up
+
+Ten lessons now have a separate **Investor application** section, without removing any earlier content or examples.
+
+| Part | Added review focus |
+|---|---|
+| 02 | Category/structure/plan/option choice matrix; transaction methods distinguished; new concept visual |
+| 03 | 13 dedicated equity teaching entries, treating Sectoral/Thematic separately within their combined regulatory category |
+| 04 | 17 dedicated debt category cases with distinct decision checks |
+| 05 | Seven hybrid cases, Life Cycle date/exposure case and legacy Retirement/Children’s scheme checks |
+| 06 | All 17 multiple-underlying FoF subtype entries from Annexure 1C; passive, commodity and Active/Passive/Omni distinctions |
+| 07 | Checked Sharpe, Sortino, Jensen alpha, Information Ratio and drawdown examples with calculation limitations |
+| 14 | Completed fictional performance comparison, six family-specific evidence scorecards and new concept visual |
+| 15 | Fictional Rao household funding scenarios, contribution pause, sale-versus-new-cash rebalancing and editable policy |
+| 16 | Completed household review, retain/watch/redirect/replace framework, decision log and new review-cycle visual |
+| 18 | Reusable five-part workbook and six answered capstone questions |
+
+Three new concept illustrations bring the course to **40 inline visuals**. Data-backed numerical illustrations remain in readable text/tables with stated assumptions; conceptual artwork is not presented as actual performance.
+
+The FoF annexure was checked directly in SEBI’s 20 March 2026 Master Circular. The atlas applies to multiple-underlying FoFs; single-underlying schemes and actual availability require their own current documents. This is a dated-source audit, not a claim that every later circular has been exhaustively checked. Staff must confirm current regulatory/tax requirements before publication.
+
+**Verification:** all 18 signed-in lessons and images passed; individual category headings counted (13 equity / 17 debt / seven hybrid / 17 FoF); ten added sections checked; six mobile application samples passed without horizontal article overflow. Independent calculations corrected the benchmark CAGR rounding to 12.12% and Fund B’s gap to −0.54 percentage points. All 204 tests pass; public course/lesson URLs and sitemap still exclude drafts; all 1,209 unrelated articles have the same preservation hash. No publication or editorial approval was performed.
+
 ## Course journey
 
 | Part | Lesson focus |

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Mutual Fund course: category depth and investor application
+- [x] Deepen category coverage with 13 equity teaching entries, 17 debt cases, seven hybrid cases, Life Cycle/legacy checks and 17 FoF subtype cases
+- [x] Add the four-choice matrix, category-specific performance scorecards and checked Sharpe/Sortino/Jensen alpha/Information Ratio examples
+- [x] Connect funding scenarios, allocation, rebalancing and adaptable review through the fictional Rao household workbook
+- [x] Verify all 18 drafts/images, ten expanded sections, six mobile samples, public exclusions, preservation and 204 tests; publication still waits for owner approval
+
 ## Mutual Fund course: visual and example enrichment
 - [x] Audit all 18 current drafts: six had no inline visual and twelve had only one
 - [x] Add 36 worked cases and 25 new visuals (17 charts, four labelled process maps, four concept illustrations), with source/assumption labels and supporting text/data
