@@ -17,7 +17,10 @@
 - [x] Batch 09: Precious Metals (13 covers); desktop/mobile articles and listings checked; non-cover fields preserved
 - [x] Batch 10: Real Estate (23 covers); desktop/mobile articles and paginated listings checked; non-cover fields preserved
 - [x] Batches 11–13: Industry (three batches of 13 covers); desktop/mobile articles and paginated listing verified; non-cover fields preserved
-- [ ] Remaining cover consistency categories: Markets (62), Stocks (126), Mutual Funds (156), Macro (289); keep each larger category split into small review batches
+- [x] Batches 14–15: 26 Markets covers applied; all desktop/mobile preview and live article checks passed; article details preserved
+- [x] Batches 16–17: 26 Macro covers replaced with bright topic-matched illustrations; all desktop/mobile preview and live article checks passed; article details preserved
+- [x] Desktop/mobile paginated Markets and Macro listings checked for all 52 replacements; live Macro search checked; all 227 regression tests passed
+- [ ] Remaining cover consistency categories: Markets (36), Stocks (126), Mutual Funds (156), Macro (263); Macro is now approved, and all larger categories remain split into small review batches
 
 ## Behavioural Finance publication
 - [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
@@ -248,7 +251,7 @@
 - [x] Refresh all 17 remaining covers across six categories with 2–5 articles; verify loaded full-image framing on every article, preserving bodies, dates, status and media
 - [x] Generate 40 covers for 41 articles across Bonds & Fixed Income, Industry and Precious Metals; batch spending approved
 - [x] Apply and verify all 41 covers in the approved 6–50 category batch; full-image containment checked on every article, with content/dates/status/media preserved
-- [ ] Only Macro remains deferred by management
+- [x] Macro deferral lifted by management on 17 December 2026; its consistency pass is tracked above
 
 ## Real estate audit corrections and publication
 - [x] Rebuild the five audited charts without changing their calculated values
