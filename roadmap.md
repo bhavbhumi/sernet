@@ -1,5 +1,10 @@
 # Roadmap
 
+## Approved live and draft course hierarchy publication
+- [x] Apply four approved Topics to eight live Foundations lessons, with Topic-relative lesson and section numbering and course learning metadata
+- [x] Verify live-course hierarchy, all eight section prefixes, six-lesson draft preview and continued draft exclusion; 227 tests pass
+- [x] Request publication of the saved interface changes after the quick security check; deployment completion must be confirmed separately
+
 ## Course structure and presentation correction
 - [x] Save explicit course learning metadata and lesson topic/title fields
 - [x] Align admin tables/editors, private preview and public course/lesson presentation
