@@ -1,5 +1,10 @@
 # Roadmap
 
+## Behavioural Finance publication
+- [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
+- [x] Verify three Topics, twelve lessons, all images, Section Indexes, Next lesson links and sitemap inclusion on preview and sernetindia.com
+- [ ] Named editorial sign-off remains pending; companion guides remain Draft
+
 ## Behavioural Finance visual identity
 - [x] Match three newer lessons’ human scenes and covers to established painted artwork
 - [x] Verify replaced visuals in all twelve private previews and preserve lesson text, hierarchy and Draft status

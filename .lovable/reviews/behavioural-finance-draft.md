@@ -99,3 +99,10 @@ All twelve staff previews passed: three numbered Topics, four lessons each, sequ
 Replaced fifteen contextual human illustrations and three covers in Lessons 1.4, 2.4 and 3.3. The earlier course cover and original lesson scenes were supplied as direct style references. New scenes retain their learning concepts while using paper-grain painted editorial treatment, blue/teal/gold, expressive natural faces and consistent human scale instead of smooth three-dimensional figures. Three dedicated wide cover scenes remove the small inset appearance; shared cover typography and Topic/Lesson labels remain unchanged.
 
 Inspected each six-panel sheet and the twelve-cover contact sheet. All twelve private previews passed, including the exact replacement URLs, all decoded images, sequential section links and mobile anchors. Screenshot checks confirm painted faces and textures in the actual preview. Pre/post content hashes excluding asset URLs match for all twelve lessons; all other non-image field hashes match. Exactly five new inline scenes appear in each affected lesson. All twelve lessons remain Draft and anonymous course/lesson/sitemap exclusion checks pass. Existing diagrams, captions, numerical examples and other nine lessons are unchanged. Earlier assets were retained for historical deployments.
+
+
+## Approved publication — 17 December 2026
+
+Management explicitly requested publication. Published the course and its twelve lessons in a single guarded statement checking Draft status, exact member count and Topic-relative numbering. Lesson first-publication timestamps use the actual publication time. Editorial review records remain unchanged.
+
+Anonymous browser checks passed on localhost and https://sernetindia.com: course title, three Topic regions containing four lessons each, Start link, all twelve lessons through Next lesson navigation, numbered Section Indexes, all decoded teaching images, corrected cover URLs and sitemap course inclusion. Content is immediately available on the published domain through the shared Cloud data; no website deployment was necessary for this content-only publication.
