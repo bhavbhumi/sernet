@@ -12,7 +12,9 @@
 - [x] Batch 05: IPO and Life Insurance (6 standalone covers); desktop/mobile article and listing checks passed
 - [x] Batch 06: Loans Against Assets and Portfolio Management (10 standalone covers); desktop/mobile article and listing checks passed
 
-- [ ] Next cover batches: Bonds & Fixed Income (10), Sector (12), Precious Metals (13), then Real Estate (23); preserve completed artwork
+- [x] Batch 07: Bonds & Fixed Income (10 covers); desktop/mobile article and listing checks passed; non-cover fields verified unchanged
+- [x] Batch 08: Sector (12 covers); desktop/mobile article and listing checks passed; non-cover fields verified unchanged
+- [ ] Next cover batches: Precious Metals (13), then Real Estate (23); preserve completed artwork
 
 ## Behavioural Finance publication
 - [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
