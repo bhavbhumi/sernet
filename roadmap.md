@@ -1,5 +1,11 @@
 # Roadmap
 
+## Insights listing and parent-cover consistency
+- [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
+- [x] Standardise nine published parent covers and shared card image framing
+- [x] Verify desktop/mobile listings and all replacement covers; preserve article bodies, dates and status
+- [ ] Full standalone-article cover redesign remains a separate category-batch decision
+
 ## Behavioural Finance publication
 - [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
 - [x] Verify three Topics, twelve lessons, all images, Section Indexes, Next lesson links and sitemap inclusion on preview and sernetindia.com
