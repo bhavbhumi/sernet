@@ -16,7 +16,8 @@
 - [x] Batch 08: Sector (12 covers); desktop/mobile article and listing checks passed; non-cover fields verified unchanged
 - [x] Batch 09: Precious Metals (13 covers); desktop/mobile articles and listings checked; non-cover fields preserved
 - [x] Batch 10: Real Estate (23 covers); desktop/mobile articles and paginated listings checked; non-cover fields preserved
-- [ ] Remaining cover consistency categories: Industry (39), Markets (62), Stocks (126), Mutual Funds (156), Macro (289); keep each larger category split into small review batches
+- [x] Batches 11–13: Industry (three batches of 13 covers); desktop/mobile articles and paginated listing verified; non-cover fields preserved
+- [ ] Remaining cover consistency categories: Markets (62), Stocks (126), Mutual Funds (156), Macro (289); keep each larger category split into small review batches
 
 ## Behavioural Finance publication
 - [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
