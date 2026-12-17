@@ -58,7 +58,14 @@
   "build": "passed",
   "preview_article_checks": "running",
   "live_article_checks": "running",
-  "listing_checks": "pending",
+  "listing_checks": {
+    "covers_checked": 289,
+    "pages": 25,
+    "preview_desktop": "passed",
+    "preview_mobile": "passed",
+    "live_desktop": "passed",
+    "live_mobile": "passed"
+  },
   "remaining_categories": {
     "Mutual Funds": 156
   },

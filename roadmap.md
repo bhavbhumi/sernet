@@ -25,7 +25,8 @@
 - [x] Batches 24–26: next 36 Stocks covers completed in three batches of twelve; desktop/mobile articles and paginated listings passed on preview and live; article details and earlier 36 covers preserved; all 227 tests passed
 - [x] Batches 27–31: final 54 Stocks covers completed in five batches; all 126 Stocks covers standardised; desktop/mobile articles and paginated listings passed preview and live; article details and earlier 72 covers preserved; all 227 tests passed
 - [x] Batches 32–53: final 263 Macro covers applied with bright topic-matched artwork and measured subtitle wrapping; all 289 standalone Macro covers standardised; 263 article records and 26 earlier covers verified unchanged; all 227 tests passed
-- [ ] Complete desktop/mobile preview and live verification for all final Macro articles and the full paginated listing
+- [x] Complete desktop/mobile preview and live verification of all 289 Macro listing covers across 25 pages; all 263 live cover file hashes match the reviewed artwork
+- [ ] Finish desktop/mobile direct-article verification for the final 263 Macro covers
 - [ ] Remaining cover consistency category: Mutual Funds (156); keep larger categories split into small review batches
 
 ## Behavioural Finance publication
