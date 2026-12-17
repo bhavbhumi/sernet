@@ -9,8 +9,10 @@
 - [x] Batch 02: Alternative Investment Funds and Bank Deposits (4 covers); desktop/mobile reader checks passed
 - [x] Batch 03: Credit Counselling and Derivatives (4 covers); desktop/mobile reader checks passed
 - [x] Batch 04: Employee Benefits and Fraud & Safety (4 covers); desktop/mobile reader checks passed
-- [ ] Batch 05: IPO and Life Insurance (6 standalone covers)
-- [ ] Batch 06: Loans Against Assets and Portfolio Management (10 standalone covers)
+- [x] Batch 05: IPO and Life Insurance (6 standalone covers); desktop/mobile article and listing checks passed
+- [x] Batch 06: Loans Against Assets and Portfolio Management (10 standalone covers); desktop/mobile article and listing checks passed
+
+- [ ] Next cover batches: Bonds & Fixed Income (10), Sector (12), Precious Metals (13), then Real Estate (23); preserve completed artwork
 
 ## Behavioural Finance publication
 - [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
