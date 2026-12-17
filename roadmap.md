@@ -20,7 +20,8 @@
 - [x] Batches 14–15: 26 Markets covers applied; all desktop/mobile preview and live article checks passed; article details preserved
 - [x] Batches 16–17: 26 Macro covers replaced with bright topic-matched illustrations; all desktop/mobile preview and live article checks passed; article details preserved
 - [x] Desktop/mobile paginated Markets and Macro listings checked for all 52 replacements; live Macro search checked; all 227 regression tests passed
-- [ ] Remaining cover consistency categories: Markets (36), Stocks (126), Mutual Funds (156), Macro (263); Macro is now approved, and all larger categories remain split into small review batches
+- [x] Batches 18–20: remaining 36 Markets covers completed in three batches of twelve; desktop/mobile articles and paginated listings passed on preview and live; article details and earlier 26 covers preserved; all 227 tests passed
+- [ ] Remaining cover consistency categories: Stocks (126), Mutual Funds (156), Macro (263); keep all larger categories split into small review batches
 
 ## Behavioural Finance publication
 - [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
