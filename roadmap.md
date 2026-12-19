@@ -22,7 +22,8 @@
 - [x] Read relevant consolidated law and ICAI 2026 turnover text; verify three authorised desktop/mobile previews, four anonymous exclusions, sitemap exclusion, seventeen calculations and 228 tests
 - [x] Management approved full Trading Collection drafting; create Parts 4–12, nine distinct respectful Indian-context covers and nine numerical diagrams, with worked cases, current-law limits and complete twelve-part reading maps
 - [x] Verify all twelve Trading desktop/mobile previews and images, thirteen anonymous 404s and sitemap exclusions, fifty exact calculation checks and 228 regression tests
-- [ ] Trading named specialist checks and separate publication approval remain outstanding
+- [x] Management approved Trading publication; publish the Collection and all twelve articles together, remove draft-only map wording, and verify live pages and sitemap inclusion
+- [ ] Trading named specialist/editorial checks remain outstanding; publication does not approve those reviews
 - [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
