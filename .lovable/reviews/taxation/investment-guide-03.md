@@ -16,6 +16,43 @@ Section76 uses more than65% in debt/money-market instruments or65% or more in un
 
 Section198’s equity-oriented route generally uses at least65% domestic listed equity or its specific eligible FoF90%/90% tests. Its averaging method differs from section76. One day’s snapshot/name is not proof of an annual statutory test. Obtain current scheme-house evidence and specialist confirmation for disputed thresholds/structures.
 
+## Which kind of fund receives which treatment?
+The table below applies to personal capital-investment holdings in FY/Tax Year 2026–27. **Names illustrate common product families, not guaranteed scheme classification.** Obtain actual AMC tax classification and the statutory portfolio/averaging evidence. Rates are basic rates before cess/surcharge and taxpayer-specific relief. Slab means the applicable individual computation, not a universal 30% rate.
+
+| Fund family | Classification that must hold | Short-term treatment | Long-term treatment and holding test |
+|---|---|---|---|
+| Large/mid/small/flexi/multi-cap, sector/thematic, equity index funds | Qualifying domestic-equity-oriented and STT conditions | Eligible gain at 20% | More than 12 months: 12.5% on aggregate eligible LTCG exceeding shared ₹1.25 lakh |
+| ELSS | Same qualifying equity/STT tests; separate lock-in/contribution rules | Relevant equity rule if a legally permitted short-term event arises | Eligible LTCG equity route; lock-in does not itself grant tax exemption |
+| Arbitrage/equity-savings | Actual qualifying domestic-equity exposure, not just strategy name | 20% only if equity/STT tests hold | Equity route only if statutory tests hold |
+| Aggressive hybrid/other qualifying equity-heavy hybrid | At least statutory qualifying domestic listed-equity exposure | Eligible equity 20% | Eligible equity LTCG after more than 12 months |
+| Liquid, overnight, money-market, gilt, corporate-bond, credit-risk, target-maturity debt funds | Specified-fund definition; units acquired on/after 1 April 2023 | Deemed short-term; resident individual applicable slab | No ordinary LTCG branch for those covered lots, however long held |
+| Conservative/debt-heavy hybrid | More than 65% statutory debt/money-market exposure and covered acquisition | Same specified-fund override | Covered lots remain deemed short-term |
+| Debt-oriented units acquired before 1 April 2023 | Outside the unit-acquisition limb; check actual asset/listing | Ordinary applicable slab if short-term | Ordinarily 12.5% without indexation after more than 12 months if qualifying listed unit, otherwise generally more than 24 months |
+| Balanced hybrid/multi-asset/dynamic asset allocation | Check actual equity test first, then specified debt/FoF test | Equity 20%, deemed-STCG slab, or ordinary slab as classification dictates | Equity, specified or other-unit route; no universal hybrid rate |
+| Other non-specified, non-equity unlisted funds | Neither qualifying equity nor covered specified fund | Ordinary applicable slab | Ordinarily more than 24 months: 12.5% without indexation; no equity threshold |
+| Domestic-equity ETF FoF | Specific outer/underlying 90%/90% tests | Eligible equity 20% | Eligible equity LTCG route if all conditions hold |
+| Debt FoF | At least 65% in units of statutory specified debt funds; covered acquisition | Deemed-STCG applicable slab | No ordinary LTCG branch for covered units |
+| Gold/silver/international equity FoF | Not equity-oriented/covered specified; actual listing and exposure | Ordinary applicable slab | Ordinary unlisted FoF generally more than 24 months: 12.5%, no equity threshold |
+| Gold/silver/international non-debt ETF listed in India | Not covered specified; recognised Indian listing | Ordinary applicable slab | Ordinarily more than 12 months: 12.5%, no equity threshold |
+| SIF strategies | Exact legal/tax disclosure and strategy portfolio tests | Equity, specified or other branch as established | SIF itself is not one rate or one holding period |
+
+Domestic equity means the statutory Indian-company/listing test, not every share holding anywhere in the world. The current [ICICI Prudential FY 2026–27 tax reckoner](https://www.icicipruamc.com/blob/knowledgecentre/tax_reckoner/Tax%20Reckoner%202026-27.pdf) provides a useful cross-check for these families, but current sections 76 and 196–198 control. A secondary table’s shorthand must not override exact boundaries or the acquisition date.
+
+## Boundary cases: read the percentages precisely
+Section 198 generally uses a **minimum of 65%** qualifying domestic listed equity, or its special outer/underlying **minimum 90%/90%** structure. Section 76 instead uses **more than 65%** direct debt/money-market exposure, or **65% or more** in units of such statutory debt funds. These are not interchangeable inequalities. The equity averaging method uses annual monthly opening/closing averages; the specified-fund method uses annual daily closing averages.
+
+At a stated direct debt exposure of exactly 65%, that numerical fact alone does not satisfy the more-than-65% direct-debt limb. At exactly 65% in units of the relevant debt funds, the FoF limb can be satisfied. This is a teaching boundary, not scheme certification: other limbs, legal asset classifications and actual averaging evidence can change the result. A dashboard snapshot is insufficient proof.
+
+## Acquisition-date and transaction map
+A specified debt scheme can contain both pre-1-April-2023 units and covered units bought on/after that date. Each lot requires its own cost/date and actual FIFO allocation. A single folio label cannot force every old unit into the post-date deemed-short-term branch. For a December 2026 disposal, covered units bought exactly 1 April 2023 are within the on-or-after condition; do not use after as if the date itself were excluded.
+
+An ELSS contribution can be eligible under section 123/Schedule XV and the applicable regime/aggregate limit. The deduction question, lock-in and sale-gain treatment are separate. Direct versus regular and Growth versus IDCW change costs/transactions/distributions, not the fundamental portfolio tax definition by themselves. An ordinary switch creates a disposal and a new acquisition, subject to specific statutory consolidation exceptions.
+
+## Data visual: the same gain is not the same tax
+![Hypothetical tax on a one lakh gain under three fund branches](/__l5e/assets-v1/33ae06b1-5cdf-4901-863f-2e6ab82e173d/chart-3.webp)
+
+The chart uses a ₹1 lakh gain: eligible equity STCG gives ₹20,800; other-fund LTCG gives ₹13,000; covered specified-fund gain at an **assumed** 30% marginal rate gives ₹31,200, each with 4% cess and stated omissions. It is not a performance or suitability comparison. Eligible equity LTCG could instead be below the shared annual threshold, or face 12.5% on the statutory excess; it is deliberately not represented by the short-term equity bar.
+
 ## Hybrid, arbitrage, international and SIF
 Hybrid is not automatically equity-oriented. Arbitrage depends on actual statutory exposure; an internal F&O/STT cost change is not itself a change in investor income-tax classification. International equity does not qualify simply because it holds shares: domestic-equity tests matter. A gold ETF and an FoF owning it are different holdings requiring their own tests.
 
@@ -86,9 +123,23 @@ Management-supplied TaxGuru, Value Research, NISM and CAclubindia material infor
 ## Related Foundations
 [Tax Foundations & Compliance](/insights/collections/tax-foundations-and-compliance) explains identity, periods, regimes, gains, losses, credits and returns. It owns the shared framework; this instrument guide is not a complete filing manual.
 
+
+
 ## Continue in Investment Taxation
-This is the first Draft batch of a planned 15-part Collection. **Parts 1–3 are drafted; Parts 4–15 are not yet created.** The following links support authorised review; public release has not been approved.
+All 15 articles are saved as Drafts for authorised review. Publication requires separate approval. Use the relevant instrument guide independently; this is a reference Collection, not a compulsory course.
 
 - Part 1: [Bank Deposits: Interest, Withholding and Reporting](/insights/articles/c064e60e-e6e8-441b-af91-571e6ef18f6a)
 - Part 2: [Listed Shares: Dividends, Gains and Losses](/insights/articles/9a839202-963b-48d8-bd74-f123433ac653)
 - Part 3: [Mutual Funds: Tax Classification, Transactions and Withdrawals](/insights/articles/306ee983-37a7-4c7c-8281-1cb1783b2c5a)
+- Part 4: [ETFs and Fund-of-Funds: The Wrapper Is Not the Tax Rule](/insights/articles/9fcd880e-7593-4069-aef7-057b4be10f45)
+- Part 5: [Bonds and Debentures: Coupons, Sale and Redemption](/insights/articles/b6d9fff3-4f85-4c75-9d28-d01758d150f8)
+- Part 6: [Small Savings: Contributions, Interest and Maturity](/insights/articles/0c9fb9ca-e832-4e44-a886-8d708102ae85)
+- Part 7: [Retirement Investments: Contributions, Withdrawals and Pension Income](/insights/articles/44e2e65f-a3a9-45ff-b632-953b194b02a7)
+- Part 8: [Sovereign Gold Bonds: Interest, Market Sale and Redemption](/insights/articles/a5e40e87-c5c9-4cc2-a6e3-4e4ced1dfc2c)
+- Part 9: [Gold and Silver: Physical Holdings, Digital Claims and Sale](/insights/articles/550a6890-a790-456d-886f-4ba62ad69d28)
+- Part 10: [Property: Rental Income, Sale and Reinvestment](/insights/articles/820a9391-f09d-4be6-9a0f-3279373ddcd9)
+- Part 11: [REITs and InvITs: Read Each Distribution Component](/insights/articles/c194f9f1-bf69-4fa5-a801-e0c3070670b5)
+- Part 12: [PMS: Tax Follows the Investor’s Transactions](/insights/articles/439724c8-a104-4c7f-ad61-38111d459450)
+- Part 13: [AIFs: Category, Income Character and Investor Statements](/insights/articles/fd5770e4-47b4-4a26-b5e9-1edbaa819620)
+- Part 14: [Overseas Investments: Income, Foreign Tax and Indian Reporting](/insights/articles/318fa523-8a8b-408b-96eb-77ceca993b97)
+- Part 15: [Corporate Actions: Buybacks, Bonus, Rights and Restructuring](/insights/articles/b60e758c-1d30-491b-bd16-f625bdb73c17)

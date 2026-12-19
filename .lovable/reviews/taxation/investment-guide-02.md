@@ -81,9 +81,23 @@ Management-supplied TaxGuru, Value Research, NISM and CAclubindia material infor
 ## Related Foundations
 [Tax Foundations & Compliance](/insights/collections/tax-foundations-and-compliance) explains identity, periods, regimes, gains, losses, credits and returns. It owns the shared framework; this instrument guide is not a complete filing manual.
 
+
+
 ## Continue in Investment Taxation
-This is the first Draft batch of a planned 15-part Collection. **Parts 1–3 are drafted; Parts 4–15 are not yet created.** The following links support authorised review; public release has not been approved.
+All 15 articles are saved as Drafts for authorised review. Publication requires separate approval. Use the relevant instrument guide independently; this is a reference Collection, not a compulsory course.
 
 - Part 1: [Bank Deposits: Interest, Withholding and Reporting](/insights/articles/c064e60e-e6e8-441b-af91-571e6ef18f6a)
 - Part 2: [Listed Shares: Dividends, Gains and Losses](/insights/articles/9a839202-963b-48d8-bd74-f123433ac653)
 - Part 3: [Mutual Funds: Tax Classification, Transactions and Withdrawals](/insights/articles/306ee983-37a7-4c7c-8281-1cb1783b2c5a)
+- Part 4: [ETFs and Fund-of-Funds: The Wrapper Is Not the Tax Rule](/insights/articles/9fcd880e-7593-4069-aef7-057b4be10f45)
+- Part 5: [Bonds and Debentures: Coupons, Sale and Redemption](/insights/articles/b6d9fff3-4f85-4c75-9d28-d01758d150f8)
+- Part 6: [Small Savings: Contributions, Interest and Maturity](/insights/articles/0c9fb9ca-e832-4e44-a886-8d708102ae85)
+- Part 7: [Retirement Investments: Contributions, Withdrawals and Pension Income](/insights/articles/44e2e65f-a3a9-45ff-b632-953b194b02a7)
+- Part 8: [Sovereign Gold Bonds: Interest, Market Sale and Redemption](/insights/articles/a5e40e87-c5c9-4cc2-a6e3-4e4ced1dfc2c)
+- Part 9: [Gold and Silver: Physical Holdings, Digital Claims and Sale](/insights/articles/550a6890-a790-456d-886f-4ba62ad69d28)
+- Part 10: [Property: Rental Income, Sale and Reinvestment](/insights/articles/820a9391-f09d-4be6-9a0f-3279373ddcd9)
+- Part 11: [REITs and InvITs: Read Each Distribution Component](/insights/articles/c194f9f1-bf69-4fa5-a801-e0c3070670b5)
+- Part 12: [PMS: Tax Follows the Investor’s Transactions](/insights/articles/439724c8-a104-4c7f-ad61-38111d459450)
+- Part 13: [AIFs: Category, Income Character and Investor Statements](/insights/articles/fd5770e4-47b4-4a26-b5e9-1edbaa819620)
+- Part 14: [Overseas Investments: Income, Foreign Tax and Indian Reporting](/insights/articles/318fa523-8a8b-408b-96eb-77ceca993b97)
+- Part 15: [Corporate Actions: Buybacks, Bonus, Rights and Restructuring](/insights/articles/b60e758c-1d30-491b-bd16-f625bdb73c17)

@@ -12,7 +12,10 @@
 - [x] Investment Taxation: inventory existing guides, read overlapping MF/SIF/FCNR articles, locate authoritative sources and prepare the detailed article/visual/ownership map
 - [x] Investment Taxation: management approved the map; save Parts 1–3 as detailed Drafts with distinct painted covers, diagrams, examples, worksheets, metadata and open reviews
 - [x] Verify three authorised desktop/mobile previews, all images, four anonymous exclusions, sitemap exclusion, twelve calculations and 228 tests; existing publications unchanged
-- [ ] Investment Taxation Parts 4–15 await first-batch review; named specialist sign-off and publication remain separate approvals
+- [x] Management approved full Investment Taxation drafting; complete Parts 4–15 and expand Part 3 with fund-family treatment, precise boundaries and acquisition-date branches
+- [x] Add twelve distinct painted covers and thirteen exact hypothetical charts; correct duplicated hands in PMS scene
+- [x] Verify all fifteen authorised desktop/mobile previews, image decoding and fund tables; sixteen anonymous 404s and sitemap exclusion passed; 43 exact calculations and 228 regression tests passed
+- [ ] Named specialist/current-scheme, vehicle, treaty and fee checks and publication approval remain outstanding
 - [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
