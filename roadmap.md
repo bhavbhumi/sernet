@@ -32,7 +32,11 @@
 - [x] Verify six desktop/mobile previews and all images, seven anonymous 404s and sitemap exclusions; fifty-two arithmetic/boundary checks and 228 regression tests passed
 - [x] Management approved Insurance publication; publish all six articles and Collection together, remove draft-only notes, and verify live reading links, article pages and sitemap inclusion
 - [ ] Insurance named specialist sign-off, complete historical selection and operative GST/later-amendment checks remain outstanding; publication does not approve editorial reviews
-- [ ] Subsequent stages: Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
+- [x] Credit & Borrowing: review seven directly relevant published articles, preserve their existing roles, prepare a six-guide article/visual/ownership map and primary-source drafting gates without changing live content
+- [ ] Credit & Borrowing: management map approval, then create Parts 1–3 as detailed Drafts with distinct covers, decision flows, numerical diagrams and open editorial reviews
+- [ ] Credit & Borrowing: complete Parts 4–6 after Draft review; verify every private preview, calculation, reading link and anonymous/sitemap exclusion
+- [ ] Credit & Borrowing publication waits on separate management approval and named specialist/editorial sign-off remains independent
+- [ ] Gifts & Estate Planning and the event-driven Taxation Series follow; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
 - [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
