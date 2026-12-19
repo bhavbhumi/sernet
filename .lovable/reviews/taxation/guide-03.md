@@ -72,8 +72,44 @@ Record facts rather than choosing the income head with the lowest apparent tax. 
 ## Existing Insights reading
 The published [Mutual Fund Investor Playbook tax guide](/insights/articles/0a589d49-db5e-5bfc-af53-0ac39c5d226b) explains fund classification, lots and withdrawals. The [LAMF guide](/insights/articles/05915c4f-833a-4a01-8bf7-aaaa57cf584a) explains borrowing mechanics and collateral risk. They retain their existing homes; this Foundations guide does not replace them or certify every product-specific claim.
 
+## One instrument can create several kinds of income
+An owned rental property can create house-property income during ownership and capital gains on a later qualifying transfer. A share can produce dividends while held and a gain or loss when disposed of. A fund withdrawal can contain returned capital and a gain; it is not all “interest”. Keep these events in separate rows before asking which tax rate applies.
+
+Insurance and estate transactions need even more care: premium payment, maturity, surrender, death benefit and receipt by a nominee are different events. A tax deduction for a premium, if available, does not prove every later policy receipt is exempt. Gift/inheritance treatment and later-sale cost require their own rules. These instrument details belong in the other Collections, not in one generic tax table.
+
+## Worked case 3: Gross rent and investment sale are not interchangeable
+Assume ₹1,20,000 gross rent from an owned property and a separate investment sale for ₹1,20,000 with ₹1,00,000 supported cost. The rent starts a house-property computation; the disposal starts a ₹20,000 simple gain calculation before permitted adjustments. Neither is automatically taxed on the bank receipt alone. For property, ownership, municipal taxes, statutory deduction, interest and regime conditions need checking; for the investment, lots and asset-specific provisions do.
+
+## Keep three tax layers separate
+Income tax assesses the relevant income or gain. STT is a securities-transaction levy with its own event and base. GST concerns the relevant supply or charge, where applicable. TDS/TCS collects amounts under the income-tax framework. A contract-note line for STT is not final income-tax on your profit, and a platform GST charge does not classify your portfolio as business income.
+
+NSE's supplied STT table distinguishes sale of options, exercised options and futures, with rates changed from 1 April 2026. That makes it a useful transaction-cost source, but not a capital-gains rate source. Likewise, the PIB G-Sec factsheet applies to specified institutional reform, not to every household interest receipt.
+
+## A classification summary you can reuse
+Write: who owns the asset; what happened; what amount is income versus returned capital or borrowing; which head applies; what evidence supports it; and which special rule remains unresolved. This short summary is more useful than a list of rates detached from the transaction. Use it before moving to regime, gain, loss or withholding calculations.
+
+
 ## Sources and editorial limits
 - [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — Enacted consolidated statute; Commencement; income heads; credit and computation framework.
 - [Income Tax Department — FAQs on Computation of Tax](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-computation-of-tax) — Official explanatory guidance as amended by Finance Act 2026; Five heads under section 13; gross total income versus total income; TDS/TCS and payments.
 
-Worked households and figures are hypothetical teaching examples. No rate or exemption is promised. The next instrument batches will verify specific rules independently. SERNET provides general education, not personalised tax, legal or investment advice.
+Worked households and figures are hypothetical teaching examples. No rate or exemption is promised. The other vertical Collections will verify their instrument-specific rules independently. SERNET provides general education, not personalised tax, legal or investment advice.
+
+
+### Additional references reviewed
+- [August enacted amendment](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — later legal status.
+- [Paytm Money](https://www.paytmmoney.com/blog/fo-trading-taxation-india-2026/) — F&O education; statutory exchange eligibility and audit/turnover limits require primary/professional checks.
+- [Income Tax Department: Sale of Shares](https://www.incometaxindia.gov.in/sale-of-shares) — Official explanatory background containing 1961-Act references; current Act governs current periods.
+- [NSE](https://www.nseindia.in/static/products-services/equity-derivatives-securities-transaction-tax) — Current STT table from 1 April 2026; transaction tax is not final income tax.
+
+## Continue in Tax Foundations & Compliance
+- [Guide 1: Understanding the Tax Year and the Applicable Law](/insights/articles/37e98541-6d36-41a0-869f-f4c2c4ec719b)
+- [Guide 2: Residency and Taxpayer Identity](/insights/articles/0070b254-24ab-4b3a-acf8-c0c6e13bab03)
+- [Guide 3: Income Heads and Taxable Events](/insights/articles/3cf3e9ff-a80b-40d5-9a46-945c81d2c3eb)
+- [Guide 4: Tax Regimes, Deductions and Rebates](/insights/articles/bea9f4c6-4ea3-4580-9cc8-c43c8ac8a703)
+- [Guide 5: The Capital Gains Framework](/insights/articles/2ada6d39-870c-4565-b16b-027277e6a9fa)
+- [Guide 6: Investment or Business Income?](/insights/articles/7dfa2452-630e-4386-9b4b-d2deb8b96959)
+- [Guide 7: TDS and TCS Are Not the Final Tax Calculation](/insights/articles/832e50c0-b4a0-47ba-a7c2-4369cae8f27c)
+- [Guide 8: Loss Set-off and Carry-forward](/insights/articles/d85fa4d6-1a4b-4b87-97f5-e7899c0127fc)
+- [Guide 9: Advance Tax and Return Filing](/insights/articles/885a837d-f0ae-4c46-aa7b-6aa2fdceb886)
+- [Guide 10: Your Tax Evidence and Review File](/insights/articles/f6bfa948-5a36-4a65-8a1b-d5128e020fc7)

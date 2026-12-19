@@ -67,6 +67,25 @@ The amount withheld may differ from final liability for a non-resident. Residenc
 
 Keep documents in a secure archive. Share them with an adviser through an appropriate secure channel, not a public form. Paying advance tax, filing correctly and obtaining correction are related but different tasks; a deduction certificate does not replace them.
 
+## Worked case 3: Gross sale, withheld amount and gain
+Assume an illustrative disposal has ₹10,00,000 gross consideration, ₹9,00,000 supported cost and an assumed ₹10,000 withholding. Cash received is ₹9,90,000, but the simple gain before other adjustments is ₹1,00,000, not ₹9,90,000 or ₹90,000. The withholding is a separate potential credit against the legally computed liability. The amount is deliberately assumed, not a quoted statutory property or securities TDS rate.
+
+This example shows why cost basis, gross consideration and tax credit need independent columns. An asset-specific deemed-consideration rule or an ineligible credit can change the actual computation. The bank credit alone cannot establish any of them.
+
+## Collection is not the same as a fee or exemption
+A qualifying TCS amount on a transaction can increase the immediate cash outflow but should not be confused with price, GST or final tax on the recipient's income. Thresholds, purpose, taxpayer and transaction determine the collection rule. Remittance, property, interest and insurance payment rows should not share one assumed rate.
+
+If a payer makes no deduction because its threshold was not met, the recipient's income can still require reporting and tax. If a payer deducts at a higher rate because documentation is missing, the deduction does not itself establish the final rate. Resolve both the underlying rule and credit entitlement.
+
+## Missing credit: an action sequence
+Compare the original certificate, identity, period, gross amount and actual deduction. Check the appropriate portal information and ask the payer/collector to correct reporting where needed. Record the request and revised statement. Determine the lawful credit year and entitlement before filing; do not claim the same deduction in two periods just because the information appeared later.
+
+For earlier periods, familiar references such as Form 26AS and AIS remain useful source labels. For TY 2026–27 use the notified successor forms and instructions rather than assuming every form and section number is unchanged. A professional can advise on a claim that remains mismatched; a mismatch is not solved by concealing income.
+
+## Liability, payment and filing: three final checks
+The final liability comes from the full computation. Eligible credits and payments determine the remaining amount or potential refund. Filing and required verification establish the submitted return. None is interchangeable with the others. Use Guide 9 for the payment calendar and Guide 10 for the evidence chain, especially when credits cross a year boundary or an earlier return requires correction.
+
+
 ## Sources and editorial limits
 - [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — Enacted consolidated statute; Commencement; income heads; credit and computation framework.
 - [Income-tax Rules, 2026 — G.S.R. 198(E)](https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf) — Notified rules dated 20 March 2026; Rules commencement; do not assume old form numbers remain current.
@@ -74,4 +93,23 @@ Keep documents in a secure archive. Share them with an adviser through an approp
 - [Income Tax Department — TDS Compliance FAQs](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance) — Official transition guidance; transaction-specific rules control; March credit/April payment example; old versus new Act.
 - [CBDT — FAQs on Interplay and Transition](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interplay-and-transition-pdf) — Official guidance; not legislation; Further evidence for later Foundations batch; not a blanket sign-off on every rule.
 
-Calculations are illustrative, and all households are fictional. Specific withholding thresholds, filing dates, tax slabs and instrument exceptions remain outside this pilot's verified scope. SERNET provides general education, not personalised tax, legal or investment advice.
+Calculations are illustrative, and all households are fictional. Actual transaction-specific withholding rates and exceptions require the instrument guides; the complete Foundations Collection now covers regimes, gains, losses and advance-tax mechanics. SERNET provides general education, not personalised tax, legal or investment advice.
+
+
+### Additional references reviewed
+- [August enacted amendment](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — later legal status.
+- [Value Research](https://www.valueresearchonline.com/learn/stocks/ltcg-stcg-tax-stock-gains-fy-2026-27/) — Current investor presentation and lot-level coverage; Act references and assumptions independently checked.
+- [Paytm Money](https://www.paytmmoney.com/blog/fo-trading-taxation-india-2026/) — F&O education; statutory exchange eligibility and audit/turnover limits require primary/professional checks.
+- [Income Tax Department: Sale of Shares](https://www.incometaxindia.gov.in/sale-of-shares) — Official explanatory background containing 1961-Act references; current Act governs current periods.
+
+## Continue in Tax Foundations & Compliance
+- [Guide 1: Understanding the Tax Year and the Applicable Law](/insights/articles/37e98541-6d36-41a0-869f-f4c2c4ec719b)
+- [Guide 2: Residency and Taxpayer Identity](/insights/articles/0070b254-24ab-4b3a-acf8-c0c6e13bab03)
+- [Guide 3: Income Heads and Taxable Events](/insights/articles/3cf3e9ff-a80b-40d5-9a46-945c81d2c3eb)
+- [Guide 4: Tax Regimes, Deductions and Rebates](/insights/articles/bea9f4c6-4ea3-4580-9cc8-c43c8ac8a703)
+- [Guide 5: The Capital Gains Framework](/insights/articles/2ada6d39-870c-4565-b16b-027277e6a9fa)
+- [Guide 6: Investment or Business Income?](/insights/articles/7dfa2452-630e-4386-9b4b-d2deb8b96959)
+- [Guide 7: TDS and TCS Are Not the Final Tax Calculation](/insights/articles/832e50c0-b4a0-47ba-a7c2-4369cae8f27c)
+- [Guide 8: Loss Set-off and Carry-forward](/insights/articles/d85fa4d6-1a4b-4b87-97f5-e7899c0127fc)
+- [Guide 9: Advance Tax and Return Filing](/insights/articles/885a837d-f0ae-4c46-aa7b-6aa2fdceb886)
+- [Guide 10: Your Tax Evidence and Review File](/insights/articles/f6bfa948-5a36-4a65-8a1b-d5128e020fc7)

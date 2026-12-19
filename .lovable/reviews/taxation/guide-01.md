@@ -61,6 +61,23 @@ Permanent guides will retain stable titles and explain operative treatment for a
 ## Before you hand records to an adviser
 Separate the two income periods. Identify every transaction crossing 31 March/1 April. Keep original statements and a note of corrections. Ask which provisions govern an unresolved event. Never send passwords, OTPs or unredacted financial documents through a public enquiry form.
 
+## Reading the supplied sources without mixing their periods
+The TaxGuru and CAclubindia articles labelled AY 2026–27 concern a different period from this Collection's TY 2026–27 scope. They can identify useful topics, but their old section numbers and summary tables cannot be imported wholesale. Value Research and NISM offer accessible current investor examples; the enacted provision still controls their assumptions and exceptions.
+
+The NISM gold-ETF example sells in August 2027: that event is outside TY 2026–27. It is useful for illustrating holding-period arithmetic, but not as a completed sale in this Collection's current-year example set. This is exactly why an article's heading and a transaction's dates must both be checked.
+
+## An amendment can happen after the Budget
+The user's PRS source summarises the Taxation and Other Laws (Amendment) Bill introduced in August 2026, while PIB explains the June government-securities reform. The Gazette records the enacted Taxation and Other Laws (Amendment) Act, 2026, with assent on 17 August and provision-specific commencement. Do not leave an enacted change labelled only as a Budget proposal, or assume the March Finance Act consolidation captures every later amendment.
+
+The institutional G-Sec exemptions described in these sources have eligible-person conditions. They are not a blanket exemption for every Indian bond investor or NRI household. Foundations records the authority and applicability; the Investment Taxation Collection will own the detailed instrument treatment.
+
+## Worked case 3: A later-year sale in a current-year guide
+Assume a listed investment is acquired on 10 June 2026 and sold on 20 August 2027. The acquisition belongs to TY 2026–27, but the sale falls in the next income period. Its holding-period analysis must use the actual asset and applicable rule, and the operative sale-year tax law must be verified. Do not put its gain into TY 2026–27 merely because the investment was bought then.
+
+## Your five-step source check
+Read the exact income period, legal taxpayer, instrument definition, event date and authority status. Then note the rule's commencement and any acquisition-date condition. If two summaries disagree, retain both claims and resolve them using the statute and notification rather than averaging their rates. A source register should make uncertainty visible, not turn an attractive summary into automatic approval.
+
+
 ## Sources and editorial limits
 - [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — Enacted consolidated statute; Commencement; income heads; credit and computation framework.
 - [Finance Act, 2026, No. 4 of 2026](https://egazette.gov.in/WriteReadData/2026/271439.pdf) — Enacted; assent 30 March 2026; Enactment versus Budget proposal; verify instrument-specific amendments in later batches.
@@ -69,4 +86,24 @@ Separate the two income periods. Identify every transaction crossing 31 March/1 
 - [Income Tax Department — TDS Compliance FAQs](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance) — Official transition guidance; transaction-specific rules control; March credit/April payment example; old versus new Act.
 - [CBDT — FAQs on Interplay and Transition](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interplay-and-transition-pdf) — Official guidance; not legislation; Further evidence for later Foundations batch; not a blanket sign-off on every rule.
 
-This source check is not a certification that every later notification, filing extension or specialist interpretation has been reviewed. Recheck the applicable authority before acting. SERNET provides general financial education; this article is not personalised tax, legal or investment advice.
+This review checks the Foundations provisions described here, including relevant August amendments, but is not a certification that every later notification, filing extension or specialist interpretation has been reviewed. Recheck the applicable authority before acting. SERNET provides general financial education; this article is not personalised tax, legal or investment advice.
+
+
+### Additional references reviewed
+- [August enacted amendment](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — later legal status.
+- [TaxGuru](https://taxguru.in/income-tax/taxation-securities-assessment-year-2026-27.html) — AY 2026–27 background; old sections and overly broad fund tables not adopted as current rules.
+- [PRS Legislative Research](https://prsindia.org/billtrack/prs-products/prs-bill-summary-1785919900) — August Bill summary; enacted status verified against Gazette, not treated as operative law alone.
+- [NISM](https://www.nism.ac.in/how-capital-gains-tax-works-in-india-a-2026-27-investors-guide/) — Investor examples and loss explanation; explicit assumptions added, August 2027 ETF sale outside current year.
+- [PIB](https://www.pib.gov.in/FactsheetDetails.aspx?id=150624&NoteId=150624&ModuleId=16&reg=37&lang=1) — June institutional G-Sec reform; eligible institutional persons, not all household/non-resident investors.
+
+## Continue in Tax Foundations & Compliance
+- [Guide 1: Understanding the Tax Year and the Applicable Law](/insights/articles/37e98541-6d36-41a0-869f-f4c2c4ec719b)
+- [Guide 2: Residency and Taxpayer Identity](/insights/articles/0070b254-24ab-4b3a-acf8-c0c6e13bab03)
+- [Guide 3: Income Heads and Taxable Events](/insights/articles/3cf3e9ff-a80b-40d5-9a46-945c81d2c3eb)
+- [Guide 4: Tax Regimes, Deductions and Rebates](/insights/articles/bea9f4c6-4ea3-4580-9cc8-c43c8ac8a703)
+- [Guide 5: The Capital Gains Framework](/insights/articles/2ada6d39-870c-4565-b16b-027277e6a9fa)
+- [Guide 6: Investment or Business Income?](/insights/articles/7dfa2452-630e-4386-9b4b-d2deb8b96959)
+- [Guide 7: TDS and TCS Are Not the Final Tax Calculation](/insights/articles/832e50c0-b4a0-47ba-a7c2-4369cae8f27c)
+- [Guide 8: Loss Set-off and Carry-forward](/insights/articles/d85fa4d6-1a4b-4b87-97f5-e7899c0127fc)
+- [Guide 9: Advance Tax and Return Filing](/insights/articles/885a837d-f0ae-4c46-aa7b-6aa2fdceb886)
+- [Guide 10: Your Tax Evidence and Review File](/insights/articles/f6bfa948-5a36-4a65-8a1b-d5128e020fc7)

@@ -5,7 +5,7 @@
     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",
     "status": "Enacted consolidated statute",
     "effective": "1 April 2026, except specific provisions",
-    "scope": "Tax Year 2026\u201327; check repeal/savings for earlier periods",
+    "scope": "Tax Year 2026–27; check repeal/savings for earlier periods",
     "claims": "Commencement; income heads; credit and computation framework",
     "guides": [
       1,
@@ -13,7 +13,7 @@
       3
     ],
     "checked_on": "2026-12-19",
-    "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+    "verification": "Full consolidated text read this turn; relevant sections checked for all ten Foundations guides; read with August amendment and applicable later instruments, not an exhaustive notification audit"
   },
   {
     "id": "FA26",
@@ -21,7 +21,7 @@
     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
     "status": "Enacted; assent 30 March 2026",
     "effective": "Generally 1 April 2026, provision-specific exceptions",
-    "scope": "FY 2026\u201327; separates old-Act and new-Act rates",
+    "scope": "FY 2026–27; separates old-Act and new-Act rates",
     "claims": "Enactment versus Budget proposal; verify instrument-specific amendments in later batches",
     "guides": [
       1
@@ -31,7 +31,7 @@
   },
   {
     "id": "RULES",
-    "title": "Income-tax Rules, 2026 \u2014 G.S.R. 198(E)",
+    "title": "Income-tax Rules, 2026 — G.S.R. 198(E)",
     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf",
     "status": "Notified rules dated 20 March 2026",
     "effective": "1 April 2026",
@@ -46,12 +46,12 @@
   },
   {
     "id": "RETURNS",
-    "title": "Income Tax Department \u2014 Income Tax Returns FAQs",
+    "title": "Income Tax Department — Income Tax Returns FAQs",
     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq",
     "status": "Official explanatory guidance; statute controls",
     "effective": "Transition guidance",
-    "scope": "AY 2026\u201327 versus TY 2026\u201327",
-    "claims": "FY 2025\u201326 return under 1961 Act; TY 2026\u201327 return after year ends; section 263",
+    "scope": "AY 2026–27 versus TY 2026–27",
+    "claims": "FY 2025–26 return under 1961 Act; TY 2026–27 return after year ends; section 263",
     "guides": [
       1
     ],
@@ -60,11 +60,11 @@
   },
   {
     "id": "HEADS",
-    "title": "Income Tax Department \u2014 FAQs on Computation of Tax",
+    "title": "Income Tax Department — FAQs on Computation of Tax",
     "url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-computation-of-tax",
     "status": "Official explanatory guidance as amended by Finance Act 2026",
     "effective": "2025 Act framework",
-    "scope": "Tax Year 2026\u201327",
+    "scope": "Tax Year 2026–27",
     "claims": "Five heads under section 13; gross total income versus total income; TDS/TCS and payments",
     "guides": [
       2,
@@ -75,7 +75,7 @@
   },
   {
     "id": "TDS",
-    "title": "Income Tax Department \u2014 TDS Compliance FAQs",
+    "title": "Income Tax Department — TDS Compliance FAQs",
     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance",
     "status": "Official transition guidance; transaction-specific rules control",
     "effective": "Credit/payment transition at 1 April 2026",
@@ -90,7 +90,7 @@
   },
   {
     "id": "TRANSITION",
-    "title": "CBDT \u2014 FAQs on Interplay and Transition",
+    "title": "CBDT — FAQs on Interplay and Transition",
     "url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interplay-and-transition-pdf",
     "status": "Official guidance; not legislation",
     "effective": "Transition to 2025 Act",
@@ -102,5 +102,94 @@
     ],
     "checked_on": "2026-12-19",
     "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+  },
+  {
+    "id": "SHARED1",
+    "title": "TaxGuru",
+    "url": "https://taxguru.in/income-tax/taxation-securities-assessment-year-2026-27.html",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "AY 2026–27 background; old sections and overly broad fund tables not adopted as current rules",
+    "status": "Independent secondary explanation; not legislation"
+  },
+  {
+    "id": "SHARED2",
+    "title": "Value Research",
+    "url": "https://www.valueresearchonline.com/learn/stocks/ltcg-stcg-tax-stock-gains-fy-2026-27/",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "Current investor presentation and lot-level coverage; Act references and assumptions independently checked",
+    "status": "Independent secondary explanation; not legislation"
+  },
+  {
+    "id": "SHARED3",
+    "title": "PRS Legislative Research",
+    "url": "https://prsindia.org/billtrack/prs-products/prs-bill-summary-1785919900",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "August Bill summary; enacted status verified against Gazette, not treated as operative law alone",
+    "status": "Independent secondary explanation; not legislation"
+  },
+  {
+    "id": "SHARED4",
+    "title": "Paytm Money",
+    "url": "https://www.paytmmoney.com/blog/fo-trading-taxation-india-2026/",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "F&O education; statutory exchange eligibility and audit/turnover limits require primary/professional checks",
+    "status": "Independent secondary explanation; not legislation"
+  },
+  {
+    "id": "SHARED5",
+    "title": "NISM",
+    "url": "https://www.nism.ac.in/how-capital-gains-tax-works-in-india-a-2026-27-investors-guide/",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "Investor examples and loss explanation; explicit assumptions added, August 2027 ETF sale outside current year",
+    "status": "Official explanatory source"
+  },
+  {
+    "id": "SHARED6",
+    "title": "Income Tax Department: Sale of Shares",
+    "url": "https://www.incometaxindia.gov.in/sale-of-shares",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "Official explanatory background containing 1961-Act references; current Act governs current periods",
+    "status": "Official explanatory source"
+  },
+  {
+    "id": "SHARED7",
+    "title": "NSE",
+    "url": "https://www.nseindia.in/static/products-services/equity-derivatives-securities-transaction-tax",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "Current STT table from 1 April 2026; transaction tax is not final income tax",
+    "status": "Official explanatory source"
+  },
+  {
+    "id": "SHARED8",
+    "title": "CAclubindia",
+    "url": "https://www.caclubindia.com/articles/tax-on-share-market-income-ay-2026-27-55378.asp",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "AY 2026–27 commentary, used for coverage discovery rather than current-year authority",
+    "status": "Independent secondary explanation; not legislation"
+  },
+  {
+    "id": "SHARED9",
+    "title": "PIB",
+    "url": "https://www.pib.gov.in/FactsheetDetails.aspx?id=150624&NoteId=150624&ModuleId=16&reg=37&lang=1",
+    "checked_on": "2026-12-19",
+    "verification": "Full page read",
+    "usage": "June institutional G-Sec reform; eligible institutional persons, not all household/non-resident investors",
+    "status": "Official explanatory source"
+  },
+  {
+    "id": "TOLA26",
+    "title": "Taxation and Other Laws (Amendment) Act, 2026 — No. 21 of 2026",
+    "url": "https://egazette.gov.in/WriteReadData/2026/275521.pdf",
+    "checked_on": "2026-12-19",
+    "status": "Enacted Gazette; assent 17 August 2026",
+    "verification": "Gazette text read; commencement and institutional conditions checked"
   }
 ]
