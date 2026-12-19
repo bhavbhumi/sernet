@@ -20,7 +20,9 @@
 - [x] Trading Taxation: inventory existing classifications and overlapping guides, discover current primary/ICAI/exchange sources, and prepare a twelve-guide article/visual/ownership map
 - [x] Management approved the Trading twelve-guide map; create Parts 1–3 as detailed Drafts with four distinct painted covers, three precise diagrams, metadata, links and open editorial reviews
 - [x] Read relevant consolidated law and ICAI 2026 turnover text; verify three authorised desktop/mobile previews, four anonymous exclusions, sitemap exclusion, seventeen calculations and 228 tests
-- [ ] Trading Parts 4–12 await first-batch management review; named specialist checks and separate publication approval remain outstanding
+- [x] Management approved full Trading Collection drafting; create Parts 4–12, nine distinct respectful Indian-context covers and nine numerical diagrams, with worked cases, current-law limits and complete twelve-part reading maps
+- [x] Verify all twelve Trading desktop/mobile previews and images, thirteen anonymous 404s and sitemap exclusions, fifty exact calculation checks and 228 regression tests
+- [ ] Trading named specialist checks and separate publication approval remain outstanding
 - [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
