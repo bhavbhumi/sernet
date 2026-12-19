@@ -27,7 +27,10 @@
 - [x] Insurance Taxation: review existing insurance content, prepare six-article map and primary-source/applicability gates without changing live content
 - [x] Management approved Insurance Parts 1–3; create Life Insurance, ULIP and Health Insurance Drafts with four distinct covers, three numerical diagrams, examples, metadata and open reviews
 - [x] Verify three desktop/mobile private previews, images, four anonymous 404s and sitemap exclusion; thirty arithmetic/boundary checks and 228 regression tests passed
-- [ ] Insurance Parts 4–6 wait on first-batch review; named specialist sign-off, complete historical selection and operative GST/later-amendment checks remain separate release gates
+- [x] Management approved full Insurance drafting: expand Life/riders and Mediclaim/PA/CI distinctions; create Pension/Annuity, General/Group and Receipts/Reporting Parts 4–6
+- [x] Add three distinct respectful painted covers, three numerical diagrams and six branching decision flows; complete six-part links, metadata and open reviews
+- [x] Verify six desktop/mobile previews and all images, seven anonymous 404s and sitemap exclusions; fifty-two arithmetic/boundary checks and 228 regression tests passed
+- [ ] Insurance publication waits on separate management approval; named specialist sign-off, complete historical selection and operative GST/later-amendment checks remain separate release gates
 - [ ] Subsequent stages: Insurance completion → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
