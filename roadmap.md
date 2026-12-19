@@ -15,7 +15,8 @@
 - [x] Management approved full Investment Taxation drafting; complete Parts 4–15 and expand Part 3 with fund-family treatment, precise boundaries and acquisition-date branches
 - [x] Add twelve distinct painted covers and thirteen exact hypothetical charts; correct duplicated hands in PMS scene
 - [x] Verify all fifteen authorised desktop/mobile previews, image decoding and fund tables; sixteen anonymous 404s and sitemap exclusion passed; 43 exact calculations and 228 regression tests passed
-- [ ] Named specialist/current-scheme, vehicle, treaty and fee checks and publication approval remain outstanding
+- [x] Management approved Investment Taxation publication; publish all fifteen articles and Collection together, remove draft-only reading notes, and verify public pages and sitemap inclusion
+- [ ] Named specialist/current-scheme, vehicle, treaty and fee checks remain outstanding; publication does not approve editorial reviews
 - [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
