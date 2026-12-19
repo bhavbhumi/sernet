@@ -17,7 +17,7 @@ The main audience is an individual organising Indian financial records. The peri
 |---|---|---|
 | FY 2025–26 | Income earned from 1 April 2025 to 31 March 2026 | Normally linked to the 1961 Act framework |
 | AY 2026–27 | Assessment-year label for that earlier income | Filing in 2026 does not turn it into TY 2026–27 income |
-| Tax Year 2026–27 | Income period from 1 April 2026 to 31 March 2027 under the new Act | Use the 2025 Act and applicable new rules; return obligation arises after the period ends |
+| Tax Year 2026–27 | Income period from 1 April 2026 to 31 March 2027 under the new Act | Use the 2025 Act and applicable rules; return obligation arises after the period ends |
 
 “Tax year” reduces the need for the old previous-year/assessment-year pair for new periods. It does not erase earlier years, pending proceedings, acquisition history or carried-forward items. Keep historical labels intact in your evidence file.
 
@@ -56,7 +56,7 @@ A Budget speech announces policy. A Bill proposes legislation. An enacted provis
 For investments bought before April 2026 and sold later, preserve the purchase records: commencement of a new Act does not mean the original acquisition happened again. This guide does not decide grandfathering, holding-period continuity or loss carry-forward for a particular asset; those belong in their specific guides.
 
 ## How this Collection stays current
-Permanent guides will retain stable titles and explain operative treatment for a clearly identified period. A dated Series edition will explain material changes and link to affected guides. A proposal will remain labelled as a proposal until enacted and applicable. Historical treatment will remain where necessary for old transactions, rather than being silently overwritten.
+Permanent guides retain stable titles and explain operative treatment for a clearly identified period. A dated Series edition explains material changes and links to affected guides. A proposal remains labelled as a proposal until enacted and applicable. Historical treatment remains where necessary for old transactions, rather than being silently overwritten.
 
 ## Before you hand records to an adviser
 Separate the two income periods. Identify every transaction crossing 31 March/1 April. Keep original statements and a note of corrections. Ask which provisions govern an unresolved event. Never send passwords, OTPs or unredacted financial documents through a public enquiry form.
@@ -67,7 +67,7 @@ The TaxGuru and CAclubindia articles labelled AY 2026–27 concern a different p
 The NISM gold-ETF example sells in August 2027: that event is outside TY 2026–27. It is useful for illustrating holding-period arithmetic, but not as a completed sale in this Collection's current-year example set. This is exactly why an article's heading and a transaction's dates must both be checked.
 
 ## An amendment can happen after the Budget
-The user's PRS source summarises the Taxation and Other Laws (Amendment) Bill introduced in August 2026, while PIB explains the June government-securities reform. The Gazette records the enacted Taxation and Other Laws (Amendment) Act, 2026, with assent on 17 August and provision-specific commencement. Do not leave an enacted change labelled only as a Budget proposal, or assume the March Finance Act consolidation captures every later amendment.
+The supplied PRS source summarises the Taxation and Other Laws (Amendment) Bill introduced in August 2026, while PIB explains the June government-securities reform. The Gazette records the enacted Taxation and Other Laws (Amendment) Act, 2026, with assent on 17 August and provision-specific commencement. Do not leave an enacted change labelled only as a Budget proposal, or assume the March Finance Act consolidation captures every later amendment.
 
 The institutional G-Sec exemptions described in these sources have eligible-person conditions. They are not a blanket exemption for every Indian bond investor or NRI household. Foundations records the authority and applicability; the Investment Taxation Collection will own the detailed instrument treatment.
 
@@ -77,24 +77,28 @@ Assume a listed investment is acquired on 10 June 2026 and sold on 20 August 202
 ## Your five-step source check
 Read the exact income period, legal taxpayer, instrument definition, event date and authority status. Then note the rule's commencement and any acquisition-date condition. If two summaries disagree, retain both claims and resolve them using the statute and notification rather than averaging their rates. A source register should make uncertainty visible, not turn an attractive summary into automatic approval.
 
-
 ## Sources and editorial limits
-- [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — Enacted consolidated statute; Commencement; income heads; credit and computation framework.
-- [Finance Act, 2026, No. 4 of 2026](https://egazette.gov.in/WriteReadData/2026/271439.pdf) — Enacted; assent 30 March 2026; Enactment versus Budget proposal; verify instrument-specific amendments in later batches.
-- [Income-tax Rules, 2026 — G.S.R. 198(E)](https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf) — Notified rules dated 20 March 2026; Rules commencement; do not assume old form numbers remain current.
-- [Income Tax Department — Income Tax Returns FAQs](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq) — Official explanatory guidance; statute controls; FY 2025–26 return under 1961 Act; TY 2026–27 return after year ends; section 263.
-- [Income Tax Department — TDS Compliance FAQs](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance) — Official transition guidance; transaction-specific rules control; March credit/April payment example; old versus new Act.
-- [CBDT — FAQs on Interplay and Transition](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interplay-and-transition-pdf) — Official guidance; not legislation; Further evidence for later Foundations batch; not a blanket sign-off on every rule.
+- [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — enacted statute; commencement and framework.
+- [Finance Act, 2026](https://egazette.gov.in/WriteReadData/2026/271439.pdf) — enacted, assent 30 March 2026; provision-specific commencement.
+- [Income-tax Rules, 2026](https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf) — notified 20 March 2026, effective 1 April 2026.
+- [Official return transition FAQs](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq) — FY 2025–26 versus TY 2026–27; guidance, not legislation.
+- [Official TDS Compliance FAQs](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance) — credit/payment transition examples.
+- [CBDT Interplay and Transition FAQs](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interplay-and-transition-pdf) — further transitional guidance.
 
-This review checks the Foundations provisions described here, including relevant August amendments, but is not a certification that every later notification, filing extension or specialist interpretation has been reviewed. Recheck the applicable authority before acting. SERNET provides general financial education; this article is not personalised tax, legal or investment advice.
+This source check is not a certification that every later notification, filing extension or specialist interpretation has been reviewed. Recheck the applicable authority before acting. All named cases are fictional illustrations. SERNET provides general education, not personalised tax, legal or investment advice.
 
 
-### Additional references reviewed
-- [August enacted amendment](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — later legal status.
-- [TaxGuru](https://taxguru.in/income-tax/taxation-securities-assessment-year-2026-27.html) — AY 2026–27 background; old sections and overly broad fund tables not adopted as current rules.
-- [PRS Legislative Research](https://prsindia.org/billtrack/prs-products/prs-bill-summary-1785919900) — August Bill summary; enacted status verified against Gazette, not treated as operative law alone.
-- [NISM](https://www.nism.ac.in/how-capital-gains-tax-works-in-india-a-2026-27-investors-guide/) — Investor examples and loss explanation; explicit assumptions added, August 2027 ETF sale outside current year.
-- [PIB](https://www.pib.gov.in/FactsheetDetails.aspx?id=150624&NoteId=150624&ModuleId=16&reg=37&lang=1) — June institutional G-Sec reform; eligible institutional persons, not all household/non-resident investors.
+### Additional sources reviewed: scope and limitations
+- [TaxGuru: Taxation of Securities for AY 2026–27](https://taxguru.in/income-tax/taxation-securities-assessment-year-2026-27.html) — historical-period discovery; old sections and broad fund tables not adopted wholesale as TY 2026–27 rules.
+- [Value Research: FY 2026–27 stock gains](https://www.valueresearchonline.com/learn/stocks/ltcg-stcg-tax-stock-gains-fy-2026-27/) — accessible investor explanation; statute and case assumptions checked independently.
+- [PRS: Taxation and Other Laws Bill summary](https://prsindia.org/billtrack/prs-products/prs-bill-summary-1785919900) — legislative history; the enacted August Gazette controls current status.
+- [Paytm Money: F&O taxation](https://www.paytmmoney.com/blog/fo-trading-taxation-india-2026/) — business-income context; exchange eligibility, turnover and audit conditions require statutory and professional verification.
+- [NISM: Capital gains investor guide](https://www.nism.ac.in/how-capital-gains-tax-works-in-india-a-2026-27-investors-guide/) — worked examples and losses; explicit assumptions retained, and its August 2027 ETF sale is outside this Collection's current-year scope.
+- [Income Tax Department: Sale of Shares](https://www.incometaxindia.gov.in/sale-of-shares) — official explanatory background containing earlier-Act references; not a replacement for the current Act.
+- [NSE: Securities Transaction Tax](https://www.nseindia.in/static/products-services/equity-derivatives-securities-transaction-tax) — current transaction-rate table from 1 April 2026; STT is not final income tax.
+- [CAclubindia: Share-market income, AY 2026–27](https://www.caclubindia.com/articles/tax-on-share-market-income-ay-2026-27-55378.asp) — coverage discovery and historical-period commentary, not current-year authority alone.
+- [PIB: Foreign participation in G-Secs](https://www.pib.gov.in/FactsheetDetails.aspx?id=150624&NoteId=150624&ModuleId=16&reg=37&lang=1) — specified institutional reform, not an exemption for every household or non-resident investor.
+
 
 ## Continue in Tax Foundations & Compliance
 - [Guide 1: Understanding the Tax Year and the Applicable Law](/insights/articles/37e98541-6d36-41a0-869f-f4c2c4ec719b)

@@ -2,7 +2,7 @@
 
 **Tax Foundations & Compliance · Guide 10**
 
-**Current scope: FY/Tax Year 2026–27. Draft for review.**
+**Current scope: FY/Tax Year 2026–27. Draft for review. Source review: 19 December 2026.**
 
 ## The question this guide answers
 How can an investor explain a tax result months or years after the transaction? A reliable file connects the original event to ownership, computation, tax credit, payment, return and later correction. A folder of screenshots is not enough if dates, lots and legal reasoning cannot be reconstructed. This guide makes evidence usable without turning a public education article into a repository for private documents.
@@ -17,9 +17,9 @@ Original source records establish what happened. A computation explains how it w
 
 A statement can be correct about cash yet incomplete about tax. A broker may not know inherited cost, earlier corporate actions or transactions at another provider. An insurer's payment advice may not resolve policy-tax eligibility. Mark gaps so an adviser does not mistake a convenient report for complete evidence.
 
-![Your Tax Evidence and Review File: the decision and evidence framework](/__l5e/assets-v1/61d6fcef-f5fb-4092-b134-de628a9bdfb6/full-diagram-10.webp)
+![Your Tax Evidence and Review File: decision and evidence framework](/__l5e/assets-v1/61d6fcef-f5fb-4092-b134-de628a9bdfb6/full-diagram-10.webp)
 
-*Read the surrounding explanation for statutory conditions; the diagram is a navigation aid, not a complete rule table.*
+*Read the surrounding explanation for statutory conditions; this diagram is a navigation aid, not a complete rule table.*
 
 ## Minimum evidence by instrument or event
 | Event | Useful starting records |
@@ -75,15 +75,24 @@ Can every amount be traced? Are owner, period and income head supported? Are spe
 ## Scope, sources and editorial limits
 **Reference period: FY/Tax Year 2026–27 (1 April 2026–31 March 2027). Source review: 19 December 2026. Draft for review; publication not approved.** The main audience is an individual organising Indian financial records. Entity, trust, estate, treaty and unusual transaction cases require individual advice.
 
-- [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — primary statutory framework; read with applicable later amendments.
-- [Taxation and Other Laws (Amendment) Act, 2026](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — August Gazette; prevents treating the PRS Bill summary as the final authority.
+- [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — primary framework; sections discussed in this guide were checked against the full text. Read with applicable later amendments.
+- [Taxation and Other Laws (Amendment) Act, 2026](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — August Gazette; assent 17 August 2026, with provision-specific commencement. Prevents treating a Bill summary as the final authority.
 - [Income Tax Department transition guidance](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interplay-and-transition-pdf) — old/new-period continuity; guidance does not override the Act.
+- [Income-tax Rules, 2026](https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf) — verify the applicable prescribed process, forms and instructions before filing.
 
 All named households and example figures are hypothetical. Calculations isolate the stated assumptions, not a person's complete assessment. This is general financial education, not personalised tax, legal or investment advice; it does not imply NISM endorsement. Named tax/editorial sign-off remains pending. No blanket certification of all later notifications, filing extensions or specialist interpretations is claimed.
 
-### Further reading and comparison sources
-- [PRS Legislative Research](https://prsindia.org/billtrack/prs-products/prs-bill-summary-1785919900) — August Bill summary; enacted status verified against Gazette, not treated as operative law alone.
-- [PIB](https://www.pib.gov.in/FactsheetDetails.aspx?id=150624&NoteId=150624&ModuleId=16&reg=37&lang=1) — June institutional G-Sec reform; eligible institutional persons, not all household/non-resident investors.
+
+### Additional sources reviewed: scope and limitations
+- [TaxGuru: Taxation of Securities for AY 2026–27](https://taxguru.in/income-tax/taxation-securities-assessment-year-2026-27.html) — historical-period discovery; old sections and broad fund tables not adopted wholesale as TY 2026–27 rules.
+- [Value Research: FY 2026–27 stock gains](https://www.valueresearchonline.com/learn/stocks/ltcg-stcg-tax-stock-gains-fy-2026-27/) — accessible investor explanation; statute and case assumptions checked independently.
+- [PRS: Taxation and Other Laws Bill summary](https://prsindia.org/billtrack/prs-products/prs-bill-summary-1785919900) — legislative history; the enacted August Gazette controls current status.
+- [Paytm Money: F&O taxation](https://www.paytmmoney.com/blog/fo-trading-taxation-india-2026/) — business-income context; exchange eligibility, turnover and audit conditions require statutory and professional verification.
+- [NISM: Capital gains investor guide](https://www.nism.ac.in/how-capital-gains-tax-works-in-india-a-2026-27-investors-guide/) — worked examples and losses; explicit assumptions retained, and its August 2027 ETF sale is outside this Collection's current-year scope.
+- [Income Tax Department: Sale of Shares](https://www.incometaxindia.gov.in/sale-of-shares) — official explanatory background containing earlier-Act references; not a replacement for the current Act.
+- [NSE: Securities Transaction Tax](https://www.nseindia.in/static/products-services/equity-derivatives-securities-transaction-tax) — current transaction-rate table from 1 April 2026; STT is not final income tax.
+- [CAclubindia: Share-market income, AY 2026–27](https://www.caclubindia.com/articles/tax-on-share-market-income-ay-2026-27-55378.asp) — coverage discovery and historical-period commentary, not current-year authority alone.
+- [PIB: Foreign participation in G-Secs](https://www.pib.gov.in/FactsheetDetails.aspx?id=150624&NoteId=150624&ModuleId=16&reg=37&lang=1) — specified institutional reform, not an exemption for every household or non-resident investor.
 
 
 ## Continue in Tax Foundations & Compliance

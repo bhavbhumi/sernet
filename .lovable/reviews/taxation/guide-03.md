@@ -3,9 +3,9 @@
 **Tax Foundations & Compliance · Guide 3**
 
 ## The question this guide answers
-Why can two equal bank credits produce different tax outcomes? Because a bank entry tells you cash moved, not whether it was salary, loan principal, a distribution, sale proceeds or repayment of money you previously advanced. Start with the event and its legal character, then calculate.
+Why can two equal bank credits produce different tax outcomes? A bank entry tells you cash moved, not whether it was salary, loan principal, a distribution, sale proceeds or repayment of money you previously advanced. Start with the event and its legal character, then calculate.
 
-This guide provides the common framework. Instrument guides will carry the actual holding-period tests, deductions, exemptions and special rates. Borrowing and a pledged-asset sale must not be treated as the same event.
+This guide provides the common framework. Instrument guides will carry actual holding-period tests, deductions, exemptions and special rates. Borrowing and a pledged-asset sale must not be treated as the same event.
 
 ## Scope and source status
 **Reference period: FY/Tax Year 2026–27. Source check: 19 December 2026. Draft for editorial review.** The official computation FAQ describes five income heads under section 13 of the Income-tax Act, 2025. This overview is aimed principally at individuals; entity, non-resident, treaty and business-specific questions require separate checks.
@@ -15,40 +15,40 @@ This guide provides the common framework. Instrument guides will carry the actua
 |---|---|---|
 | Salaries | Employment remuneration | What is salary, what is an eligible deduction or exemption? |
 | Income from house property | Rent from owned property | What property use, ownership and statutory computation apply? |
-| Profits and gains of business or profession | Business receipts or qualifying trading activity | How are records, allowable costs and business classification established? |
+| Profits and gains of business or profession | Business receipts or qualifying trading activity | How are records, allowable costs and classification established? |
 | Capital gains | Transfer of a capital asset | What asset, cost, acquisition history and transfer conditions apply? |
 | Income from other sources | Deposit interest or another receipt falling here | What specific rule and exception apply? |
 
-The instrument name does not always determine the income head. Shares can be held as investments or as business stock; the classification is a facts-and-law issue. A single insurance policy can have premiums, maturity proceeds and death benefits governed by different conditions. This table is a starting point, not a classification ruling.
+The instrument name does not always determine the income head. Shares can be held as investments or as business stock; classification is a facts-and-law issue. A single insurance policy can have premiums, maturity proceeds and death benefits governed by different conditions. This table is a starting point, not a classification ruling.
 
 ## Separate cash, income and taxable income
-Gross receipts are not necessarily gross total income. Gross total income is the computed aggregate across income heads; total income reflects the applicable deductions and adjustments. Final tax may then involve ordinary slabs, special-rate items, rebates, surcharge, cess, relief and credits.
+Gross receipts are not necessarily gross total income. Gross total income is the computed aggregate across income heads; total income reflects applicable deductions and adjustments. Final tax may then involve ordinary slabs, special-rate items, rebates, surcharge, cess, relief and credits.
 
-Do not subtract every household expense from income. Do not assume every investment purchase is deductible. The exact provisions control the treatment. A deduction changes a permitted tax base; a tax credit offsets a permitted liability. Those are different mechanisms.
+Do not subtract every household expense from income. Do not assume every investment purchase is deductible. The exact provisions control treatment. A deduction changes a permitted tax base; a tax credit offsets a permitted liability. Those are different mechanisms.
 
-![A sale receipt separated into returned cost and illustrative gain](/__l5e/assets-v1/42823bae-12b0-4879-aa09-16341cc2fa3d/diagram-2.webp)
+![A sale receipt separated into original cost and illustrative gain](/__l5e/assets-v1/42823bae-12b0-4879-aa09-16341cc2fa3d/diagram-2.webp)
 
 *An illustrative single-lot sale: the ₹5,000 difference is before statutory adjustments and costs. This is not a certified tax computation for any fund or security.*
 
 ## Worked case 1: Selling an investment
 Arjun bought one homogeneous investment lot for ₹25,000 and later sells it for ₹30,000. The cash receipt is ₹30,000; the simple difference is ₹5,000. It is incorrect to automatically treat the entire ₹30,000 as gain.
 
-Before calculating tax he needs the instrument's legal classification, purchase and transfer dates, actual cost rules, transaction costs and any relevant adjustments or exceptions. If multiple lots are sold, this simple example cannot replace lot-level records. The gain could also belong to a business computation if the actual facts and legal classification require it.
+Before calculating tax he needs the instrument's classification, purchase and transfer dates, actual cost rules, transaction costs and any relevant adjustments or exceptions. If multiple lots are sold, this simple example cannot replace lot-level records. The gain could also belong to a business computation if actual facts and legal classification require it.
 
-Contrast a ₹30,000 interest credit: there is no sale of the original principal in that entry. Its tax character must be assessed as interest under the applicable rules, not reduced by an imagined acquisition cost. Equal cash receipts have different economic components.
+Contrast a ₹30,000 interest credit: there is no sale of original principal in that entry. Its character must be assessed as interest under applicable rules, not reduced by an imagined acquisition cost. Equal cash receipts have different economic components.
 
 ## Worked case 2: Loan proceeds versus asset redemption
-Nisha receives ₹2,00,000 from an ordinary repayable borrowing secured against investments. Her bank balance rises, but she also owes principal and interest. Receipt of an ordinary genuine loan is not, merely because money arrived, a sale of the pledged investments or investment profit.
+Nisha receives ₹2,00,000 from an ordinary repayable borrowing secured against investments. Her bank balance rises, but she also owes principal and interest. Receipt of an ordinary genuine loan is not, merely because money arrived, a sale of pledged investments or investment profit.
 
-Contrast selling investments to raise ₹2,00,000. A disposal can require a gain/loss calculation using the actual lots and tax rules. A lender's later enforcement sale, debt waiver, disguised transaction or other special arrangement can raise separate issues: the original loan receipt does not settle their treatment. Neither borrowing nor interest paid automatically creates a tax deduction.
+Contrast selling investments to raise ₹2,00,000. A disposal can require a gain/loss calculation using actual lots and tax rules. A lender's later enforcement sale, debt waiver, disguised transaction or other special arrangement can raise separate issues: the original loan receipt does not settle their treatment. Neither borrowing nor interest paid automatically creates a tax deduction.
 
 This is educational coverage, not an offer of every loan product. Lender permissions, affordability and collateral risk remain separate from tax analysis.
 
 ## A tax-event map for any instrument
 1. **Acquire:** record ownership, cost, date, charges and funding source.
 2. **Earn or receive:** identify interest, dividend, distribution, rent or another receipt; preserve gross amounts and withholding.
-3. **Pay or contribute:** identify the legal purpose and any specifically permitted deduction conditions.
-4. **Transfer or exit:** distinguish sale, redemption, switch, gift, inheritance and other events. Not every event has the same tax consequence.
+3. **Pay or contribute:** identify legal purpose and any specifically permitted deduction conditions.
+4. **Transfer or exit:** distinguish sale, redemption, switch, gift, inheritance and other events. Not every event has the same consequence.
 5. **Reconcile and report:** match statements to the calculation and resolve unsupported classifications.
 
 Product return, cash flow and taxable income are separate measurements. A distribution is not necessarily extra economic return; a withdrawal can include original capital. Avoid judging an instrument from a low withholding amount or a headline “tax benefit”.
@@ -62,10 +62,10 @@ Record facts rather than choosing the income head with the lowest apparent tax. 
 | Record | Why it matters |
 |---|---|
 | Instrument and owner | Identify whose income and which legal arrangement |
-| Event and date | Determine the applicable period and trigger |
+| Event and date | Determine applicable period and trigger |
 | Gross amount and cash amount | Preserve withholding and non-income components |
 | Cost and acquisition trail | Support a disposal computation |
-| Proposed income head | Record the reasoning, not just a dropdown value |
+| Proposed income head | Record reasoning, not just a dropdown value |
 | Supporting statement | Reconcile broker, bank, AMC or insurer records |
 | Unresolved exception | Flag matters needing specialist advice |
 
@@ -88,19 +88,24 @@ NSE's supplied STT table distinguishes sale of options, exercised options and fu
 ## A classification summary you can reuse
 Write: who owns the asset; what happened; what amount is income versus returned capital or borrowing; which head applies; what evidence supports it; and which special rule remains unresolved. This short summary is more useful than a list of rates detached from the transaction. Use it before moving to regime, gain, loss or withholding calculations.
 
-
 ## Sources and editorial limits
-- [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — Enacted consolidated statute; Commencement; income heads; credit and computation framework.
-- [Income Tax Department — FAQs on Computation of Tax](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-computation-of-tax) — Official explanatory guidance as amended by Finance Act 2026; Five heads under section 13; gross total income versus total income; TDS/TCS and payments.
+- [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — enacted law; section 13 and computation framework.
+- [Official FAQs on Computation of Tax](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-computation-of-tax) — five heads, gross total income and total income; explanatory guidance, statute controls.
 
-Worked households and figures are hypothetical teaching examples. No rate or exemption is promised. The other vertical Collections will verify their instrument-specific rules independently. SERNET provides general education, not personalised tax, legal or investment advice.
+Worked households and figures are hypothetical teaching examples. No rate or exemption is promised. The next instrument batches will verify specific rules independently. SERNET provides general education, not personalised tax, legal or investment advice.
 
 
-### Additional references reviewed
-- [August enacted amendment](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — later legal status.
-- [Paytm Money](https://www.paytmmoney.com/blog/fo-trading-taxation-india-2026/) — F&O education; statutory exchange eligibility and audit/turnover limits require primary/professional checks.
-- [Income Tax Department: Sale of Shares](https://www.incometaxindia.gov.in/sale-of-shares) — Official explanatory background containing 1961-Act references; current Act governs current periods.
-- [NSE](https://www.nseindia.in/static/products-services/equity-derivatives-securities-transaction-tax) — Current STT table from 1 April 2026; transaction tax is not final income tax.
+### Additional sources reviewed: scope and limitations
+- [TaxGuru: Taxation of Securities for AY 2026–27](https://taxguru.in/income-tax/taxation-securities-assessment-year-2026-27.html) — historical-period discovery; old sections and broad fund tables not adopted wholesale as TY 2026–27 rules.
+- [Value Research: FY 2026–27 stock gains](https://www.valueresearchonline.com/learn/stocks/ltcg-stcg-tax-stock-gains-fy-2026-27/) — accessible investor explanation; statute and case assumptions checked independently.
+- [PRS: Taxation and Other Laws Bill summary](https://prsindia.org/billtrack/prs-products/prs-bill-summary-1785919900) — legislative history; the enacted August Gazette controls current status.
+- [Paytm Money: F&O taxation](https://www.paytmmoney.com/blog/fo-trading-taxation-india-2026/) — business-income context; exchange eligibility, turnover and audit conditions require statutory and professional verification.
+- [NISM: Capital gains investor guide](https://www.nism.ac.in/how-capital-gains-tax-works-in-india-a-2026-27-investors-guide/) — worked examples and losses; explicit assumptions retained, and its August 2027 ETF sale is outside this Collection's current-year scope.
+- [Income Tax Department: Sale of Shares](https://www.incometaxindia.gov.in/sale-of-shares) — official explanatory background containing earlier-Act references; not a replacement for the current Act.
+- [NSE: Securities Transaction Tax](https://www.nseindia.in/static/products-services/equity-derivatives-securities-transaction-tax) — current transaction-rate table from 1 April 2026; STT is not final income tax.
+- [CAclubindia: Share-market income, AY 2026–27](https://www.caclubindia.com/articles/tax-on-share-market-income-ay-2026-27-55378.asp) — coverage discovery and historical-period commentary, not current-year authority alone.
+- [PIB: Foreign participation in G-Secs](https://www.pib.gov.in/FactsheetDetails.aspx?id=150624&NoteId=150624&ModuleId=16&reg=37&lang=1) — specified institutional reform, not an exemption for every household or non-resident investor.
+
 
 ## Continue in Tax Foundations & Compliance
 - [Guide 1: Understanding the Tax Year and the Applicable Law](/insights/articles/37e98541-6d36-41a0-869f-f4c2c4ec719b)

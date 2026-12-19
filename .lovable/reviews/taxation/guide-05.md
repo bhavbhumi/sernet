@@ -2,7 +2,7 @@
 
 **Tax Foundations & Compliance · Guide 5**
 
-**Current scope: FY/Tax Year 2026–27. Draft for review.**
+**Current scope: FY/Tax Year 2026–27. Draft for review. Source review: 19 December 2026.**
 
 ## The question this guide answers
 What must be known before a sale can be called a short-term or long-term capital gain? The asset's legal character, transfer event, acquisition history, holding period, permitted cost and applicable tax provision come before the percentage. This guide gives a common method; instrument-specific guides will carry their detailed exceptions.
@@ -22,9 +22,9 @@ The section 72 framework starts with full consideration, then eligible transfer 
 
 Do not subtract STT as an ordinary capital-gains transfer expense: the Act expressly excludes that deduction in this computation. Other charges require their actual character and eligibility to be checked. Keep tax, brokerage, exchange charges, GST and other invoice lines separate so the same expense is not deducted twice or silently netted against proceeds.
 
-![The Capital Gains Framework: the decision and evidence framework](/__l5e/assets-v1/630a4f41-4a99-4f4e-9022-689d259b3967/full-diagram-05.webp)
+![The Capital Gains Framework: decision and evidence framework](/__l5e/assets-v1/630a4f41-4a99-4f4e-9022-689d259b3967/full-diagram-05.webp)
 
-*Read the surrounding explanation for statutory conditions; the diagram is a navigation aid, not a complete rule table.*
+*Read the surrounding explanation for statutory conditions; this diagram is a navigation aid, not a complete rule table.*
 
 ## The three common rate buckets
 Section 196 applies a 20% base rate to qualifying short-term equity/fund/business-trust gains meeting its conditions. Section 198 applies 12.5% to qualifying long-term gains above the aggregate ₹1.25 lakh threshold, with STT and other conditions. Section 197 generally provides a 12.5% long-term rate, subject to its own exceptions and safeguards. Cess and any applicable surcharge are separate.
@@ -66,18 +66,24 @@ Do not apply the equity threshold to gold, treat every fund as equity, reset cos
 ## Scope, sources and editorial limits
 **Reference period: FY/Tax Year 2026–27 (1 April 2026–31 March 2027). Source review: 19 December 2026. Draft for review; publication not approved.** The main audience is an individual organising Indian financial records. Entity, trust, estate, treaty and unusual transaction cases require individual advice.
 
-- [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — primary statutory framework; read with applicable later amendments.
-- [Taxation and Other Laws (Amendment) Act, 2026](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — August Gazette; prevents treating the PRS Bill summary as the final authority.
+- [Income-tax Act, 2025, as amended by Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) — primary framework; sections discussed in this guide were checked against the full text. Read with applicable later amendments.
+- [Taxation and Other Laws (Amendment) Act, 2026](https://egazette.gov.in/WriteReadData/2026/275521.pdf) — August Gazette; assent 17 August 2026, with provision-specific commencement. Prevents treating a Bill summary as the final authority.
 - [Income Tax Department transition guidance](https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interplay-and-transition-pdf) — old/new-period continuity; guidance does not override the Act.
+- [Income-tax Rules, 2026](https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf) — verify the applicable prescribed process, forms and instructions before filing.
 
 All named households and example figures are hypothetical. Calculations isolate the stated assumptions, not a person's complete assessment. This is general financial education, not personalised tax, legal or investment advice; it does not imply NISM endorsement. Named tax/editorial sign-off remains pending. No blanket certification of all later notifications, filing extensions or specialist interpretations is claimed.
 
-### Further reading and comparison sources
-- [TaxGuru](https://taxguru.in/income-tax/taxation-securities-assessment-year-2026-27.html) — AY 2026–27 background; old sections and overly broad fund tables not adopted as current rules.
-- [Value Research](https://www.valueresearchonline.com/learn/stocks/ltcg-stcg-tax-stock-gains-fy-2026-27/) — Current investor presentation and lot-level coverage; Act references and assumptions independently checked.
-- [NISM](https://www.nism.ac.in/how-capital-gains-tax-works-in-india-a-2026-27-investors-guide/) — Investor examples and loss explanation; explicit assumptions added, August 2027 ETF sale outside current year.
-- [Income Tax Department: Sale of Shares](https://www.incometaxindia.gov.in/sale-of-shares) — Official explanatory background containing 1961-Act references; current Act governs current periods.
-- [CAclubindia](https://www.caclubindia.com/articles/tax-on-share-market-income-ay-2026-27-55378.asp) — AY 2026–27 commentary, used for coverage discovery rather than current-year authority.
+
+### Additional sources reviewed: scope and limitations
+- [TaxGuru: Taxation of Securities for AY 2026–27](https://taxguru.in/income-tax/taxation-securities-assessment-year-2026-27.html) — historical-period discovery; old sections and broad fund tables not adopted wholesale as TY 2026–27 rules.
+- [Value Research: FY 2026–27 stock gains](https://www.valueresearchonline.com/learn/stocks/ltcg-stcg-tax-stock-gains-fy-2026-27/) — accessible investor explanation; statute and case assumptions checked independently.
+- [PRS: Taxation and Other Laws Bill summary](https://prsindia.org/billtrack/prs-products/prs-bill-summary-1785919900) — legislative history; the enacted August Gazette controls current status.
+- [Paytm Money: F&O taxation](https://www.paytmmoney.com/blog/fo-trading-taxation-india-2026/) — business-income context; exchange eligibility, turnover and audit conditions require statutory and professional verification.
+- [NISM: Capital gains investor guide](https://www.nism.ac.in/how-capital-gains-tax-works-in-india-a-2026-27-investors-guide/) — worked examples and losses; explicit assumptions retained, and its August 2027 ETF sale is outside this Collection's current-year scope.
+- [Income Tax Department: Sale of Shares](https://www.incometaxindia.gov.in/sale-of-shares) — official explanatory background containing earlier-Act references; not a replacement for the current Act.
+- [NSE: Securities Transaction Tax](https://www.nseindia.in/static/products-services/equity-derivatives-securities-transaction-tax) — current transaction-rate table from 1 April 2026; STT is not final income tax.
+- [CAclubindia: Share-market income, AY 2026–27](https://www.caclubindia.com/articles/tax-on-share-market-income-ay-2026-27-55378.asp) — coverage discovery and historical-period commentary, not current-year authority alone.
+- [PIB: Foreign participation in G-Secs](https://www.pib.gov.in/FactsheetDetails.aspx?id=150624&NoteId=150624&ModuleId=16&reg=37&lang=1) — specified institutional reform, not an exemption for every household or non-resident investor.
 
 
 ## Continue in Tax Foundations & Compliance
