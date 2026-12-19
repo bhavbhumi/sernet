@@ -7,7 +7,10 @@
 - [x] Verify all three staff previews/images, mobile reading, six arithmetic checks, anonymous 404s and sitemap exclusion; all 228 tests pass
 - [x] Management approved full Foundations drafting; complete ten guides, expand pilot articles and correct the extra-hand Tax Year cover
 - [x] Read all nine supplied sources plus current Act and August Gazette; verify ten desktop/mobile private previews, eleven anonymous exclusions, seventeen calculations and 228 tests
-- [ ] Management review and named tax/editorial sign-off for the complete Foundations draft; publication requires separate approval
+- [x] Management approved Foundations publication; publish the Collection and ten articles together and verify all public pages and sitemap inclusion
+- [ ] Named tax/editorial sign-off for Foundations remains outstanding; publication does not approve editorial reviews
+- [x] Investment Taxation: inventory existing guides, read overlapping MF/SIF/FCNR articles, locate authoritative sources and prepare the detailed article/visual/ownership map
+- [ ] Investment Taxation: draft the first three instrument guides after article-map review; keep unpublished pending separate release approval
 - [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
