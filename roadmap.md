@@ -24,7 +24,9 @@
 - [x] Verify all twelve Trading desktop/mobile previews and images, thirteen anonymous 404s and sitemap exclusions, fifty exact calculation checks and 228 regression tests
 - [x] Management approved Trading publication; publish the Collection and all twelve articles together, remove draft-only map wording, and verify live pages and sitemap inclusion
 - [ ] Trading named specialist/editorial checks remain outstanding; publication does not approve those reviews
-- [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
+- [x] Insurance Taxation: review existing insurance content, prepare six-article map and primary-source/applicability gates without changing live content
+- [ ] Insurance Taxation first Draft batch Parts 1–3 waits on article-map approval; exact primary legal/computation/GST checks precede drafting
+- [ ] Subsequent stages: Insurance completion → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
 - [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
