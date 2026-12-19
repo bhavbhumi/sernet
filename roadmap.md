@@ -30,8 +30,9 @@
 - [x] Management approved full Insurance drafting: expand Life/riders and Mediclaim/PA/CI distinctions; create Pension/Annuity, General/Group and Receipts/Reporting Parts 4–6
 - [x] Add three distinct respectful painted covers, three numerical diagrams and six branching decision flows; complete six-part links, metadata and open reviews
 - [x] Verify six desktop/mobile previews and all images, seven anonymous 404s and sitemap exclusions; fifty-two arithmetic/boundary checks and 228 regression tests passed
-- [ ] Insurance publication waits on separate management approval; named specialist sign-off, complete historical selection and operative GST/later-amendment checks remain separate release gates
-- [ ] Subsequent stages: Insurance completion → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
+- [x] Management approved Insurance publication; publish all six articles and Collection together, remove draft-only notes, and verify live reading links, article pages and sitemap inclusion
+- [ ] Insurance named specialist sign-off, complete historical selection and operative GST/later-amendment checks remain outstanding; publication does not approve editorial reviews
+- [ ] Subsequent stages: Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
 - [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
