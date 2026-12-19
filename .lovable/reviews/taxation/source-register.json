@@ -1,0 +1,106 @@
+[
+  {
+    "id": "LAW",
+    "title": "Income-tax Act, 2025, as amended by Finance Act, 2026",
+    "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",
+    "status": "Enacted consolidated statute",
+    "effective": "1 April 2026, except specific provisions",
+    "scope": "Tax Year 2026\u201327; check repeal/savings for earlier periods",
+    "claims": "Commencement; income heads; credit and computation framework",
+    "guides": [
+      1,
+      2,
+      3
+    ],
+    "checked_on": "2026-12-19",
+    "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+  },
+  {
+    "id": "FA26",
+    "title": "Finance Act, 2026, No. 4 of 2026",
+    "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+    "status": "Enacted; assent 30 March 2026",
+    "effective": "Generally 1 April 2026, provision-specific exceptions",
+    "scope": "FY 2026\u201327; separates old-Act and new-Act rates",
+    "claims": "Enactment versus Budget proposal; verify instrument-specific amendments in later batches",
+    "guides": [
+      1
+    ],
+    "checked_on": "2026-12-19",
+    "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+  },
+  {
+    "id": "RULES",
+    "title": "Income-tax Rules, 2026 \u2014 G.S.R. 198(E)",
+    "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf",
+    "status": "Notified rules dated 20 March 2026",
+    "effective": "1 April 2026",
+    "scope": "Rules and successor forms under 2025 Act",
+    "claims": "Rules commencement; do not assume old form numbers remain current",
+    "guides": [
+      1,
+      3
+    ],
+    "checked_on": "2026-12-19",
+    "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+  },
+  {
+    "id": "RETURNS",
+    "title": "Income Tax Department \u2014 Income Tax Returns FAQs",
+    "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq",
+    "status": "Official explanatory guidance; statute controls",
+    "effective": "Transition guidance",
+    "scope": "AY 2026\u201327 versus TY 2026\u201327",
+    "claims": "FY 2025\u201326 return under 1961 Act; TY 2026\u201327 return after year ends; section 263",
+    "guides": [
+      1
+    ],
+    "checked_on": "2026-12-19",
+    "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+  },
+  {
+    "id": "HEADS",
+    "title": "Income Tax Department \u2014 FAQs on Computation of Tax",
+    "url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-computation-of-tax",
+    "status": "Official explanatory guidance as amended by Finance Act 2026",
+    "effective": "2025 Act framework",
+    "scope": "Tax Year 2026\u201327",
+    "claims": "Five heads under section 13; gross total income versus total income; TDS/TCS and payments",
+    "guides": [
+      2,
+      3
+    ],
+    "checked_on": "2026-12-19",
+    "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+  },
+  {
+    "id": "TDS",
+    "title": "Income Tax Department \u2014 TDS Compliance FAQs",
+    "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance",
+    "status": "Official transition guidance; transaction-specific rules control",
+    "effective": "Credit/payment transition at 1 April 2026",
+    "scope": "Ordinary earlier-of-credit/payment cases; check statutory exceptions",
+    "claims": "March credit/April payment example; old versus new Act",
+    "guides": [
+      1,
+      3
+    ],
+    "checked_on": "2026-12-19",
+    "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+  },
+  {
+    "id": "TRANSITION",
+    "title": "CBDT \u2014 FAQs on Interplay and Transition",
+    "url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interplay-and-transition-pdf",
+    "status": "Official guidance; not legislation",
+    "effective": "Transition to 2025 Act",
+    "scope": "Payments, returns, withholding, losses and NRIs",
+    "claims": "Further evidence for later Foundations batch; not a blanket sign-off on every rule",
+    "guides": [
+      1,
+      3
+    ],
+    "checked_on": "2026-12-19",
+    "verification": "Official text located and relevant passages reviewed; not an exhaustive amendment audit"
+  }
+]

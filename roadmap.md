@@ -1,5 +1,13 @@
 # Roadmap
 
+## Taxation reference library — approved staged execution
+- [x] Inventory existing tax-related content and assign ownership without moving or rewriting published articles
+- [x] Record seven official sources, applicability and unresolved specialist checks; full later-amendment/instrument audit remains outside this pilot
+- [x] Add approved Personal Finance → Taxation taxonomy and draft Foundations Collection with three representative articles, four painted covers and three exact diagrams
+- [x] Verify all three staff previews/images, mobile reading, six arithmetic checks, anonymous 404s and sitemap exclusion; all 228 tests pass
+- [ ] Review the Foundations pilot with management before completing Foundations or drafting other verticals
+- [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
+
 ## Insights listing and parent-cover consistency
 - [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
 - [x] Standardise nine published parent covers and shared card image framing

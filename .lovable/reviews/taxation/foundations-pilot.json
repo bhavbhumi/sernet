@@ -1,0 +1,52 @@
+{
+  "collection": {
+    "id": "512fe415-203e-45e9-944a-742627b84bf2",
+    "slug": "tax-foundations-and-compliance",
+    "title": "Tax Foundations & Compliance",
+    "description": "A permanent practical reference for interpreting tax periods, taxpayer identity, income heads, regimes, gains, withholding, losses, filing and evidence. Initial FY/Tax Year 2026\u201327 pilot: three representative guides for review; seven planned guides are not yet drafted.",
+    "cover_url": "/__l5e/assets-v1/2b2b1d89-5ba3-45b2-a1b0-3991314c49f1/cover-0.webp"
+  },
+  "articles": [
+    {
+      "id": "37e98541-6d36-41a0-869f-f4c2c4ec719b",
+      "title": "Understanding the Tax Year and the Applicable Law",
+      "excerpt": "Separate FY, AY and Tax Year; identify the operative law, transition events and source evidence before using a tax rule. FY/Tax Year 2026\u201327 reference.",
+      "collection_part": 1,
+      "thumbnail_url": "/__l5e/assets-v1/d379622b-30b5-4023-8575-5c0d329f71d0/cover-1.webp",
+      "tags": [
+        "Tax Year 2026-27",
+        "Income Tax",
+        "Tax Compliance"
+      ]
+    },
+    {
+      "id": "3cf3e9ff-a80b-40d5-9a46-945c81d2c3eb",
+      "title": "Income Heads and Taxable Events",
+      "excerpt": "Understand five income heads, distinguish cash receipts from gains, and document loans, income and investment disposals before calculating tax. FY/Tax Year 2026\u201327.",
+      "collection_part": 3,
+      "thumbnail_url": "/__l5e/assets-v1/77154d18-74af-4552-920f-d1aed15abfc8/cover-2.webp",
+      "tags": [
+        "Tax Year 2026-27",
+        "Individual",
+        "Business Income",
+        "Capital Gains",
+        "Interest Income"
+      ]
+    },
+    {
+      "id": "832e50c0-b4a0-47ba-a7c2-4369cae8f27c",
+      "title": "TDS and TCS Are Not the Final Tax Calculation",
+      "excerpt": "Reconcile gross income, cash received, withholding and final liability with contrasting examples and an evidence worksheet. FY/Tax Year 2026\u201327 reference.",
+      "collection_part": 7,
+      "thumbnail_url": "/__l5e/assets-v1/76b1dedc-0e4b-4a0c-b56d-9586faf2279e/cover-3.webp",
+      "tags": [
+        "Tax Year 2026-27",
+        "TDS",
+        "TCS",
+        "Tax Compliance"
+      ]
+    }
+  ],
+  "scope": "Three representative guides only; no release approved",
+  "checked_on": "2026-12-19"
+}

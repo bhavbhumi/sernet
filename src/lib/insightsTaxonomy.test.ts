@@ -11,6 +11,17 @@ describe('insights taxonomy', () => {
 
 import { categoriesFor, subCategoriesFor, mediaGroupOf, kindsFor, isValidPostClassification } from './insightsTaxonomy';
 describe('approved structure', () => {
+  it('keeps Taxation under Personal Finance with the six approved verticals', () => {
+    expect(categoriesFor('Personal Finance')).toContain('Taxation');
+    expect(subCategoriesFor('Personal Finance', 'Taxation')).toEqual(['Tax Foundations & Compliance', 'Trading', 'Investments', 'Insurance', 'Credit & Borrowing', 'Gifts & Estate Planning']);
+    for (const vertical of subCategoriesFor('Personal Finance', 'Taxation')) {
+      expect(isValidPostClassification('Personal Finance', 'Taxation', vertical)).toBe(true);
+    }
+    expect(isValidPostClassification('Investment', 'Taxation', 'Investments')).toBe(false);
+    expect(isValidPostClassification('Personal Finance', 'Taxation', 'Resident')).toBe(false);
+    expect(isValidPostClassification('Personal Finance', 'Taxation', 'FD')).toBe(false);
+    expect(isValidPostClassification('Personal Finance', 'Taxation', null)).toBe(false);
+  });
   it('gives the foundational investor course a distinct Personal Finance home', () => {
     expect(isValidPostClassification('Personal Finance', 'Investor Foundations', null)).toBe(true);
     expect(isValidPostClassification('Trading', 'Investor Foundations', null)).toBe(false);

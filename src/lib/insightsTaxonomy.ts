@@ -28,7 +28,7 @@ export const TAXONOMY: Record<PostType, Record<string, string[]>> = {
   Insurance: { 'Life Insurance': ['Traditional'], 'Insurance Industry': [] },
   Trading: { Stocks: [], IPO: [], Industry: [], Sector: [], Derivatives: [] },
   Credit: { 'Loans Against Assets': ['LAMF', 'LAS', 'LAPM'], 'Credit Counselling': [] },
-  'Personal Finance': { 'Investor Foundations': [], 'Budgeting & Money Management': [], 'Employee Benefits': ['Gratuity'], 'Fraud & Safety': ['Cyber Fraud'], 'Portfolio Management': ['Portfolio Review'] },
+  'Personal Finance': { 'Investor Foundations': [], Taxation: ['Tax Foundations & Compliance', 'Trading', 'Investments', 'Insurance', 'Credit & Borrowing', 'Gifts & Estate Planning'], 'Budgeting & Money Management': [], 'Employee Benefits': ['Gratuity'], 'Fraud & Safety': ['Cyber Fraud'], 'Portfolio Management': ['Portfolio Review'] },
 };
 
 export function categoriesFor(type: string): string[] {
