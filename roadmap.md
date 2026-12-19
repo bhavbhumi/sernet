@@ -10,7 +10,9 @@
 - [x] Management approved Foundations publication; publish the Collection and ten articles together and verify all public pages and sitemap inclusion
 - [ ] Named tax/editorial sign-off for Foundations remains outstanding; publication does not approve editorial reviews
 - [x] Investment Taxation: inventory existing guides, read overlapping MF/SIF/FCNR articles, locate authoritative sources and prepare the detailed article/visual/ownership map
-- [ ] Investment Taxation: draft the first three instrument guides after article-map review; keep unpublished pending separate release approval
+- [x] Investment Taxation: management approved the map; save Parts 1–3 as detailed Drafts with distinct painted covers, diagrams, examples, worksheets, metadata and open reviews
+- [x] Verify three authorised desktop/mobile previews, all images, four anonymous exclusions, sitemap exclusion, twelve calculations and 228 tests; existing publications unchanged
+- [ ] Investment Taxation Parts 4–15 await first-batch review; named specialist sign-off and publication remain separate approvals
 - [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
