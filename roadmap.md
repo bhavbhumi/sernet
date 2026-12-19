@@ -17,6 +17,8 @@
 - [x] Verify all fifteen authorised desktop/mobile previews, image decoding and fund tables; sixteen anonymous 404s and sitemap exclusion passed; 43 exact calculations and 228 regression tests passed
 - [x] Management approved Investment Taxation publication; publish all fifteen articles and Collection together, remove draft-only reading notes, and verify public pages and sitemap inclusion
 - [ ] Named specialist/current-scheme, vehicle, treaty and fee checks remain outstanding; publication does not approve editorial reviews
+- [x] Trading Taxation: inventory existing classifications and overlapping guides, discover current primary/ICAI/exchange sources, and prepare a twelve-guide article/visual/ownership map
+- [ ] Management approval of the Trading twelve-guide map before detailed Draft generation; full article-level legal checks follow approval
 - [ ] Subsequent approved stages: Investments → Trading → Insurance → Credit & Borrowing → Gifts & Estate Planning, with an event-driven Series; release remains subject to separate approval
 
 ## Insights listing and parent-cover consistency
