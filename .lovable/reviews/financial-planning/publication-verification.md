@@ -21,4 +21,9 @@ Management explicitly approved publication of the complete Financial Planning co
 
 ## Public reading verification
 
-Desktop/mobile browser verification is recorded below after the check completes.
+- All thirty public lesson pages passed on localhost and sernetindia.com: successful page responses, reading estimates, Section Index, separate cover plus two decoded teaching images, previous/next destinations and no article overflow.
+- The course Start link opens Lesson 1.1; the final lesson returns to the course.
+- Parent and all thirty lessons appear in both sitemaps.
+- Mobile public overview and lessons 1, 15, 16 and 30 passed, including opening the collapsed Section Index and checking article overflow.
+- The initial mobile assertion failed because it tried to inspect navigation inside a closed disclosure; opening the actual Section Index resolved the check without any application changes.
+- Browser scripts and outputs: `/tmp/browser/financial-publish/` and `/tmp/browser/financial-publish-mobile/`.

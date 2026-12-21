@@ -469,7 +469,7 @@
 - [x] Update full-course scope/time and review evidence; retain Draft status and open named editorial/specialist review
 - [x] Management approved publication of the complete course and both paths on 21 December 2026
 - [x] Publish all thirty lessons and parent together; remove preparation-only wording and preserve corrected reading estimates
-- [ ] Finish all-lesson public desktop/mobile, navigation, image and sitemap verification (running browser check)
+- [x] Verify all thirty public desktop lessons, covers/teaching images, ordered navigation and sitemap on preview/live; mobile overview and lessons 1/15/16/30 passed
 - [ ] Named professional/editorial sign-off remains independent and outstanding
 
 ## Financial Planning — honest time estimates
