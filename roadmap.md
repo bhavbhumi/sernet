@@ -38,8 +38,9 @@
 - [x] Expand Credit Parts 1–3 with 15/20-year amortisation comparisons, exact charts and product-specific lender-option questions; 53 calculations, 228 regression tests, three private previews, mobile reading and draft exclusion passed
 - [x] Complete Credit Parts 4–6 with business-purpose/timing, LAMF/LAS/LAPM and settlement branches; nine new covers/diagrams/flows, full six-part maps and open reviews
 - [x] Verify six desktop/mobile Draft previews, all images and sibling links, seven anonymous exclusions and sitemap privacy; 66 Credit calculation checks and 228 regression tests passed
-- [ ] Credit & Borrowing publication waits on separate management approval and named specialist/editorial sign-off remains independent
-- [ ] Gifts & Estate Planning and the event-driven Taxation Series follow; release remains subject to separate approval
+- [x] Management approved Credit publication; publish six guides and Collection together, verify localhost/live public pages and sitemap; named specialist sign-off remains independent
+- [x] Generate six Gifts & Estate Planning Draft guides with source branches, two examples each, nineteen visual assets and open reviews; all private desktop/mobile previews, public exclusions, seventeen calculations and 228 tests passed
+- [ ] Gifts publication and named specialist sign-off require separate approval; event-driven Taxation Updates Series remains future work
 
 ## Insights listing and parent-cover consistency
 - [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
