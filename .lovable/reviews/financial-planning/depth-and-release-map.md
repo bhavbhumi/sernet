@@ -1,7 +1,7 @@
 # Financial Planning: depth and release map
 
 ## Depth recheck
-The previous outline described intended skills, not completed lesson content. Judge depth against actual worked explanations, exercises and decision outputs. This first batch contains only Basic Topic 1, lessons 1.1–1.3; no claim that the full learning path is ready.
+The original outline described intended skills; the Basic and Advanced paths now contain all thirty Draft lessons across ten Topics. Judge depth against actual worked explanations, exercises and decision outputs. Complete drafting is not publication or named professional/editorial sign-off.
 
 Every lesson must explain a practical question, relevant concepts, at least two meaningful worked situations, a data/concept visual with its interpretation, a decision flow, a guided worksheet, practice with explained answers, common mistakes and evidence/assumption boundaries. Charts must have units, assumptions and prose equivalents. The same amount cannot fund two goals. Forecasts and illustrative cases must not be presented as observed data.
 

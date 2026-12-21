@@ -118,7 +118,7 @@
 - [x] Draft and verify the six-lesson Fundamentals of Passive Investing course first: cases, charts, exercises, desktop/mobile previews and public exclusions; all remain Draft
 - [x] Publish Passive Investing and all six lessons on management approval; verify three Topics, six lessons, section indexes, Next lesson links and sitemap on preview and live
 - [ ] Named staff current-rule/editorial approval remains pending; publication approval does not imply editorial sign-off
-- [ ] Financial Planning and Taxation wait for management instructions
+- [x] Financial Planning Basic and Advanced drafting approved and completed; Taxation in the Securities Market course awaits separate instructions
 
 ## Series visibility check
 - [x] Confirm all three published Series and compare preview/admin with the older live interface
@@ -460,4 +460,11 @@
 - [x] Generate Topics 2–5 (twelve new lessons), preserving the reviewed Topic 1
 - [x] Create twelve distinct contextual covers and twelve numerical/concept charts plus twelve decision flows
 - [x] Verify all fifteen private previews, numbering, images, calculations and public exclusions
-- [x] Update course scope/time and review evidence; keep all fifteen lessons Draft and Advanced ungenerated
+- [x] Update Basic course scope/time and review evidence; retained Draft status before separate Advanced approval
+
+## Financial Planning — complete Advanced path
+- [x] Draft Topics 6–10 (fifteen new lessons), preserving all fifteen Basic lessons and the course cover
+- [x] Create fifteen distinct contextual covers, numerical/concept charts and decision flows with source boundaries
+- [x] Check calculations, thirty-lesson hierarchy and authorised desktop/mobile previews, navigation, images and public exclusion
+- [x] Update full-course scope/time and review evidence; retain Draft status and open named editorial/specialist review
+- [ ] Full Financial Planning release awaits explicit management publication approval; named professional/editorial sign-off remains independent
