@@ -35,6 +35,7 @@
 - [x] Credit & Borrowing: review seven directly relevant published articles, preserve their existing roles, prepare a six-guide article/visual/ownership map and primary-source drafting gates without changing live content
 - [x] Management approved Credit & Borrowing Parts 1–3; create three detailed Drafts with four distinct covers, three decision flows, three numerical diagrams and open editorial reviews
 - [x] Verify three desktop/mobile private previews and all images with a temporary editor test account; four anonymous 404s, sitemap exclusion and twenty calculation checks passed
+- [x] Expand Credit Parts 1–3 with 15/20-year amortisation comparisons, exact charts and product-specific lender-option questions; 53 calculations, 228 regression tests, three private previews, mobile reading and draft exclusion passed
 - [ ] Credit & Borrowing: complete Parts 4–6 after Draft review; verify every private preview, calculation, reading link and anonymous/sitemap exclusion
 - [ ] Credit & Borrowing publication waits on separate management approval and named specialist/editorial sign-off remains independent
 - [ ] Gifts & Estate Planning and the event-driven Taxation Series follow; release remains subject to separate approval
