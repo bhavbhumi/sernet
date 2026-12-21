@@ -36,3 +36,13 @@ Each lesson has original teaching, two worked cases, a precise chart, a decision
 ## Visual register
 
 Nine distinct article scenes and independent parent covers: civic library, riverside coworking, university courtyard, railway museum, ceramics studio, conservatory, textile archive, coastal pottery terrace and hill observatory. Different ages/faces/poses/contexts; older adults retain agency. Exact charts/flows are composed separately from generated artwork. Scene sheets are cropped into independent wide scenes, then contained in a 16:9 canvas without cropping their cover titles.
+
+## Finished reading estimate and checks
+
+Six lessons: initial counted text totals 5,063 words before the short estimate paragraphs. Reading only approximately 25–35 minutes at 150–200 words/minute; no two-hour or total-study claim. Optional practice is unmeasured. All nine articles have open in-review records with no named sign-off and no publication dates.
+
+37 exact arithmetic/date-boundary checks passed. All 228 existing regression tests passed. The published-article preservation hash before/after drafting is `f9d482c4f888b05b3c52c5baf40a0c9c` across 1,169 published articles. Source-host direct downloads were partly blocked; the exact scope of official search evidence and Gazette reading is recorded above.
+
+Browser verification uses a temporary editor test account, not the owner's account. Figure/heading boundaries in the new drafts were corrected so all twelve numbered course sections appear in the preview index. No renderer or published content changed.
+
+Final browser run passed: all nine previews at 1280×1800 and 390×844, three loaded images each, twelve course-section links, three Topics/two lessons each, no horizontal article overflow, proper newest-first Series and ascending Course next/previous navigation. Both parent URLs and all nine article URLs return anonymous 404 on localhost and sernetindia.com, and are absent from both sitemaps. The six canonical Collection reference destinations return live 200. Temporary editor access was removed after checking. Nothing is published; publication approval and named specialist/editorial review remain pending.

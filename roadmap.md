@@ -478,6 +478,6 @@
 - [x] Verify corrected estimates in private preview and preserve Draft status, artwork and non-time content
 
 ## Taxation dated updates and practical course — 21 December 2026
-- [ ] Create the dated-updates Series first with primary-source, proposal/enactment/effectivity distinctions and links to the existing six Collections
-- [ ] Draft the six-lesson securities-tax practice course with three Topics, worked records, charts, decision flows and realistic reading estimates
-- [ ] Verify staff desktop/mobile previews, calculations, links and anonymous draft/sitemap exclusions; retain publication and named specialist approval as pending
+- [x] Create the dated-updates Series first with three historical editions, source/operative-date distinctions and links to the existing six Collections
+- [x] Draft the six-lesson securities-tax practice course with three Topics, worked records, charts, decision flows and 25–35-minute reading-only estimate
+- [x] Verify nine staff desktop/mobile previews, 37 calculations, 228 regression tests, reference links and eleven anonymous draft/sitemap exclusions; publication and named specialist approval remain pending
