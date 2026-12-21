@@ -40,7 +40,8 @@
 - [x] Verify six desktop/mobile Draft previews, all images and sibling links, seven anonymous exclusions and sitemap privacy; 66 Credit calculation checks and 228 regression tests passed
 - [x] Management approved Credit publication; publish six guides and Collection together, verify localhost/live public pages and sitemap; named specialist sign-off remains independent
 - [x] Generate six Gifts & Estate Planning Draft guides with source branches, two examples each, nineteen visual assets and open reviews; all private desktop/mobile previews, public exclusions, seventeen calculations and 228 tests passed
-- [ ] Gifts publication and named specialist sign-off require separate approval; event-driven Taxation Updates Series remains future work
+- [x] Management approved Gifts publication; publish six guides and parent together, verify localhost/live pages and sitemap; seventeen calculations passed
+- [ ] Named specialist sign-off and disclosed legal checks remain outstanding; event-driven Taxation Updates Series remains future work
 
 ## Insights listing and parent-cover consistency
 - [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
