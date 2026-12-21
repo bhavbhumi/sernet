@@ -486,3 +486,7 @@
 - [x] Publish the six-lesson course and parent, retaining independent specialist-review boundary
 - [x] Correct Series cover and three dated-edition covers to distinct contextual human artwork
 - [x] Verify public course/lesson links and sitemap; verify Series preview images and Draft exclusions
+
+## Five standalone investor guides release
+- [x] Publish the five approved guides only, preserving covers and educational content
+- [x] Verify live pages and sitemap inclusion; confirm Taxation Updates Series remains Draft and publicly excluded
