@@ -449,3 +449,9 @@
 - [x] Expanded GradientBar to all public pages via shared PageHero (17 pages)
 - [x] Playwright verification: homepage + Services/About/Calculators, no errors
 - [ ] Propose a numbered Topic grouping for the live Investor Foundations course (8 lessons); apply only after management approval.
+
+## Financial Planning — first review batch
+- [x] Recheck Basic/Advanced outline for skills, measurable outputs and meaningful visual coverage
+- [x] Create the unpublished course and Basic Topic 1 lessons 1.1–1.3 with worked cases, exercises, charts and flows
+- [x] Verify calculations, authorised desktop/mobile previews, navigation, images and public exclusions
+- [x] Record review evidence and keep the remaining nine Topics ungenerated until the first batch is reviewed
