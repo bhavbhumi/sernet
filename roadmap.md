@@ -481,3 +481,8 @@
 - [x] Create the dated-updates Series first with three historical editions, source/operative-date distinctions and links to the existing six Collections
 - [x] Draft the six-lesson securities-tax practice course with three Topics, worked records, charts, decision flows and 25–35-minute reading-only estimate
 - [x] Verify nine staff desktop/mobile previews, 37 calculations, 228 regression tests, reference links and eleven anonymous draft/sitemap exclusions; publication and named specialist approval remain pending
+
+## Taxation course release and Series imagery
+- [x] Publish the six-lesson course and parent, retaining independent specialist-review boundary
+- [x] Correct Series cover and three dated-edition covers to distinct contextual human artwork
+- [x] Verify public course/lesson links and sitemap; verify Series preview images and Draft exclusions
