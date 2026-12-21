@@ -476,3 +476,8 @@
 - [x] Audit all thirty actual lesson texts and distinguish reading from optional applied work
 - [x] Correct parent and embedded lesson duration claims without adding filler or changing teaching examples
 - [x] Verify corrected estimates in private preview and preserve Draft status, artwork and non-time content
+
+## Taxation dated updates and practical course — 21 December 2026
+- [ ] Create the dated-updates Series first with primary-source, proposal/enactment/effectivity distinctions and links to the existing six Collections
+- [ ] Draft the six-lesson securities-tax practice course with three Topics, worked records, charts, decision flows and realistic reading estimates
+- [ ] Verify staff desktop/mobile previews, calculations, links and anonymous draft/sitemap exclusions; retain publication and named specialist approval as pending
