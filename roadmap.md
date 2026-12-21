@@ -455,3 +455,9 @@
 - [x] Create the unpublished course and Basic Topic 1 lessons 1.1–1.3 with worked cases, exercises, charts and flows
 - [x] Verify calculations, authorised desktop/mobile previews, navigation, images and public exclusions
 - [x] Record review evidence and keep the remaining nine Topics ungenerated until the first batch is reviewed
+
+## Financial Planning — complete Basic path
+- [x] Generate Topics 2–5 (twelve new lessons), preserving the reviewed Topic 1
+- [x] Create twelve distinct contextual covers and twelve numerical/concept charts plus twelve decision flows
+- [x] Verify all fifteen private previews, numbering, images, calculations and public exclusions
+- [x] Update course scope/time and review evidence; keep all fifteen lessons Draft and Advanced ungenerated
