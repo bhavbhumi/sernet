@@ -467,7 +467,10 @@
 - [x] Create fifteen distinct contextual covers, numerical/concept charts and decision flows with source boundaries
 - [x] Check calculations, thirty-lesson hierarchy and authorised desktop/mobile previews, navigation, images and public exclusion
 - [x] Update full-course scope/time and review evidence; retain Draft status and open named editorial/specialist review
-- [ ] Full Financial Planning release awaits explicit management publication approval; named professional/editorial sign-off remains independent
+- [x] Management approved publication of the complete course and both paths on 21 December 2026
+- [x] Publish all thirty lessons and parent together; remove preparation-only wording and preserve corrected reading estimates
+- [ ] Finish all-lesson public desktop/mobile, navigation, image and sitemap verification (running browser check)
+- [ ] Named professional/editorial sign-off remains independent and outstanding
 
 ## Financial Planning — honest time estimates
 - [x] Audit all thirty actual lesson texts and distinguish reading from optional applied work
