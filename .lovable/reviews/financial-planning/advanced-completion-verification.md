@@ -23,3 +23,6 @@ Python Playwright /tmp/browser/financial-advanced/check.py passed all thirty aut
 The course plus all thirty lesson direct URLs returned anonymous 404 on localhost and sernetindia.com and were excluded from both sitemaps. All 228 existing regression tests passed. Database verification found thirty Draft lessons, ten Topics, thirty distinct covers and no publication timestamps; all fifteen Advanced reviews are in_review with no fabricated named reviewer or approval. The fifteen Basic body hashes match the pre-change evidence exactly. Forty-five CDN pointers are complete. The newest build entry after the changes reports build OK.
 
 Named specialist/current-case reviews and explicit publication approval remain open. All financial examples and artwork people are invented and clearly labelled; no claims of actual client data, certification or complete current-law audit are made.
+
+## Learning-time correction
+The 21 December learning-time audit supersedes earlier duration allowances: Basic reading approximately 85–115 minutes, Advanced 80–105 minutes, combined 165–220 minutes. Optional applied work is unmeasured and no fixed total study-hour claim remains. All thirty introductions and parent metadata were corrected without changing teaching examples or artwork. See learning-time-audit.md.

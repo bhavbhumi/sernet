@@ -468,3 +468,8 @@
 - [x] Check calculations, thirty-lesson hierarchy and authorised desktop/mobile previews, navigation, images and public exclusion
 - [x] Update full-course scope/time and review evidence; retain Draft status and open named editorial/specialist review
 - [ ] Full Financial Planning release awaits explicit management publication approval; named professional/editorial sign-off remains independent
+
+## Financial Planning — honest time estimates
+- [x] Audit all thirty actual lesson texts and distinguish reading from optional applied work
+- [x] Correct parent and embedded lesson duration claims without adding filler or changing teaching examples
+- [x] Verify corrected estimates in private preview and preserve Draft status, artwork and non-time content
