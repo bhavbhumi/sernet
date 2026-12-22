@@ -1,5 +1,11 @@
 # Roadmap
 
+## Watch pilot: EMI visual explainer
+- [x] Select the EMI pilot and prepare the outline, complete script, checked figures, source register and production brief
+- [x] Management approved the brief; prepare and inspect a representative opening frame and short narration sample
+- [ ] Management review of the representative frame and voice; full scratch narration, timed storyboard and production await separate approval
+- [ ] Create and privately verify a Draft Watch post only after production approval; editorial/applicability review and publication remain separate gates
+
 ## Taxation reference library — approved staged execution
 - [x] Inventory existing tax-related content and assign ownership without moving or rewriting published articles
 - [x] Record seven official sources, applicability and unresolved specialist checks; full later-amendment/instrument audit remains outside this pilot
