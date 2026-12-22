@@ -5,8 +5,9 @@
 - [x] Management approved the brief; prepare and inspect a representative opening frame and short narration sample
 - [x] Management approved the representative frame, Puck voice and full-video treatment
 - [x] Management explicitly approved workspace-credit spending for full EMI production, without publication
-- [ ] Complete and inspect full narration, timed charts, captions and finished EMI video; video production is running for private review
-- [ ] Create and privately verify a Draft Watch post only after production approval; editorial/applicability review and publication remain separate gates
+- [x] Deliver the full 5:08 EMI review video with Puck narration, animated charts, captions and transcript; inspect all ten beats and verify the export format
+- [ ] Management review of the finished video; final audio watch-through, caption synchronisation and phone legibility remain release checks
+- [ ] Create and privately verify a Draft Watch post after finished-video review; editorial/applicability review and publication remain separate gates
 
 ## Taxation reference library — approved staged execution
 - [x] Inventory existing tax-related content and assign ownership without moving or rewriting published articles
