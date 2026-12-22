@@ -25,6 +25,7 @@ export type ArticleMetadataRow = {
   thumbnail_url: string | null;
   media_url: string | null;
   content_type: string | null;
+  media_kind?: string | null;
   meta_title?: string | null;
   meta_description?: string | null;
   author?: string | null;
@@ -63,5 +64,15 @@ export function articleStructuredData(article: ArticleMetadataRow) {
     author: article.author ? { '@type': 'Person', name: article.author } : { '@type': 'Organization', name: 'SERNET Financial Services' },
     publisher: { '@type': 'Organization', name: 'SERNET Financial Services', logo: { '@type': 'ImageObject', url: `${ARTICLE_SITE}/favicon-32x32.png` } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': seo.url },
+    ...(article.media_kind === 'video' && article.media_url ? {
+      video: {
+        '@type': 'VideoObject',
+        name: article.title,
+        description: seo.description,
+        contentUrl: article.media_url,
+        ...(seo.image ? { thumbnailUrl: [seo.image] } : {}),
+        ...(published ? { uploadDate: published } : {}),
+      },
+    } : {}),
   };
 }

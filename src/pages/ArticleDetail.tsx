@@ -1,5 +1,6 @@
 import { lessonLabel, topicLabel } from '@/lib/insightCollections';
 import { InlineNewsletter } from '@/components/insights/InlineNewsletter';
+import { WatchExperience } from '@/components/insights/WatchExperience';
 import { PostBreadcrumb, PostFooter } from '@/components/insights/PostContext';
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from '@/lib/router-compat';
@@ -208,7 +209,8 @@ export default function ArticleDetail() {
   const sidebarImageUrl = article.thumbnail_url || (isImageUrl(article.media_url) ? article.media_url : null);
   const mk = (article as { media_kind?: string }).media_kind;
   const mediaFormat = mk === 'audio' ? 'Audio' : mk === 'video' ? 'Video' : article.format;
-  const hasMedia = (sidebarImageUrl || (article.media_url && ['Audio', 'Video'].includes(mediaFormat)));
+  const isVideoWatch = Boolean(article.media_url && mediaFormat === 'Video');
+  const hasMedia = !isVideoWatch && (sidebarImageUrl || (article.media_url && mediaFormat === 'Audio'));
 
   const seo = articleSeo(article);
   const parentKind = collectionNavigation?.collection.kind;
@@ -271,7 +273,7 @@ export default function ArticleDetail() {
             {/* Mobile: image + TOC at top before everything else */}
             {(hasMedia || toc.length > 0) && (
               <div className="md:hidden mb-6">
-                {sidebarImageUrl && (
+                {!isVideoWatch && sidebarImageUrl && (
                   <div className="rounded-xl overflow-hidden border border-border mb-4">
                     <img src={sidebarImageUrl} alt={article.title} width={1792} height={1008} className="w-full aspect-video object-contain" onError={(e) => { const wrapper = (e.target as HTMLElement).closest('.rounded-xl'); if (wrapper) (wrapper as HTMLElement).style.display = 'none'; }} />
                   </div>
@@ -281,7 +283,7 @@ export default function ArticleDetail() {
                     <audio controls className="w-full" src={article.media_url} />
                   </div>
                 )}
-                {article.media_url && mediaFormat === 'Video' && (
+                {!isVideoWatch && article.media_url && mediaFormat === 'Video' && (
                   <div className="rounded-xl overflow-hidden border border-border aspect-video mb-4">
                     <video controls preload="metadata" poster={article.thumbnail_url ?? undefined} className="w-full h-full" src={article.media_url} />
                   </div>
@@ -359,6 +361,15 @@ export default function ArticleDetail() {
               <p className="text-lg text-muted-foreground mb-6 leading-relaxed border-l-4 border-primary/40 pl-4 italic">
                 {article.excerpt}
               </p>
+            )}
+
+            {isVideoWatch && article.media_url && (
+              <WatchExperience
+                title={article.title}
+                videoUrl={article.media_url}
+                posterUrl={article.thumbnail_url}
+                body={article.body ?? ''}
+              />
             )}
 
             {/* Report download */}

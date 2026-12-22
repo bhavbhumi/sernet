@@ -28,7 +28,7 @@ export async function loadArticleForRoute(queryClient: QueryClient, id: string):
   return {
     id: article.id, title: article.title, excerpt: article.excerpt,
     thumbnail_url: article.thumbnail_url, media_url: article.media_url, content_type: article.content_type,
-    meta_title: article.meta_title, meta_description: article.meta_description, author: article.author,
+    media_kind: article.media_kind, meta_title: article.meta_title, meta_description: article.meta_description, author: article.author,
     item_date: article.item_date, published_at: article.published_at, updated_at: article.updated_at,
   };
 }

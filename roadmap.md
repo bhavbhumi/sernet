@@ -6,8 +6,10 @@
 - [x] Management approved the representative frame, Puck voice and full-video treatment
 - [x] Management explicitly approved workspace-credit spending for full EMI production, without publication
 - [x] Deliver the full 5:08 EMI review video with Puck narration, animated charts, captions and transcript; inspect all ten beats and verify the export format
-- [ ] Management review of the finished video; final audio watch-through, caption synchronisation and phone legibility remain release checks
-- [ ] Create and privately verify a Draft Watch post after finished-video review; editorial/applicability review and publication remain separate gates
+- [x] Management reviewed and approved the finished video for publication on 22 December 2026; no full agent listening review or precise caption-timing audit is claimed
+- [x] Publish a standalone Watch post with a large accessible player, English captions, ten chapter controls, verified figures, official references, full transcript and chart-data download; verify desktop/mobile playback, Insights discovery and sitemap inclusion
+- [ ] Named editorial and specialist sign-off remains outstanding; management's publication approval does not complete that separate review
+- [ ] Discuss and approve improvements for future Watch videos before applying them to later productions; do not change the approved pilot based on unspoken preferences
 
 ## Taxation reference library — approved staged execution
 - [x] Inventory existing tax-related content and assign ownership without moving or rewriting published articles

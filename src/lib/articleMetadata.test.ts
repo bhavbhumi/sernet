@@ -36,6 +36,16 @@ describe('article sharing metadata', () => {
     expect(seo.title).toHaveLength(58);
     expect(seo.description).toBe('B'.repeat(160));
   });
+  it('adds a playable VideoObject for Watch posts', () => {
+    const schema = articleStructuredData({
+      id: 'emi', title: 'EMI explainer', excerpt: 'See the interest and principal split.',
+      thumbnail_url: 'https://example.com/poster.png', media_url: 'https://example.com/emi.mp4',
+      content_type: 'article', media_kind: 'video', published_at: '2026-12-22T12:00:00Z',
+    });
+    expect(schema.video).toMatchObject({
+      '@type': 'VideoObject', contentUrl: 'https://example.com/emi.mp4', uploadDate: '2026-12-22T12:00:00.000Z',
+    });
+  });
   it('includes safe Article structured data in the initial head', () => {
     const head = articleHead({ id: 'abc', title: '</script> Original title', excerpt: 'Report', thumbnail_url: '/cover.webp', media_url: null, content_type: 'analysis', author: 'SERNET Editorial', published_at: '2026-12-14T05:00:00Z', updated_at: '2026-12-14T06:00:00Z' });
     const script = head.scripts?.[0]?.children;
