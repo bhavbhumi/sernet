@@ -3,7 +3,8 @@
 ## Watch pilot: EMI visual explainer
 - [x] Select the EMI pilot and prepare the outline, complete script, checked figures, source register and production brief
 - [x] Management approved the brief; prepare and inspect a representative opening frame and short narration sample
-- [ ] Management review of the representative frame and voice; full scratch narration, timed storyboard and production await separate approval
+- [x] Management approved the representative frame, Puck voice and full-video treatment
+- [ ] Produce full narration, timed storyboard and finished EMI video for private review; awaiting explicit approval of unpredictable workspace-credit spending
 - [ ] Create and privately verify a Draft Watch post only after production approval; editorial/applicability review and publication remain separate gates
 
 ## Taxation reference library — approved staged execution
