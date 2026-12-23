@@ -4,7 +4,8 @@
 - [x] Keep video and Image/GIF Watch media in the main detail-page viewing area; left panel shows only the cover and topic navigation
 - [x] Fit infographic viewing to available width and screen height without cropping; retain full-size access and suppress duplicate inline featured images without changing saved content
 - [x] Verify Watch-card clicks, cover-only sidebars, single main player/image, fitted height/width, full-size opening, caption loading and chapter playback at 1280×1800, 1280×900 and 390×844; all 235 tests pass
-- [ ] Request website publication of the checked main-viewing-area correction
+- [x] Request website publication of the checked main-viewing-area correction for sernetindia.com
+- [ ] Confirm the newly deployed main-viewing-area correction on the live website after deployment completes
 
 ## Approved media branding corrections
 - [x] Prepare and inspect an EMI video review copy with small opening logo and existing-section closing branding; preserve timing, narration and captions
