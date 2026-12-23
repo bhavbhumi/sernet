@@ -1,5 +1,10 @@
 # Roadmap
 
+## Approved media branding corrections
+- [ ] Prepare and inspect an EMI video review copy with small opening logo and existing-section closing branding; preserve timing, narration and captions
+- [x] Prepare and inspect a banking infographic review copy with heading logo and website/enquiry footer; preserve all original content
+- [ ] Management review of revised media before any published-file replacement
+
 ## Banking liquidity article and infographic
 - [x] Publish the approved infographic as a standalone Image-format Watch post with source notes and a full-analysis link; verify live desktop/mobile display and Watch discovery
 - [x] Verify the supplied liquidity, banking balance-sheet, refinancing, policy and financial-stability claims against dated sources
