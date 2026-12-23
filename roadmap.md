@@ -7,7 +7,9 @@
 - [x] Refine selected phone edition with contextual banking header artwork and disclaimer-only footer notes; inspect at 360/390 px
 - [x] Widen and blend phone infographic artwork into title/header without a corner shape; retain footer disclaimer and contacts
 - [x] Render and verify a dedicated five-second video outro after the full content, replacing the last-scene footer treatment
-- [ ] Management review of revised media before any published-file replacement
+- [x] Management approved both revised media for live replacement on 23 December 2026
+- [x] Replace the published EMI video and banking infographic with the approved dedicated-outro video and phone-format v4 infographic; update the companion article link
+- [ ] Verify live desktop/mobile media playback, infographic display, captions and Watch discovery; request current website publication
 
 ## Banking liquidity article and infographic
 - [x] Publish the approved infographic as a standalone Image-format Watch post with source notes and a full-analysis link; verify live desktop/mobile display and Watch discovery
