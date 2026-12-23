@@ -1,6 +1,7 @@
 import { lessonLabel, topicLabel } from '@/lib/insightCollections';
 import { InlineNewsletter } from '@/components/insights/InlineNewsletter';
 import { WatchExperience } from '@/components/insights/WatchExperience';
+import { ImageWatchExperience, imageWatchBody } from '@/components/insights/ImageWatchExperience';
 import { PostBreadcrumb, PostFooter } from '@/components/insights/PostContext';
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from '@/lib/router-compat';
@@ -205,12 +206,17 @@ export default function ArticleDetail() {
   );
 
   const isImageUrl = (url: string | null) => url && /\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(url);
-  // thumbnail_url or media_url (now stores actual image, not blog URL)
-  const sidebarImageUrl = article.thumbnail_url || (isImageUrl(article.media_url) ? article.media_url : null);
   const mk = (article as { media_kind?: string }).media_kind;
-  const mediaFormat = mk === 'audio' ? 'Audio' : mk === 'video' ? 'Video' : article.format;
+  const mediaFormat = mk === 'audio' ? 'Audio' : mk === 'video' ? 'Video' : mk === 'image' || mk === 'gif' ? 'Image' : article.format;
   const isVideoWatch = Boolean(article.media_url && mediaFormat === 'Video');
-  const hasMedia = !isVideoWatch && (sidebarImageUrl || (article.media_url && mediaFormat === 'Audio'));
+  const isImageWatch = Boolean(isImageUrl(article.media_url) && mediaFormat === 'Image');
+  const isWatch = isVideoWatch || isImageWatch;
+  // Watch media belongs in the main viewing area; the sidebar contains only its cover.
+  const sidebarImageUrl = article.thumbnail_url || (!isWatch && isImageUrl(article.media_url) ? article.media_url : null);
+  const hasMedia = Boolean(sidebarImageUrl || (article.media_url && mediaFormat === 'Audio'));
+  const displayedBody = isImageWatch && article.media_url
+    ? imageWatchBody(article.body ?? '', article.media_url)
+    : article.body;
 
   const seo = articleSeo(article);
   const parentKind = collectionNavigation?.collection.kind;
@@ -252,11 +258,6 @@ export default function ArticleDetail() {
                       <audio controls className="w-full" src={article.media_url} />
                     </div>
                   )}
-                  {article.media_url && mediaFormat === 'Video' && (
-                    <div className="rounded-xl overflow-hidden border border-border aspect-video mb-3">
-                      <video controls preload="metadata" poster={article.thumbnail_url ?? undefined} className="w-full h-full" src={article.media_url} />
-                    </div>
-                  )}
                   {sidebarImageUrl && (
                     <div className="rounded-xl overflow-hidden border border-border mb-3">
                       <img src={sidebarImageUrl} alt={article.title} width={1792} height={1008} fetchPriority="high" className="w-full aspect-video object-contain" />
@@ -269,11 +270,11 @@ export default function ArticleDetail() {
           )}
 
           {/* MAIN: Article content */}
-          <article className="min-w-0 w-full max-w-3xl" data-testid="article-content">
+          <article className={`min-w-0 w-full ${isWatch ? '' : 'max-w-3xl'}`} data-testid="article-content">
             {/* Mobile: image + TOC at top before everything else */}
             {(hasMedia || toc.length > 0) && (
               <div className="md:hidden mb-6">
-                {!isVideoWatch && sidebarImageUrl && (
+                {!isWatch && sidebarImageUrl && (
                   <div className="rounded-xl overflow-hidden border border-border mb-4">
                     <img src={sidebarImageUrl} alt={article.title} width={1792} height={1008} className="w-full aspect-video object-contain" onError={(e) => { const wrapper = (e.target as HTMLElement).closest('.rounded-xl'); if (wrapper) (wrapper as HTMLElement).style.display = 'none'; }} />
                   </div>
@@ -281,11 +282,6 @@ export default function ArticleDetail() {
                 {article.media_url && mediaFormat === 'Audio' && (
                   <div className="p-4 bg-muted/40 rounded-xl border border-border mb-4">
                     <audio controls className="w-full" src={article.media_url} />
-                  </div>
-                )}
-                {!isVideoWatch && article.media_url && mediaFormat === 'Video' && (
-                  <div className="rounded-xl overflow-hidden border border-border aspect-video mb-4">
-                    <video controls preload="metadata" poster={article.thumbnail_url ?? undefined} className="w-full h-full" src={article.media_url} />
                   </div>
                 )}
                 {mobileToc.length > 0 && (
@@ -356,13 +352,6 @@ export default function ArticleDetail() {
               </div>
             </div>
 
-            {/* Excerpt */}
-            {article.excerpt && (
-              <p className="text-lg text-muted-foreground mb-6 leading-relaxed border-l-4 border-primary/40 pl-4 italic">
-                {article.excerpt}
-              </p>
-            )}
-
             {isVideoWatch && article.media_url && (
               <WatchExperience
                 title={article.title}
@@ -370,6 +359,17 @@ export default function ArticleDetail() {
                 posterUrl={article.thumbnail_url}
                 body={article.body ?? ''}
               />
+            )}
+
+            {isImageWatch && article.media_url && (
+              <ImageWatchExperience title={article.title} imageUrl={article.media_url} />
+            )}
+
+            {/* Watch media is the primary content; explanatory text follows it. */}
+            {article.excerpt && (
+              <p className="text-lg text-muted-foreground mb-6 leading-relaxed border-l-4 border-primary/40 pl-4 italic">
+                {article.excerpt}
+              </p>
             )}
 
             {/* Report download */}
@@ -402,9 +402,9 @@ export default function ArticleDetail() {
             )}
 
             {/* Body — rich renderer */}
-            {article.body && (
+            {displayedBody && (
               <div className="text-foreground leading-relaxed">
-                <ArticleBodyRenderer body={article.body} />
+                <ArticleBodyRenderer body={displayedBody} />
               </div>
             )}
 

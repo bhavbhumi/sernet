@@ -41,7 +41,7 @@ export function WatchExperience({ title, videoUrl, posterUrl, body }: WatchExper
           playsInline
           preload="metadata"
           poster={posterUrl ?? undefined}
-          className="aspect-video w-full"
+          className="aspect-video max-h-[calc(100svh-10rem)] w-full object-contain"
           src={videoUrl}
           onTimeUpdate={syncActiveChapter}
         >

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Watch detail-page media placement
+- [x] Keep video and Image/GIF Watch media in the main detail-page viewing area; left panel shows only the cover and topic navigation
+- [x] Fit infographic viewing to available width and screen height without cropping; retain full-size access and suppress duplicate inline featured images without changing saved content
+- [x] Verify Watch-card clicks, cover-only sidebars, single main player/image, fitted height/width, full-size opening, caption loading and chapter playback at 1280×1800, 1280×900 and 390×844; all 235 tests pass
+- [ ] Request website publication of the checked main-viewing-area correction
+
 ## Approved media branding corrections
 - [x] Prepare and inspect an EMI video review copy with small opening logo and existing-section closing branding; preserve timing, narration and captions
 - [x] Prepare and inspect a banking infographic review copy with footer-only logo and website/enquiry details; preserve all original content
@@ -11,7 +17,7 @@
 - [x] Replace the published EMI video and banking infographic with the approved dedicated-outro video and phone-format v4 infographic; update the companion article link
 - [x] Verify live desktop/mobile video playback and dedicated outro, phone infographic, both full-resolution links and Watch discovery; published file hashes match the approved copies
 - [x] Correct blocked English captions; verify 60 actual caption cues and playback on preview at desktop/phone widths; request website publication
-- [ ] Confirm the newly published caption correction on the live website after deployment completes
+- [x] Confirm 60 English caption cues and video playback on the live website at desktop/phone widths after deployment
 
 ## Banking liquidity article and infographic
 - [x] Publish the approved infographic as a standalone Image-format Watch post with source notes and a full-analysis link; verify live desktop/mobile display and Watch discovery
