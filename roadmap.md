@@ -9,7 +9,9 @@
 - [x] Render and verify a dedicated five-second video outro after the full content, replacing the last-scene footer treatment
 - [x] Management approved both revised media for live replacement on 23 December 2026
 - [x] Replace the published EMI video and banking infographic with the approved dedicated-outro video and phone-format v4 infographic; update the companion article link
-- [ ] Verify live desktop/mobile media playback, infographic display, captions and Watch discovery; request current website publication
+- [x] Verify live desktop/mobile video playback and dedicated outro, phone infographic, both full-resolution links and Watch discovery; published file hashes match the approved copies
+- [x] Correct blocked English captions; verify 60 actual caption cues and playback on preview at desktop/phone widths; request website publication
+- [ ] Confirm the newly published caption correction on the live website after deployment completes
 
 ## Banking liquidity article and infographic
 - [x] Publish the approved infographic as a standalone Image-format Watch post with source notes and a full-analysis link; verify live desktop/mobile display and Watch discovery
