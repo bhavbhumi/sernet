@@ -3,9 +3,9 @@
 ## Agreed treatment
 - Existing SERNET logo, unaltered proportions and colours.
 - EMI opening: upper-right logo at 10% of the 1920 px picture width, first six seconds; no new intro sequence.
-- EMI ending: logo, sernetindia.com and Enquiries / WhatsApp: +91 92067 67670 in a compact strip from 04:57 to the existing end. The original action checklist and educational disclaimer remain visible.
+- Updated EMI ending: append a separate five-second full-screen logo/website/enquiry/disclaimer card after the original 308.5-second picture; remove the prior last-scene footer overlay. Original narration, captions and chapter timings stay unchanged. Export verification pending.
 - Infographic revision approved 23 December: remove the heading logo; use only the footer logo, website and enquiry number. Full-detail edition retains all original infographic pixels; separate compact 1080×1920 (9:16) phone edition uses shorter labels.
-- Selected phone edition v3: banking/rupee-flow artwork reused from the original infographic in the upper-right header. Footer source credits removed; disclaimer, logo, website and enquiry number retained.
+- Selected phone edition v4: wide banking/rupee-flow artwork reused from the approved cover and softly blended behind the title/header, without a corner frame. Footer source credits removed; disclaimer, logo, website and enquiry number retained.
 - Review-only files; published assets and article records remain unchanged.
 
 ## Checks
