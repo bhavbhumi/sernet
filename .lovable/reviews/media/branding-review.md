@@ -9,5 +9,5 @@
 
 ## Checks
 - Infographic original content below the heading-logo area is pixel-identical; full image and heading/footer crops inspected.
-- Video overlay stills inspected at full and reduced playback size; rendering and export verification pending.
+- Finished video inspected at opening, six-second logo boundary, middle, closing-strip boundary and final frame. Export verified: 308.56 seconds, 1920×1080, 30 fps, H.264 yuv420p; original AAC audio packets identical. Existing caption files and chapter timings remain unchanged. No new full listening or precise caption-synchronisation audit is claimed.
 - No new narration, generation, or financial-content changes.
