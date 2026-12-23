@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Banking liquidity article and infographic
+- [x] Publish the approved infographic as a standalone Image-format Watch post with source notes and a full-analysis link; verify live desktop/mobile display and Watch discovery
 - [x] Verify the supplied liquidity, banking balance-sheet, refinancing, policy and financial-stability claims against dated sources
 - [x] Write and save one detailed standalone Macro & Markets → Macro → Economy article as Draft with an open editorial review
 - [x] Create and inspect a mobile-readable portrait infographic, matching wide listing cover and four exact supporting visuals
