@@ -4,6 +4,7 @@
 - [x] Prepare and inspect an EMI video review copy with small opening logo and existing-section closing branding; preserve timing, narration and captions
 - [x] Prepare and inspect a banking infographic review copy with footer-only logo and website/enquiry details; preserve all original content
 - [x] Prepare a compact 1080×1920 (9:16) phone review edition; inspect 360/390 px previews, retaining key figures, dates, sources and disclaimer
+- [x] Refine selected phone edition with contextual banking header artwork and disclaimer-only footer notes; inspect at 360/390 px
 - [ ] Management review of revised media before any published-file replacement
 
 ## Banking liquidity article and infographic
