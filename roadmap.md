@@ -1,5 +1,12 @@
 # Roadmap
 
+## Banking liquidity article and infographic
+- [x] Verify the supplied liquidity, banking balance-sheet, refinancing, policy and financial-stability claims against dated sources
+- [x] Write and save one detailed standalone Macro & Markets → Macro → Economy article as Draft with an open editorial review
+- [x] Create and inspect a mobile-readable portrait infographic, matching wide listing cover and four exact supporting visuals
+- [x] Verify the authorised desktop/mobile draft preview, all images, attachment and anonymous exclusion; correct the staff preview’s mobile width and grid track
+- [ ] Management review and publication approval; named editorial sign-off remains independent
+
 ## Watch pilot: EMI visual explainer
 - [x] Select the EMI pilot and prepare the outline, complete script, checked figures, source register and production brief
 - [x] Management approved the brief; prepare and inspect a representative opening frame and short narration sample

@@ -611,7 +611,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
 
       {/* Create/Edit Dialog */}
       <Dialog open={previewItem !== null} onOpenChange={open => { if (!open) setPreviewItem(null); }}>
-        <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100vw-1rem)] min-w-0 grid-cols-[minmax(0,1fr)] sm:max-w-4xl max-h-[90vh] overflow-y-auto">
           {previewItem && <>
             <DialogHeader>
               <DialogTitle className="break-words pr-6">{previewItem.title}</DialogTitle>
