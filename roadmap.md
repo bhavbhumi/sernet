@@ -6,7 +6,7 @@
 - [x] Prepare a compact 1080×1920 (9:16) phone review edition; inspect 360/390 px previews, retaining key figures, dates, sources and disclaimer
 - [x] Refine selected phone edition with contextual banking header artwork and disclaimer-only footer notes; inspect at 360/390 px
 - [x] Widen and blend phone infographic artwork into title/header without a corner shape; retain footer disclaimer and contacts
-- [ ] Render and verify a dedicated five-second video outro after the full content, replacing the last-scene footer treatment
+- [x] Render and verify a dedicated five-second video outro after the full content, replacing the last-scene footer treatment
 - [ ] Management review of revised media before any published-file replacement
 
 ## Banking liquidity article and infographic

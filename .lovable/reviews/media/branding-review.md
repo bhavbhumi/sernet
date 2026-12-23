@@ -3,7 +3,7 @@
 ## Agreed treatment
 - Existing SERNET logo, unaltered proportions and colours.
 - EMI opening: upper-right logo at 10% of the 1920 px picture width, first six seconds; no new intro sequence.
-- Updated EMI ending: append a separate five-second full-screen logo/website/enquiry/disclaimer card after the original 308.5-second picture; remove the prior last-scene footer overlay. Original narration, captions and chapter timings stay unchanged. Export verification pending.
+- Updated EMI ending: append a separate five-second full-screen logo/website/enquiry/disclaimer card after the original 308.5-second picture; remove the prior last-scene footer overlay. Original narration, captions and chapter timings stay unchanged. Export verified: 150 added frames, exactly five seconds, 313.5-second picture duration, 1080p30 H.264 yuv420p; original AAC packet hash identical. Opening/closing boundary, final-scene and outro start/middle/end frames inspected. Outro is silent after original audio finishes; no additional narration/music.
 - Infographic revision approved 23 December: remove the heading logo; use only the footer logo, website and enquiry number. Full-detail edition retains all original infographic pixels; separate compact 1080×1920 (9:16) phone edition uses shorter labels.
 - Selected phone edition v4: wide banking/rupee-flow artwork reused from the approved cover and softly blended behind the title/header, without a corner frame. Footer source credits removed; disclaimer, logo, website and enquiry number retained.
 - Review-only files; published assets and article records remain unchanged.
