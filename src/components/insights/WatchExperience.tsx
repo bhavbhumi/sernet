@@ -36,6 +36,7 @@ export function WatchExperience({ title, videoUrl, posterUrl, body }: WatchExper
       <div className="overflow-hidden rounded-lg border border-border bg-black shadow-sm">
         <video
           ref={videoRef}
+          crossOrigin="anonymous"
           controls
           playsInline
           preload="metadata"
