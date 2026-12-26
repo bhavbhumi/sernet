@@ -539,7 +539,8 @@
 - [x] Create a detailed original Read draft, matching cover, four exact charts and mobile 1080×1920 standalone Image Watch draft
 - [x] Check eight calculations and inspect all visual assets; retain open editorial reviews and publication gating
 - [x] Verify both staff desktop/mobile previews and all images as a temporary test admin; both anonymous article URLs return 404
-- [ ] Management publication approval and named editorial/compliance review; final-year update waits for the last trading session
+- [x] Management approved publication on 26 December; publish Read article and standalone Image Watch infographic in Markets → Outlook, verify both live desktop/phone pages and current media, remove stale non-PDF attachments
+- [ ] Named editorial/compliance review and full source reconstruction remain outstanding; final-year update waits for the last trading session
 
 - [x] Management approved broader 2026 review/2027 outlook framing; updated both headings, cover and infographic, expanded structural themes, wealth destruction and three scenarios; checked all 25 sensitivity cells
 - [x] Restore all six industry-wise groups and 18 company examples, with 2027 business-review context and the supplied 18-stock historical-return table; verify all transcribed returns and matching saved/review-copy hashes, retain Draft status and explicit source-verification limits
