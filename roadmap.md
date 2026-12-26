@@ -540,3 +540,5 @@
 - [x] Check eight calculations and inspect all visual assets; retain open editorial reviews and publication gating
 - [x] Verify both staff desktop/mobile previews and all images as a temporary test admin; both anonymous article URLs return 404
 - [ ] Management publication approval and named editorial/compliance review; final-year update waits for the last trading session
+
+- [x] Management approved broader 2026 review/2027 outlook framing; updated both headings, cover and infographic, expanded structural themes, wealth destruction and three scenarios; checked all 25 sensitivity cells
