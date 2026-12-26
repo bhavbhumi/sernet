@@ -532,3 +532,11 @@
 
 ## 2026 year in review (LinkedIn/Instagram carousel)
 - [x] Six highlights approved 26 December 2026; eight-slide carousel, LinkedIn PDF and caption delivered
+
+
+## Two-speed equity market article and infographic
+- [x] Verify dated market-breadth, screening and valuation sources; distinguish December snapshots from final-year results
+- [x] Create a detailed original Read draft, matching cover, four exact charts and mobile 1080×1920 standalone Image Watch draft
+- [x] Check eight calculations and inspect all visual assets; retain open editorial reviews and publication gating
+- [x] Verify both staff desktop/mobile previews and all images as a temporary test admin; both anonymous article URLs return 404
+- [ ] Management publication approval and named editorial/compliance review; final-year update waits for the last trading session
