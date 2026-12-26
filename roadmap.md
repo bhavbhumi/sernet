@@ -531,4 +531,4 @@
 - [x] Verify live pages and sitemap inclusion; confirm Taxation Updates Series remains Draft and publicly excluded
 
 ## 2026 year in review (LinkedIn/Instagram carousel)
-- [ ] Management approves the exact highlights, then design portrait slides, check and deliver files with a caption
+- [x] Six highlights approved 26 December 2026; eight-slide carousel, LinkedIn PDF and caption delivered
