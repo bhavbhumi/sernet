@@ -542,3 +542,4 @@
 - [ ] Management publication approval and named editorial/compliance review; final-year update waits for the last trading session
 
 - [x] Management approved broader 2026 review/2027 outlook framing; updated both headings, cover and infographic, expanded structural themes, wealth destruction and three scenarios; checked all 25 sensitivity cells
+- [x] Restore all six industry-wise groups and 18 company examples, with 2027 business-review context and the supplied 18-stock historical-return table; verify all transcribed returns and matching saved/review-copy hashes, retain Draft status and explicit source-verification limits
