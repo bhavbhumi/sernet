@@ -529,3 +529,6 @@
 ## Five standalone investor guides release
 - [x] Publish the five approved guides only, preserving covers and educational content
 - [x] Verify live pages and sitemap inclusion; confirm Taxation Updates Series remains Draft and publicly excluded
+
+## 2026 year in review (LinkedIn/Instagram carousel)
+- [ ] Management approves the exact highlights, then design portrait slides, check and deliver files with a caption
