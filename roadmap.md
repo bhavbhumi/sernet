@@ -1,5 +1,10 @@
 # Roadmap
 
+## Market trading hours
+- [x] Verify current cash, derivatives, GIFT Nifty and MCX sessions with official sources
+- [x] Add desktop comparison and mobile cards with session details and verification dates
+- [x] Check desktop/phone layout, disclosures, source links and preserved holiday controls
+
 ## Calendar refresh — 28 December 2026
 - [x] Compare earlier-year observances and add all nine official 2027 weekend holidays, preserving trading/settlement classifications
 - [x] Verify November/December observances and unchanged trading totals on desktop and phone, preview and live

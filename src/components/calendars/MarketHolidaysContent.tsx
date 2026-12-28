@@ -3,7 +3,8 @@ import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { Calendar, Clock, Info, Download, Search } from "lucide-react";
+import { Calendar, Info, Download, Search } from "lucide-react";
+import MarketTradingHours from "./MarketTradingHours";
 import { format, isAfter, isSameDay, parseISO } from "date-fns";
 
 type HolidayRow = {
@@ -120,21 +121,9 @@ const MarketHolidaysContent = () => {
   return (
     <div className="section-padding">
       <div className="container-sernet">
-        {/* Info Cards */}
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          <div className="bg-muted/30 p-6 rounded-lg border border-border">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                <Clock className="w-5 h-5 text-primary" />
-              </div>
-              <h3 className="font-semibold text-foreground">Trading Hours</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              NSE & BSE: 9:15 AM – 3:30 PM IST
-              <br />
-              MCX: 9:00 AM – 11:30 PM IST
-            </p>
-          </div>
+        <MarketTradingHours />
+        {/* Holiday guidance remains separate from current trading sessions. */}
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           <div className="bg-muted/30 p-6 rounded-lg border border-border">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
@@ -351,9 +340,9 @@ const MarketHolidaysContent = () => {
                 are both.
               </li>
               <li>
-                • MCX has separate holiday schedules. Weekend observances
-                are listed where supplied; markets are already closed on
-                Saturdays and Sundays, so these are not extra weekday closures.
+                • MCX has separate holiday schedules. Weekend observances are
+                listed where supplied; markets are already closed on Saturdays
+                and Sundays, so these are not extra weekday closures.
               </li>
             </ul>
           </div>
