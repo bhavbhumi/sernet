@@ -5387,6 +5387,14 @@ export type Database = {
       }
     }
     Views: {
+      article_share_totals: {
+        Row: {
+          article_id: string | null
+          share_count: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       content_collection_public_stats: {
         Row: {
           collection_id: string | null

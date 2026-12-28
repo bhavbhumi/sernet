@@ -402,6 +402,21 @@ const AdminPayrollRun = () => {
       }
 
       const userId = (await supabase.auth.getUser()).data.user?.id;
+      if (!userId) throw new Error("Sign in before processing payroll");
+      const { data: ownEmployees, error: identityError } = await supabase
+        .from("employees")
+        .select("id")
+        .eq("user_id", userId);
+      if (identityError) throw identityError;
+      if (
+        rows.some((row) =>
+          ownEmployees?.some((employee) => employee.id === row.employee_id),
+        )
+      ) {
+        throw new Error(
+          "This payroll includes your own salary. Another authorised payroll administrator must process it.",
+        );
+      }
 
       const runPayload = {
         month,
@@ -440,10 +455,11 @@ const AdminPayrollRun = () => {
         runId = data.id;
       }
 
-      await supabase
+      const { error: deleteError } = await supabase
         .from("payroll_entries")
         .delete()
         .eq("payroll_run_id", runId);
+      if (deleteError) throw deleteError;
 
       const entries = rows.map((r) => ({
         payroll_run_id: runId,

@@ -365,6 +365,20 @@
       "when": 1798451494528,
       "tag": "0051_verify_public_protections_with_isolated_fixtures",
       "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1798452375479,
+      "tag": "0052_permission_payroll_feedback_and_share_privacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1798452503020,
+      "tag": "0053_verify_current_access_with_rollback_fixtures",
+      "breakpoints": true
     }
   ]
 }

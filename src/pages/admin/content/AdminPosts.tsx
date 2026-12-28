@@ -1,3 +1,4 @@
+import { prepareMediaUpload } from "@/lib/prepareMediaUpload";
 import { useCallback } from "react";
 import type { Insert } from "@/lib/dataTypes";
 import { AdminPagination } from "@/components/admin/AdminPagination";
@@ -97,7 +98,6 @@ import {
   type EditorialReviewRecord,
 } from "@/lib/editorialReview";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const PAGE_SIZE = 25;
 
 const CONTENT_TYPES = [
@@ -237,29 +237,29 @@ export default function AdminPosts({
   const { data: shareCounts = {} } = useQuery({
     queryKey: ["admin-post-shares"],
     queryFn: async () => {
-      const { data } = await supabase
-        .from("article_shares")
-        .select("article_id");
+      const { data, error } = await supabase
+        .from("article_share_totals")
+        .select("article_id, share_count");
+      if (error) throw error;
       const counts: Record<string, number> = {};
-      (data ?? []).forEach((r) => {
-        counts[r.article_id] = (counts[r.article_id] ?? 0) + 1;
+      (data ?? []).forEach((row) => {
+        if (row.article_id) counts[row.article_id] = row.share_count ?? 0;
       });
       return counts;
     },
   });
 
-  const uploadFile = async (file: File) => {
-    const limit = /^(audio|video)\//.test(file.type)
-      ? 50 * 1024 * 1024
-      : MAX_FILE_SIZE;
-    if (file.size > limit) {
+  const uploadFile = async (source: File) => {
+    const { file, error: issue } = await prepareMediaUpload(source);
+    if (issue) {
       toast({
-        title: "File too large",
-        description: `Max file size is ${limit / 1048576}MB.`,
+        title: "Optimisation needed",
+        description: issue,
         variant: "destructive",
       });
       return;
     }
+
     setUploadingMedia(true);
     const ext = file.name.split(".").pop();
     const path = `posts/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;

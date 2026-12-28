@@ -73,9 +73,15 @@ export default function AdminPermissions() {
   const [editModules, setEditModules] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [canManage, setCanManage] = useState(false);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
+    const { data: auth } = await supabase.auth.getUser();
+    const { data: owner } = auth.user
+      ? await supabase.rpc("is_super_admin", { _user_id: auth.user.id })
+      : { data: false };
+    setCanManage(owner === true);
 
     // Fetch staff users (from user_roles)
 
@@ -172,7 +178,7 @@ export default function AdminPermissions() {
   };
 
   const handleSave = async () => {
-    if (!selectedUserId) return;
+    if (!selectedUserId || !canManage) return;
     setSaving(true);
 
     const { error } = await supabase.from("staff_permissions").upsert(
@@ -201,13 +207,18 @@ export default function AdminPermissions() {
   };
 
   const handleReset = async () => {
-    if (!selectedUserId) return;
+    if (!selectedUserId || !canManage) return;
     setSaving(true);
 
-    await supabase
+    const { error } = await supabase
       .from("staff_permissions")
       .delete()
       .eq("user_id", selectedUserId);
+    if (error) {
+      toast.error("Permissions were not reset", { description: error.message });
+      setSaving(false);
+      return;
+    }
 
     setPermissions((prev) => {
       const next = { ...prev };
@@ -256,17 +267,26 @@ export default function AdminPermissions() {
               variant="outline"
               size="sm"
               onClick={handleReset}
-              disabled={saving}
+              disabled={saving || !canManage}
             >
               <RotateCcw className="h-3.5 w-3.5 mr-1" /> Reset
             </Button>
-            <Button size="sm" onClick={handleSave} disabled={saving}>
+            <Button
+              size="sm"
+              onClick={handleSave}
+              disabled={saving || !canManage}
+            >
               <Save className="h-3.5 w-3.5 mr-1" /> Save
             </Button>
           </div>
         ) : undefined
       }
     >
+      {!canManage && !loading && (
+        <p className="text-sm text-muted-foreground mb-4">
+          Only a Super Admin can save or reset staff permissions.
+        </p>
+      )}
       {loading ? (
         <div className="space-y-4">
           <Skeleton className="h-10 w-full max-w-sm" />

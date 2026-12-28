@@ -207,6 +207,7 @@ export default function AdminUsers() {
   const [editModules, setEditModules] = useState<string[]>([]);
   const [permLoading, setPermLoading] = useState(false);
   const [permSaving, setPermSaving] = useState(false);
+  const [canManagePermissions, setCanManagePermissions] = useState(false);
 
   const callManageUsers = useCallback(
     async (payload: Record<string, unknown>) => {
@@ -289,7 +290,12 @@ export default function AdminUsers() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) setCurrentUserId(session.user.id);
+      if (session) {
+        setCurrentUserId(session.user.id);
+        supabase
+          .rpc("is_super_admin", { _user_id: session.user.id })
+          .then(({ data }) => setCanManagePermissions(data === true));
+      }
     });
     fetchUsers();
     fetchPortalUsers();
@@ -345,7 +351,7 @@ export default function AdminUsers() {
   };
 
   const handlePermSave = async () => {
-    if (!selectedPermUserId) return;
+    if (!selectedPermUserId || !canManagePermissions) return;
     setPermSaving(true);
 
     const { error } = await supabase.from("staff_permissions").upsert(
@@ -376,13 +382,20 @@ export default function AdminUsers() {
   };
 
   const handlePermReset = async () => {
-    if (!selectedPermUserId) return;
+    if (!selectedPermUserId || !canManagePermissions) return;
     setPermSaving(true);
 
-    await supabase
+    const { error } = await supabase
       .from("staff_permissions")
       .delete()
       .eq("user_id", selectedPermUserId);
+    if (error) {
+      sonnerToast.error("Permissions were not reset", {
+        description: error.message,
+      });
+      setPermSaving(false);
+      return;
+    }
 
     setPermissions((prev) => {
       const next = { ...prev };
@@ -896,6 +909,11 @@ export default function AdminUsers() {
 
         {/* ═══ Permissions Tab ═══ */}
         <TabsContent value="permissions" className="space-y-4">
+          {!canManagePermissions && (
+            <p className="text-sm text-muted-foreground">
+              Only a Super Admin can save or reset staff permissions.
+            </p>
+          )}
           {permLoading ? (
             <div className="space-y-4">
               <Skeleton className="h-10 w-full max-w-sm" />
@@ -970,14 +988,14 @@ export default function AdminUsers() {
                             variant="outline"
                             size="sm"
                             onClick={handlePermReset}
-                            disabled={permSaving}
+                            disabled={permSaving || !canManagePermissions}
                           >
                             <RotateCcw className="h-3.5 w-3.5 mr-1" /> Reset
                           </Button>
                           <Button
                             size="sm"
                             onClick={handlePermSave}
-                            disabled={permSaving}
+                            disabled={permSaving || !canManagePermissions}
                           >
                             <Save className="h-3.5 w-3.5 mr-1" /> Save
                           </Button>

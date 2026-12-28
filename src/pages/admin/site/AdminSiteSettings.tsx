@@ -1,3 +1,4 @@
+import { prepareMediaUpload } from "@/lib/prepareMediaUpload";
 import { jsonValue } from "@/lib/dataTypes";
 import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -102,9 +103,14 @@ function useUpload() {
   const [uploading, setUploading] = useState<string | null>(null);
   const upload = async (
     field: string,
-    file: File,
+    source: File,
     cb: (url: string) => void,
   ) => {
+    const { file, error: issue } = await prepareMediaUpload(source);
+    if (issue) {
+      toast.error(issue);
+      return;
+    }
     setUploading(field);
     const ext = file.name.split(".").pop();
     const path = `site/${field}-${Date.now()}.${ext}`;

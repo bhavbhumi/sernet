@@ -1,3 +1,4 @@
+import { prepareMediaUpload } from "@/lib/prepareMediaUpload";
 import { useCallback } from "react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { AdminLayout } from "@/components/admin/AdminLayout";
@@ -58,8 +59,6 @@ import {
   Upload,
   X,
 } from "lucide-react";
-
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 interface CollectionRow {
   id: string;
@@ -232,17 +231,19 @@ export default function AdminCoursesCollections() {
     setDialogOpen(true);
   };
 
-  const uploadCover = async (file: File) => {
-    if (!file.type.startsWith("image/")) {
-      toast({ title: "Choose an image file", variant: "destructive" });
-      return;
-    }
-    if (file.size > MAX_FILE_SIZE) {
+  const uploadCover = async (source: File) => {
+    const { file, error: issue } = await prepareMediaUpload(source);
+    if (issue) {
       toast({
-        title: "File too large",
-        description: "Max file size is 5MB.",
+        title: "Optimisation needed",
+        description: issue,
         variant: "destructive",
       });
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "Choose an image file", variant: "destructive" });
       return;
     }
     setUploadingCover(true);

@@ -1,3 +1,4 @@
+import { prepareMediaUpload } from "@/lib/prepareMediaUpload";
 import { useCallback } from "react";
 import { useMISAutoRefresh } from "@/hooks/useMISAutoRefresh";
 import { readAllMISRows } from "@/lib/misRefresh";
@@ -44,7 +45,6 @@ import { useQuery } from "@tanstack/react-query";
 import { createTablePasteHandler } from "@/lib/tableUtils";
 import { resolvePublishedAt } from "@/lib/publishedAt";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const PAGE_SIZE = 25;
 
 interface Article {
@@ -170,26 +170,29 @@ export default function AdminArticles() {
   const { data: shareCounts = {} } = useQuery({
     queryKey: ["admin-article-shares"],
     queryFn: async () => {
-      const { data } = await supabase
-        .from("article_shares")
-        .select("article_id");
+      const { data, error } = await supabase
+        .from("article_share_totals")
+        .select("article_id, share_count");
+      if (error) throw error;
       const counts: Record<string, number> = {};
-      (data ?? []).forEach((r) => {
-        counts[r.article_id] = (counts[r.article_id] ?? 0) + 1;
+      (data ?? []).forEach((row) => {
+        if (row.article_id) counts[row.article_id] = row.share_count ?? 0;
       });
       return counts;
     },
   });
 
-  const uploadFile = async (file: File) => {
-    if (file.size > MAX_FILE_SIZE) {
+  const uploadFile = async (source: File) => {
+    const { file, error: issue } = await prepareMediaUpload(source);
+    if (issue) {
       toast({
-        title: "File too large",
-        description: "Max file size is 5MB.",
+        title: "Optimisation needed",
+        description: issue,
         variant: "destructive",
       });
       return;
     }
+
     setUploadingMedia(true);
     const ext = file.name.split(".").pop();
     const path = `articles/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
@@ -711,7 +714,7 @@ export default function AdminArticles() {
             <div className="col-span-2 space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <Label>Media File</Label>
-                <FieldInfoTooltip tip="Upload or paste a URL for the main media (audio, video, or image). Max 5MB. Also used as the card thumbnail on listings and homepage." />
+                <FieldInfoTooltip tip="Upload or paste a URL for the main media (audio, video, or image). PNG/JPEG automatically compress to WebP; images ≤1MB, video ≤60MB, audio ≤20MB. Also used as the card thumbnail on listings and homepage." />
               </div>
               <div className="flex gap-2">
                 <Input

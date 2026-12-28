@@ -1,5 +1,13 @@
 # Roadmap
 
+## Current security verification and media safeguards
+- [x] Fix and verify the five newly confirmed access/privacy findings; all five marked fixed, none ignored
+- [x] Add automatic non-AI WebP compression, shared future-upload checks and media-library optimisation reporting
+- [x] Audit existing storage and bundled files without deleting originals or changing approved media
+- [x] Pass whole-project lint, 313 regression tests, independent review and desktop/phone browser checks; all five findings marked fixed
+- [x] Document legacy conversion, media-codec and social-edition limits; no unapproved originals removed
+- [ ] Publish new upload UI; awaiting a publication request
+
 ## Remaining warning corrections and full lint cleanup
 - [x] Correct and mark all 15 approved warnings; real anonymous/employee/file/export checks and rollback-only date/attendance/three-format ownership tests pass
 - [x] Standardise formatting and complete whole-project lint with zero errors/warnings across 636 targets, without weakening rules

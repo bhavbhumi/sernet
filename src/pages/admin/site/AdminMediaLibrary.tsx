@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { mediaNeedsOptimisation } from "@/lib/mediaUploadPolicy";
+import { prepareMediaUpload } from "@/lib/prepareMediaUpload";
 import {
   Upload,
   Copy,
@@ -45,7 +47,6 @@ const SITE_IMAGES = Object.entries(
 )
   .map(([path, url]) => ({ path, url, name: path.split("/").pop() ?? path }))
   .sort((a, b) => a.name.localeCompare(b.name));
-const MAX_SIZE_MB = 5;
 
 type MediaFile = {
   name: string;
@@ -124,12 +125,18 @@ export default function AdminMediaLibrary() {
         .filter((f) => f.id === null)
         .map((f) => f.name as string);
       let files = toFiles(folder, all);
-      // "Main" shows everything: include files from each top-level folder too.
+      // Include every nested directory so totals never silently omit Watch assets.
       if (!folder) {
-        const nested = await Promise.all(
-          folders.map(async (d) => toFiles(d, await listAll(d))),
-        );
-        files = [...files, ...nested.flat()].sort((a, b) =>
+        const visit = async (dir: string): Promise<MediaFile[]> => {
+          const items = await listAll(dir);
+          const result = toFiles(dir, items);
+          for (const child of items.filter((item) => item.id === null)) {
+            result.push(...(await visit(`${dir}/${child.name}`)));
+          }
+          return result;
+        };
+        for (const dir of folders) files.push(...(await visit(dir)));
+        files = files.sort((a, b) =>
           String(b.updated_at ?? "").localeCompare(String(a.updated_at ?? "")),
         );
       }
@@ -156,12 +163,12 @@ export default function AdminMediaLibrary() {
     if (!files || files.length === 0) return;
     setUploading(true);
     let success = 0;
-    for (const file of Array.from(files)) {
-      if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-        toast.error(`${file.name} exceeds ${MAX_SIZE_MB}MB limit`);
+    for (const source of Array.from(files)) {
+      const { file, error: issue } = await prepareMediaUpload(source);
+      if (issue) {
+        toast.error(`${file.name}: ${issue}`);
         continue;
       }
-      const ext = file.name.split(".").pop();
       const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
       const { error } = await supabase.storage
         .from(BUCKET)
@@ -221,6 +228,18 @@ export default function AdminMediaLibrary() {
       title="Media Library"
       subtitle="Upload, browse and manage all site media assets"
     >
+      <p className="text-sm text-muted-foreground mb-4">
+        Internet-ready upload checks: images ≤1MB, video ≤60MB, audio ≤20MB,
+        documents ≤5MB.{" "}
+        {
+          files.filter((file) => mediaNeedsOptimisation(file.metadata ?? {}))
+            .length
+        }{" "}
+        stored files exceed these budgets. PNG/JPEG uploads automatically become
+        smaller WebP copies at 80% quality without cropping or resizing.
+        Animation and vector formats are preserved. Existing files and
+        social-media editions are not automatically replaced.
+      </p>
       {/* Stat chips */}
       <div className="flex flex-wrap gap-2 mb-5">
         {[
@@ -357,7 +376,7 @@ export default function AdminMediaLibrary() {
           <span className="text-primary underline">browse</span>
         </p>
         <p className="text-xs mt-1">
-          Max {MAX_SIZE_MB}MB per file · Images, PDFs, Office docs, Video, Audio
+          Images ≤1MB · Video ≤60MB · Audio ≤20MB · Documents ≤5MB
         </p>
       </div>
 
@@ -412,6 +431,11 @@ export default function AdminMediaLibrary() {
                   <p className="text-xs text-muted-foreground">
                     {formatBytes(file.metadata?.size)}
                   </p>
+                  {mediaNeedsOptimisation(file.metadata ?? {}) && (
+                    <Badge variant="outline" className="text-xs">
+                      Optimisation needed
+                    </Badge>
+                  )}
                 </div>
 
                 {/* Actions – shown on hover */}
