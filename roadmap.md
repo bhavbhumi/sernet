@@ -1,5 +1,9 @@
 # Roadmap
 
+## Separate calendar sections
+- [x] Move trading sessions into a dedicated Trading Hours tab with shareable section links
+- [x] Verify default holidays, direct links, reload/history and desktop/phone navigation at four screen sizes; all 23 holiday entries preserved
+
 ## Market trading hours
 - [x] Verify current cash, derivatives, GIFT Nifty and MCX sessions with official sources
 - [x] Add desktop comparison and mobile cards with session details and verification dates

@@ -1,10 +1,10 @@
 import { csvCell } from "@/lib/csv";
+import { Link } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Calendar, Info, Download, Search } from "lucide-react";
-import MarketTradingHours from "./MarketTradingHours";
 import { format, isAfter, isSameDay, parseISO } from "date-fns";
 
 type HolidayRow = {
@@ -121,8 +121,16 @@ const MarketHolidaysContent = () => {
   return (
     <div className="section-padding">
       <div className="container-sernet">
-        <MarketTradingHours />
-        {/* Holiday guidance remains separate from current trading sessions. */}
+        <div className="max-w-5xl mx-auto mb-6 flex justify-end">
+          <Link
+            to="/calendars"
+            search={{ tab: "trading-hours" }}
+            resetScroll={false}
+            className="text-sm text-primary underline underline-offset-4 py-2"
+          >
+            See Trading Hours
+          </Link>
+        </div>
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           <div className="bg-muted/30 p-6 rounded-lg border border-border">
             <div className="flex items-center gap-3 mb-3">

@@ -67,7 +67,7 @@ const markets = [
     details: [
       "The exchange lists 11:30 PM / 11:55 PM evening closing times. Check the applicable seasonal circular and contract specification rather than assuming one closing time year-round.",
       "Internationally linked agricultural commodities: evening session 5:00–9:00 PM, as stated on the exchange holiday page. Other contract-specific hours may differ.",
-      "MCX holidays may close only the morning or evening session; the NSE/BSE holiday list below does not determine MCX availability.",
+      "MCX holidays may close only the morning or evening session; the NSE/BSE Holiday Events list does not determine MCX availability.",
     ],
     sources: [
       {
@@ -99,7 +99,8 @@ export default function MarketTradingHours() {
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
           Last verified: 28 December 2026 · Current reference hours, independent
-          of the holiday year selected below. Not a live open/closed indicator.
+          of the year selected in Holiday Events. Not a live open/closed
+          indicator.
         </p>
       </div>
       <div
