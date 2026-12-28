@@ -7,8 +7,9 @@
 - [x] Verify representative public desktop/phone screens, staff pagination, HR approvals and deployed function access rejection
 - [x] Request publication of the saved, checked revision for sernetindia.com
 - [ ] Confirm deployment completion and run the post-publication deep scan; awaiting the publication service
-- [ ] Fix the two approved critical agreement/expense findings, retain isolated regression checks and verify authorised staff workflows
-- [ ] Re-check and mark only those two findings fixed; preserve all other active findings
+- [x] Fix the two approved critical agreement/expense findings; isolated permission/approval checks and authorised staff viewing/approval/reimbursement/self-approval browser checks pass; all 288 tests pass
+- [x] Basic scan passes; mark both approved grouped issues fixed, leaving 15 warning issues unchanged
+- [ ] Publish the checked expense error-handling update and confirm deployment before the requested deep re-scan
 
 ## Selected security corrections
 - [x] Apply selected privacy and role-check corrections in Lovable Cloud
