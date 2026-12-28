@@ -1,12 +1,19 @@
 # Roadmap
 
+## Whole-project review and safe cleanup
+- [x] Run whole-source lint, 288 regression tests, dependency checks and an independent structural/code review; document the existing lint backlog and coverage limits
+- [x] Remove three verified unused implementations, share pagination/table serialization and document non-obvious shared rules without rewriting unrelated modules
+- [x] Apply compatible dependency security updates; tests pass, React Email's incompatible nested domutils advisories remain documented
+- [x] Verify representative public desktop/phone screens, staff pagination, HR approvals and deployed function access rejection
+- [ ] Publish the checked revision and request a deep scan of that saved revision; wider new findings need separately approved scope
+
 ## Selected security corrections
 - [x] Apply selected privacy and role-check corrections in Lovable Cloud
 - [x] Fix unsafe letter printing, privileged account creation, hidden-feed fetching and cleanup performance; deployed both affected existing functions
 - [x] Protect attendance dates, timestamps, completed checkouts and calculated checkout status; existing threshold assertions pass
-- [ ] Decide whether unfinished check-ins should count as unpaid until checkout, with HR exceptions; awaiting owner confirmation before changing payroll treatment
+- [x] Apply approved policy: unfinished check-ins stay unpaid until checkout or recorded HR approval; isolated employee approval rejection and payroll/report parity tests pass
 - [x] Verify live anonymous privacy checks and seven safe public team profiles, caller-restricted lookups and authorised malicious-letter printing; all 276 tests pass and independent review is clean
-- [x] Update only selected findings: Security tab reports 17 grouped issues fixed, 1 remaining (unfinished-check-in payroll decision)
+- [x] Update only selected findings: attendance-pay finding is no longer active; wider re-scan reports 17 other active issues, including two critical findings, not changed under selected-only scope
 - [ ] Publish checked website changes; Cloud rules and the two existing function corrections are already applied, website changes remain in preview
 
 ## Cybersecurity video publication and unified story viewing

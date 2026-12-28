@@ -13,7 +13,8 @@ import { AlertTriangle, Play, Eye, IndianRupee, Users, TrendingDown, Wallet, Ref
 import { PayslipPreview } from '@/components/shared/PayslipPreview';
 import { toast } from 'sonner';
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { useAttendancePolicies, calcEffectiveDays, calcLopDays } from '@/hooks/useAttendancePolicies';
+import { useAttendancePolicies, calcEffectiveDays } from '@/hooks/useAttendancePolicies';
+import { readAllMISRows } from '@/lib/misRefresh';
 
 const fmt = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -144,11 +145,12 @@ const AdminPayrollRun = () => {
     const startDate = `${year}-${String(month).padStart(2, '0')}-01`;
     const endDate = `${year}-${String(month).padStart(2, '0')}-${new Date(year, month, 0).getDate()}`;
 
-    const [{ data: logs }, { data: leaveReqs }, { data: leaveTypes }] = await Promise.all([
-      supabase.from('attendance_logs').select('employee_id, status').gte('log_date', startDate).lte('log_date', endDate),
-      supabase.from('leave_requests').select('employee_id, leave_type_id, days_count')
-        .eq('status', 'approved').gte('start_date', startDate).lte('start_date', endDate),
-      supabase.from('leave_types').select('id, is_paid'),
+    // Read every matching row and reject errors; an incomplete read must not become unpaid days.
+    const [logs, leaveReqs, leaveTypes] = await Promise.all([
+      readAllMISRows((from, to) => supabase.from('attendance_logs').select('employee_id, status, check_out, hr_approved').gte('log_date', startDate).lte('log_date', endDate).order('id').range(from, to)),
+      readAllMISRows((from, to) => supabase.from('leave_requests').select('employee_id, leave_type_id, days_count')
+        .eq('status', 'approved').gte('start_date', startDate).lte('start_date', endDate).order('id').range(from, to)),
+      readAllMISRows((from, to) => supabase.from('leave_types').select('id, is_paid').order('id').range(from, to)),
     ]);
 
     const paidTypeIds = new Set((leaveTypes || []).filter((t: any) => t.is_paid).map((t: any) => t.id));
@@ -193,7 +195,7 @@ const AdminPayrollRun = () => {
         .map((e: EmployeeCalc) => calcRow({ ...e, days_present: workingDays, lop_days: 0, effective_present: workingDays, paid_leave_days: 0, unpaid_leave_days: 0 }, workingDays, month))
       );
     }
-  }, [empData, workingDays, month]);
+  }, [empData, workingDays, month, lopFetched]);
 
   // Reset LOP fetched when month/year changes
   useEffect(() => { setLopFetched(false); }, [month, year]);
@@ -221,6 +223,7 @@ const AdminPayrollRun = () => {
 
   const processMutation = useMutation({
     mutationFn: async () => {
+      if (!lopFetched) throw new Error('Fetch LOP from attendance before processing payroll');
       if (rows.length === 0) throw new Error('No employees to process');
 
       const { data: existingRun } = await supabase
@@ -314,10 +317,10 @@ const AdminPayrollRun = () => {
           <Input type="number" className="w-20" min={1} max={31} value={workingDays} readOnly
             title="Auto-calculated from calendar (excludes Sundays)" />
         </div>
-        <Button variant="outline" onClick={fetchLop} disabled={empData.length === 0}>
+        <Button variant="outline" onClick={() => { void fetchLop().catch((error: Error) => toast.error(error.message)); }} disabled={empData.length === 0}>
           <RefreshCw className="h-4 w-4 mr-1" />Fetch LOP
         </Button>
-        <Button onClick={() => processMutation.mutate()} disabled={processMutation.isPending || rows.length === 0}>
+        <Button onClick={() => processMutation.mutate()} disabled={processMutation.isPending || rows.length === 0 || !lopFetched}>
           <Play className="h-4 w-4 mr-1" />Process Payroll
         </Button>
       </div>

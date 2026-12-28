@@ -6,7 +6,8 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi"] },
+  // Generated bundles, migration history and platform-owned code are not lint targets.
+  { ignores: ["dist", ".output", ".vinxi", ".oj-cache", "node_modules", "drizzle/migrations/**", "src/routeTree.gen.ts", "src/integrations/supabase/types.ts"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

@@ -123,13 +123,8 @@ export function determineStatus(
 
   const isLate = ciTotalMin > startTotalMin + effective.graceMinutes;
 
-  // Half-day cutoff = start + minFullDayHours (in minutes from midnight)
-  const halfDayCutoffMin = startTotalMin + (effective.minFullDayHours * 60);
-
-  if (!checkOutTime) {
-    if (ciTotalMin >= halfDayCutoffMin) return { status: 'half_day', isLate };
-    return { status: 'present', isLate };
-  }
+  // Self check-in alone never earns pay; a recorded HR exception is handled separately.
+  if (!checkOutTime) return { status: 'absent', isLate };
 
   const hoursWorked = (checkOutTime.getTime() - checkInTime.getTime()) / (1000 * 60 * 60);
 
@@ -142,20 +137,24 @@ export function determineStatus(
   return { status: 'present', isLate };
 }
 
-/** Calculate effective present days (full=1, half=0.5) */
-export function calcEffectiveDays(logs: any[]): number {
-  let total = 0;
-  logs.forEach(l => {
-    if (l.status === 'present') total += 1;
-    else if (l.status === 'half_day') total += 0.5;
-  });
-  return total;
+export interface PayableAttendance {
+  status: string;
+  check_out?: string | null;
+  hr_approved?: boolean;
+}
+
+/** Only persisted checkouts or server-guarded HR approvals earn days (full=1, half=0.5). */
+export function calcEffectiveDays(logs: PayableAttendance[]): number {
+  return logs.reduce((total, log) => {
+    if (!log.check_out && !log.hr_approved) return total;
+    return total + (log.status === 'present' ? 1 : log.status === 'half_day' ? 0.5 : 0);
+  }, 0);
 }
 
 /** Calculate LOP days for an employee in a month */
 export function calcLopDays(
   workingDays: number,
-  attendanceLogs: any[],
+  attendanceLogs: PayableAttendance[],
   approvedLeaves: { days_count: number; is_paid: boolean }[]
 ): number {
   const effectivePresent = calcEffectiveDays(attendanceLogs);

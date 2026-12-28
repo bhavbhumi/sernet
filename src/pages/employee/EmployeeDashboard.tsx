@@ -203,6 +203,7 @@ function AttendanceTab() {
       const today = format(new Date(), 'yyyy-MM-dd');
       const checkInTime = new Date();
       const { status, isLate } = determineStatus(checkInTime, null, policies, session.department, shifts);
+      // Cloud records the official timestamps and status; browser values are provisional.
       const { error } = await supabase.from('attendance_logs').insert({
         employee_id: session.employeeId,
         log_date: today,
@@ -231,6 +232,7 @@ function AttendanceTab() {
       const checkOutTime = new Date();
       const checkInTime = new Date(todayLog.check_in);
       const { status, isLate } = determineStatus(checkInTime, checkOutTime, policies, session.department, shifts);
+      // Reload after success: Cloud computes payable status from the recorded checkout.
       const { error } = await supabase.from('attendance_logs')
         .update({
           check_out: checkOutTime.toISOString(),

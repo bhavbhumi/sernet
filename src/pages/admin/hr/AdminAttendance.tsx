@@ -15,6 +15,8 @@ import { Plus, MapPin, Navigation, AlertTriangle, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { useState, useCallback } from 'react';
+import { RowActions } from '@/components/admin/RowActions';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const statusColors: Record<string, string> = {
   present: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
@@ -45,9 +47,12 @@ const AdminAttendance = () => {
   const qc = useQueryClient();
   const today = format(new Date(), 'yyyy-MM-dd');
   const [open, setOpen] = useState(false);
+  const [approvalLog, setApprovalLog] = useState<{ id: string; notes: string | null } | null>(null);
+  const [approvalReason, setApprovalReason] = useState('');
+  const [approvalStatus, setApprovalStatus] = useState('present');
   const [form, setForm] = useState({
     employee_id: '', log_date: today, status: 'present',
-    check_in: '', check_out: '', notes: '', location_type: 'office',
+    check_in: '', check_out: '', notes: '', location_type: 'office', hr_approved: false,
   });
   const [geo, setGeo] = useState<GeoState>({
     latitude: null, longitude: null, address: '', loading: false, captured: false, error: '',
@@ -100,6 +105,10 @@ const AdminAttendance = () => {
 
   const createLog = useMutation({
     mutationFn: async () => {
+      if (['present', 'half_day'].includes(form.status) && !form.check_out && !form.hr_approved) {
+        throw new Error('Enter checkout or explicitly approve an HR exception');
+      }
+      if (form.hr_approved && !form.notes.trim()) throw new Error('Record a reason for HR approval');
       const row = {
         employee_id: form.employee_id,
         log_date: form.log_date,
@@ -107,6 +116,7 @@ const AdminAttendance = () => {
         check_in: form.check_in ? `${form.log_date}T${form.check_in}:00` : null,
         check_out: form.check_out ? `${form.log_date}T${form.check_out}:00` : null,
         notes: form.notes || null,
+        hr_approved: form.hr_approved,
         location_type: form.location_type,
         latitude: geo.captured ? geo.latitude : null,
         longitude: geo.captured ? geo.longitude : null,
@@ -125,9 +135,29 @@ const AdminAttendance = () => {
 
   const resetForm = () => {
     setOpen(false);
-    setForm({ employee_id: '', log_date: today, status: 'present', check_in: '', check_out: '', notes: '', location_type: 'office' });
+    setForm({ employee_id: '', log_date: today, status: 'present', check_in: '', check_out: '', notes: '', location_type: 'office', hr_approved: false });
     setGeo({ latitude: null, longitude: null, address: '', loading: false, captured: false, error: '' });
   };
+
+  const approveAttendance = useMutation({
+    mutationFn: async () => {
+      if (!approvalLog || !approvalReason.trim()) throw new Error('Enter an approval reason');
+      // Cloud verifies the staff role and records the approver/time; the browser cannot choose them.
+      const { data, error } = await supabase.from('attendance_logs').update({
+        hr_approved: true,
+        status: approvalStatus,
+        notes: [approvalLog.notes, `HR exception: ${approvalReason.trim()}`].filter(Boolean).join('\n'),
+      }).eq('id', approvalLog.id).is('check_out', null).eq('hr_approved', false).select('id').single();
+      if (error) throw error;
+      if (!data) throw new Error('Attendance changed; reload before approving');
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['attendance-logs'] });
+      setApprovalLog(null);
+      toast.success('HR attendance exception recorded');
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
 
   const todayLogs = logs.filter((l: any) => l.log_date === today);
   const fieldToday = todayLogs.filter((l: any) => l.location_type && l.location_type !== 'office');
@@ -235,6 +265,12 @@ const AdminAttendance = () => {
                   <div><Label>Check Out</Label><Input type="time" value={form.check_out} onChange={e => setForm(p => ({ ...p, check_out: e.target.value }))} /></div>
                 </div>
                 <div><Label>Notes</Label><Input value={form.notes} onChange={e => setForm(p => ({ ...p, notes: e.target.value }))} placeholder="e.g. Meeting with XYZ client at Nariman Point" /></div>
+                {!form.check_out && ['present', 'half_day'].includes(form.status) && (
+                  <div className="flex items-center gap-2">
+                    <Checkbox id="new-attendance-hr-approval" checked={form.hr_approved} onCheckedChange={value => setForm(p => ({ ...p, hr_approved: value === true }))} />
+                    <Label htmlFor="new-attendance-hr-approval">Approve an HR exception without checkout (reason required in Notes)</Label>
+                  </div>
+                )}
                 <Button className="w-full" disabled={!form.employee_id || !form.log_date} onClick={() => createLog.mutate()}>
                   Log Attendance
                 </Button>
@@ -255,6 +291,7 @@ const AdminAttendance = () => {
                     <TableHead>Status</TableHead>
                     <TableHead>Location</TableHead>
                     <TableHead>Geo</TableHead>
+                    <TableHead>HR approval</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -298,6 +335,13 @@ const AdminAttendance = () => {
                           )
                         )}
                       </TableCell>
+                      <TableCell>
+                        {l.hr_approved ? <Badge variant="secondary">HR approved</Badge> : !l.check_out ? (
+                          <RowActions actions={[{ label: 'Approve attendance exception', onClick: () => {
+                            setApprovalLog(l); setApprovalReason(''); setApprovalStatus('present');
+                          } }]} />
+                        ) : '—'}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -306,6 +350,20 @@ const AdminAttendance = () => {
           )}
         </CardContent>
       </Card>
+      <Dialog open={Boolean(approvalLog)} onOpenChange={value => { if (!value) setApprovalLog(null); }}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>Approve attendance exception</DialogTitle></DialogHeader>
+          <p className="text-sm text-muted-foreground">Unfinished check-ins are unpaid unless HR records an exception.</p>
+          <Label htmlFor="attendance-approval-reason">Approval reason</Label>
+          <Input id="attendance-approval-reason" value={approvalReason} onChange={e => setApprovalReason(e.target.value)} />
+          <Label>Approved attendance</Label>
+          <Select value={approvalStatus} onValueChange={setApprovalStatus}>
+            <SelectTrigger aria-label="Approved attendance"><SelectValue /></SelectTrigger>
+            <SelectContent><SelectItem value="present">Full day</SelectItem><SelectItem value="half_day">Half day</SelectItem></SelectContent>
+          </Select>
+          <Button disabled={!approvalReason.trim() || approveAttendance.isPending} onClick={() => approveAttendance.mutate()}>Record HR approval</Button>
+        </DialogContent>
+      </Dialog>
     </AdminLayout>
   );
 };

@@ -1,3 +1,14 @@
+// Callers supply non-empty, padded and pipe-escaped rows; detection stays input-specific.
+function serializeMarkdownTable(rows: string[][]): string {
+  const header = rows[0];
+  if (!header) return '';
+  return [
+    `| ${header.join(' | ')} |`,
+    `| ${header.map(() => '---').join(' | ')} |`,
+    ...rows.slice(1).map(row => `| ${row.join(' | ')} |`),
+  ].join('\n');
+}
+
 /**
  * Converts HTML table content from clipboard paste into markdown pipe-table syntax.
  */
@@ -28,11 +39,7 @@ export function htmlTableToMarkdown(html: string): string | null {
       return padded;
     });
 
-    const headerRow = `| ${normalized[0].join(' | ')} |`;
-    const separatorRow = `| ${normalized[0].map(() => '---').join(' | ')} |`;
-    const dataRows = normalized.slice(1).map(r => `| ${r.join(' | ')} |`);
-
-    results.push([headerRow, separatorRow, ...dataRows].join('\n'));
+    results.push(serializeMarkdownTable(normalized));
   });
 
   return results.length > 0 ? results.join('\n\n') : null;
@@ -63,11 +70,7 @@ export function tabTextToMarkdown(text: string): string | null {
     return padded.map(c => c.replace(/\|/g, '\\|'));
   });
 
-  const headerRow = `| ${normalized[0].join(' | ')} |`;
-  const separatorRow = `| ${normalized[0].map(() => '---').join(' | ')} |`;
-  const dataRows = normalized.slice(1).map(r => `| ${r.join(' | ')} |`);
-
-  return [headerRow, separatorRow, ...dataRows].join('\n');
+  return serializeMarkdownTable(normalized);
 }
 
 /**

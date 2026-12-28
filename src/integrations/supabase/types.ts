@@ -311,6 +311,9 @@ export type Database = {
           check_out: string | null
           created_at: string
           employee_id: string
+          hr_approved: boolean
+          hr_approved_at: string | null
+          hr_approved_by: string | null
           id: string
           latitude: number | null
           location_type: string
@@ -326,6 +329,9 @@ export type Database = {
           check_out?: string | null
           created_at?: string
           employee_id: string
+          hr_approved?: boolean
+          hr_approved_at?: string | null
+          hr_approved_by?: string | null
           id?: string
           latitude?: number | null
           location_type?: string
@@ -340,6 +346,9 @@ export type Database = {
           check_out?: string | null
           created_at?: string
           employee_id?: string
+          hr_approved?: boolean
+          hr_approved_at?: string | null
+          hr_approved_by?: string | null
           id?: string
           latitude?: number | null
           location_type?: string

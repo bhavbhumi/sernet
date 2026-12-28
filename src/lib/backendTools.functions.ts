@@ -27,7 +27,7 @@ export const runBackendTool = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => InputSchema.parse(input))
   .handler(async ({ data }) => {
     const { EDGE_HANDLERS } = await import("./edge/registry.server");
-    const handler = await EDGE_HANDLERS[data.name]!();
+    const handler = await EDGE_HANDLERS[data.name]();
     const headers = new Headers({ "content-type": "application/json" });
     for (const name of ["authorization", "x-admin-key", "x-forwarded-for", "cf-connecting-ip", "user-agent"]) {
       const value = getRequestHeader(name);

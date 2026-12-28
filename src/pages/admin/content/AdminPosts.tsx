@@ -1,3 +1,4 @@
+import { AdminPagination } from '@/components/admin/AdminPagination';
 import { useMISAutoRefresh } from '@/hooks/useMISAutoRefresh';
 import { readAllMISRows } from '@/lib/misRefresh';
 import { POST_TYPES, MEDIA_GROUPS, MEDIA_KINDS, kindsFor, mediaGroupOf, categoriesFor, subCategoriesFor, isValidPostClassification, type MediaGroup } from '@/lib/insightsTaxonomy';
@@ -12,7 +13,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Search, Eye, EyeOff, Upload, X, Loader2, Heart, Share2, ChevronLeft, ChevronRight, Star, ClipboardCheck } from 'lucide-react';
+import { Plus, Search, Eye, EyeOff, Upload, X, Loader2, Heart, Share2, ChevronRight, Star, ClipboardCheck } from 'lucide-react';
 import { RowActions } from '@/components/admin/RowActions';
 import { FieldInfoTooltip } from '@/components/admin/FieldInfoTooltip';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -99,34 +100,6 @@ const emptyForm = {
   collection_id: '', collection_part: '', topic_number: '', topic_title: '', lesson_title: '', meta_title: '', meta_description: '', read_time: '', companion_of: '',
 };
 
-function AdminPagination({ page, totalPages, total, onPage }: { page: number; totalPages: number; total: number; onPage: (p: number) => void }) {
-  if (totalPages <= 1) return null;
-  const pages: (number | '…')[] = [];
-  for (let i = 1; i <= totalPages; i++) {
-    if (i === 1 || i === totalPages || Math.abs(i - page) <= 1) pages.push(i);
-    else if (pages[pages.length - 1] !== '…') pages.push('…');
-  }
-  const start = (page - 1) * PAGE_SIZE + 1;
-  const end = Math.min(page * PAGE_SIZE, total);
-  return (
-    <div className="flex items-center justify-end gap-1.5 flex-wrap">
-      <span className="text-xs text-muted-foreground mr-2">{start}–{end} of {total}</span>
-      <button onClick={() => onPage(page - 1)} disabled={page === 1} className="flex items-center gap-0.5 px-2 py-1.5 text-xs rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-        <ChevronLeft className="h-3.5 w-3.5" /> Prev
-      </button>
-      {pages.map((p, i) =>
-        p === '…' ? (
-          <span key={`e-${i}`} className="px-1 text-xs text-muted-foreground">…</span>
-        ) : (
-          <button key={p} onClick={() => onPage(p as number)} className={`min-w-[28px] h-7 px-1.5 text-xs rounded-md border transition-colors font-medium ${page === p ? 'bg-primary text-primary-foreground border-primary' : 'border-border text-muted-foreground hover:text-foreground hover:border-primary/40'}`}>{p}</button>
-        )
-      )}
-      <button onClick={() => onPage(page + 1)} disabled={page === totalPages} className="flex items-center gap-0.5 px-2 py-1.5 text-xs rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-        Next <ChevronRight className="h-3.5 w-3.5" />
-      </button>
-    </div>
-  );
-}
 
 export default function AdminPosts({ initialType }: { initialType?: ContentType } = {}) {
   const freshForm = { ...emptyForm, content_type: initialType ?? emptyForm.content_type };
@@ -534,7 +507,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           </SelectContent>
         </Select>
         <div className="ml-auto">
-          <AdminPagination page={page} totalPages={totalPages} total={stories.length} onPage={handlePage} />
+          <AdminPagination pageSize={PAGE_SIZE} page={page} totalPages={totalPages} total={stories.length} onPage={handlePage} />
         </div>
       </div>
 
@@ -623,7 +596,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       </div>
 
       <div className="mt-4 flex justify-end">
-        <AdminPagination page={page} totalPages={totalPages} total={stories.length} onPage={handlePage} />
+        <AdminPagination pageSize={PAGE_SIZE} page={page} totalPages={totalPages} total={stories.length} onPage={handlePage} />
       </div>
 
       <EditorialReviewDialog

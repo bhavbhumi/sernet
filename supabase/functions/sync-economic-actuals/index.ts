@@ -183,7 +183,6 @@ Deno.serve(async (req) => {
       }
     );
   } catch (err) {
-  } catch (err) {
     console.error('sync-economic-actuals fatal:', err);
     return new Response(
       JSON.stringify({ success: false, error: 'Sync failed. Check function logs.' }),

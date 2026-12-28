@@ -288,6 +288,34 @@
       "when": 1798448020497,
       "tag": "0040_protect_attendance_recorded_times",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1798448565764,
+      "tag": "0041_unfinished_attendance_requires_checkout_or_hr",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1798448747533,
+      "tag": "0042_verify_attendance_approval_contract",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1798448813976,
+      "tag": "0043_preserve_hr_nonpayable_attendance_states",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1798448852378,
+      "tag": "0044_verify_hr_attendance_status_compatibility",
+      "breakpoints": true
     }
   ]
 }
