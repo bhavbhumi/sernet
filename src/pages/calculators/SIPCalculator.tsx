@@ -1,15 +1,15 @@
-import { Layout } from '@/components/layout/Layout';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { Calculator, TrendingUp } from 'lucide-react';
-import { SEOHead } from '@/components/shared/SEOHead';
+import { Layout } from "@/components/layout/Layout";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { Calculator, TrendingUp } from "lucide-react";
+import { SEOHead } from "@/components/shared/SEOHead";
 
 const SIPCalculator = () => {
-  const [monthlyInvestment, setMonthlyInvestment] = useState('10000');
-  const [expectedReturn, setExpectedReturn] = useState('12');
-  const [timePeriod, setTimePeriod] = useState('10');
+  const [monthlyInvestment, setMonthlyInvestment] = useState("10000");
+  const [expectedReturn, setExpectedReturn] = useState("12");
+  const [timePeriod, setTimePeriod] = useState("10");
 
   const calculateSIP = () => {
     const P = parseFloat(monthlyInvestment) || 0;
@@ -36,12 +36,16 @@ const SIPCalculator = () => {
     } else if (num >= 100000) {
       return `₹${(num / 100000).toFixed(2)} L`;
     }
-    return `₹${num.toLocaleString('en-IN')}`;
+    return `₹${num.toLocaleString("en-IN")}`;
   };
 
   return (
     <Layout>
-      <SEOHead title="SIP Calculator" description="Estimate the future value of your monthly SIP investments." path="/calculators/sip" />
+      <SEOHead
+        title="SIP Calculator"
+        description="Estimate the future value of your monthly SIP investments."
+        path="/calculators/sip"
+      />
       <section className="section-padding">
         <div className="container-sernet max-w-4xl">
           <motion.div
@@ -53,11 +57,10 @@ const SIPCalculator = () => {
             <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-6">
               <Calculator className="h-8 w-8 text-primary" />
             </div>
-            <h1 className="heading-xl mb-4">
-              SIP Calculator
-            </h1>
+            <h1 className="heading-xl mb-4">SIP Calculator</h1>
             <p className="text-lg text-muted-foreground">
-              Plan your systematic investments and see how your wealth grows over time
+              Plan your systematic investments and see how your wealth grows
+              over time
             </p>
           </motion.div>
 
@@ -134,12 +137,16 @@ const SIPCalculator = () => {
             >
               <div className="flex items-center gap-3 mb-6">
                 <TrendingUp className="h-6 w-6 text-primary" />
-                <h3 className="font-semibold text-foreground">Investment Summary</h3>
+                <h3 className="font-semibold text-foreground">
+                  Investment Summary
+                </h3>
               </div>
 
               <div className="space-y-6">
                 <div className="text-center p-6 bg-primary/10 rounded-lg">
-                  <p className="text-sm text-muted-foreground mb-2">Expected Amount</p>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    Expected Amount
+                  </p>
                   <p className="text-3xl font-bold text-primary">
                     {formatCurrency(results.futureValue)}
                   </p>
@@ -147,13 +154,17 @@ const SIPCalculator = () => {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="text-center p-4 bg-background rounded-lg">
-                    <p className="text-xs text-muted-foreground mb-1">Invested Amount</p>
+                    <p className="text-xs text-muted-foreground mb-1">
+                      Invested Amount
+                    </p>
                     <p className="text-lg font-semibold text-foreground">
                       {formatCurrency(results.totalInvestment)}
                     </p>
                   </div>
                   <div className="text-center p-4 bg-background rounded-lg">
-                    <p className="text-xs text-muted-foreground mb-1">Est. Returns</p>
+                    <p className="text-xs text-muted-foreground mb-1">
+                      Est. Returns
+                    </p>
                     <p className="text-lg font-semibold text-green-600">
                       {formatCurrency(results.wealthGained)}
                     </p>

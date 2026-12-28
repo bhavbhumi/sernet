@@ -1,17 +1,31 @@
-
-import { useState, useEffect, useCallback } from 'react';
-import { AdminLayout } from '@/components/admin/AdminLayout';
-import { supabase } from '@/integrations/supabase/client';
-import { departmentGroups, getDepartmentModuleKeys } from '@/components/admin/AdminSidebar';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
-import { toast } from 'sonner';
-import { Shield, Users, KeyRound, Save, RotateCcw } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useState, useEffect, useCallback } from "react";
+import { AdminLayout } from "@/components/admin/AdminLayout";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  departmentGroups,
+  getDepartmentModuleKeys,
+} from "@/components/admin/AdminSidebar";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
+import { Shield, Users, KeyRound, Save, RotateCcw } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface StaffUser {
   user_id: string;
@@ -37,18 +51,24 @@ interface StaffPermission {
 
 // All module keys across all departments (excluding system)
 const ALL_MODULE_KEYS = departmentGroups
-  .filter(g => g.departmentKey !== 'system')
-  .flatMap(g => g.items.filter(i => i.moduleKey).map(i => ({
-    key: i.moduleKey!,
-    label: i.label,
-    department: g.department,
-    departmentKey: g.departmentKey,
-  })));
+  .filter((g) => g.departmentKey !== "system")
+  .flatMap((g) =>
+    g.items
+      .filter((i) => i.moduleKey)
+      .map((i) => ({
+        key: i.moduleKey!,
+        label: i.label,
+        department: g.department,
+        departmentKey: g.departmentKey,
+      })),
+  );
 
 export default function AdminPermissions() {
   const [staffUsers, setStaffUsers] = useState<StaffUser[]>([]);
   const [presets, setPresets] = useState<Preset[]>([]);
-  const [permissions, setPermissions] = useState<Record<string, StaffPermission>>({});
+  const [permissions, setPermissions] = useState<
+    Record<string, StaffPermission>
+  >({});
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [editModules, setEditModules] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -58,29 +78,32 @@ export default function AdminPermissions() {
     setLoading(true);
 
     // Fetch staff users (from user_roles)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: roles } = await (supabase.from('user_roles') as any)
-      .select('user_id, role, department')
-      .in('role', ['admin', 'editor']);
+
+    const { data: roles } = await supabase
+      .from("user_roles")
+      .select("user_id, role, department")
+      .in("role", ["admin", "editor"]);
 
     // Fetch presets
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: presetsData } = await (supabase.from('permission_presets') as any)
-      .select('*')
-      .order('department');
+
+    const { data: presetsData } = await supabase
+      .from("permission_presets")
+      .select("*")
+      .order("department");
 
     // Fetch all staff permissions
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: permsData } = await (supabase.from('staff_permissions') as any)
-      .select('user_id, allowed_modules, preset_id');
+
+    const { data: permsData } = await supabase
+      .from("staff_permissions")
+      .select("user_id, allowed_modules, preset_id");
 
     // Build user list with emails from auth metadata
-    const users: StaffUser[] = (roles || []).map((r: any) => ({
+    const users: StaffUser[] = (roles || []).map((r) => ({
       user_id: r.user_id,
       role: r.role,
       department: r.department,
-      email: '',
-      name: '',
+      email: "",
+      name: "",
     }));
 
     // Fetch profiles for names/emails via manage-users edge function
@@ -91,7 +114,7 @@ export default function AdminPermissions() {
     setPresets(presetsData || []);
 
     const permsMap: Record<string, StaffPermission> = {};
-    for (const p of (permsData || [])) {
+    for (const p of permsData || []) {
       permsMap[p.user_id] = p;
     }
     setPermissions(permsMap);
@@ -114,23 +137,23 @@ export default function AdminPermissions() {
       setEditModules([...perm.allowed_modules]);
     } else {
       // Default: grant all modules for their department
-      const user = staffUsers.find(u => u.user_id === selectedUserId);
+      const user = staffUsers.find((u) => u.user_id === selectedUserId);
       if (user?.department) {
         setEditModules(getDepartmentModuleKeys(user.department));
       } else {
-        setEditModules(ALL_MODULE_KEYS.map(m => m.key));
+        setEditModules(ALL_MODULE_KEYS.map((m) => m.key));
       }
     }
   }, [selectedUserId, permissions, staffUsers]);
 
   const toggleModule = (key: string) => {
-    setEditModules(prev =>
-      prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]
+    setEditModules((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
     );
   };
 
   const applyPreset = (presetId: string) => {
-    const preset = presets.find(p => p.id === presetId);
+    const preset = presets.find((p) => p.id === presetId);
     if (preset) {
       setEditModules([...preset.module_keys]);
     }
@@ -138,35 +161,40 @@ export default function AdminPermissions() {
 
   const selectAllDept = (deptKey: string) => {
     const deptModules = getDepartmentModuleKeys(deptKey);
-    setEditModules(prev => {
-      const without = prev.filter(k => !k.startsWith(deptKey + '/'));
+    setEditModules((prev) => {
+      const without = prev.filter((k) => !k.startsWith(deptKey + "/"));
       return [...without, ...deptModules];
     });
   };
 
   const deselectAllDept = (deptKey: string) => {
-    setEditModules(prev => prev.filter(k => !k.startsWith(deptKey + '/')));
+    setEditModules((prev) => prev.filter((k) => !k.startsWith(deptKey + "/")));
   };
 
   const handleSave = async () => {
     if (!selectedUserId) return;
     setSaving(true);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error } = await (supabase.from('staff_permissions') as any)
-      .upsert({
+    const { error } = await supabase.from("staff_permissions").upsert(
+      {
         user_id: selectedUserId,
         allowed_modules: editModules,
         updated_at: new Date().toISOString(),
-      }, { onConflict: 'user_id' });
+      },
+      { onConflict: "user_id" },
+    );
 
     if (error) {
-      toast.error('Failed to save permissions', { description: error.message });
+      toast.error("Failed to save permissions", { description: error.message });
     } else {
-      toast.success('Permissions saved');
-      setPermissions(prev => ({
+      toast.success("Permissions saved");
+      setPermissions((prev) => ({
         ...prev,
-        [selectedUserId]: { user_id: selectedUserId, allowed_modules: editModules, preset_id: null },
+        [selectedUserId]: {
+          user_id: selectedUserId,
+          allowed_modules: editModules,
+          preset_id: null,
+        },
       }));
     }
     setSaving(false);
@@ -176,43 +204,45 @@ export default function AdminPermissions() {
     if (!selectedUserId) return;
     setSaving(true);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (supabase.from('staff_permissions') as any)
+    await supabase
+      .from("staff_permissions")
       .delete()
-      .eq('user_id', selectedUserId);
+      .eq("user_id", selectedUserId);
 
-    setPermissions(prev => {
+    setPermissions((prev) => {
       const next = { ...prev };
       delete next[selectedUserId];
       return next;
     });
 
     // Reset to dept defaults
-    const user = staffUsers.find(u => u.user_id === selectedUserId);
+    const user = staffUsers.find((u) => u.user_id === selectedUserId);
     if (user?.department) {
       setEditModules(getDepartmentModuleKeys(user.department));
     } else {
-      setEditModules(ALL_MODULE_KEYS.map(m => m.key));
+      setEditModules(ALL_MODULE_KEYS.map((m) => m.key));
     }
 
-    toast.success('Permissions reset to department defaults');
+    toast.success("Permissions reset to department defaults");
     setSaving(false);
   };
 
-  const selectedUser = staffUsers.find(u => u.user_id === selectedUserId);
+  const selectedUser = staffUsers.find((u) => u.user_id === selectedUserId);
 
   // Group modules by department for display
   const modulesByDept = departmentGroups
-    .filter(g => g.departmentKey !== 'system')
-    .map(g => ({
+    .filter((g) => g.departmentKey !== "system")
+    .map((g) => ({
       department: g.department,
       departmentKey: g.departmentKey,
       color: g.color,
       icon: g.icon,
-      modules: g.items.filter(i => i.moduleKey).map(i => ({
-        key: i.moduleKey!,
-        label: i.label,
-      })),
+      modules: g.items
+        .filter((i) => i.moduleKey)
+        .map((i) => ({
+          key: i.moduleKey!,
+          label: i.label,
+        })),
     }));
 
   return (
@@ -222,7 +252,12 @@ export default function AdminPermissions() {
       actions={
         selectedUserId ? (
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={handleReset} disabled={saving}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleReset}
+              disabled={saving}
+            >
               <RotateCcw className="h-3.5 w-3.5 mr-1" /> Reset
             </Button>
             <Button size="sm" onClick={handleSave} disabled={saving}>
@@ -240,8 +275,12 @@ export default function AdminPermissions() {
       ) : (
         <Tabs defaultValue="users" className="space-y-4">
           <TabsList>
-            <TabsTrigger value="users" className="gap-1.5"><Users className="h-3.5 w-3.5" /> Per-User</TabsTrigger>
-            <TabsTrigger value="presets" className="gap-1.5"><Shield className="h-3.5 w-3.5" /> Presets</TabsTrigger>
+            <TabsTrigger value="users" className="gap-1.5">
+              <Users className="h-3.5 w-3.5" /> Per-User
+            </TabsTrigger>
+            <TabsTrigger value="presets" className="gap-1.5">
+              <Shield className="h-3.5 w-3.5" /> Presets
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="users" className="space-y-4">
@@ -252,23 +291,41 @@ export default function AdminPermissions() {
                   <KeyRound className="h-4 w-4" /> Select Staff Member
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Choose a staff member to configure their module access. Super Admins always have full access.
+                  Choose a staff member to configure their module access. Super
+                  Admins always have full access.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-3 items-end">
                   <div className="flex-1 min-w-[240px]">
-                    <Select value={selectedUserId || ''} onValueChange={setSelectedUserId}>
+                    <Select
+                      value={selectedUserId || ""}
+                      onValueChange={setSelectedUserId}
+                    >
                       <SelectTrigger>
                         <SelectValue placeholder="Select a staff member..." />
                       </SelectTrigger>
                       <SelectContent>
-                        {staffUsers.map(u => (
+                        {staffUsers.map((u) => (
                           <SelectItem key={u.user_id} value={u.user_id}>
                             <span className="flex items-center gap-2">
-                              <Badge variant="outline" className="text-[10px] capitalize">{u.role}</Badge>
-                              <span className="text-xs font-mono">{u.user_id.slice(0, 8)}…</span>
-                              {u.department && <Badge variant="secondary" className="text-[10px]">{u.department}</Badge>}
+                              <Badge
+                                variant="outline"
+                                className="text-[10px] capitalize"
+                              >
+                                {u.role}
+                              </Badge>
+                              <span className="text-xs font-mono">
+                                {u.user_id.slice(0, 8)}…
+                              </span>
+                              {u.department && (
+                                <Badge
+                                  variant="secondary"
+                                  className="text-[10px]"
+                                >
+                                  {u.department}
+                                </Badge>
+                              )}
                             </span>
                           </SelectItem>
                         ))}
@@ -282,7 +339,7 @@ export default function AdminPermissions() {
                         <SelectValue placeholder="Apply preset..." />
                       </SelectTrigger>
                       <SelectContent>
-                        {presets.map(p => (
+                        {presets.map((p) => (
                           <SelectItem key={p.id} value={p.id}>
                             {p.name} ({p.module_keys.length} modules)
                           </SelectItem>
@@ -294,10 +351,26 @@ export default function AdminPermissions() {
 
                 {selectedUser && (
                   <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                    <span>Role: <strong className="capitalize">{selectedUser.role}</strong></span>
-                    {selectedUser.department && <span>• Dept: <strong className="capitalize">{selectedUser.department}</strong></span>}
+                    <span>
+                      Role:{" "}
+                      <strong className="capitalize">
+                        {selectedUser.role}
+                      </strong>
+                    </span>
+                    {selectedUser.department && (
+                      <span>
+                        • Dept:{" "}
+                        <strong className="capitalize">
+                          {selectedUser.department}
+                        </strong>
+                      </span>
+                    )}
                     <span>• {editModules.length} modules enabled</span>
-                    {permissions[selectedUserId!] && <Badge variant="outline" className="text-[10px]">Custom overrides</Badge>}
+                    {permissions[selectedUserId!] && (
+                      <Badge variant="outline" className="text-[10px]">
+                        Custom overrides
+                      </Badge>
+                    )}
                   </div>
                 )}
               </CardContent>
@@ -306,9 +379,13 @@ export default function AdminPermissions() {
             {/* Module grid */}
             {selectedUserId && (
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {modulesByDept.map(dept => {
-                  const allSelected = dept.modules.every(m => editModules.includes(m.key));
-                  const someSelected = dept.modules.some(m => editModules.includes(m.key));
+                {modulesByDept.map((dept) => {
+                  const allSelected = dept.modules.every((m) =>
+                    editModules.includes(m.key),
+                  );
+                  const someSelected = dept.modules.some((m) =>
+                    editModules.includes(m.key),
+                  );
 
                   return (
                     <Card key={dept.departmentKey}>
@@ -322,15 +399,22 @@ export default function AdminPermissions() {
                             variant="ghost"
                             size="sm"
                             className="text-xs h-7"
-                            onClick={() => allSelected ? deselectAllDept(dept.departmentKey) : selectAllDept(dept.departmentKey)}
+                            onClick={() =>
+                              allSelected
+                                ? deselectAllDept(dept.departmentKey)
+                                : selectAllDept(dept.departmentKey)
+                            }
                           >
-                            {allSelected ? 'Deselect All' : 'Select All'}
+                            {allSelected ? "Deselect All" : "Select All"}
                           </Button>
                         </div>
                       </CardHeader>
                       <CardContent className="space-y-2">
-                        {dept.modules.map(mod => (
-                          <label key={mod.key} className="flex items-center gap-2.5 cursor-pointer group">
+                        {dept.modules.map((mod) => (
+                          <label
+                            key={mod.key}
+                            className="flex items-center gap-2.5 cursor-pointer group"
+                          >
                             <Checkbox
                               checked={editModules.includes(mod.key)}
                               onCheckedChange={() => toggleModule(mod.key)}
@@ -351,7 +435,10 @@ export default function AdminPermissions() {
               <Card>
                 <CardContent className="py-12 text-center text-muted-foreground">
                   <KeyRound className="h-10 w-10 mx-auto mb-3 opacity-30" />
-                  <p className="text-sm">Select a staff member above to manage their module permissions</p>
+                  <p className="text-sm">
+                    Select a staff member above to manage their module
+                    permissions
+                  </p>
                 </CardContent>
               </Card>
             )}
@@ -362,21 +449,32 @@ export default function AdminPermissions() {
               <CardHeader>
                 <CardTitle className="text-sm">Permission Presets</CardTitle>
                 <CardDescription className="text-xs">
-                  Default presets auto-assign modules based on department. Apply these when configuring staff.
+                  Default presets auto-assign modules based on department. Apply
+                  these when configuring staff.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {presets.map(preset => (
-                    <div key={preset.id} className="flex items-center justify-between p-3 rounded-lg border border-border">
+                  {presets.map((preset) => (
+                    <div
+                      key={preset.id}
+                      className="flex items-center justify-between p-3 rounded-lg border border-border"
+                    >
                       <div>
                         <p className="text-sm font-medium">{preset.name}</p>
-                        <p className="text-xs text-muted-foreground capitalize">{preset.department} • {preset.module_keys.length} modules</p>
+                        <p className="text-xs text-muted-foreground capitalize">
+                          {preset.department} • {preset.module_keys.length}{" "}
+                          modules
+                        </p>
                       </div>
                       <div className="flex flex-wrap gap-1 max-w-[300px]">
-                        {preset.module_keys.map(k => (
-                          <Badge key={k} variant="secondary" className="text-[10px]">
-                            {k.split('/')[1].replace(/-/g, ' ')}
+                        {preset.module_keys.map((k) => (
+                          <Badge
+                            key={k}
+                            variant="secondary"
+                            className="text-[10px]"
+                          >
+                            {k.split("/")[1].replace(/-/g, " ")}
                           </Badge>
                         ))}
                       </div>

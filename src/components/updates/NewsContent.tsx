@@ -1,13 +1,20 @@
-import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
-  Newspaper, Calendar, ExternalLink, Filter, Loader2, Rss, ArrowRight, AlertCircle,
-} from 'lucide-react';
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { getSourceLogoUrl } from '@/lib/sourceLogos';
-import { supabase } from '@/integrations/supabase/client';
-import { format, parseISO, isValid } from 'date-fns';
-import { Link } from '@/lib/router-compat';
+  Newspaper,
+  Calendar,
+  ExternalLink,
+  Filter,
+  Loader2,
+  Rss,
+  ArrowRight,
+  AlertCircle,
+} from "lucide-react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { getSourceLogoUrl } from "@/lib/sourceLogos";
+import { supabase } from "@/integrations/supabase/client";
+import { format, parseISO, isValid } from "date-fns";
+import { Link } from "@/lib/router-compat";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -37,7 +44,13 @@ interface NewsCard {
 
 // ─── Source Logo ──────────────────────────────────────────────────────────────
 
-function SourceLogo({ feedUrl, source }: { feedUrl: string | null; source: string }) {
+function SourceLogo({
+  feedUrl,
+  source,
+}: {
+  feedUrl: string | null;
+  source: string;
+}) {
   const [failed, setFailed] = useState(false);
   const logoUrl = getSourceLogoUrl(feedUrl);
 
@@ -64,17 +77,17 @@ function SourceLogo({ feedUrl, source }: { feedUrl: string | null; source: strin
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export const NewsContent = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const { data: dbItems = [], isLoading } = useQuery({
-    queryKey: ['news_items_public'],
+    queryKey: ["news_items_public"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('feeds')
-        .select('*')
-        .eq('status', 'published')
-        .eq('feed_type', 'news')
-        .order('published_at', { ascending: false });
+        .from("feeds")
+        .select("*")
+        .eq("status", "published")
+        .eq("feed_type", "news")
+        .order("published_at", { ascending: false });
       if (error) throw error;
       return data as DbNewsItem[];
     },
@@ -85,28 +98,34 @@ export const NewsContent = () => {
 
   const feedQueries = useQueries({
     queries: rssFeeds.map((feed) => ({
-      queryKey: ['rss_feed', feed.id],
+      queryKey: ["rss_feed", feed.id],
       staleTime: 5 * 60 * 1000,
       retry: 1,
       queryFn: async (): Promise<NewsCard[]> => {
-        const { data, error } = await supabase.functions.invoke('rss-fetch', {
+        const { data, error } = await supabase.functions.invoke("rss-fetch", {
           body: { feedUrl: feed.rss_feed_url, limit: 20 },
         });
         if (error) throw new Error(error.message);
-        if (!data?.success) throw new Error(data?.error ?? 'Feed error');
-        return (data.items as Array<{ title: string; link: string; summary: string; pubDate: string; guid: string }>).map(
-          (item) => ({
-            key: item.guid || item.link,
-            title: item.title,
-            link: item.link,
-            summary: item.summary,
-            date: item.pubDate,
-            source: feed.source,
-            category: feed.category,
-            feedUrl: feed.rss_feed_url,
-            internalId: null,
-          }),
-        );
+        if (!data?.success) throw new Error(data?.error ?? "Feed error");
+        return (
+          data.items as Array<{
+            title: string;
+            link: string;
+            summary: string;
+            pubDate: string;
+            guid: string;
+          }>
+        ).map((item) => ({
+          key: item.guid || item.link,
+          title: item.title,
+          link: item.link,
+          summary: item.summary,
+          date: item.pubDate,
+          source: feed.source,
+          category: feed.category,
+          feedUrl: feed.rss_feed_url,
+          internalId: null,
+        }));
       },
     })),
   });
@@ -123,8 +142,8 @@ export const NewsContent = () => {
       key: i.id,
       title: i.title,
       link: i.link,
-      summary: i.summary ?? '',
-      date: i.published_at ?? '',
+      summary: i.summary ?? "",
+      date: i.published_at ?? "",
       source: i.source,
       category: i.category,
       feedUrl: null,
@@ -138,11 +157,11 @@ export const NewsContent = () => {
 
   const categories = useMemo(() => {
     const set = new Set(dbItems.map((i) => i.category));
-    return ['All', ...Array.from(set)];
+    return ["All", ...Array.from(set)];
   }, [dbItems]);
 
   const filteredItems =
-    activeCategory === 'All'
+    activeCategory === "All"
       ? allItems
       : allItems.filter((i) => i.category === activeCategory);
 
@@ -157,9 +176,13 @@ export const NewsContent = () => {
         >
           <div className="flex items-center gap-3 mb-2">
             <Newspaper className="w-6 h-6 text-primary" />
-            <h2 className="text-2xl font-semibold text-foreground">Market News</h2>
+            <h2 className="text-2xl font-semibold text-foreground">
+              Market News
+            </h2>
           </div>
-          <p className="text-muted-foreground">Latest market news, corporate actions, and economic developments.</p>
+          <p className="text-muted-foreground">
+            Latest market news, corporate actions, and economic developments.
+          </p>
         </motion.div>
 
         {/* Category filter */}
@@ -169,7 +192,7 @@ export const NewsContent = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.1 }}
             className="flex items-center gap-2 mb-8 overflow-x-auto pb-2"
-            style={{ scrollbarWidth: 'none' }}
+            style={{ scrollbarWidth: "none" }}
           >
             <Filter className="w-4 h-4 text-muted-foreground shrink-0" />
             {categories.map((cat) => (
@@ -178,8 +201,8 @@ export const NewsContent = () => {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 text-sm rounded-full whitespace-nowrap transition-colors ${
                   activeCategory === cat
-                    ? 'bg-primary text-primary-foreground font-medium'
-                    : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
+                    ? "bg-primary text-primary-foreground font-medium"
+                    : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {cat}
@@ -205,22 +228,29 @@ export const NewsContent = () => {
             >
               <AlertCircle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-foreground">{feed.source} — Feed unavailable</p>
+                <p className="font-medium text-foreground">
+                  {feed.source} — Feed unavailable
+                </p>
                 <p className="text-muted-foreground mt-0.5">
-                  {q.error instanceof Error ? q.error.message : 'Feed error'}
+                  {q.error instanceof Error ? q.error.message : "Feed error"}
                 </p>
               </div>
             </div>
           ))}
 
         {/* Empty state */}
-        {!isLoading && !feedsLoading && allItems.length === 0 && failedFeeds.length === 0 && (
-          <div className="text-center py-20 text-muted-foreground">
-            <Newspaper className="h-10 w-10 mx-auto mb-3 opacity-30" />
-            <p className="font-medium">No news items available yet.</p>
-            <p className="text-sm mt-1">Check back soon for the latest updates.</p>
-          </div>
-        )}
+        {!isLoading &&
+          !feedsLoading &&
+          allItems.length === 0 &&
+          failedFeeds.length === 0 && (
+            <div className="text-center py-20 text-muted-foreground">
+              <Newspaper className="h-10 w-10 mx-auto mb-3 opacity-30" />
+              <p className="font-medium">No news items available yet.</p>
+              <p className="text-sm mt-1">
+                Check back soon for the latest updates.
+              </p>
+            </div>
+          )}
 
         {/* Items — globally sorted newest-first across all feeds */}
         {!feedsLoading && filteredItems.length > 0 && (
@@ -230,7 +260,10 @@ export const NewsContent = () => {
                 key={item.key}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: Math.min(0.04 * index, 0.6) }}
+                transition={{
+                  duration: 0.3,
+                  delay: Math.min(0.04 * index, 0.6),
+                }}
                 className="flex gap-4 p-5 bg-muted/30 rounded-lg border border-border/50 hover:shadow-md hover:border-primary/20 transition-all group"
               >
                 {item.internalId ? (
@@ -250,7 +283,7 @@ export const NewsContent = () => {
                     </Link>
                   ) : (
                     <a
-                      href={item.link ?? '#'}
+                      href={item.link ?? "#"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-base font-semibold text-foreground hover:text-primary transition-colors group-hover:text-primary"
@@ -259,7 +292,9 @@ export const NewsContent = () => {
                     </a>
                   )}
                   {item.summary && (
-                    <p className="text-sm text-muted-foreground mb-2 mt-1 line-clamp-2">{item.summary}</p>
+                    <p className="text-sm text-muted-foreground mb-2 mt-1 line-clamp-2">
+                      {item.summary}
+                    </p>
                   )}
                   <div className="flex items-center gap-3 flex-wrap mt-1">
                     <span className="px-2.5 py-0.5 text-xs font-medium rounded-full bg-blue-500/10 text-blue-600">
@@ -268,10 +303,12 @@ export const NewsContent = () => {
                     {item.date && isValid(new Date(item.date)) && (
                       <span className="text-xs text-muted-foreground flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
-                        {format(new Date(item.date), 'MMM d, yyyy')}
+                        {format(new Date(item.date), "MMM d, yyyy")}
                       </span>
                     )}
-                    <span className="text-xs text-muted-foreground">via {item.source}</span>
+                    <span className="text-xs text-muted-foreground">
+                      via {item.source}
+                    </span>
                     {!item.internalId && (
                       <span className="text-xs text-muted-foreground flex items-center gap-1">
                         <Rss className="h-3 w-3" /> RSS
@@ -289,7 +326,7 @@ export const NewsContent = () => {
                   </Link>
                 ) : (
                   <a
-                    href={item.link ?? '#'}
+                    href={item.link ?? "#"}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="self-center shrink-0 p-2 rounded-full hover:bg-muted transition-colors"

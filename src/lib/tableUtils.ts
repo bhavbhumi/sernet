@@ -1,12 +1,12 @@
 // Callers supply non-empty, padded and pipe-escaped rows; detection stays input-specific.
 function serializeMarkdownTable(rows: string[][]): string {
   const header = rows[0];
-  if (!header) return '';
+  if (!header) return "";
   return [
-    `| ${header.join(' | ')} |`,
-    `| ${header.map(() => '---').join(' | ')} |`,
-    ...rows.slice(1).map(row => `| ${row.join(' | ')} |`),
-  ].join('\n');
+    `| ${header.join(" | ")} |`,
+    `| ${header.map(() => "---").join(" | ")} |`,
+    ...rows.slice(1).map((row) => `| ${row.join(" | ")} |`),
+  ].join("\n");
 }
 
 /**
@@ -14,60 +14,62 @@ function serializeMarkdownTable(rows: string[][]): string {
  */
 export function htmlTableToMarkdown(html: string): string | null {
   const parser = new DOMParser();
-  const doc = parser.parseFromString(html, 'text/html');
-  const tables = doc.querySelectorAll('table');
+  const doc = parser.parseFromString(html, "text/html");
+  const tables = doc.querySelectorAll("table");
   if (tables.length === 0) return null;
 
   const results: string[] = [];
 
   tables.forEach((table) => {
     const rows: string[][] = [];
-    table.querySelectorAll('tr').forEach((tr) => {
+    table.querySelectorAll("tr").forEach((tr) => {
       const cells: string[] = [];
-      tr.querySelectorAll('th, td').forEach((cell) => {
-        cells.push((cell.textContent ?? '').trim().replace(/\|/g, '\\|'));
+      tr.querySelectorAll("th, td").forEach((cell) => {
+        cells.push((cell.textContent ?? "").trim().replace(/\|/g, "\\|"));
       });
       if (cells.length > 0) rows.push(cells);
     });
 
     if (rows.length < 1) return;
 
-    const maxCols = Math.max(...rows.map(r => r.length));
-    const normalized = rows.map(r => {
+    const maxCols = Math.max(...rows.map((r) => r.length));
+    const normalized = rows.map((r) => {
       const padded = [...r];
-      while (padded.length < maxCols) padded.push('');
+      while (padded.length < maxCols) padded.push("");
       return padded;
     });
 
     results.push(serializeMarkdownTable(normalized));
   });
 
-  return results.length > 0 ? results.join('\n\n') : null;
+  return results.length > 0 ? results.join("\n\n") : null;
 }
 
 /**
  * Converts tab-separated plain text into markdown pipe-table syntax.
  */
 export function tabTextToMarkdown(text: string): string | null {
-  const lines = text.split('\n').filter(l => l.trim() !== '');
+  const lines = text.split("\n").filter((l) => l.trim() !== "");
   if (lines.length < 2) return null;
 
   // Check if lines are consistently tab-separated with 2+ columns
-  const splitLines = lines.map(l => l.split('\t').map(c => c.trim()));
-  const colCounts = splitLines.map(r => r.filter(c => c.length > 0).length);
+  const splitLines = lines.map((l) => l.split("\t").map((c) => c.trim()));
+  const colCounts = splitLines.map((r) => r.filter((c) => c.length > 0).length);
 
   // Need at least 2 columns consistently
   if (colCounts[0] < 2) return null;
   // At least 60% of rows should have similar column count (allow some variance)
   const expectedCols = colCounts[0];
-  const matching = colCounts.filter(c => c >= 2 && Math.abs(c - expectedCols) <= 1).length;
+  const matching = colCounts.filter(
+    (c) => c >= 2 && Math.abs(c - expectedCols) <= 1,
+  ).length;
   if (matching / colCounts.length < 0.6) return null;
 
-  const maxCols = Math.max(...splitLines.map(r => r.length));
-  const normalized = splitLines.map(r => {
+  const maxCols = Math.max(...splitLines.map((r) => r.length));
+  const normalized = splitLines.map((r) => {
     const padded = [...r];
-    while (padded.length < maxCols) padded.push('');
-    return padded.map(c => c.replace(/\|/g, '\\|'));
+    while (padded.length < maxCols) padded.push("");
+    return padded.map((c) => c.replace(/\|/g, "\\|"));
   });
 
   return serializeMarkdownTable(normalized);
@@ -77,13 +79,13 @@ export function tabTextToMarkdown(text: string): string | null {
  * Creates an onPaste handler for a textarea that auto-converts tables to markdown.
  * Handles both HTML tables (from web) and tab-separated text (from Excel/Sheets).
  */
-export function createTablePasteHandler(
-  setForm: (updater: (prev: any) => any) => void,
-  fieldKey: string = 'body'
+export function createTablePasteHandler<T extends object>(
+  setForm: (updater: (prev: T) => T) => void,
+  fieldKey: string = "body",
 ) {
   return (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
     // Try HTML clipboard first (web tables)
-    const htmlData = e.clipboardData.getData('text/html');
+    const htmlData = e.clipboardData.getData("text/html");
     let markdownTable: string | null = null;
 
     if (htmlData) {
@@ -92,8 +94,8 @@ export function createTablePasteHandler(
 
     // If no HTML table found, try plain text with tabs (Excel/Sheets)
     if (!markdownTable) {
-      const plainText = e.clipboardData.getData('text/plain');
-      if (plainText && plainText.includes('\t')) {
+      const plainText = e.clipboardData.getData("text/plain");
+      if (plainText && plainText.includes("\t")) {
         markdownTable = tabTextToMarkdown(plainText);
       }
     }
@@ -109,9 +111,10 @@ export function createTablePasteHandler(
 
     const prefix = currentValue.substring(0, start);
     const suffix = currentValue.substring(end);
-    const newValue = prefix + (prefix.length > 0 ? '\n' : '') + markdownTable + '\n' + suffix;
+    const newValue =
+      prefix + (prefix.length > 0 ? "\n" : "") + markdownTable + "\n" + suffix;
 
-    setForm((f: any) => ({ ...f, [fieldKey]: newValue }));
+    setForm((f) => ({ ...f, [fieldKey]: newValue }));
 
     // Restore cursor position after the inserted table
     requestAnimationFrame(() => {

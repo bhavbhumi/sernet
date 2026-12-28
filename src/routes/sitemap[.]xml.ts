@@ -43,7 +43,17 @@ const STATIC_PATHS = [
 ];
 
 const escapeXml = (v: string) =>
-  v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
+  v.replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&apos;",
+      })[c]!,
+  );
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -62,11 +72,15 @@ export const Route = createFileRoute("/sitemap.xml")({
           .order("slug");
         if (collectionsError) {
           console.error("Sitemap collection query failed", collectionsError);
-          return new Response("Sitemap temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
+          return new Response("Sitemap temporarily unavailable", {
+            status: 503,
+            headers: { "Cache-Control": "no-store" },
+          });
         }
-        for (const collection of collections ?? []) paths.add(`/insights/collections/${collection.slug}`);
+        for (const collection of collections ?? [])
+          paths.add(`/insights/collections/${collection.slug}`);
         const pageSize = 1000;
-        for (let offset = 0; ; ) {
+        for (let offset = 0; ;) {
           const { data, error } = await supabase
             .from("articles")
             .select("id, content_type")
@@ -75,17 +89,26 @@ export const Route = createFileRoute("/sitemap.xml")({
             .range(offset, offset + pageSize - 1);
           if (error) {
             console.error("Sitemap article query failed", error);
-            return new Response("Sitemap temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
+            return new Response("Sitemap temporarily unavailable", {
+              status: 503,
+              headers: { "Cache-Control": "no-store" },
+            });
           }
           if (!data || data.length === 0) break;
-          for (const row of data) paths.add(articlePath(row.id, row.content_type));
+          for (const row of data)
+            paths.add(articlePath(row.id, row.content_type));
           offset += data.length;
           if (data.length < pageSize) break;
         }
-        const urls = [...paths].map((p) => `<url><loc>${escapeXml(BASE_URL + p)}</loc></url>`).join("");
+        const urls = [...paths]
+          .map((p) => `<url><loc>${escapeXml(BASE_URL + p)}</loc></url>`)
+          .join("");
         const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
         return new Response(xml, {
-          headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
         });
       },
     },

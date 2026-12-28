@@ -1,9 +1,8 @@
-import { motion } from 'framer-motion';
-import sernetIcon from '@/assets/sernet-icon.webp';
-import tickFundsLogo from '@/assets/tickfunds-icon.webp';
-import tushilLogo from '@/assets/tushil-icon.webp';
-import choiceFinxLogo from '@/assets/choicefinx-icon.webp';
-
+import { motion } from "framer-motion";
+import sernetIcon from "@/assets/sernet-icon.webp";
+import tickFundsLogo from "@/assets/tickfunds-icon.webp";
+import tushilLogo from "@/assets/tushil-icon.webp";
+import choiceFinxLogo from "@/assets/choicefinx-icon.webp";
 
 interface OrbitLogoProps {
   src: string;
@@ -57,8 +56,8 @@ const OrbitItem = ({
     <motion.div
       className="absolute"
       style={{
-        top: '50%',
-        left: '50%',
+        top: "50%",
+        left: "50%",
         width: s,
         height: s,
         marginTop: -s / 2,
@@ -74,7 +73,7 @@ const OrbitItem = ({
       transition={{
         duration,
         repeat: Infinity,
-        ease: 'linear',
+        ease: "linear",
       }}
     >
       {/* Counter-rotate the logo so it always faces upright */}
@@ -85,7 +84,7 @@ const OrbitItem = ({
         transition={{
           duration,
           repeat: Infinity,
-          ease: 'linear',
+          ease: "linear",
         }}
         style={{ width: s, height: s }}
       >
@@ -97,15 +96,17 @@ const OrbitItem = ({
 
 export const ProductOrbit = () => {
   return (
-    <div className="relative flex items-center justify-center overflow-visible" style={{ width: 460, height: 460 }}>
-
+    <div
+      className="relative flex items-center justify-center overflow-visible"
+      style={{ width: 460, height: 460 }}
+    >
       {/* Outermost orbit ring — dashed */}
       <div
         className="absolute rounded-full border border-dashed"
         style={{
           width: 400,
           height: 400,
-          borderColor: 'hsl(var(--primary) / 0.35)',
+          borderColor: "hsl(var(--primary) / 0.35)",
         }}
       />
 
@@ -115,7 +116,7 @@ export const ProductOrbit = () => {
         style={{
           width: 260,
           height: 260,
-          borderColor: 'hsl(var(--primary) / 0.3)',
+          borderColor: "hsl(var(--primary) / 0.3)",
         }}
       />
 
@@ -125,7 +126,7 @@ export const ProductOrbit = () => {
         style={{
           width: 140,
           height: 140,
-          borderColor: 'hsl(var(--primary) / 0.25)',
+          borderColor: "hsl(var(--primary) / 0.25)",
         }}
       />
 
@@ -135,7 +136,8 @@ export const ProductOrbit = () => {
         style={{
           width: 110,
           height: 110,
-          background: 'radial-gradient(circle, hsl(var(--primary) / 0.2) 0%, transparent 70%)',
+          background:
+            "radial-gradient(circle, hsl(var(--primary) / 0.2) 0%, transparent 70%)",
         }}
       />
 
@@ -145,10 +147,14 @@ export const ProductOrbit = () => {
         style={{
           width: 72,
           height: 72,
-          background: 'hsl(var(--background))',
+          background: "hsl(var(--background))",
         }}
       >
-        <img src={sernetIcon} alt="SERNET" className="w-12 h-12 object-contain" />
+        <img
+          src={sernetIcon}
+          alt="SERNET"
+          className="w-12 h-12 object-contain"
+        />
       </div>
 
       {/* Inner orbit: TickFunds (top) & Tushil (bottom) */}
@@ -182,10 +188,30 @@ export const ProductOrbit = () => {
 
       {/* Decorative dots on different rings in SERNET brand colors */}
       {[
-        { angle: 45, radius: 70, color: 'hsl(210 80% 55% / 0.5)', duration: 18 },    // blue - inner ring
-        { angle: 200, radius: 130, color: 'hsl(45 90% 50% / 0.45)', duration: 18 },   // gold - middle ring
-        { angle: 320, radius: 130, color: 'hsl(0 70% 50% / 0.4)', duration: 26 },     // red - middle ring
-        { angle: 135, radius: 200, color: 'hsl(145 60% 40% / 0.45)', duration: 26 },  // green - outer ring
+        {
+          angle: 45,
+          radius: 70,
+          color: "hsl(210 80% 55% / 0.5)",
+          duration: 18,
+        }, // blue - inner ring
+        {
+          angle: 200,
+          radius: 130,
+          color: "hsl(45 90% 50% / 0.45)",
+          duration: 18,
+        }, // gold - middle ring
+        {
+          angle: 320,
+          radius: 130,
+          color: "hsl(0 70% 50% / 0.4)",
+          duration: 26,
+        }, // red - middle ring
+        {
+          angle: 135,
+          radius: 200,
+          color: "hsl(145 60% 40% / 0.45)",
+          duration: 26,
+        }, // green - outer ring
       ].map((dot, i) => (
         <div
           key={i}
@@ -194,8 +220,8 @@ export const ProductOrbit = () => {
             width: 7,
             height: 7,
             background: dot.color,
-            top: '50%',
-            left: '50%',
+            top: "50%",
+            left: "50%",
             marginTop: -3.5,
             marginLeft: -3.5,
             transform: `translate(${Math.cos((dot.angle * Math.PI) / 180) * dot.radius}px, ${Math.sin((dot.angle * Math.PI) / 180) * dot.radius}px)`,

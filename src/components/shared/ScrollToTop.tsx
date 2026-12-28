@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useLocation } from '@/lib/router-compat';
+import { useEffect } from "react";
+import { useLocation } from "@/lib/router-compat";
 
 export function ScrollToTop() {
   const { pathname } = useLocation();

@@ -1,18 +1,19 @@
-import { useState, useEffect } from 'react';
-import { AdminLayout } from '@/components/admin/AdminLayout';
-import { supabase } from '@/integrations/supabase/client';
-import { AdminGuard } from '@/components/admin/AdminGuard';
-import { logAudit } from '@/lib/auditLog';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { toast } from 'sonner';
-import { Save, BookOpen } from 'lucide-react';
+import { errorMessage } from "@/lib/dataTypes";
+import { useState, useEffect } from "react";
+import { AdminLayout } from "@/components/admin/AdminLayout";
+import { supabase } from "@/integrations/supabase/client";
+import { AdminGuard } from "@/components/admin/AdminGuard";
+import { logAudit } from "@/lib/auditLog";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { Save, BookOpen } from "lucide-react";
 
 export default function AdminInvestorCharter() {
-  const [body, setBody] = useState('');
-  const [reviewedOn, setReviewedOn] = useState('');
+  const [body, setBody] = useState("");
+  const [reviewedOn, setReviewedOn] = useState("");
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -20,12 +21,12 @@ export default function AdminInvestorCharter() {
     (async () => {
       setLoading(true);
       const { data } = await supabase
-        .from('legal_pages' as any)
-        .select('body, last_reviewed_on')
-        .eq('slug', 'investor-charter')
+        .from("legal_pages")
+        .select("body, last_reviewed_on")
+        .eq("slug", "investor-charter")
         .single();
-      setBody((data as any)?.body || '');
-      setReviewedOn((data as any)?.last_reviewed_on || '');
+      setBody(data?.body || "");
+      setReviewedOn(data?.last_reviewed_on || "");
       setLoading(false);
     })();
   }, []);
@@ -34,14 +35,23 @@ export default function AdminInvestorCharter() {
     setSaving(true);
     try {
       const { error } = await supabase
-        .from('legal_pages' as any)
-        .update({ body, last_reviewed_on: reviewedOn || null, updated_at: new Date().toISOString() } as any)
-        .eq('slug', 'investor-charter');
+        .from("legal_pages")
+        .update({
+          body,
+          last_reviewed_on: reviewedOn || null,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("slug", "investor-charter");
       if (error) throw error;
-      await logAudit({ action: 'update', entity_type: 'legal_page', entity_id: 'investor-charter', details: { slug: 'investor-charter' } });
-      toast.success('Investor Charter saved successfully');
-    } catch (err: any) {
-      toast.error(err.message || 'Failed to save');
+      await logAudit({
+        action: "update",
+        entity_type: "legal_page",
+        entity_id: "investor-charter",
+        details: { slug: "investor-charter" },
+      });
+      toast.success("Investor Charter saved successfully");
+    } catch (err) {
+      toast.error(errorMessage(err) || "Failed to save");
     } finally {
       setSaving(false);
     }
@@ -49,16 +59,26 @@ export default function AdminInvestorCharter() {
 
   return (
     <AdminGuard>
-      <AdminLayout title="Investor Charter" subtitle="Manage investor guidance for mutual fund and PMS distribution">
+      <AdminLayout
+        title="Investor Charter"
+        subtitle="Manage investor guidance for mutual fund and PMS distribution"
+      >
         <div className="p-6 space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-muted-foreground">
               <BookOpen className="w-5 h-5" />
-              <span className="text-sm">Investor guidance and links to the applicable product provider’s charter.</span>
+              <span className="text-sm">
+                Investor guidance and links to the applicable product provider’s
+                charter.
+              </span>
             </div>
-            <Button onClick={handleSave} disabled={saving || loading} className="gap-2">
+            <Button
+              onClick={handleSave}
+              disabled={saving || loading}
+              className="gap-2"
+            >
               <Save className="w-4 h-4" />
-              {saving ? 'Saving…' : 'Save Changes'}
+              {saving ? "Saving…" : "Save Changes"}
             </Button>
           </div>
 
@@ -79,7 +99,8 @@ export default function AdminInvestorCharter() {
                 Investor Charter — Content (HTML)
               </span>
               <span className="text-xs text-muted-foreground">
-                Supports HTML tags: &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;ol&gt;, &lt;table&gt;, &lt;a&gt;, etc.
+                Supports HTML tags: &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;,
+                &lt;ol&gt;, &lt;table&gt;, &lt;a&gt;, etc.
               </span>
             </div>
             {loading ? (

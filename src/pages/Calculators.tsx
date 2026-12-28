@@ -1,33 +1,33 @@
-import { useState } from 'react';
-import { Layout } from '@/components/layout/Layout';
-import { PageHero } from '@/components/layout/PageHero';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { motion, AnimatePresence } from 'framer-motion';
-import BrokerageCalcContent from '@/components/calculators/BrokerageCalcContent';
-import MarginCalcContent from '@/components/calculators/MarginCalcContent';
-import FundsCalcContent from '@/components/calculators/FundsCalcContent';
-import BondCalcContent from '@/components/calculators/BondCalcContent';
-import GoalCalcContent from '@/components/calculators/GoalCalcContent';
-import InsuranceNeedCalcContent from '@/components/calculators/InsuranceNeedCalcContent';
+import { useState } from "react";
+import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { motion, AnimatePresence } from "framer-motion";
+import BrokerageCalcContent from "@/components/calculators/BrokerageCalcContent";
+import MarginCalcContent from "@/components/calculators/MarginCalcContent";
+import FundsCalcContent from "@/components/calculators/FundsCalcContent";
+import BondCalcContent from "@/components/calculators/BondCalcContent";
+import GoalCalcContent from "@/components/calculators/GoalCalcContent";
+import InsuranceNeedCalcContent from "@/components/calculators/InsuranceNeedCalcContent";
 
-type ServiceTab = 'Trading' | 'Investment' | 'Insurance';
-const serviceTabs: ServiceTab[] = ['Trading', 'Investment', 'Insurance'];
+type ServiceTab = "Trading" | "Investment" | "Insurance";
+const serviceTabs: ServiceTab[] = ["Trading", "Investment", "Insurance"];
 
 const subTabs: Record<ServiceTab, string[]> = {
-  Trading: ['Brokerage', 'Margin'],
-  Investment: ['Funds', 'Goal Planner', 'Bonds'],
-  Insurance: ['Need Estimator'],
+  Trading: ["Brokerage", "Margin"],
+  Investment: ["Funds", "Goal Planner", "Bonds"],
+  Insurance: ["Need Estimator"],
 };
 
 const serviceDescriptions: Record<ServiceTab, string> = {
-  Trading: 'Estimate brokerage costs, margins & leverage for your trades',
-  Investment: 'Plan fund investments, transfers, withdrawals and bond yields',
-  Insurance: 'Find out how much life cover your family truly needs',
+  Trading: "Estimate brokerage costs, margins & leverage for your trades",
+  Investment: "Plan fund investments, transfers, withdrawals and bond yields",
+  Insurance: "Find out how much life cover your family truly needs",
 };
 
 const Calculators = () => {
-  const [activeService, setActiveService] = useState<ServiceTab>('Investment');
-  const [activeSubTab, setActiveSubTab] = useState<string>('Funds');
+  const [activeService, setActiveService] = useState<ServiceTab>("Investment");
+  const [activeSubTab, setActiveSubTab] = useState<string>("Funds");
 
   const handleServiceChange = (service: ServiceTab) => {
     setActiveService(service);
@@ -35,16 +35,16 @@ const Calculators = () => {
   };
 
   const renderContent = () => {
-    if (activeService === 'Trading') {
-      if (activeSubTab === 'Brokerage') return <BrokerageCalcContent />;
-      if (activeSubTab === 'Margin') return <MarginCalcContent />;
+    if (activeService === "Trading") {
+      if (activeSubTab === "Brokerage") return <BrokerageCalcContent />;
+      if (activeSubTab === "Margin") return <MarginCalcContent />;
     }
-    if (activeService === 'Investment') {
-      if (activeSubTab === 'Funds') return <FundsCalcContent />;
-      if (activeSubTab === 'Goal Planner') return <GoalCalcContent />;
-      if (activeSubTab === 'Bonds') return <BondCalcContent />;
+    if (activeService === "Investment") {
+      if (activeSubTab === "Funds") return <FundsCalcContent />;
+      if (activeSubTab === "Goal Planner") return <GoalCalcContent />;
+      if (activeSubTab === "Bonds") return <BondCalcContent />;
     }
-    if (activeService === 'Insurance') {
+    if (activeService === "Insurance") {
       return <InsuranceNeedCalcContent />;
     }
     return null;
@@ -67,15 +67,18 @@ const Calculators = () => {
       {/* ── Service tabs (primary) ── */}
       <div className="border-b border-border sticky top-16 z-20 bg-background/95 backdrop-blur-xs">
         <div className="container-sernet">
-          <div className="flex gap-0 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+          <div
+            className="flex gap-0 overflow-x-auto"
+            style={{ scrollbarWidth: "none" }}
+          >
             {serviceTabs.map((service) => (
               <button
                 key={service}
                 onClick={() => handleServiceChange(service)}
                 className={`pb-3.5 pt-4 px-5 text-[1.0625rem] transition-colors relative whitespace-nowrap ${
                   activeService === service
-                    ? 'text-foreground font-medium'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? "text-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {service}
@@ -101,8 +104,8 @@ const Calculators = () => {
                 onClick={() => setActiveSubTab(sub)}
                 className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
                   activeSubTab === sub
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-background border border-border text-muted-foreground hover:text-foreground hover:border-primary/50'
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-background border border-border text-muted-foreground hover:text-foreground hover:border-primary/50"
                 }`}
               >
                 {sub}

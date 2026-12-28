@@ -330,6 +330,20 @@
       "when": 1798449324585,
       "tag": "0046_verify_agreement_expense_access",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1798449889773,
+      "tag": "0047_protect_public_submissions_and_private_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1798450378075,
+      "tag": "0048_verify_public_warning_protections",
+      "breakpoints": true
     }
   ]
 }

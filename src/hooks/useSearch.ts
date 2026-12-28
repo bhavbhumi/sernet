@@ -1,10 +1,17 @@
-import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/integrations/supabase/client';
-import { useDebounce } from './useDebounce';
+import { useState, useEffect, useCallback } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useDebounce } from "./useDebounce";
 
 export interface SearchResult {
   id: string;
-  content_type: 'article' | 'analysis' | 'circular' | 'news' | 'bulletin' | 'press' | 'report';
+  content_type:
+    | "article"
+    | "analysis"
+    | "circular"
+    | "news"
+    | "bulletin"
+    | "press"
+    | "report";
   title: string;
   excerpt: string | null;
   category: string | null;
@@ -14,24 +21,25 @@ export interface SearchResult {
 }
 
 const TYPE_LABEL: Record<string, string> = {
-  article: 'Article',
-  analysis: 'Analysis',
-  circular: 'Circular',
-  news: 'News',
-  bulletin: 'Bulletin',
-  press: 'Press',
-  report: 'Report',
+  article: "Article",
+  analysis: "Analysis",
+  circular: "Circular",
+  news: "News",
+  bulletin: "Bulletin",
+  press: "Press",
+  report: "Report",
 };
 
-const TYPE_ROUTE: Record<string, (id: string, url?: string | null) => string> = {
-  article: (id) => `/insights/articles/${id}`,
-  analysis: (id) => `/insights/analysis/${id}`,
-  circular: (_id, url) => url || '/updates',
-  news: (_id, url) => url || '/updates',
-  bulletin: () => '/insights',
-  press: (_id, url) => url || '/about?tab=Press',
-  report: (id) => `/insights/articles/${id}`,
-};
+const TYPE_ROUTE: Record<string, (id: string, url?: string | null) => string> =
+  {
+    article: (id) => `/insights/articles/${id}`,
+    analysis: (id) => `/insights/analysis/${id}`,
+    circular: (_id, url) => url || "/updates",
+    news: (_id, url) => url || "/updates",
+    bulletin: () => "/insights",
+    press: (_id, url) => url || "/about?tab=Press",
+    report: (id) => `/insights/articles/${id}`,
+  };
 
 export function useSearch(query: string) {
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -45,14 +53,14 @@ export function useSearch(query: string) {
     }
     setLoading(true);
     try {
-      const { data, error } = await supabase.rpc('search_content', {
+      const { data, error } = await supabase.rpc("search_content", {
         query_text: q.trim(),
         result_limit: 20,
       });
       if (error) throw error;
       setResults((data as SearchResult[]) || []);
     } catch (err) {
-      console.error('Search error:', err);
+      console.error("Search error:", err);
       setResults([]);
     } finally {
       setLoading(false);
@@ -64,12 +72,15 @@ export function useSearch(query: string) {
   }, [debouncedQuery, search]);
 
   // Group results by content type
-  const grouped = results.reduce<Record<string, SearchResult[]>>((acc, item) => {
-    const key = item.content_type;
-    if (!acc[key]) acc[key] = [];
-    acc[key].push(item);
-    return acc;
-  }, {});
+  const grouped = results.reduce<Record<string, SearchResult[]>>(
+    (acc, item) => {
+      const key = item.content_type;
+      if (!acc[key]) acc[key] = [];
+      acc[key].push(item);
+      return acc;
+    },
+    {},
+  );
 
   return { results, grouped, loading, TYPE_LABEL, TYPE_ROUTE };
 }

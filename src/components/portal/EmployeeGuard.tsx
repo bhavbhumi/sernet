@@ -1,7 +1,7 @@
-
-import { createContext, useContext, useEffect, useState } from 'react';
-import { useNavigate } from '@/lib/router-compat';
-import { supabase } from '@/integrations/supabase/client';
+import { useCallback } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { useNavigate } from "@/lib/router-compat";
+import { supabase } from "@/integrations/supabase/client";
 
 interface EmployeeSession {
   userId: string;
@@ -23,7 +23,11 @@ interface EmployeeContextValue {
   refreshProfile: () => Promise<void>;
 }
 
-const EmployeeContext = createContext<EmployeeContextValue>({ session: null, loading: true, refreshProfile: async () => {} });
+const EmployeeContext = createContext<EmployeeContextValue>({
+  session: null,
+  loading: true,
+  refreshProfile: async () => {},
+});
 
 export const useEmployeeSession = () => useContext(EmployeeContext);
 
@@ -32,36 +36,38 @@ export function EmployeeGuard({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<EmployeeSession | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const loadProfile = async () => {
-    const { data: { session: authSession } } = await supabase.auth.getSession();
+  const loadProfile = useCallback(async () => {
+    const {
+      data: { session: authSession },
+    } = await supabase.auth.getSession();
     if (!authSession) {
-      navigate('/login');
+      navigate("/login");
       setLoading(false);
       return;
     }
 
     const { data: employee } = await supabase
-      .from('employees')
-      .select('*')
-      .eq('user_id', authSession.user.id)
+      .from("employees")
+      .select("*")
+      .eq("user_id", authSession.user.id)
       .maybeSingle();
 
-    if (!employee || employee.status !== 'active') {
-      navigate('/login');
+    if (!employee || employee.status !== "active") {
+      navigate("/login");
       setLoading(false);
       return;
     }
 
     // Check if also admin
     const { data: roleData } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', authSession.user.id)
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", authSession.user.id)
       .maybeSingle();
 
     setSession({
       userId: authSession.user.id,
-      email: authSession.user.email || employee.email || '',
+      email: authSession.user.email || employee.email || "",
       employeeId: employee.id,
       fullName: employee.full_name,
       department: employee.department,
@@ -72,27 +78,31 @@ export function EmployeeGuard({ children }: { children: React.ReactNode }) {
       hasAdminAccess: !!roleData,
     });
     setLoading(false);
-  };
+  }, [navigate]);
 
   useEffect(() => {
     loadProfile();
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_OUT') {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
         setSession(null);
-        navigate('/login');
+        navigate("/login");
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [navigate]);
+  }, [loadProfile, navigate]);
 
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-muted-foreground">Loading your portal...</p>
+          <p className="text-sm text-muted-foreground">
+            Loading your portal...
+          </p>
         </div>
       </div>
     );
@@ -101,7 +111,9 @@ export function EmployeeGuard({ children }: { children: React.ReactNode }) {
   if (!session) return null;
 
   return (
-    <EmployeeContext.Provider value={{ session, loading, refreshProfile: loadProfile }}>
+    <EmployeeContext.Provider
+      value={{ session, loading, refreshProfile: loadProfile }}
+    >
       {children}
     </EmployeeContext.Provider>
   );

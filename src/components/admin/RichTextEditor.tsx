@@ -1,29 +1,60 @@
-import { useEditor, EditorContent } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import Link from '@tiptap/extension-link';
-import Underline from '@tiptap/extension-underline';
-import { Table } from '@tiptap/extension-table';
-import { TableRow } from '@tiptap/extension-table-row';
-import { TableCell } from '@tiptap/extension-table-cell';
-import { TableHeader } from '@tiptap/extension-table-header';
-import { Extension } from '@tiptap/core';
-import { useEffect, useCallback } from 'react';
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import Link from "@tiptap/extension-link";
+import Underline from "@tiptap/extension-underline";
+import { Table } from "@tiptap/extension-table";
+import { TableRow } from "@tiptap/extension-table-row";
+import { TableCell } from "@tiptap/extension-table-cell";
+import { TableHeader } from "@tiptap/extension-table-header";
+import { Extension } from "@tiptap/core";
+import { useEffect, useCallback } from "react";
 import {
-  Bold, Italic, Underline as UnderlineIcon, Strikethrough,
-  Heading1, Heading2, Heading3, List, ListOrdered, Quote,
-  Link as LinkIcon, Table as TableIcon, Undo, Redo, Code, Minus,
-  Indent, Outdent
-} from 'lucide-react';
-import { Toggle } from '@/components/ui/toggle';
-import { Separator } from '@/components/ui/separator';
+  Bold,
+  Italic,
+  Underline as UnderlineIcon,
+  Strikethrough,
+  Heading1,
+  Heading2,
+  Heading3,
+  List,
+  ListOrdered,
+  Quote,
+  Link as LinkIcon,
+  Table as TableIcon,
+  Undo,
+  Redo,
+  Code,
+  Minus,
+  Indent,
+  Outdent,
+} from "lucide-react";
+import { Toggle } from "@/components/ui/toggle";
+import { Separator } from "@/components/ui/separator";
 
 interface RichTextEditorProps {
   value: string;
   onChange: (html: string) => void;
 }
 
-const ToolbarButton = ({ active, onClick, children, title }: { active?: boolean; onClick: () => void; children: React.ReactNode; title: string }) => (
-  <Toggle size="sm" pressed={active} onPressedChange={() => onClick()} aria-label={title} title={title} className="h-7 w-7 p-0 data-[state=on]:bg-primary/15 data-[state=on]:text-primary">
+const ToolbarButton = ({
+  active,
+  onClick,
+  children,
+  title,
+}: {
+  active?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  title: string;
+}) => (
+  <Toggle
+    size="sm"
+    pressed={active}
+    onPressedChange={() => onClick()}
+    aria-label={title}
+    title={title}
+    className="h-7 w-7 p-0 data-[state=on]:bg-primary/15 data-[state=on]:text-primary"
+  >
     {children}
   </Toggle>
 );
@@ -110,18 +141,18 @@ const editorStyles = `
 `;
 
 const TabIndent = Extension.create({
-  name: 'tabIndent',
+  name: "tabIndent",
   addKeyboardShortcuts() {
     return {
       Tab: ({ editor: ed }) => {
-        if (ed.isActive('listItem')) {
-          return ed.chain().focus().sinkListItem('listItem').run();
+        if (ed.isActive("listItem")) {
+          return ed.chain().focus().sinkListItem("listItem").run();
         }
         return false;
       },
-      'Shift-Tab': ({ editor: ed }) => {
-        if (ed.isActive('listItem')) {
-          return ed.chain().focus().liftListItem('listItem').run();
+      "Shift-Tab": ({ editor: ed }) => {
+        if (ed.isActive("listItem")) {
+          return ed.chain().focus().liftListItem("listItem").run();
         }
         return false;
       },
@@ -146,35 +177,43 @@ export function RichTextEditor({ value, onChange }: RichTextEditorProps) {
       TableCell,
       TabIndent,
     ],
-    content: value || '',
+    content: value || "",
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
     editorProps: {
       attributes: {
-        class: 'max-w-none focus:outline-hidden',
+        class: "max-w-none focus:outline-hidden",
       },
     },
   });
 
-
   useEffect(() => {
     if (editor && value !== editor.getHTML()) {
-      editor.commands.setContent(value || '');
+      editor.commands.setContent(value || "");
     }
-  }, [value]);
+  }, [value, editor]);
 
   const addLink = useCallback(() => {
     if (!editor) return;
-    const url = window.prompt('Enter URL:');
+    const url = window.prompt("Enter URL:");
     if (url) {
-      editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
+      editor
+        .chain()
+        .focus()
+        .extendMarkRange("link")
+        .setLink({ href: url })
+        .run();
     }
   }, [editor]);
 
   const addTable = useCallback(() => {
     if (!editor) return;
-    editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
+    editor
+      .chain()
+      .focus()
+      .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+      .run();
   }, [editor]);
 
   if (!editor) return null;
@@ -184,61 +223,124 @@ export function RichTextEditor({ value, onChange }: RichTextEditorProps) {
       <style>{editorStyles}</style>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-0.5 px-2 py-1.5 border-b border-border bg-muted/30">
-        <ToolbarButton active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()} title="Bold">
+        <ToolbarButton
+          active={editor.isActive("bold")}
+          onClick={() => editor.chain().focus().toggleBold().run()}
+          title="Bold"
+        >
           <Bold className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()} title="Italic">
+        <ToolbarButton
+          active={editor.isActive("italic")}
+          onClick={() => editor.chain().focus().toggleItalic().run()}
+          title="Italic"
+        >
           <Italic className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton active={editor.isActive('underline')} onClick={() => editor.chain().focus().toggleUnderline().run()} title="Underline">
+        <ToolbarButton
+          active={editor.isActive("underline")}
+          onClick={() => editor.chain().focus().toggleUnderline().run()}
+          title="Underline"
+        >
           <UnderlineIcon className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton active={editor.isActive('strike')} onClick={() => editor.chain().focus().toggleStrike().run()} title="Strikethrough">
+        <ToolbarButton
+          active={editor.isActive("strike")}
+          onClick={() => editor.chain().focus().toggleStrike().run()}
+          title="Strikethrough"
+        >
           <Strikethrough className="h-3.5 w-3.5" />
         </ToolbarButton>
 
         <Separator orientation="vertical" className="h-5 mx-1" />
 
-        <ToolbarButton active={editor.isActive('heading', { level: 1 })} onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} title="Heading 1">
+        <ToolbarButton
+          active={editor.isActive("heading", { level: 1 })}
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 1 }).run()
+          }
+          title="Heading 1"
+        >
           <Heading1 className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} title="Heading 2">
+        <ToolbarButton
+          active={editor.isActive("heading", { level: 2 })}
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 2 }).run()
+          }
+          title="Heading 2"
+        >
           <Heading2 className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton active={editor.isActive('heading', { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} title="Heading 3">
+        <ToolbarButton
+          active={editor.isActive("heading", { level: 3 })}
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 3 }).run()
+          }
+          title="Heading 3"
+        >
           <Heading3 className="h-3.5 w-3.5" />
         </ToolbarButton>
 
         <Separator orientation="vertical" className="h-5 mx-1" />
 
-        <ToolbarButton active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()} title="Bullet List">
+        <ToolbarButton
+          active={editor.isActive("bulletList")}
+          onClick={() => editor.chain().focus().toggleBulletList().run()}
+          title="Bullet List"
+        >
           <List className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton active={editor.isActive('orderedList')} onClick={() => editor.chain().focus().toggleOrderedList().run()} title="Numbered List">
+        <ToolbarButton
+          active={editor.isActive("orderedList")}
+          onClick={() => editor.chain().focus().toggleOrderedList().run()}
+          title="Numbered List"
+        >
           <ListOrdered className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton onClick={() => editor.chain().focus().sinkListItem('listItem').run()} title="Indent (Tab)">
+        <ToolbarButton
+          onClick={() => editor.chain().focus().sinkListItem("listItem").run()}
+          title="Indent (Tab)"
+        >
           <Indent className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton onClick={() => editor.chain().focus().liftListItem('listItem').run()} title="Outdent (Shift+Tab)">
+        <ToolbarButton
+          onClick={() => editor.chain().focus().liftListItem("listItem").run()}
+          title="Outdent (Shift+Tab)"
+        >
           <Outdent className="h-3.5 w-3.5" />
         </ToolbarButton>
 
         <Separator orientation="vertical" className="h-5 mx-1" />
 
-        <ToolbarButton active={editor.isActive('blockquote')} onClick={() => editor.chain().focus().toggleBlockquote().run()} title="Blockquote">
+        <ToolbarButton
+          active={editor.isActive("blockquote")}
+          onClick={() => editor.chain().focus().toggleBlockquote().run()}
+          title="Blockquote"
+        >
           <Quote className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton active={editor.isActive('codeBlock')} onClick={() => editor.chain().focus().toggleCodeBlock().run()} title="Code Block">
+        <ToolbarButton
+          active={editor.isActive("codeBlock")}
+          onClick={() => editor.chain().focus().toggleCodeBlock().run()}
+          title="Code Block"
+        >
           <Code className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Horizontal Rule">
+        <ToolbarButton
+          onClick={() => editor.chain().focus().setHorizontalRule().run()}
+          title="Horizontal Rule"
+        >
           <Minus className="h-3.5 w-3.5" />
         </ToolbarButton>
 
         <Separator orientation="vertical" className="h-5 mx-1" />
 
-        <ToolbarButton active={editor.isActive('link')} onClick={addLink} title="Insert Link">
+        <ToolbarButton
+          active={editor.isActive("link")}
+          onClick={addLink}
+          title="Insert Link"
+        >
           <LinkIcon className="h-3.5 w-3.5" />
         </ToolbarButton>
         <ToolbarButton onClick={addTable} title="Insert Table">
@@ -247,10 +349,16 @@ export function RichTextEditor({ value, onChange }: RichTextEditorProps) {
 
         <Separator orientation="vertical" className="h-5 mx-1" />
 
-        <ToolbarButton onClick={() => editor.chain().focus().undo().run()} title="Undo">
+        <ToolbarButton
+          onClick={() => editor.chain().focus().undo().run()}
+          title="Undo"
+        >
           <Undo className="h-3.5 w-3.5" />
         </ToolbarButton>
-        <ToolbarButton onClick={() => editor.chain().focus().redo().run()} title="Redo">
+        <ToolbarButton
+          onClick={() => editor.chain().focus().redo().run()}
+          title="Redo"
+        >
           <Redo className="h-3.5 w-3.5" />
         </ToolbarButton>
       </div>

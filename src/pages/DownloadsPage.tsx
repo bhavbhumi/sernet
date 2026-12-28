@@ -1,17 +1,22 @@
-import { useSearchParams } from '@/lib/router-compat';
-import { Layout } from '@/components/layout/Layout';
-import { PageHero } from '@/components/layout/PageHero';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { motion } from 'framer-motion';
-import { ExternalLink, FileText } from 'lucide-react';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSearchParams } from "@/lib/router-compat";
+import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { motion } from "framer-motion";
+import { ExternalLink, FileText } from "lucide-react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import {
-  downloadsTabs, downloadsTabLabels, downloadsIntro, downloadItemsQuery, groupDownloads, resolveDownloadsTab,
-} from '@/content/downloads';
+  downloadsTabs,
+  downloadsTabLabels,
+  downloadsIntro,
+  downloadItemsQuery,
+  groupDownloads,
+  resolveDownloadsTab,
+} from "@/content/downloads";
 
 const DownloadsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = resolveDownloadsTab(searchParams.get('tab'));
+  const activeTab = resolveDownloadsTab(searchParams.get("tab"));
   const { data: items } = useSuspenseQuery(downloadItemsQuery);
   const visibleSections = groupDownloads(items, activeTab);
 
@@ -31,7 +36,11 @@ const DownloadsPage = () => {
 
       <div className="border-b border-border sticky top-16 z-20 bg-background/95 backdrop-blur-xs">
         <div className="container-sernet">
-          <div className="flex gap-8 overflow-x-auto" style={{ scrollbarWidth: 'none' }} role="tablist">
+          <div
+            className="flex gap-8 overflow-x-auto"
+            style={{ scrollbarWidth: "none" }}
+            role="tablist"
+          >
             {downloadsTabs.map((tab) => (
               <button
                 key={tab}
@@ -39,12 +48,17 @@ const DownloadsPage = () => {
                 aria-selected={activeTab === tab}
                 onClick={() => setSearchParams({ tab })}
                 className={`pb-3.5 pt-4 text-[1.0625rem] transition-colors relative whitespace-nowrap ${
-                  activeTab === tab ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'
+                  activeTab === tab
+                    ? "text-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {downloadsTabLabels[tab]}
                 {activeTab === tab && (
-                  <motion.div layoutId="downloads-tab-underline" className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-primary" />
+                  <motion.div
+                    layoutId="downloads-tab-underline"
+                    className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-primary"
+                  />
                 )}
               </button>
             ))}
@@ -54,7 +68,9 @@ const DownloadsPage = () => {
 
       <div className="section-padding">
         <div className="container-sernet space-y-12">
-          <p className="text-body text-muted-foreground">{downloadsIntro[activeTab]}</p>
+          <p className="text-body text-muted-foreground">
+            {downloadsIntro[activeTab]}
+          </p>
           {visibleSections.map((section, index) => (
             <motion.section
               key={section.heading}
@@ -77,18 +93,29 @@ const DownloadsPage = () => {
                         <FileText className="h-5 w-5 text-primary" />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-medium text-foreground text-sm">{doc.title}</p>
-                        {doc.note && <p className="text-xs text-muted-foreground">{doc.note}</p>}
+                        <p className="font-medium text-foreground text-sm">
+                          {doc.title}
+                        </p>
+                        {doc.note && (
+                          <p className="text-xs text-muted-foreground">
+                            {doc.note}
+                          </p>
+                        )}
                       </div>
                     </div>
-                    <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="opens in a new tab" />
+                    <ExternalLink
+                      className="h-4 w-4 shrink-0 text-muted-foreground"
+                      aria-label="opens in a new tab"
+                    />
                   </a>
                 ))}
               </div>
             </motion.section>
           ))}
           {visibleSections.length === 0 && (
-            <p className="text-small text-muted-foreground">Forms and documents for this service will be added here shortly.</p>
+            <p className="text-small text-muted-foreground">
+              Forms and documents for this service will be added here shortly.
+            </p>
           )}
         </div>
       </div>

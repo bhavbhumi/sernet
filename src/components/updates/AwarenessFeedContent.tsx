@@ -1,12 +1,19 @@
-import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
-  GraduationCap, Calendar, ExternalLink, Filter, Loader2, Rss, AlertCircle, Play,
-} from 'lucide-react';
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { getSourceLogoUrl } from '@/lib/sourceLogos';
-import { supabase } from '@/integrations/supabase/client';
-import { format, isValid } from 'date-fns';
+  GraduationCap,
+  Calendar,
+  ExternalLink,
+  Filter,
+  Loader2,
+  Rss,
+  AlertCircle,
+  Play,
+} from "lucide-react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { getSourceLogoUrl } from "@/lib/sourceLogos";
+import { supabase } from "@/integrations/supabase/client";
+import { format, isValid } from "date-fns";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -36,7 +43,13 @@ interface AwarenessItem {
 
 // ─── Source Logo ─────────────────────────────────────────────────────────────
 
-function SourceLogo({ feedUrl, source }: { feedUrl: string | null; source: string }) {
+function SourceLogo({
+  feedUrl,
+  source,
+}: {
+  feedUrl: string | null;
+  source: string;
+}) {
   const [failed, setFailed] = useState(false);
   const logoUrl = getSourceLogoUrl(feedUrl);
 
@@ -63,17 +76,17 @@ function SourceLogo({ feedUrl, source }: { feedUrl: string | null; source: strin
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export const AwarenessFeedContent = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const { data: dbFeeds = [], isLoading } = useQuery({
-    queryKey: ['awareness_feeds_public'],
+    queryKey: ["awareness_feeds_public"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('feeds')
-        .select('*')
-        .eq('status', 'published')
-        .eq('feed_type', 'awareness')
-        .order('published_at', { ascending: false });
+        .from("feeds")
+        .select("*")
+        .eq("status", "published")
+        .eq("feed_type", "awareness")
+        .order("published_at", { ascending: false });
       if (error) throw error;
       return data as DbFeed[];
     },
@@ -83,16 +96,20 @@ export const AwarenessFeedContent = () => {
 
   const feedQueries = useQueries({
     queries: rssFeeds.map((feed) => ({
-      queryKey: ['rss_feed', feed.id],
+      queryKey: ["rss_feed", feed.id],
       staleTime: 5 * 60 * 1000,
       retry: 1,
       queryFn: async (): Promise<AwarenessItem[]> => {
-        const { data, error } = await supabase.functions.invoke('rss-fetch', {
+        const { data, error } = await supabase.functions.invoke("rss-fetch", {
           body: { feedUrl: feed.rss_feed_url, limit: 30 },
         });
         if (error) throw new Error(error.message);
-        if (!data?.success) throw new Error(data?.error ?? 'Feed error');
-        return (data.items as Array<Omit<AwarenessItem, 'source' | 'feedUrl' | 'feedCategory'>>).map((item) => ({
+        if (!data?.success) throw new Error(data?.error ?? "Feed error");
+        return (
+          data.items as Array<
+            Omit<AwarenessItem, "source" | "feedUrl" | "feedCategory">
+          >
+        ).map((item) => ({
           ...item,
           // Fall back to the feed's own category when items carry no tags (e.g. NCFE videos)
           categories:
@@ -116,7 +133,10 @@ export const AwarenessFeedContent = () => {
     () =>
       feedQueries
         .flatMap((q) => q.data ?? [])
-        .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime()),
+        .sort(
+          (a, b) =>
+            new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime(),
+        ),
     [feedQueries],
   );
 
@@ -124,11 +144,11 @@ export const AwarenessFeedContent = () => {
   const categories = useMemo(() => {
     const set = new Set<string>();
     allItems.forEach((i) => i.categories.forEach((c) => set.add(c)));
-    return ['All', ...Array.from(set).sort()];
+    return ["All", ...Array.from(set).sort()];
   }, [allItems]);
 
   const filteredItems =
-    activeCategory === 'All'
+    activeCategory === "All"
       ? allItems
       : allItems.filter((i) => i.categories.includes(activeCategory));
 
@@ -143,10 +163,13 @@ export const AwarenessFeedContent = () => {
         >
           <div className="flex items-center gap-3 mb-2">
             <GraduationCap className="w-6 h-6 text-primary" />
-            <h2 className="text-2xl font-semibold text-foreground">Financial Awareness</h2>
+            <h2 className="text-2xl font-semibold text-foreground">
+              Financial Awareness
+            </h2>
           </div>
           <p className="text-muted-foreground">
-            Financial literacy articles and educational content from the National Centre for Financial Education (NCFE) and other sources.
+            Financial literacy articles and educational content from the
+            National Centre for Financial Education (NCFE) and other sources.
           </p>
         </motion.div>
 
@@ -157,7 +180,7 @@ export const AwarenessFeedContent = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.1 }}
             className="flex items-center gap-2 mb-8 overflow-x-auto pb-2"
-            style={{ scrollbarWidth: 'none' }}
+            style={{ scrollbarWidth: "none" }}
           >
             <Filter className="w-4 h-4 text-muted-foreground shrink-0" />
             {categories.map((cat) => (
@@ -166,8 +189,8 @@ export const AwarenessFeedContent = () => {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 text-sm rounded-full whitespace-nowrap transition-colors ${
                   activeCategory === cat
-                    ? 'bg-primary text-primary-foreground font-medium'
-                    : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
+                    ? "bg-primary text-primary-foreground font-medium"
+                    : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {cat}
@@ -193,22 +216,29 @@ export const AwarenessFeedContent = () => {
             >
               <AlertCircle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-foreground">{rssFeeds[i]?.source} — Feed unavailable</p>
+                <p className="font-medium text-foreground">
+                  {rssFeeds[i]?.source} — Feed unavailable
+                </p>
                 <p className="text-muted-foreground mt-0.5">
-                  {q.error instanceof Error ? q.error.message : 'Feed error'}
+                  {q.error instanceof Error ? q.error.message : "Feed error"}
                 </p>
               </div>
             </div>
           ))}
 
         {/* Empty state */}
-        {!isLoading && !feedsLoading && allItems.length === 0 && failedFeeds.length === 0 && (
-          <div className="text-center py-20 text-muted-foreground">
-            <GraduationCap className="h-10 w-10 mx-auto mb-3 opacity-30" />
-            <p className="font-medium">No awareness content available yet.</p>
-            <p className="text-sm mt-1">Check back soon for financial literacy updates.</p>
-          </div>
-        )}
+        {!isLoading &&
+          !feedsLoading &&
+          allItems.length === 0 &&
+          failedFeeds.length === 0 && (
+            <div className="text-center py-20 text-muted-foreground">
+              <GraduationCap className="h-10 w-10 mx-auto mb-3 opacity-30" />
+              <p className="font-medium">No awareness content available yet.</p>
+              <p className="text-sm mt-1">
+                Check back soon for financial literacy updates.
+              </p>
+            </div>
+          )}
 
         {/* Items */}
         {!feedsLoading && filteredItems.length > 0 && (
@@ -218,7 +248,10 @@ export const AwarenessFeedContent = () => {
                 key={item.guid || item.link}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: Math.min(0.04 * index, 0.6) }}
+                transition={{
+                  duration: 0.3,
+                  delay: Math.min(0.04 * index, 0.6),
+                }}
                 className="flex gap-4 p-5 bg-muted/30 rounded-lg border border-border/50 hover:shadow-md hover:border-primary/20 transition-all group"
               >
                 <SourceLogo feedUrl={item.feedUrl} source={item.source} />
@@ -232,10 +265,12 @@ export const AwarenessFeedContent = () => {
                     {item.title}
                   </a>
                   {item.summary && (
-                    <p className="text-sm text-muted-foreground mb-2 mt-1 line-clamp-2">{item.summary}</p>
+                    <p className="text-sm text-muted-foreground mb-2 mt-1 line-clamp-2">
+                      {item.summary}
+                    </p>
                   )}
                   <div className="flex items-center gap-3 flex-wrap mt-1">
-                    {item.feedCategory === 'Videos' && (
+                    {item.feedCategory === "Videos" && (
                       <span className="px-2.5 py-0.5 text-xs font-medium rounded-full bg-primary/10 text-primary flex items-center gap-1">
                         <Play className="h-3 w-3" /> Video
                       </span>
@@ -251,10 +286,12 @@ export const AwarenessFeedContent = () => {
                     {item.pubDate && isValid(new Date(item.pubDate)) && (
                       <span className="text-xs text-muted-foreground flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
-                        {format(new Date(item.pubDate), 'MMM d, yyyy')}
+                        {format(new Date(item.pubDate), "MMM d, yyyy")}
                       </span>
                     )}
-                    <span className="text-xs text-muted-foreground">via {item.source}</span>
+                    <span className="text-xs text-muted-foreground">
+                      via {item.source}
+                    </span>
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
                       <Rss className="h-3 w-3" /> RSS
                     </span>

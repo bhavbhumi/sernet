@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Layout } from '@/components/layout/Layout';
-import { PageHero } from '@/components/layout/PageHero';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { MessageSquare } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { SurveysContent } from '@/components/opinions/SurveysContent';
+import { useState } from "react";
+import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { MessageSquare } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { SurveysContent } from "@/components/opinions/SurveysContent";
 
-const opinionsTabs = ['Surveys'] as const;
+const opinionsTabs = ["Surveys"] as const;
 type OpinionsTab = (typeof opinionsTabs)[number];
 
 const tabContent: Record<OpinionsTab, React.ReactNode> = {
@@ -14,7 +14,7 @@ const tabContent: Record<OpinionsTab, React.ReactNode> = {
 };
 
 const Opinions = () => {
-  const [activeTab, setActiveTab] = useState<OpinionsTab>('Surveys');
+  const [activeTab, setActiveTab] = useState<OpinionsTab>("Surveys");
 
   return (
     <Layout>
@@ -33,15 +33,18 @@ const Opinions = () => {
       {/* Tab Navigation */}
       <div className="border-b border-border sticky top-16 z-20 bg-background/95 backdrop-blur-xs">
         <div className="container-sernet">
-          <div className="flex gap-8 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+          <div
+            className="flex gap-8 overflow-x-auto"
+            style={{ scrollbarWidth: "none" }}
+          >
             {opinionsTabs.map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`pb-3.5 pt-4 text-[1.0625rem] transition-colors relative whitespace-nowrap ${
                   activeTab === tab
-                    ? 'text-foreground font-medium'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? "text-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {tab}

@@ -1,43 +1,44 @@
-import { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export function ScrollDownFAB() {
-  const [mode, setMode] = useState<'down' | 'up' | 'hidden'>('down');
+  const [mode, setMode] = useState<"down" | "up" | "hidden">("down");
 
   useEffect(() => {
     const handleScroll = () => {
       const scrolled = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight < 400) {
-        setMode('hidden');
+        setMode("hidden");
         return;
       }
       const ratio = scrolled / docHeight;
       if (ratio < 0.15) {
-        setMode('down');
+        setMode("down");
       } else if (ratio > 0.3) {
-        setMode('up');
+        setMode("up");
       } else {
-        setMode('hidden');
+        setMode("hidden");
       }
     };
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleClick = () => {
-    if (mode === 'down') {
-      window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
+    if (mode === "down") {
+      window.scrollBy({ top: window.innerHeight * 0.8, behavior: "smooth" });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   return (
     <AnimatePresence>
-      {mode !== 'hidden' && (
+      {mode !== "hidden" && (
         <motion.button
           key={mode}
           initial={{ opacity: 0, scale: 0.8 }}
@@ -46,9 +47,9 @@ export function ScrollDownFAB() {
           transition={{ duration: 0.2 }}
           onClick={handleClick}
           className="fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full bg-primary/80 text-primary-foreground shadow-lg flex items-center justify-center hover:bg-primary transition-colors backdrop-blur-xs"
-          aria-label={mode === 'down' ? 'Scroll down' : 'Scroll to top'}
+          aria-label={mode === "down" ? "Scroll down" : "Scroll to top"}
         >
-          {mode === 'down' ? (
+          {mode === "down" ? (
             <ChevronDown className="h-5 w-5 animate-bounce" />
           ) : (
             <ChevronUp className="h-5 w-5" />

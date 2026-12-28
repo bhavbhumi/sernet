@@ -6,8 +6,7 @@ export const Route = createFileRoute("/calculators/brokerage")({
   head: () =>
     pageHead({
       title: "Brokerage Calculator",
-      description:
-        "Estimate brokerage and charges for trades on Choice FinX.",
+      description: "Estimate brokerage and charges for trades on Choice FinX.",
       path: "/calculators/brokerage",
     }),
   component: BrokerageCalculator,

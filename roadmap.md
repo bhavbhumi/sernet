@@ -1,5 +1,11 @@
 # Roadmap
 
+## Remaining warning corrections and full lint cleanup
+- [ ] Correct all 15 approved warning issues with regression checks for public submissions, likes, private content, payroll, files, summaries and CSV export
+- [ ] Standardise formatting across owned lint targets and remove actionable typing, hook and correctness warnings without weakening lint rules
+- [ ] Run full lint, regression tests, build checks and representative public/staff workflows; request independent review
+- [ ] Mark only verified fixes, publish the checked revision and launch the final deep re-scan after publication
+
 ## Whole-project review and safe cleanup
 - [x] Run whole-source lint, 288 regression tests, dependency checks and an independent structural/code review; document the existing lint backlog and coverage limits
 - [x] Remove three verified unused implementations, share pagination/table serialization and document non-obvious shared rules without rewriting unrelated modules

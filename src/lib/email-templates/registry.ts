@@ -1,13 +1,16 @@
-import type { ComponentType } from 'react'
-import { template as ticketClosedTemplate } from './ticket-closed'
+import type { ComponentType } from "react";
+import {
+  template as ticketClosedTemplate,
+  type TicketClosedProps,
+} from "./ticket-closed";
 
 export interface TemplateEntry {
-  component: ComponentType<any>
-  subject: string | ((data: Record<string, any>) => string)
-  displayName?: string
-  previewData?: Record<string, any>
+  component: ComponentType<TicketClosedProps>;
+  subject: string | ((data: TicketClosedProps) => string);
+  displayName?: string;
+  previewData?: TicketClosedProps;
   /** Fixed recipient — overrides caller-provided recipientEmail when set. */
-  to?: string
+  to?: string;
 }
 
 /**
@@ -19,5 +22,5 @@ export interface TemplateEntry {
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
-  'ticket-closed': ticketClosedTemplate,
-}
+  "ticket-closed": ticketClosedTemplate,
+};

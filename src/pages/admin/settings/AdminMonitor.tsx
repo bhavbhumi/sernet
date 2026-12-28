@@ -1,9 +1,9 @@
-import { AdminLayout } from '@/components/admin/AdminLayout';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Sparkles, ScrollText, Activity } from 'lucide-react';
-import { AIUsageContent } from './AdminAIUsage';
-import { AuditLogContent } from './AdminAuditLog';
-import { HealthContent } from './AdminHealth';
+import { AdminLayout } from "@/components/admin/AdminLayout";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Sparkles, ScrollText, Activity } from "lucide-react";
+import { AIUsageContent } from "./AdminAIUsage";
+import { AuditLogContent } from "./AdminAuditLog";
+import { HealthContent } from "./AdminHealth";
 
 export default function AdminMonitor() {
   return (

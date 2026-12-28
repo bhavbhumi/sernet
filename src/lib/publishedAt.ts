@@ -6,7 +6,7 @@
 //    (reverting to draft never clears a historical timestamp).
 // 3. Current time is used only for a genuinely new, undated publication.
 
-const IST_MIDNIGHT_SUFFIX = 'T00:00:00+05:30';
+const IST_MIDNIGHT_SUFFIX = "T00:00:00+05:30";
 
 export function itemDateToIstMidnight(itemDate: string): string {
   return `${itemDate}${IST_MIDNIGHT_SUFFIX}`;
@@ -22,7 +22,7 @@ export function resolvePublishedAt(opts: {
   if (itemDate) return itemDateToIstMidnight(itemDate);
 
   const existing = opts.existingPublishedAt?.trim();
-  if (opts.status === 'published') {
+  if (opts.status === "published") {
     return existing || (opts.now ?? new Date()).toISOString();
   }
   // draft / archived: keep whatever historical timestamp exists

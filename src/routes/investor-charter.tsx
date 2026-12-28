@@ -19,7 +19,9 @@ const charterQuery = {
 
 export const Route = createFileRoute("/investor-charter")({
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(charterQuery).catch(() => undefined);
+    await context.queryClient
+      .ensureQueryData(charterQuery)
+      .catch(() => undefined);
   },
   head: () =>
     pageHead({

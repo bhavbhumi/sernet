@@ -1,8 +1,8 @@
-import { useParams, useNavigate, Link } from '@/lib/router-compat';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { Layout } from '@/components/layout/Layout';
-import { motion } from 'framer-motion';
+import { useParams, useNavigate, Link } from "@/lib/router-compat";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { Layout } from "@/components/layout/Layout";
+import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ExternalLink,
@@ -11,13 +11,13 @@ import {
   Newspaper,
   AlertCircle,
   Loader2,
-} from 'lucide-react';
-import { format } from 'date-fns';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { SEOHead } from '@/components/shared/SEOHead';
+} from "lucide-react";
+import { format } from "date-fns";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { SEOHead } from "@/components/shared/SEOHead";
 
-type UpdatesMode = 'news' | 'circulars';
+type UpdatesMode = "news" | "circulars";
 
 interface UpdateItem {
   id: string;
@@ -35,18 +35,22 @@ interface UpdateItem {
 export default function UpdatesDetail() {
   const { id, mode } = useParams<{ id: string; mode: string }>();
   const navigate = useNavigate();
-  const isNews = mode === 'news';
+  const isNews = mode === "news";
 
-  const { data: item, isLoading, isError } = useQuery({
-    queryKey: ['updates_detail', mode, id],
+  const {
+    data: item,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["updates_detail", mode, id],
     queryFn: async () => {
       // Public lists link to rows in `feeds` (the single source edited in Admin → Feeds).
       const { data, error } = await supabase
-        .from('feeds')
-        .select('*')
-        .eq('id', id!)
-        .eq('feed_type', isNews ? 'news' : 'circular')
-        .eq('status', 'published')
+        .from("feeds")
+        .select("*")
+        .eq("id", id!)
+        .eq("feed_type", isNews ? "news" : "circular")
+        .eq("status", "published")
         .single();
       if (error) throw error;
       return data as UpdateItem;
@@ -54,14 +58,14 @@ export default function UpdatesDetail() {
     enabled: !!id && !!mode,
   });
 
-  const backPath = '/updates';
-  const backLabel = isNews ? 'Market News' : 'Regulatory Circulars';
+  const backPath = "/updates";
+  const backLabel = isNews ? "Market News" : "Regulatory Circulars";
   const Icon = isNews ? Newspaper : AlertCircle;
-  const iconColor = isNews ? 'text-blue-500' : 'text-red-500';
-  const iconBg = isNews ? 'bg-blue-500/10' : 'bg-red-500/10';
+  const iconColor = isNews ? "text-blue-500" : "text-red-500";
+  const iconBg = isNews ? "bg-blue-500/10" : "bg-red-500/10";
   const badgeColor = isNews
-    ? 'bg-blue-500/10 text-blue-600'
-    : 'bg-red-500/10 text-red-600';
+    ? "bg-blue-500/10 text-blue-600"
+    : "bg-red-500/10 text-red-600";
 
   if (isLoading) {
     return (
@@ -80,9 +84,13 @@ export default function UpdatesDetail() {
         <div className="container-sernet py-20 text-center">
           <Icon className="h-12 w-12 mx-auto mb-4 opacity-30 text-muted-foreground" />
           <h2 className="text-xl font-semibold mb-2">Item not found</h2>
-          <p className="text-muted-foreground mb-6">This item may have been removed or is not published.</p>
+          <p className="text-muted-foreground mb-6">
+            This item may have been removed or is not published.
+          </p>
           <Button variant="outline" asChild>
-            <Link to={backPath}><ArrowLeft className="h-4 w-4 mr-2" /> Back to Updates</Link>
+            <Link to={backPath}>
+              <ArrowLeft className="h-4 w-4 mr-2" /> Back to Updates
+            </Link>
           </Button>
         </div>
       </Layout>
@@ -91,7 +99,13 @@ export default function UpdatesDetail() {
 
   return (
     <Layout>
-      <SEOHead title={item.title} description={item.summary?.slice(0, 155) || `${item.title} — update via SERNET.`} path={`/updates/${mode}/${id}`} />
+      <SEOHead
+        title={item.title}
+        description={
+          item.summary?.slice(0, 155) || `${item.title} — update via SERNET.`
+        }
+        path={`/updates/${mode}/${id}`}
+      />
       <div className="container-sernet py-10 max-w-3xl">
         {/* Back */}
         <motion.div
@@ -118,14 +132,19 @@ export default function UpdatesDetail() {
         >
           {/* Icon + category */}
           <div className="flex items-center gap-3 mb-5">
-            <div className={`w-10 h-10 rounded-full ${iconBg} flex items-center justify-center shrink-0`}>
-              {item.is_rss
-                ? <Rss className={`w-5 h-5 ${iconColor}`} />
-                : <Icon className={`w-5 h-5 ${iconColor}`} />
-              }
+            <div
+              className={`w-10 h-10 rounded-full ${iconBg} flex items-center justify-center shrink-0`}
+            >
+              {item.is_rss ? (
+                <Rss className={`w-5 h-5 ${iconColor}`} />
+              ) : (
+                <Icon className={`w-5 h-5 ${iconColor}`} />
+              )}
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className={`px-2.5 py-0.5 text-xs font-medium rounded-full ${badgeColor}`}>
+              <span
+                className={`px-2.5 py-0.5 text-xs font-medium rounded-full ${badgeColor}`}
+              >
                 {item.category}
               </span>
               {item.is_rss && (
@@ -146,10 +165,12 @@ export default function UpdatesDetail() {
             {item.published_at && (
               <span className="flex items-center gap-1.5">
                 <Calendar className="h-4 w-4" />
-                {format(new Date(item.published_at), 'MMMM d, yyyy')}
+                {format(new Date(item.published_at), "MMMM d, yyyy")}
               </span>
             )}
-            <span>via <strong className="text-foreground">{item.source}</strong></span>
+            <span>
+              via <strong className="text-foreground">{item.source}</strong>
+            </span>
           </div>
 
           {/* Divider */}
@@ -158,16 +179,22 @@ export default function UpdatesDetail() {
           {/* Summary / body */}
           {item.summary ? (
             <div className="prose prose-sm max-w-none text-foreground leading-relaxed">
-              <p className="text-base text-muted-foreground leading-relaxed">{item.summary}</p>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                {item.summary}
+              </p>
             </div>
           ) : (
-            <p className="text-muted-foreground italic">No summary available for this item.</p>
+            <p className="text-muted-foreground italic">
+              No summary available for this item.
+            </p>
           )}
 
           {/* RSS feed URL info */}
           {item.is_rss && item.rss_feed_url && (
             <div className="mt-6 p-4 rounded-lg bg-muted/40 border border-border">
-              <p className="text-xs text-muted-foreground mb-1 font-medium uppercase tracking-wide">RSS Feed URL</p>
+              <p className="text-xs text-muted-foreground mb-1 font-medium uppercase tracking-wide">
+                RSS Feed URL
+              </p>
               <a
                 href={item.rss_feed_url}
                 target="_blank"
@@ -184,7 +211,7 @@ export default function UpdatesDetail() {
             <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row gap-3">
               <Button asChild size="lg" className="gap-2">
                 <a href={item.link} target="_blank" rel="noopener noreferrer">
-                  Read Full {isNews ? 'Article' : 'Circular'}
+                  Read Full {isNews ? "Article" : "Circular"}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               </Button>

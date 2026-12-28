@@ -11,6 +11,7 @@ export const Route = createFileRoute("/downloads")({
         "Download account opening forms, product documents and apps for Tick Funds, Tushil and Choice FinX.",
       path: "/downloads",
     }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(downloadItemsQuery),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(downloadItemsQuery),
   component: DownloadsPage,
 });

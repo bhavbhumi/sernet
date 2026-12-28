@@ -1,16 +1,16 @@
-import { motion } from 'framer-motion';
-import { Link } from '@/lib/router-compat';
-import { useTranslation } from 'react-i18next';
-import { ProductOrbit } from './ProductOrbit';
-import { GradientBar } from '@/components/ui/GradientRing';
+import { motion } from "framer-motion";
+import { Link } from "@/lib/router-compat";
+import { useTranslation } from "react-i18next";
+import { ProductOrbit } from "./ProductOrbit";
+import { GradientBar } from "@/components/ui/GradientRing";
 
 export const TrustSection = () => {
   const { t } = useTranslation();
 
   const features = [
-    { titleKey: 'trust.feature1Title', descKey: 'trust.feature1Desc' },
-    { titleKey: 'trust.feature2Title', descKey: 'trust.feature2Desc' },
-    { titleKey: 'trust.feature3Title', descKey: 'trust.feature3Desc' },
+    { titleKey: "trust.feature1Title", descKey: "trust.feature1Desc" },
+    { titleKey: "trust.feature2Title", descKey: "trust.feature2Desc" },
+    { titleKey: "trust.feature3Title", descKey: "trust.feature3Desc" },
   ];
 
   return (
@@ -23,9 +23,13 @@ export const TrustSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="heading-lg text-foreground mb-2">{t('trust.heading')}</h2>
+            <h2 className="heading-lg text-foreground mb-2">
+              {t("trust.heading")}
+            </h2>
             <GradientBar className="mb-4 h-1.5 w-16" />
-            <p className="text-muted-foreground text-body mb-6">{t('trust.subheading')}</p>
+            <p className="text-muted-foreground text-body mb-6">
+              {t("trust.subheading")}
+            </p>
 
             <div className="space-y-5">
               {features.map((feature, index) => (
@@ -36,7 +40,9 @@ export const TrustSection = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                 >
-                  <h3 className="heading-md text-foreground mb-1">{t(feature.titleKey)}</h3>
+                  <h3 className="heading-md text-foreground mb-1">
+                    {t(feature.titleKey)}
+                  </h3>
                   <p className="text-body">{t(feature.descKey)}</p>
                 </motion.div>
               ))}
@@ -49,13 +55,13 @@ export const TrustSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex flex-col items-center gap-6 lg:pt-4"
-           >
+          >
             <ProductOrbit />
             <Link
               to="/services"
               className="text-primary font-medium text-body hover:underline underline-offset-4 transition-colors inline-flex items-center gap-1"
             >
-              {t('trust.exploreProducts')}
+              {t("trust.exploreProducts")}
             </Link>
           </motion.div>
         </div>

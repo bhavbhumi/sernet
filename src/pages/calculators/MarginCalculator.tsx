@@ -1,16 +1,16 @@
-import { Layout } from '@/components/layout/Layout';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { Calculator } from 'lucide-react';
-import { SEOHead } from '@/components/shared/SEOHead';
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { Calculator } from "lucide-react";
+import { SEOHead } from "@/components/shared/SEOHead";
 
 const MarginCalculator = () => {
-  const [stockPrice, setStockPrice] = useState('');
-  const [quantity, setQuantity] = useState('');
-  const [segment, setSegment] = useState<'equity' | 'fno'>('equity');
+  const [stockPrice, setStockPrice] = useState("");
+  const [quantity, setQuantity] = useState("");
+  const [segment, setSegment] = useState<"equity" | "fno">("equity");
 
   const calculateMargin = () => {
     const price = parseFloat(stockPrice) || 0;
@@ -20,7 +20,7 @@ const MarginCalculator = () => {
     let marginRequired = 0;
     let leverage = 1;
 
-    if (segment === 'equity') {
+    if (segment === "equity") {
       marginRequired = totalValue * 0.2; // 5x leverage for equity intraday
       leverage = 5;
     } else {
@@ -39,7 +39,11 @@ const MarginCalculator = () => {
 
   return (
     <Layout>
-      <SEOHead title="Margin Calculator" description="Estimate margin requirements for trades on Choice FinX." path="/calculators/margin" />
+      <SEOHead
+        title="Margin Calculator"
+        description="Estimate margin requirements for trades on Choice FinX."
+        path="/calculators/margin"
+      />
       <section className="section-padding">
         <div className="container-sernet max-w-4xl">
           <motion.div
@@ -51,11 +55,10 @@ const MarginCalculator = () => {
             <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-6">
               <Calculator className="h-8 w-8 text-primary" />
             </div>
-            <h1 className="heading-xl mb-4">
-              Margin Calculator
-            </h1>
+            <h1 className="heading-xl mb-4">Margin Calculator</h1>
             <p className="text-lg text-muted-foreground">
-              Calculate the margin required for your trades across different segments
+              Calculate the margin required for your trades across different
+              segments
             </p>
           </motion.div>
 
@@ -68,15 +71,15 @@ const MarginCalculator = () => {
             >
               <div className="flex gap-4">
                 <Button
-                  variant={segment === 'equity' ? 'default' : 'outline'}
-                  onClick={() => setSegment('equity')}
+                  variant={segment === "equity" ? "default" : "outline"}
+                  onClick={() => setSegment("equity")}
                   className="flex-1"
                 >
                   Equity Intraday
                 </Button>
                 <Button
-                  variant={segment === 'fno' ? 'default' : 'outline'}
-                  onClick={() => setSegment('fno')}
+                  variant={segment === "fno" ? "default" : "outline"}
+                  onClick={() => setSegment("fno")}
                   className="flex-1"
                 >
                   F&O
@@ -113,27 +116,37 @@ const MarginCalculator = () => {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="bg-muted/50 rounded-lg p-6"
             >
-              <h3 className="font-semibold text-foreground mb-4">Margin Details</h3>
+              <h3 className="font-semibold text-foreground mb-4">
+                Margin Details
+              </h3>
               <div className="space-y-4">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Total Contract Value</span>
-                  <span className="text-foreground font-medium">₹{results.totalValue}</span>
+                  <span className="text-muted-foreground">
+                    Total Contract Value
+                  </span>
+                  <span className="text-foreground font-medium">
+                    ₹{results.totalValue}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Margin Required</span>
-                  <span className="text-primary font-semibold">₹{results.marginRequired}</span>
+                  <span className="text-primary font-semibold">
+                    ₹{results.marginRequired}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Leverage</span>
-                  <span className="text-foreground font-medium">{results.leverage}x</span>
+                  <span className="text-foreground font-medium">
+                    {results.leverage}x
+                  </span>
                 </div>
               </div>
 
               <div className="mt-6 p-4 bg-primary/10 rounded-lg">
                 <p className="text-sm text-muted-foreground">
-                  <strong>Note:</strong> Margin requirements may vary based on stock volatility 
-                  and exchange regulations. Always check the actual margin required in Choice FinX 
-                  before placing orders.
+                  <strong>Note:</strong> Margin requirements may vary based on
+                  stock volatility and exchange regulations. Always check the
+                  actual margin required in Choice FinX before placing orders.
                 </p>
               </div>
             </motion.div>

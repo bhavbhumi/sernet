@@ -12,7 +12,9 @@ export const Route = createFileRoute("/")({
         "AMFI-registered mutual fund and APMI PMS distributor (ARN-35275). Invest via Tick Funds, insure via Tushil, trade via Choice FinX. A family practice since 1986.",
       path: "/",
     }),
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(homeJsonLd) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(homeJsonLd) },
+    ],
   }),
   component: Index,
 });

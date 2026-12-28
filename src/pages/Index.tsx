@@ -1,13 +1,13 @@
-import { homeJsonLd } from '@/lib/homeJsonLd';
-import { Layout } from '@/components/layout/Layout';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { HeroSection } from '@/components/home/HeroSection';
-import { TrustSection } from '@/components/home/TrustSection';
-import { EcosystemSection } from '@/components/home/EcosystemSection';
-import { NetworkSection } from '@/components/home/NetworkSection';
-import { TestimonialSection } from '@/components/home/TestimonialSection';
-import { OpenAccountSection } from '@/components/home/OpenAccountSection';
-import { InsightsSection } from '@/components/home/InsightsSection';
+import { homeJsonLd } from "@/lib/homeJsonLd";
+import { Layout } from "@/components/layout/Layout";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { HeroSection } from "@/components/home/HeroSection";
+import { TrustSection } from "@/components/home/TrustSection";
+import { EcosystemSection } from "@/components/home/EcosystemSection";
+import { NetworkSection } from "@/components/home/NetworkSection";
+import { TestimonialSection } from "@/components/home/TestimonialSection";
+import { OpenAccountSection } from "@/components/home/OpenAccountSection";
+import { InsightsSection } from "@/components/home/InsightsSection";
 
 const Index = () => {
   return (

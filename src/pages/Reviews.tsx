@@ -1,8 +1,8 @@
-import { Layout } from '@/components/layout/Layout';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { ReviewsContent } from '@/components/about/ReviewsContent';
-import { useSearchParams } from '@/lib/router-compat';
-import { useEffect } from 'react';
+import { Layout } from "@/components/layout/Layout";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { ReviewsContent } from "@/components/about/ReviewsContent";
+import { useSearchParams } from "@/lib/router-compat";
+import { useEffect } from "react";
 
 const Reviews = () => {
   return (

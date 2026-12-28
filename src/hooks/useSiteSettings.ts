@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 export interface IdentitySettings {
   site_name: string;
@@ -68,30 +68,31 @@ interface SiteSettings {
 
 const DEFAULTS: SiteSettings = {
   identity: {
-    site_name: 'SERNET',
-    tagline: 'Unlock your path to Prosperity',
-    site_url: 'https://sernetindia.com',
-    seo_title: 'SERNET – Your Prosperity Companion',
-    seo_description: 'SERNET is an AMFI-registered mutual fund distributor and APMI-registered PMS distributor, with financial products available through authorised partners.',
-    seo_keywords: '',
-    schema_org_name: 'SERNET Financial Services Pvt Ltd',
-    schema_org_type: 'FinancialService',
-    schema_address: '',
-    schema_phone: '+919206767670',
-    social_facebook: 'https://www.facebook.com/sernetfspl/',
-    social_instagram: 'https://www.instagram.com/sernetfspl',
-    social_linkedin: 'https://www.linkedin.com/company/sernetfspl/',
-    social_twitter: '',
-    social_youtube: 'https://www.youtube.com/@sernetfspl',
-    social_whatsapp: 'https://wa.me/919206767670',
-    social_telegram: 'https://t.me/sernetindia',
-    country: 'India',
-    region: 'MH',
-    timezone: 'Asia/Kolkata',
+    site_name: "SERNET",
+    tagline: "Unlock your path to Prosperity",
+    site_url: "https://sernetindia.com",
+    seo_title: "SERNET – Your Prosperity Companion",
+    seo_description:
+      "SERNET is an AMFI-registered mutual fund distributor and APMI-registered PMS distributor, with financial products available through authorised partners.",
+    seo_keywords: "",
+    schema_org_name: "SERNET Financial Services Pvt Ltd",
+    schema_org_type: "FinancialService",
+    schema_address: "",
+    schema_phone: "+919206767670",
+    social_facebook: "https://www.facebook.com/sernetfspl/",
+    social_instagram: "https://www.instagram.com/sernetfspl",
+    social_linkedin: "https://www.linkedin.com/company/sernetfspl/",
+    social_twitter: "",
+    social_youtube: "https://www.youtube.com/@sernetfspl",
+    social_whatsapp: "https://wa.me/919206767670",
+    social_telegram: "https://t.me/sernetindia",
+    country: "India",
+    region: "MH",
+    timezone: "Asia/Kolkata",
   },
   header: {
-    cta_label: 'Open Account',
-    cta_url: '/open-account',
+    cta_label: "Open Account",
+    cta_url: "/open-account",
     show_cta_button: true,
     show_language_switcher: true,
     show_logo: true,
@@ -101,9 +102,10 @@ const DEFAULTS: SiteSettings = {
     height: 64,
   },
   footer: {
-    copyright_text: '© 2026 SERNET. All rights reserved.',
-    disclaimer: 'Investments in securities market are subject to market risks. Read all the related documents carefully before investing.',
-    sebi_reg_text: 'AMFI ARN 35275 · APMI APRN 10097',
+    copyright_text: "© 2026 SERNET. All rights reserved.",
+    disclaimer:
+      "Investments in securities market are subject to market risks. Read all the related documents carefully before investing.",
+    sebi_reg_text: "AMFI ARN 35275 · APMI APRN 10097",
     show_legal_links: true,
     show_logo: true,
     show_newsletter: false,
@@ -112,28 +114,31 @@ const DEFAULTS: SiteSettings = {
     show_sebi_reg: true,
   },
   branding: {
-    logo_url: '',
-    logo_dark_url: '',
-    favicon_url: '',
-    og_image_url: '',
-    primary_color_1: '#1B3F77',
-    primary_color_2: '#1a56db',
-    secondary_color_1: '#D4AF37',
-    secondary_color_2: '#B8962E',
+    logo_url: "",
+    logo_dark_url: "",
+    favicon_url: "",
+    og_image_url: "",
+    primary_color_1: "#1B3F77",
+    primary_color_2: "#1a56db",
+    secondary_color_1: "#D4AF37",
+    secondary_color_2: "#B8962E",
   },
 };
 
 async function fetchSiteSettings(): Promise<SiteSettings> {
   const { data, error } = await supabase
-    .from('site_settings')
-    .select('key, value')
-    .in('key', ['identity', 'header', 'footer', 'branding']);
+    .from("site_settings")
+    .select("key, value")
+    .in("key", ["identity", "header", "footer", "branding"]);
 
   if (error || !data) return DEFAULTS;
 
-  const map: Record<string, any> = {};
+  const map: Record<string, Record<string, unknown>> = {};
   for (const row of data) {
-    map[row.key] = row.value;
+    map[row.key] =
+      row.value && typeof row.value === "object" && !Array.isArray(row.value)
+        ? row.value
+        : {};
   }
 
   return {
@@ -146,7 +151,7 @@ async function fetchSiteSettings(): Promise<SiteSettings> {
 
 export function useSiteSettings() {
   return useQuery({
-    queryKey: ['site-settings'],
+    queryKey: ["site-settings"],
     queryFn: fetchSiteSettings,
     staleTime: 5 * 60 * 1000, // 5 min cache
     gcTime: 30 * 60 * 1000,

@@ -54,7 +54,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="min-h-screen flex items-center justify-center bg-background text-foreground p-6">
       <div className="max-w-md text-center space-y-4">
         <h1 className="text-2xl font-medium">This page didn't load</h1>
-        <p className="text-muted-foreground">Something went wrong on our end. Please try again.</p>
+        <p className="text-muted-foreground">
+          Something went wrong on our end. Please try again.
+        </p>
         <div className="flex gap-2 justify-center">
           <button
             type="button"
@@ -75,44 +77,64 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-      { title: SITE_TITLE },
-      { name: "description", content: SITE_DESCRIPTION },
-      { name: "author", content: "SERNET Financial Services Pvt Ltd" },
-      { name: "keywords", content: "SERNET, financial services, mutual funds, trading, insurance, wealth management, India" },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://sernetindia.com" },
-      { property: "og:site_name", content: "SERNET Financial Services" },
-      { property: "og:title", content: SITE_TITLE },
-      { property: "og:description", content: SITE_DESCRIPTION },
-      { property: "og:image", content: "https://sernetindia.com/og-image.jpg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@sernetindia" },
-      { name: "twitter:title", content: SITE_TITLE },
-      { name: "twitter:description", content: SITE_DESCRIPTION },
-      { name: "twitter:image", content: "https://sernetindia.com/og-image.jpg" },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
-    ],
-    scripts: [
-      { src: "https://www.googletagmanager.com/gtag/js?id=G-BSRJ9Q1H5T", async: true },
-      { children: GA_INIT },
-      { children: NOINDEX_NON_CANONICAL },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFound,
-  errorComponent: ErrorComponent,
-});
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    head: () => ({
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+        { title: SITE_TITLE },
+        { name: "description", content: SITE_DESCRIPTION },
+        { name: "author", content: "SERNET Financial Services Pvt Ltd" },
+        {
+          name: "keywords",
+          content:
+            "SERNET, financial services, mutual funds, trading, insurance, wealth management, India",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: "https://sernetindia.com" },
+        { property: "og:site_name", content: "SERNET Financial Services" },
+        { property: "og:title", content: SITE_TITLE },
+        { property: "og:description", content: SITE_DESCRIPTION },
+        {
+          property: "og:image",
+          content: "https://sernetindia.com/og-image.jpg",
+        },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:site", content: "@sernetindia" },
+        { name: "twitter:title", content: SITE_TITLE },
+        { name: "twitter:description", content: SITE_DESCRIPTION },
+        {
+          name: "twitter:image",
+          content: "https://sernetindia.com/og-image.jpg",
+        },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "32x32",
+          href: "/favicon-32x32.png",
+        },
+      ],
+      scripts: [
+        {
+          src: "https://www.googletagmanager.com/gtag/js?id=G-BSRJ9Q1H5T",
+          async: true,
+        },
+        { children: GA_INIT },
+        { children: NOINDEX_NON_CANONICAL },
+      ],
+    }),
+    shellComponent: RootShell,
+    component: RootComponent,
+    notFoundComponent: NotFound,
+    errorComponent: ErrorComponent,
+  },
+);
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
@@ -134,16 +156,16 @@ function RootComponent() {
     applyDetectedLanguage();
   }, []);
   return (
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <QueryClientProvider client={queryClient}>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <ScrollToTop />
-            <ScrollDownFAB />
-            <Outlet />
-          </TooltipProvider>
-        </QueryClientProvider>
-      </ThemeProvider>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <ScrollToTop />
+          <ScrollDownFAB />
+          <Outlet />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }

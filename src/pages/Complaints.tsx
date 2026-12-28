@@ -1,29 +1,33 @@
-import { Layout } from '@/components/layout/Layout';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { motion } from 'framer-motion';
-import { AlertCircle, FileText, Phone, Mail, CheckCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Layout } from "@/components/layout/Layout";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { motion } from "framer-motion";
+import { AlertCircle, FileText, Phone, Mail, CheckCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const steps = [
   {
     step: 1,
-    title: 'Try self-help first',
-    description: 'Search our support portal for answers to common queries. Most issues can be resolved instantly.',
+    title: "Try self-help first",
+    description:
+      "Search our support portal for answers to common queries. Most issues can be resolved instantly.",
   },
   {
     step: 2,
-    title: 'Create a support ticket',
-    description: 'If you can\'t find an answer, raise a ticket through the support portal. Our team will respond within 24 hours.',
+    title: "Create a support ticket",
+    description:
+      "If you can't find an answer, raise a ticket through the support portal. Our team will respond within 24 hours.",
   },
   {
     step: 3,
-    title: 'Escalate if needed',
-    description: 'If your issue is not resolved within the stipulated time, you can escalate to the compliance team.',
+    title: "Escalate if needed",
+    description:
+      "If your issue is not resolved within the stipulated time, you can escalate to the compliance team.",
   },
   {
     step: 4,
-    title: 'External escalation',
-    description: 'If still unresolved, you can approach SEBI SCORES or the Exchange Investor Grievance cell.',
+    title: "External escalation",
+    description:
+      "If still unresolved, you can approach SEBI SCORES or the Exchange Investor Grievance cell.",
   },
 ];
 
@@ -46,11 +50,10 @@ const Complaints = () => {
             <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-6">
               <AlertCircle className="h-8 w-8 text-primary" />
             </div>
-            <h1 className="heading-xl mb-4">
-              How to File a Complaint
-            </h1>
+            <h1 className="heading-xl mb-4">How to File a Complaint</h1>
             <p className="text-body">
-              We are committed to resolving your grievances in a fair and timely manner
+              We are committed to resolving your grievances in a fair and timely
+              manner
             </p>
           </motion.div>
 
@@ -64,11 +67,17 @@ const Complaints = () => {
                 className="flex gap-4"
               >
                 <div className="flex-shrink-0 w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-                  <span className="text-primary-foreground font-bold">{item.step}</span>
+                  <span className="text-primary-foreground font-bold">
+                    {item.step}
+                  </span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
+                  <h3 className="font-semibold text-foreground mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {item.description}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -88,11 +97,21 @@ const Complaints = () => {
               <div className="space-y-3 text-sm">
                 <div>
                   <p className="text-muted-foreground">Support:</p>
-                  <a href="mailto:support@sernetindia.com" className="text-primary">support@sernetindia.com</a>
+                  <a
+                    href="mailto:support@sernetindia.com"
+                    className="text-primary"
+                  >
+                    support@sernetindia.com
+                  </a>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Compliance Officer:</p>
-                  <a href="mailto:compliance@sernetindia.com" className="text-primary">compliance@sernetindia.com</a>
+                  <a
+                    href="mailto:compliance@sernetindia.com"
+                    className="text-primary"
+                  >
+                    compliance@sernetindia.com
+                  </a>
                 </div>
               </div>
             </div>
@@ -121,19 +140,28 @@ const Complaints = () => {
             transition={{ duration: 0.5, delay: 0.6 }}
             className="bg-primary/10 rounded-lg p-6"
           >
-            <h3 className="font-semibold text-foreground mb-4">External Grievance Redressal</h3>
+            <h3 className="font-semibold text-foreground mb-4">
+              External Grievance Redressal
+            </h3>
             <div className="space-y-4 text-sm text-muted-foreground">
               <p>
-                <strong>SEBI SCORES:</strong> Register complaints at{' '}
-                <a href="https://scores.gov.in" target="_blank" rel="noopener noreferrer" className="text-primary">
+                <strong>SEBI SCORES:</strong> Register complaints at{" "}
+                <a
+                  href="https://scores.gov.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary"
+                >
                   scores.gov.in
                 </a>
               </p>
               <p>
-                <strong>NSE:</strong> Contact NSE's Investor Grievance Cell at ignse@nse.co.in
+                <strong>NSE:</strong> Contact NSE's Investor Grievance Cell at
+                ignse@nse.co.in
               </p>
               <p>
-                <strong>BSE:</strong> Contact BSE's Investor Grievance Cell at igc@bseindia.com
+                <strong>BSE:</strong> Contact BSE's Investor Grievance Cell at
+                igc@bseindia.com
               </p>
             </div>
           </motion.div>

@@ -1,44 +1,69 @@
-import { Layout } from '@/components/layout/Layout';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { motion } from 'framer-motion';
-import { Calendar, Clock, Phone, MessageCircle, User, Mail, FileText } from 'lucide-react';
-import { useState } from 'react';
+import { Layout } from "@/components/layout/Layout";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { motion } from "framer-motion";
+import {
+  Calendar,
+  Clock,
+  Phone,
+  MessageCircle,
+  User,
+  Mail,
+  FileText,
+} from "lucide-react";
+import { useState } from "react";
 
 const timeSlots = [
-  '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM',
-  '12:00 PM', '12:30 PM', '2:00 PM', '2:30 PM',
-  '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM',
-  '5:00 PM', '5:30 PM',
+  "10:00 AM",
+  "10:30 AM",
+  "11:00 AM",
+  "11:30 AM",
+  "12:00 PM",
+  "12:30 PM",
+  "2:00 PM",
+  "2:30 PM",
+  "3:00 PM",
+  "3:30 PM",
+  "4:00 PM",
+  "4:30 PM",
+  "5:00 PM",
+  "5:30 PM",
 ];
 
 const topics = [
-  'Investment Planning',
-  'Mutual Funds',
-  'Stock Trading',
-  'Insurance',
-  'Tax Planning',
-  'Retirement Planning',
-  'Portfolio Review',
-  'Other',
+  "Investment Planning",
+  "Mutual Funds",
+  "Stock Trading",
+  "Insurance",
+  "Tax Planning",
+  "Retirement Planning",
+  "Portfolio Review",
+  "Other",
 ];
 
 const ScheduleCall = () => {
-  const [selectedDate, setSelectedDate] = useState('');
-  const [selectedTime, setSelectedTime] = useState('');
-  const [selectedTopic, setSelectedTopic] = useState('');
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+  const [selectedTopic, setSelectedTopic] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
   const [submitted, setSubmitted] = useState(false);
 
   const today = new Date();
-  const minDate = today.toISOString().split('T')[0];
-  const maxDate = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  const minDate = today.toISOString().split("T")[0];
+  const maxDate = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .split("T")[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
   };
 
-  const whatsappLink = `https://wa.me/919206767670?text=${encodeURIComponent('Hi, I would like to schedule a consultation with Sernet.')}`;
+  const whatsappLink = `https://wa.me/919206767670?text=${encodeURIComponent("Hi, I would like to schedule a consultation with Sernet.")}`;
 
   if (submitted) {
     return (
@@ -57,10 +82,12 @@ const ScheduleCall = () => {
                 Call Scheduled!
               </h1>
               <p className="text-muted-foreground text-lg mb-2">
-                We've received your request for <strong>{selectedDate}</strong> at <strong>{selectedTime}</strong>.
+                We've received your request for <strong>{selectedDate}</strong>{" "}
+                at <strong>{selectedTime}</strong>.
               </p>
               <p className="text-muted-foreground mb-8">
-                Our team will confirm your appointment shortly via email and phone.
+                Our team will confirm your appointment shortly via email and
+                phone.
               </p>
               <a
                 href="/"
@@ -94,7 +121,8 @@ const ScheduleCall = () => {
               Schedule a Consultation
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Book a call with our experts or chat with us instantly on WhatsApp.
+              Book a call with our experts or chat with us instantly on
+              WhatsApp.
             </p>
           </motion.div>
 
@@ -115,19 +143,25 @@ const ScheduleCall = () => {
                   </h2>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1.5">Full Name *</label>
+                      <label className="block text-sm text-muted-foreground mb-1.5">
+                        Full Name *
+                      </label>
                       <input
                         type="text"
                         required
                         maxLength={100}
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
                         className="w-full px-4 py-2.5 rounded-md border border-border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/30 focus:border-primary"
                         placeholder="Your name"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1.5">Email *</label>
+                      <label className="block text-sm text-muted-foreground mb-1.5">
+                        Email *
+                      </label>
                       <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                         <input
@@ -135,14 +169,18 @@ const ScheduleCall = () => {
                           required
                           maxLength={255}
                           value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          onChange={(e) =>
+                            setFormData({ ...formData, email: e.target.value })
+                          }
                           className="w-full pl-10 pr-4 py-2.5 rounded-md border border-border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/30 focus:border-primary"
                           placeholder="you@example.com"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1.5">Phone *</label>
+                      <label className="block text-sm text-muted-foreground mb-1.5">
+                        Phone *
+                      </label>
                       <div className="relative">
                         <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                         <input
@@ -150,14 +188,18 @@ const ScheduleCall = () => {
                           required
                           maxLength={15}
                           value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          onChange={(e) =>
+                            setFormData({ ...formData, phone: e.target.value })
+                          }
                           className="w-full pl-10 pr-4 py-2.5 rounded-md border border-border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/30 focus:border-primary"
                           placeholder="+91 XXXXX XXXXX"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1.5">Topic</label>
+                      <label className="block text-sm text-muted-foreground mb-1.5">
+                        Topic
+                      </label>
                       <div className="relative">
                         <FileText className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                         <select
@@ -167,7 +209,9 @@ const ScheduleCall = () => {
                         >
                           <option value="">Select a topic</option>
                           {topics.map((t) => (
-                            <option key={t} value={t}>{t}</option>
+                            <option key={t} value={t}>
+                              {t}
+                            </option>
                           ))}
                         </select>
                       </div>
@@ -182,7 +226,9 @@ const ScheduleCall = () => {
                     Pick a Date & Time
                   </h2>
                   <div className="mb-5">
-                    <label className="block text-sm text-muted-foreground mb-1.5">Preferred Date *</label>
+                    <label className="block text-sm text-muted-foreground mb-1.5">
+                      Preferred Date *
+                    </label>
                     <input
                       type="date"
                       required
@@ -206,8 +252,8 @@ const ScheduleCall = () => {
                           onClick={() => setSelectedTime(slot)}
                           className={`px-3 py-2 text-sm rounded-md border transition-colors ${
                             selectedTime === slot
-                              ? 'bg-primary text-primary-foreground border-primary'
-                              : 'border-border text-foreground hover:border-primary hover:text-primary'
+                              ? "bg-primary text-primary-foreground border-primary"
+                              : "border-border text-foreground hover:border-primary hover:text-primary"
                           }`}
                         >
                           {slot}
@@ -219,12 +265,16 @@ const ScheduleCall = () => {
 
                 {/* Message */}
                 <div className="bg-card border border-border rounded-lg p-6">
-                  <label className="block text-sm text-muted-foreground mb-1.5">Additional Message (optional)</label>
+                  <label className="block text-sm text-muted-foreground mb-1.5">
+                    Additional Message (optional)
+                  </label>
                   <textarea
                     maxLength={500}
                     rows={3}
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
                     className="w-full px-4 py-2.5 rounded-md border border-border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
                     placeholder="Tell us briefly what you'd like to discuss..."
                   />
@@ -232,7 +282,13 @@ const ScheduleCall = () => {
 
                 <button
                   type="submit"
-                  disabled={!selectedDate || !selectedTime || !formData.name || !formData.email || !formData.phone}
+                  disabled={
+                    !selectedDate ||
+                    !selectedTime ||
+                    !formData.name ||
+                    !formData.email ||
+                    !formData.phone
+                  }
                   className="w-full bg-primary text-primary-foreground py-3.5 rounded-md text-base font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Confirm Appointment
@@ -252,9 +308,12 @@ const ScheduleCall = () => {
                 <div className="w-14 h-14 rounded-lg bg-success/10 mx-auto mb-4 flex items-center justify-center">
                   <MessageCircle className="w-7 h-7 text-success" />
                 </div>
-                <h3 className="text-foreground font-medium mb-2">Chat on WhatsApp</h3>
+                <h3 className="text-foreground font-medium mb-2">
+                  Chat on WhatsApp
+                </h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Get instant answers from our team. Available Mon–Sat, 9 AM to 6 PM.
+                  Get instant answers from our team. Available Mon–Sat, 9 AM to
+                  6 PM.
                 </p>
                 <a
                   href={whatsappLink}
@@ -271,7 +330,9 @@ const ScheduleCall = () => {
                 <div className="w-14 h-14 rounded-lg bg-primary/10 mx-auto mb-4 flex items-center justify-center">
                   <Phone className="w-7 h-7 text-primary" />
                 </div>
-                <h3 className="text-foreground font-medium mb-2">Call Us Directly</h3>
+                <h3 className="text-foreground font-medium mb-2">
+                  Call Us Directly
+                </h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Speak to an advisor right away.
                 </p>
@@ -285,7 +346,9 @@ const ScheduleCall = () => {
 
               {/* Info */}
               <div className="bg-section-alt rounded-lg p-5">
-                <h4 className="text-sm font-medium text-foreground mb-3">What to Expect</h4>
+                <h4 className="text-sm font-medium text-foreground mb-3">
+                  What to Expect
+                </h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-0.5">✓</span>

@@ -14,10 +14,12 @@ describe("ticket closed email", () => {
   });
 
   it("does not show a rating action when the requester has no client portal", async () => {
-    const html = await render(React.createElement(template.component, {
-      ...template.previewData,
-      ratingUrl: null,
-    }));
+    const html = await render(
+      React.createElement(template.component, {
+        ...template.previewData,
+        ratingUrl: null,
+      }),
+    );
     expect(html).not.toContain("Rate this support");
     expect(html).toContain("Your support ticket is closed");
   });

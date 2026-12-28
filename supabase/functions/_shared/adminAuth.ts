@@ -50,6 +50,8 @@ export async function requireAdmin(
     .from("user_roles")
     .select("role")
     .eq("user_id", userData.user.id);
-  const ok = (roles ?? []).some((r: { role: string }) => ALLOWED[level].includes(r.role));
+  const ok = (roles ?? []).some((r: { role: string }) =>
+    ALLOWED[level].includes(r.role),
+  );
   return ok ? null : deny(403, "Forbidden");
 }

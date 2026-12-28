@@ -14,7 +14,8 @@ export function safeClientPortalPath(value: string | null): string | null {
   if (!value || !value.startsWith("/") || value.startsWith("//")) return null;
   const parsed = new URL(value, SITE_ORIGIN);
   if (parsed.origin !== SITE_ORIGIN) return null;
-  if (parsed.pathname !== "/portal" && !parsed.pathname.startsWith("/portal/")) return null;
+  if (parsed.pathname !== "/portal" && !parsed.pathname.startsWith("/portal/"))
+    return null;
   return `${parsed.pathname}${parsed.search}${parsed.hash}`;
 }
 

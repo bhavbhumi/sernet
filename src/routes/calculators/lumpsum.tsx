@@ -6,8 +6,7 @@ export const Route = createFileRoute("/calculators/lumpsum")({
   head: () =>
     pageHead({
       title: "Lumpsum Calculator",
-      description:
-        "Estimate the future value of a one-time investment.",
+      description: "Estimate the future value of a one-time investment.",
       path: "/calculators/lumpsum",
     }),
   component: LumpsumCalculator,

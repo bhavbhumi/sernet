@@ -1,11 +1,11 @@
-import { useTheme } from 'next-themes';
-import { Sun, Moon, Monitor } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import { useTheme } from "next-themes";
+import { Sun, Moon, Monitor } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 
 const themeOptions = [
-  { value: 'light', icon: Sun, label: 'Light' },
-  { value: 'dark', icon: Moon, label: 'Dark' },
-  { value: 'system', icon: Monitor, label: 'System' },
+  { value: "light", icon: Sun, label: "Light" },
+  { value: "dark", icon: Moon, label: "Dark" },
+  { value: "system", icon: Monitor, label: "System" },
 ] as const;
 
 export const ThemeToggle = () => {
@@ -19,11 +19,12 @@ export const ThemeToggle = () => {
         setOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const CurrentIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor;
+  const CurrentIcon =
+    theme === "dark" ? Moon : theme === "light" ? Sun : Monitor;
 
   return (
     <div ref={ref} className="relative">
@@ -41,9 +42,14 @@ export const ThemeToggle = () => {
             <button
               key={value}
               className={`flex items-center gap-2 w-full text-left px-4 py-2 text-[14px] hover:bg-muted transition-colors ${
-                theme === value ? 'text-primary font-medium' : 'text-muted-foreground'
+                theme === value
+                  ? "text-primary font-medium"
+                  : "text-muted-foreground"
               }`}
-              onClick={() => { setTheme(value); setOpen(false); }}
+              onClick={() => {
+                setTheme(value);
+                setOpen(false);
+              }}
             >
               <Icon className="h-4 w-4" />
               {label}

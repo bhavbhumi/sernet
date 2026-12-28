@@ -6,8 +6,7 @@ export const Route = createFileRoute("/calculators/margin")({
   head: () =>
     pageHead({
       title: "Margin Calculator",
-      description:
-        "Estimate margin requirements for trades on Choice FinX.",
+      description: "Estimate margin requirements for trades on Choice FinX.",
       path: "/calculators/margin",
     }),
   component: MarginCalculator,

@@ -7,7 +7,10 @@ export interface BondInput {
 }
 
 /** Price per bond for a given annual yield (%), using periodic compounding. */
-export function bondPrice({ face, couponPct, years, freq }: BondInput, yieldPct: number): number {
+export function bondPrice(
+  { face, couponPct, years, freq }: BondInput,
+  yieldPct: number,
+): number {
   const n = Math.max(1, Math.round(years * freq));
   const c = (face * couponPct) / 100 / freq;
   const y = yieldPct / 100 / freq;
@@ -50,7 +53,13 @@ export function modifiedDuration(input: BondInput, yieldPct: number): number {
   return weighted / pv / (1 + y);
 }
 
-export interface CashFlow { period: number; year: number; coupon: number; principal: number; total: number }
+export interface CashFlow {
+  period: number;
+  year: number;
+  coupon: number;
+  principal: number;
+  total: number;
+}
 
 export function cashFlows(input: BondInput, units = 1): CashFlow[] {
   const n = Math.max(1, Math.round(input.years * input.freq));
@@ -58,12 +67,22 @@ export function cashFlows(input: BondInput, units = 1): CashFlow[] {
   return Array.from({ length: n }, (_, i) => {
     const k = i + 1;
     const principal = k === n ? input.face : 0;
-    return { period: k, year: k / input.freq, coupon: c * units, principal: principal * units, total: (c + principal) * units };
+    return {
+      period: k,
+      year: k / input.freq,
+      coupon: c * units,
+      principal: principal * units,
+      total: (c + principal) * units,
+    };
   });
 }
 
 /** Price change (%) if yields move by deltaPct, by full repricing. */
-export function priceChangePct(input: BondInput, ytmPct: number, deltaPct: number): number {
+export function priceChangePct(
+  input: BondInput,
+  ytmPct: number,
+  deltaPct: number,
+): number {
   const p0 = bondPrice(input, ytmPct);
   return ((bondPrice(input, ytmPct + deltaPct) - p0) / p0) * 100;
 }

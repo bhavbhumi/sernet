@@ -1,14 +1,31 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Lightbulb, ArrowRight, Calendar, User, Loader2, Heart, Share2, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Link } from '@/lib/router-compat';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { useArticleEngagement } from '@/hooks/useArticleEngagement';
-import { useToast } from '@/hooks/use-toast';
+import type { Row } from "@/lib/dataTypes";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Lightbulb,
+  ArrowRight,
+  Calendar,
+  User,
+  Loader2,
+  Heart,
+  Share2,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { Link } from "@/lib/router-compat";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useArticleEngagement } from "@/hooks/useArticleEngagement";
+import { useToast } from "@/hooks/use-toast";
 
-const AWARENESS_CATEGORIES = ['Financial Literacy', 'Investor Protection', 'Scam Alerts', 'Market Basics', 'Personal Finance'] as const;
-const CATEGORY_FILTERS = ['All', ...AWARENESS_CATEGORIES] as const;
+const AWARENESS_CATEGORIES = [
+  "Financial Literacy",
+  "Investor Protection",
+  "Scam Alerts",
+  "Market Basics",
+  "Personal Finance",
+] as const;
+const CATEGORY_FILTERS = ["All", ...AWARENESS_CATEGORIES] as const;
 type CategoryFilter = (typeof CATEGORY_FILTERS)[number];
 
 const PAGE_SIZE = 12;
@@ -24,12 +41,12 @@ function Pagination({
 }) {
   if (totalPages <= 1) return null;
 
-  const pages: (number | '…')[] = [];
+  const pages: (number | "…")[] = [];
   for (let i = 1; i <= totalPages; i++) {
     if (i === 1 || i === totalPages || Math.abs(i - page) <= 1) {
       pages.push(i);
-    } else if (pages[pages.length - 1] !== '…') {
-      pages.push('…');
+    } else if (pages[pages.length - 1] !== "…") {
+      pages.push("…");
     }
   }
 
@@ -43,21 +60,26 @@ function Pagination({
         <ChevronLeft className="h-4 w-4" /> Prev
       </button>
       {pages.map((p, i) =>
-        p === '…' ? (
-          <span key={`ellipsis-${i}`} className="px-2 py-2 text-sm text-muted-foreground">…</span>
+        p === "…" ? (
+          <span
+            key={`ellipsis-${i}`}
+            className="px-2 py-2 text-sm text-muted-foreground"
+          >
+            …
+          </span>
         ) : (
           <button
             key={p}
             onClick={() => onPage(p as number)}
             className={`min-w-[36px] h-9 px-2 text-sm rounded-lg border transition-colors font-medium ${
               page === p
-                ? 'bg-primary text-primary-foreground border-primary'
-                : 'border-border text-muted-foreground hover:text-foreground hover:border-primary/50'
+                ? "bg-primary text-primary-foreground border-primary"
+                : "border-border text-muted-foreground hover:text-foreground hover:border-primary/50"
             }`}
           >
             {p}
           </button>
-        )
+        ),
       )}
       <button
         onClick={() => onPage(page + 1)}
@@ -70,29 +92,49 @@ function Pagination({
   );
 }
 
-function AwarenessCard({ article, index }: { article: any; index: number }) {
+function AwarenessCard({
+  article,
+  index,
+}: {
+  article: Row<"articles">;
+  index: number;
+}) {
   const { toast } = useToast();
-  const { likeCount, liked, shareCount, toggleLike, recordShare } = useArticleEngagement(article.id);
+  const { likeCount, liked, shareCount, toggleLike, recordShare } =
+    useArticleEngagement(article.id);
 
   const handleShare = async () => {
     const url = `${window.location.origin}/insights/articles/${article.id}`;
     const isNew = await recordShare();
     navigator.clipboard.writeText(url);
     toast({
-      title: '🔗 Link copied!',
+      title: "🔗 Link copied!",
       description: isNew
-        ? 'Share count recorded. Paste it anywhere!'
-        : 'Link copied to clipboard. Paste it anywhere to share.',
+        ? "Share count recorded. Paste it anywhere!"
+        : "Link copied to clipboard. Paste it anywhere to share.",
     });
   };
 
   const dateStr = article.item_date
-    ? new Date(article.item_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+    ? new Date(article.item_date).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      })
     : article.published_at
-    ? new Date(article.published_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-    : '';
+      ? new Date(article.published_at).toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+      : "";
 
-  const imageUrl = article.thumbnail_url || (article.media_url && /\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(article.media_url) ? article.media_url : null);
+  const imageUrl =
+    article.thumbnail_url ||
+    (article.media_url &&
+    /\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(article.media_url)
+      ? article.media_url
+      : null);
 
   return (
     <motion.article
@@ -109,7 +151,10 @@ function AwarenessCard({ article, index }: { article: any; index: number }) {
               alt={article.title}
               className="w-full h-full object-contain"
               loading="lazy"
-              onError={(e) => { const parent = e.currentTarget.parentElement; if (parent) parent.style.display = 'none'; }}
+              onError={(e) => {
+                const parent = e.currentTarget.parentElement;
+                if (parent) parent.style.display = "none";
+              }}
             />
           </div>
         </Link>
@@ -125,9 +170,13 @@ function AwarenessCard({ article, index }: { article: any; index: number }) {
         </div>
 
         <Link to={`/insights/articles/${article.id}`}>
-          <h3 className="text-lg font-semibold text-foreground mb-2 break-words hover:text-primary transition-colors">{article.title}</h3>
+          <h3 className="text-lg font-semibold text-foreground mb-2 break-words hover:text-primary transition-colors">
+            {article.title}
+          </h3>
         </Link>
-        <p className="text-sm text-muted-foreground mb-4 line-clamp-3 flex-1">{article.excerpt}</p>
+        <p className="text-sm text-muted-foreground mb-4 line-clamp-3 flex-1">
+          {article.excerpt}
+        </p>
 
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs text-muted-foreground mb-4">
           <div className="flex items-center gap-1">
@@ -146,16 +195,19 @@ function AwarenessCard({ article, index }: { article: any; index: number }) {
         </div>
 
         <div className="flex items-center justify-between pt-3 border-t border-border/40">
-          <Link to={`/insights/articles/${article.id}`} className="flex items-center gap-1 text-primary text-sm font-medium hover:underline">
+          <Link
+            to={`/insights/articles/${article.id}`}
+            className="flex items-center gap-1 text-primary text-sm font-medium hover:underline"
+          >
             Read more <ArrowRight className="h-4 w-4" />
           </Link>
           <div className="flex items-center gap-3">
             <button
               onClick={toggleLike}
-              className={`flex items-center gap-1 text-xs transition-colors ${liked ? 'text-red-500' : 'text-muted-foreground hover:text-red-500'}`}
+              className={`flex items-center gap-1 text-xs transition-colors ${liked ? "text-red-500" : "text-muted-foreground hover:text-red-500"}`}
               aria-label="Like"
             >
-              <Heart className={`h-4 w-4 ${liked ? 'fill-red-500' : ''}`} />
+              <Heart className={`h-4 w-4 ${liked ? "fill-red-500" : ""}`} />
               {likeCount > 0 && <span>{likeCount}</span>}
             </button>
             <button
@@ -174,29 +226,32 @@ function AwarenessCard({ article, index }: { article: any; index: number }) {
 }
 
 export const AwarenessContent = () => {
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
   const [page, setPage] = useState(1);
 
   const { data: articles = [], isLoading } = useQuery({
-    queryKey: ['awareness-content'],
+    queryKey: ["awareness-content"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('articles')
-        .select('*')
-        .eq('status', 'published')
-        .eq('content_type', 'awareness')
-        .order('item_date', { ascending: false, nullsFirst: false });
+        .from("articles")
+        .select("*")
+        .eq("status", "published")
+        .eq("content_type", "awareness")
+        .order("item_date", { ascending: false, nullsFirst: false });
       if (error) throw error;
-      return data as any[];
+      return data;
     },
   });
 
-  const filteredArticles = articles.filter((a: any) => {
-    return activeCategory === 'All' || a.category === activeCategory;
+  const filteredArticles = articles.filter((a) => {
+    return activeCategory === "All" || a.category === activeCategory;
   });
 
   const totalPages = Math.ceil(filteredArticles.length / PAGE_SIZE);
-  const paginated = filteredArticles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const paginated = filteredArticles.slice(
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
+  );
 
   const handleCategory = (cat: CategoryFilter) => {
     setActiveCategory(cat);
@@ -205,7 +260,7 @@ export const AwarenessContent = () => {
 
   const handlePage = (p: number) => {
     setPage(p);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -219,9 +274,14 @@ export const AwarenessContent = () => {
         >
           <div className="flex items-center gap-3 mb-2">
             <Lightbulb className="w-6 h-6 text-primary" />
-            <h2 className="text-2xl font-semibold text-foreground">Awareness</h2>
+            <h2 className="text-2xl font-semibold text-foreground">
+              Awareness
+            </h2>
           </div>
-          <p className="text-muted-foreground">Financial literacy, investor protection, scam alerts, and market basics — empowering you with knowledge.</p>
+          <p className="text-muted-foreground">
+            Financial literacy, investor protection, scam alerts, and market
+            basics — empowering you with knowledge.
+          </p>
         </motion.div>
 
         {/* Category Filter */}
@@ -230,7 +290,7 @@ export const AwarenessContent = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.15 }}
           className="flex items-center gap-2 mb-8 overflow-x-auto pb-2"
-          style={{ scrollbarWidth: 'none' }}
+          style={{ scrollbarWidth: "none" }}
         >
           <span className="w-4 shrink-0" />
           {CATEGORY_FILTERS.map((cat) => (
@@ -239,8 +299,8 @@ export const AwarenessContent = () => {
               onClick={() => handleCategory(cat)}
               className={`px-3 py-1.5 text-xs rounded-full whitespace-nowrap transition-colors font-medium border ${
                 activeCategory === cat
-                  ? 'bg-primary/10 text-primary border-primary/30'
-                  : 'border-border text-muted-foreground hover:text-foreground hover:border-border/80 bg-transparent'
+                  ? "bg-primary/10 text-primary border-primary/30"
+                  : "border-border text-muted-foreground hover:text-foreground hover:border-border/80 bg-transparent"
               }`}
             >
               {cat}
@@ -263,7 +323,9 @@ export const AwarenessContent = () => {
 
         {!isLoading && filteredArticles.length > 0 && (
           <p className="text-xs text-muted-foreground mb-4">
-            Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filteredArticles.length)} of {filteredArticles.length}
+            Showing {(page - 1) * PAGE_SIZE + 1}–
+            {Math.min(page * PAGE_SIZE, filteredArticles.length)} of{" "}
+            {filteredArticles.length}
           </p>
         )}
 
@@ -278,7 +340,11 @@ export const AwarenessContent = () => {
               className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {paginated.map((article, index) => (
-                <AwarenessCard key={article.id} article={article} index={index} />
+                <AwarenessCard
+                  key={article.id}
+                  article={article}
+                  index={index}
+                />
               ))}
             </motion.div>
           </AnimatePresence>

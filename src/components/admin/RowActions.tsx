@@ -1,19 +1,31 @@
-
-import { MoreVertical, Pencil, Trash2, Power, PowerOff, Eye, Copy, Send, Check, X, ExternalLink, Archive } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import {
+  MoreVertical,
+  Pencil,
+  Trash2,
+  Power,
+  PowerOff,
+  Eye,
+  Copy,
+  Send,
+  Check,
+  X,
+  ExternalLink,
+  Archive,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 
 export interface RowAction {
   label: string;
   icon?: React.ReactNode;
   onClick: () => void;
-  variant?: 'default' | 'destructive';
+  variant?: "default" | "destructive";
   /** If true, a separator is rendered before this item */
   separator?: boolean;
   disabled?: boolean;
@@ -39,7 +51,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 };
 
 export function RowActions({ actions }: RowActionsProps) {
-  const visibleActions = actions.filter(a => !a.hidden);
+  const visibleActions = actions.filter((a) => !a.hidden);
   if (visibleActions.length === 0) return null;
 
   return (
@@ -57,9 +69,15 @@ export function RowActions({ actions }: RowActionsProps) {
             <DropdownMenuItem
               onClick={action.onClick}
               disabled={action.disabled}
-              className={action.variant === 'destructive' ? 'text-destructive focus:text-destructive' : ''}
+              className={
+                action.variant === "destructive"
+                  ? "text-destructive focus:text-destructive"
+                  : ""
+              }
             >
-              <span className="mr-2">{action.icon || ICON_MAP[action.label] || null}</span>
+              <span className="mr-2">
+                {action.icon || ICON_MAP[action.label] || null}
+              </span>
               {action.label}
             </DropdownMenuItem>
           </span>

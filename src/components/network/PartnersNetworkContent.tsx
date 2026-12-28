@@ -1,80 +1,98 @@
-import { companyHistory } from '@/lib/companyHistory';
-import { motion } from 'framer-motion';
-import { ArrowRight, Handshake, Check, User, Briefcase, Megaphone, ArrowRightLeft, Clock, Layers } from 'lucide-react';
-import networkPartnersImg from '@/assets/network-partners-real.webp';
-import { AutoScrollShowcase, type ShowcaseItem } from './AutoScrollShowcase';
-import { ReferralFormDialog } from '@/components/shared/ReferralFormDialog';
+import { companyHistory } from "@/lib/companyHistory";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Handshake,
+  Check,
+  User,
+  Briefcase,
+  Megaphone,
+  ArrowRightLeft,
+  Clock,
+  Layers,
+} from "lucide-react";
+import networkPartnersImg from "@/assets/network-partners-real.webp";
+import { AutoScrollShowcase, type ShowcaseItem } from "./AutoScrollShowcase";
+import { ReferralFormDialog } from "@/components/shared/ReferralFormDialog";
 
 const partnerStats = [
-  { icon: Handshake, value: '50+', label: 'Partner Institutions' },
-  { icon: Layers, value: '5000+', label: 'Products Distributed' },
-  { icon: Clock, value: companyHistory.familyLegacyLabel, label: 'Family practice' },
+  { icon: Handshake, value: "50+", label: "Partner Institutions" },
+  { icon: Layers, value: "5000+", label: "Products Distributed" },
+  {
+    icon: Clock,
+    value: companyHistory.familyLegacyLabel,
+    label: "Family practice",
+  },
 ];
 
 const pointers = [
-  'Competitive Revenue Sharing',
-  'Succession Proof Income Source',
-  'Periodical Cash Flow',
+  "Competitive Revenue Sharing",
+  "Succession Proof Income Source",
+  "Periodical Cash Flow",
 ];
 
 const partnerShowcaseItems: ShowcaseItem[] = [
   {
     icon: User,
-    title: 'Freelancers',
-    subtitle: 'Accountants · Tax Consultants · Bookkeepers',
+    title: "Freelancers",
+    subtitle: "Accountants · Tax Consultants · Bookkeepers",
     detail: {
-      heading: 'Freelance Financial Professionals',
-      description: 'Independent accountants and tax professionals who already advise clients on financial matters — extend your value by offering investment and trading solutions alongside your existing services.',
+      heading: "Freelance Financial Professionals",
+      description:
+        "Independent accountants and tax professionals who already advise clients on financial matters — extend your value by offering investment and trading solutions alongside your existing services.",
       points: [
-        'Monetise your existing client relationships with zero capital investment',
-        'Offer your clients a one-stop financial ecosystem beyond accounting',
-        'Earn recurring revenue on every client who trades or invests',
-        'Dedicated partner support and co-branded marketing collateral',
+        "Monetise your existing client relationships with zero capital investment",
+        "Offer your clients a one-stop financial ecosystem beyond accounting",
+        "Earn recurring revenue on every client who trades or invests",
+        "Dedicated partner support and co-branded marketing collateral",
       ],
     },
   },
   {
     icon: Briefcase,
-    title: 'Fiduciary Professionals',
-    subtitle: 'CA · CS · CMA',
+    title: "Fiduciary Professionals",
+    subtitle: "CA · CS · CMA",
     detail: {
-      heading: 'Chartered & Company Professionals',
-      description: 'Chartered Accountants, Company Secretaries, and Cost & Management Accountants hold deep trust with their clients — partner with SERNET to convert that trust into a sustainable revenue stream.',
+      heading: "Chartered & Company Professionals",
+      description:
+        "Chartered Accountants, Company Secretaries, and Cost & Management Accountants hold deep trust with their clients — partner with SERNET to convert that trust into a sustainable revenue stream.",
       points: [
-        'Leverage your professional credibility to onboard high-value investors',
-        'Access exclusive revenue-sharing models designed for licensed professionals',
-        'Offer clients compliance, tax and investment products under one roof',
-        'Priority onboarding and dedicated relationship manager for your referred clients',
+        "Leverage your professional credibility to onboard high-value investors",
+        "Access exclusive revenue-sharing models designed for licensed professionals",
+        "Offer clients compliance, tax and investment products under one roof",
+        "Priority onboarding and dedicated relationship manager for your referred clients",
       ],
     },
   },
   {
     icon: Megaphone,
-    title: 'Finfluencers',
-    subtitle: 'Social Media Influencers · Content Creators',
+    title: "Finfluencers",
+    subtitle: "Social Media Influencers · Content Creators",
     detail: {
-      heading: 'Financial Content Creators',
-      description: 'If you educate audiences about money, markets, or personal finance on social media — turn your influence into income by partnering with a trusted, SEBI-registered financial services firm.',
+      heading: "Financial Content Creators",
+      description:
+        "If you educate audiences about money, markets, or personal finance on social media — turn your influence into income by partnering with a trusted, SEBI-registered financial services firm.",
       points: [
-        'Earn attractive commissions for every follower who opens an account',
-        'Co-create branded educational content with our research team',
-        'Access real-time market data and insights to power your content',
-        'Transparent tracking dashboard to monitor referrals and earnings',
+        "Earn attractive commissions for every follower who opens an account",
+        "Co-create branded educational content with our research team",
+        "Access real-time market data and insights to power your content",
+        "Transparent tracking dashboard to monitor referrals and earnings",
       ],
     },
   },
   {
     icon: ArrowRightLeft,
-    title: 'Cross Professionals',
-    subtitle: 'Insurance Agents · Small Financial Product Distributors',
+    title: "Cross Professionals",
+    subtitle: "Insurance Agents · Small Financial Product Distributors",
     detail: {
-      heading: 'Adjacent Financial Professionals',
-      description: 'Insurance agents and small-scale distributors already operate within the financial ecosystem — expand your product suite and earn more from the same client base without additional licensing overhead.',
+      heading: "Adjacent Financial Professionals",
+      description:
+        "Insurance agents and small-scale distributors already operate within the financial ecosystem — expand your product suite and earn more from the same client base without additional licensing overhead.",
       points: [
-        'Cross-sell equity, mutual funds, and bonds alongside your existing insurance book',
-        'No conflict — complementary products that enhance your client\u2019s portfolio',
-        'Seamless digital onboarding for your referred clients in under 10 minutes',
-        'Succession-proof income that continues even if you step back from active selling',
+        "Cross-sell equity, mutual funds, and bonds alongside your existing insurance book",
+        "No conflict — complementary products that enhance your client\u2019s portfolio",
+        "Seamless digital onboarding for your referred clients in under 10 minutes",
+        "Succession-proof income that continues even if you step back from active selling",
       ],
     },
   },
@@ -98,13 +116,18 @@ export const PartnersNetworkContent = () => (
               Strength in <span className="text-primary">partnerships</span>
             </h2>
             <p className="text-body max-w-lg mb-6">
-              Join a partner ecosystem built on trust, transparency, and long-term wealth creation — designed for professionals who want to earn while they serve.
+              Join a partner ecosystem built on trust, transparency, and
+              long-term wealth creation — designed for professionals who want to
+              earn while they serve.
             </p>
 
             {/* Pointers */}
             <ul className="space-y-2 mb-8">
               {pointers.map((hook) => (
-                <li key={hook} className="flex items-center gap-2 text-sm text-foreground">
+                <li
+                  key={hook}
+                  className="flex items-center gap-2 text-sm text-foreground"
+                >
                   <Check className="w-4 h-4 text-primary shrink-0" />
                   {hook}
                 </li>
@@ -137,8 +160,12 @@ export const PartnersNetworkContent = () => (
                     <stat.icon className="w-4 h-4 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-foreground leading-tight">{stat.value}</p>
-                    <p className="text-xs text-muted-foreground">{stat.label}</p>
+                    <p className="text-sm font-medium text-foreground leading-tight">
+                      {stat.value}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {stat.label}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -176,11 +203,19 @@ export const PartnersNetworkContent = () => (
     {/* Partner CTA */}
     <section className="section-padding bg-section-alt">
       <div className="container-sernet">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-3xl mx-auto p-8 rounded-lg border border-primary/20 bg-primary/5 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto p-8 rounded-lg border border-primary/20 bg-primary/5 text-center"
+        >
           <Handshake className="w-10 h-10 text-primary mx-auto mb-4" />
-          <h3 className="heading-md text-foreground mb-3">Know someone who could partner with us?</h3>
+          <h3 className="heading-md text-foreground mb-3">
+            Know someone who could partner with us?
+          </h3>
           <p className="text-body text-sm mb-6 max-w-xl mx-auto">
-            Are you a financial advisor, CA, or business? Share your details and our partnerships team will get in touch.
+            Are you a financial advisor, CA, or business? Share your details and
+            our partnerships team will get in touch.
           </p>
           <ReferralFormDialog
             type="partner"

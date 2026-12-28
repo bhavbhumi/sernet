@@ -3606,6 +3606,13 @@ export type Database = {
             foreignKeyName: "payroll_entries_payroll_run_id_fkey"
             columns: ["payroll_run_id"]
             isOneToOne: false
+            referencedRelation: "employee_payroll_periods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_entries_payroll_run_id_fkey"
+            columns: ["payroll_run_id"]
+            isOneToOne: false
             referencedRelation: "payroll_runs"
             referencedColumns: ["id"]
           },
@@ -5418,6 +5425,28 @@ export type Database = {
           },
         ]
       }
+      employee_payroll_periods: {
+        Row: {
+          id: string | null
+          month: number | null
+          working_days: number | null
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string | null
+          month?: number | null
+          working_days?: number | null
+          year?: number | null
+        }
+        Update: {
+          id?: string | null
+          month?: number | null
+          working_days?: number | null
+          year?: number | null
+        }
+        Relationships: []
+      }
       insights_story_posts: {
         Row: {
           category: string | null
@@ -5637,6 +5666,15 @@ export type Database = {
           title: string
           url: string
         }[]
+      }
+      set_owned_like: {
+        Args: {
+          _kind: string
+          _liked: boolean
+          _target: string
+          _token: string
+        }
+        Returns: undefined
       }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }

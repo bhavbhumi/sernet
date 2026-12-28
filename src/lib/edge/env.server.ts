@@ -3,7 +3,11 @@
 // secrets (ADMIN_API_KEY) into the server runtime as process.env.
 const FALLBACKS: Record<string, string[]> = {
   SUPABASE_URL: ["SUPABASE_URL", "VITE_SUPABASE_URL"],
-  SUPABASE_ANON_KEY: ["SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PUBLISHABLE_KEY"],
+  SUPABASE_ANON_KEY: [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+  ],
 };
 
 export function serverEnv(name: string): string | undefined {

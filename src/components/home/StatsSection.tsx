@@ -1,28 +1,55 @@
-import { completedFamilyPracticeYears } from '@/lib/companyHistory';
-import { motion, useMotionValue, useTransform, animate, useInView } from 'framer-motion';
-import { Calendar, TrendingUp, MapPin, Globe, Award } from 'lucide-react';
-import { useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
+import { completedFamilyPracticeYears } from "@/lib/companyHistory";
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  animate,
+  useInView,
+} from "framer-motion";
+import { Calendar, TrendingUp, MapPin, Globe, Award } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 const stats = [
-  { number: completedFamilyPracticeYears(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1), suffix: '', labelKey: 'stats.yearsOfPractice', icon: Calendar },
-  { number: 94.5, suffix: '%', labelKey: 'stats.clientRetention', icon: TrendingUp },
-  { number: 500, suffix: '+', labelKey: 'stats.products', icon: Award },
-  { number: 54, suffix: '', labelKey: 'stats.citiesDomestic', icon: MapPin },
-  { number: 18, suffix: '', labelKey: 'stats.countriesIntl', icon: Globe },
+  {
+    number: completedFamilyPracticeYears(
+      new Date().getUTCFullYear(),
+      new Date().getUTCMonth() + 1,
+    ),
+    suffix: "",
+    labelKey: "stats.yearsOfPractice",
+    icon: Calendar,
+  },
+  {
+    number: 94.5,
+    suffix: "%",
+    labelKey: "stats.clientRetention",
+    icon: TrendingUp,
+  },
+  { number: 500, suffix: "+", labelKey: "stats.products", icon: Award },
+  { number: 54, suffix: "", labelKey: "stats.citiesDomestic", icon: MapPin },
+  { number: 18, suffix: "", labelKey: "stats.countriesIntl", icon: Globe },
 ];
 
-const AnimatedCounter = ({ value, suffix, decimals = 0 }: { value: number; suffix: string; decimals?: number }) => {
+const AnimatedCounter = ({
+  value,
+  suffix,
+  decimals = 0,
+}: {
+  value: number;
+  suffix: string;
+  decimals?: number;
+}) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
   const motionValue = useMotionValue(0);
   const rounded = useTransform(motionValue, (v) =>
-    decimals > 0 ? v.toFixed(decimals) : Math.round(v).toString()
+    decimals > 0 ? v.toFixed(decimals) : Math.round(v).toString(),
   );
 
   useEffect(() => {
     if (isInView) {
-      animate(motionValue, value, { duration: 2, ease: 'easeOut' });
+      animate(motionValue, value, { duration: 2, ease: "easeOut" });
     }
   }, [isInView, motionValue, value]);
 

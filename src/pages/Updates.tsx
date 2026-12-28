@@ -1,14 +1,14 @@
-import { useSearchParams } from '@/lib/router-compat';
-import { Layout } from '@/components/layout/Layout';
-import { PageHero } from '@/components/layout/PageHero';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { Bell } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { NewsContent } from '@/components/updates/NewsContent';
-import { CircularsContent } from '@/components/updates/CircularsContent';
-import { AwarenessFeedContent } from '@/components/updates/AwarenessFeedContent';
+import { useSearchParams } from "@/lib/router-compat";
+import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { Bell } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { NewsContent } from "@/components/updates/NewsContent";
+import { CircularsContent } from "@/components/updates/CircularsContent";
+import { AwarenessFeedContent } from "@/components/updates/AwarenessFeedContent";
 
-const updatesTabs = ['News', 'Circulars', 'Awareness'] as const;
+const updatesTabs = ["News", "Circulars", "Awareness"] as const;
 type UpdatesTab = (typeof updatesTabs)[number];
 
 const tabContent: Record<UpdatesTab, React.ReactNode> = {
@@ -19,10 +19,10 @@ const tabContent: Record<UpdatesTab, React.ReactNode> = {
 
 const UpdatesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const tabParam = searchParams.get('tab');
-  const activeTab = (updatesTabs as readonly string[]).includes(tabParam ?? '')
+  const tabParam = searchParams.get("tab");
+  const activeTab = (updatesTabs as readonly string[]).includes(tabParam ?? "")
     ? (tabParam as UpdatesTab)
-    : 'News';
+    : "News";
 
   const handleTabChange = (tab: UpdatesTab) => {
     setSearchParams({ tab }, { replace: false });
@@ -45,15 +45,18 @@ const UpdatesPage = () => {
       {/* Tab Navigation */}
       <div className="border-b border-border sticky top-16 z-20 bg-background/95 backdrop-blur-xs">
         <div className="container-sernet">
-          <div className="flex gap-8 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+          <div
+            className="flex gap-8 overflow-x-auto"
+            style={{ scrollbarWidth: "none" }}
+          >
             {updatesTabs.map((tab) => (
               <button
                 key={tab}
                 onClick={() => handleTabChange(tab)}
                 className={`pb-3.5 pt-4 text-[1.0625rem] transition-colors relative whitespace-nowrap ${
                   activeTab === tab
-                    ? 'text-foreground font-medium'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? "text-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {tab}

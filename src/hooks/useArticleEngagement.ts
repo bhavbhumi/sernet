@@ -1,11 +1,12 @@
-import { useCallback } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useCallback } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { ownedLikeState, setOwnedLike } from "@/lib/ownedLikes";
 
 // Simple browser fingerprint stored in localStorage
 function getFingerprint(): string {
-  if (typeof window === 'undefined') return '';
-  const key = 'sernet_fp';
+  if (typeof window === "undefined") return "";
+  const key = "sernet_fp";
   let fp = localStorage.getItem(key);
   if (!fp) {
     fp = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -16,13 +17,13 @@ function getFingerprint(): string {
 
 // Track whether this device has already shared this article
 function hasShared(articleId: string): boolean {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === "undefined") return false;
   const key = `sernet_shared_${articleId}`;
-  return localStorage.getItem(key) === '1';
+  return localStorage.getItem(key) === "1";
 }
 
 function markShared(articleId: string) {
-  localStorage.setItem(`sernet_shared_${articleId}`, '1');
+  localStorage.setItem(`sernet_shared_${articleId}`, "1");
 }
 
 export function useArticleEngagement(articleId: string) {
@@ -31,20 +32,20 @@ export function useArticleEngagement(articleId: string) {
 
   // Fetch like count + whether current user liked
   const { data: likesData } = useQuery({
-    queryKey: ['article-likes', articleId],
+    queryKey: ["article-likes", articleId],
     queryFn: async () => {
-      const { data, error } = await (supabase.rpc as any)('get_like_state', { _kind: 'article', _target: articleId, _fp: fp });
-      if (error) throw error;
-      return { count: (data?.count as number) ?? 0, liked: !!data?.liked };
+      return ownedLikeState("article", articleId);
     },
     enabled: !!articleId && !!fp,
   });
 
   // Fetch share count
   const { data: sharesData } = useQuery({
-    queryKey: ['article-shares', articleId],
+    queryKey: ["article-shares", articleId],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('get_article_share_count', { _article: articleId });
+      const { data, error } = await supabase.rpc("get_article_share_count", {
+        _article: articleId,
+      });
       if (error) throw error;
       return Number(data ?? 0);
     },
@@ -53,13 +54,10 @@ export function useArticleEngagement(articleId: string) {
 
   const likeMutation = useMutation({
     mutationFn: async () => {
-      if (likesData?.liked) {
-        await (supabase.rpc as any)('remove_like', { _kind: 'article', _target: articleId, _fp: fp });
-      } else {
-        await supabase.from('article_likes').insert({ article_id: articleId, fingerprint: fp });
-      }
+      await setOwnedLike("article", articleId, !likesData?.liked);
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['article-likes', articleId] }),
+    onSuccess: () =>
+      qc.invalidateQueries({ queryKey: ["article-likes", articleId] }),
   });
 
   // Share: record only once per device per article
@@ -68,9 +66,11 @@ export function useArticleEngagement(articleId: string) {
       // Already shared from this device — don't add another row, just copy the link
       return false;
     }
-    await supabase.from('article_shares').insert({ article_id: articleId, fingerprint: fp });
+    await supabase
+      .from("article_shares")
+      .insert({ article_id: articleId, fingerprint: fp });
     markShared(articleId);
-    qc.invalidateQueries({ queryKey: ['article-shares', articleId] });
+    qc.invalidateQueries({ queryKey: ["article-shares", articleId] });
     return true;
   }, [articleId, fp, qc]);
 

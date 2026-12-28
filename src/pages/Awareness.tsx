@@ -1,7 +1,7 @@
-import { Layout } from '@/components/layout/Layout';
-import { PageHero } from '@/components/layout/PageHero';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { AwarenessContent } from '@/components/insights/AwarenessContent';
+import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { AwarenessContent } from "@/components/insights/AwarenessContent";
 
 const Awareness = () => (
   <Layout>

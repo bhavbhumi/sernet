@@ -1,14 +1,17 @@
 import { useLocation, Link } from "@/lib/router-compat";
 import { useEffect } from "react";
-import { Layout } from '@/components/layout/Layout';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { Home, Search, ArrowRight } from 'lucide-react';
+import { Layout } from "@/components/layout/Layout";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { Home, Search, ArrowRight } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+    console.error(
+      "404 Error: User attempted to access non-existent route:",
+      location.pathname,
+    );
   }, [location.pathname]);
 
   return (
@@ -24,7 +27,8 @@ const NotFound = () => {
           <div className="text-8xl font-bold text-primary/20 mb-4">404</div>
           <h1 className="heading-lg text-foreground mb-3">Page not found</h1>
           <p className="text-body mb-8">
-            The page you're looking for doesn't exist or has been moved. Let's get you back on track.
+            The page you're looking for doesn't exist or has been moved. Let's
+            get you back on track.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
@@ -44,11 +48,11 @@ const NotFound = () => {
             <p className="text-sm text-muted-foreground mb-3">Popular pages</p>
             <div className="flex flex-wrap justify-center gap-2">
               {[
-                { label: 'Pricing', href: '/pricing' },
-                { label: 'Calculators', href: '/calculators' },
-                { label: 'Contact', href: '/contact' },
-                { label: 'Support', href: '/support' },
-              ].map(link => (
+                { label: "Pricing", href: "/pricing" },
+                { label: "Calculators", href: "/calculators" },
+                { label: "Contact", href: "/contact" },
+                { label: "Support", href: "/support" },
+              ].map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}

@@ -8,7 +8,7 @@ export const legalPagesQuery = {
   queryKey: ["legal-pages"],
   queryFn: async () => {
     const { data, error } = await supabase
-      .from("legal_pages" as any)
+      .from("legal_pages")
       .select("slug, title, body, updated_at, last_reviewed_on")
       .order("slug");
     if (error) throw error;
@@ -18,7 +18,9 @@ export const legalPagesQuery = {
 
 export const Route = createFileRoute("/legal")({
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(legalPagesQuery).catch(() => undefined);
+    await context.queryClient
+      .ensureQueryData(legalPagesQuery)
+      .catch(() => undefined);
   },
   head: () =>
     pageHead({

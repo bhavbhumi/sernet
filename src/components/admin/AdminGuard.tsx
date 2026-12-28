@@ -1,13 +1,12 @@
-
-import { createContext, useContext, useEffect, useState } from 'react';
-import { useNavigate } from '@/lib/router-compat';
-import { supabase } from '@/integrations/supabase/client';
+import { createContext, useContext, useEffect, useState } from "react";
+import { useNavigate } from "@/lib/router-compat";
+import { supabase } from "@/integrations/supabase/client";
 
 interface AdminSession {
   userId: string;
   email: string;
   name: string;
-  role: 'super_admin' | 'admin' | 'editor';
+  role: "super_admin" | "admin" | "editor";
   department: string | null;
   /** null = full access (super_admin), string[] = specific modules */
   allowedModules: string[] | null;
@@ -18,7 +17,10 @@ interface AdminContextValue {
   loading: boolean;
 }
 
-const AdminContext = createContext<AdminContextValue>({ session: null, loading: true });
+const AdminContext = createContext<AdminContextValue>({
+  session: null,
+  loading: true,
+});
 
 export const useAdminSession = () => useContext(AdminContext);
 
@@ -29,33 +31,35 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const check = async () => {
-      const { data: { session: authSession } } = await supabase.auth.getSession();
+      const {
+        data: { session: authSession },
+      } = await supabase.auth.getSession();
       if (!authSession) {
-        navigate('/login');
+        navigate("/login");
         setLoading(false);
         return;
       }
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const { data: roleData } = await (supabase.from('user_roles') as any)
-        .select('role, department')
-        .eq('user_id', authSession.user.id)
+      const { data: roleData } = await supabase
+        .from("user_roles")
+        .select("role, department")
+        .eq("user_id", authSession.user.id)
         .maybeSingle();
 
       if (!roleData) {
         await supabase.auth.signOut();
-        navigate('/login');
+        navigate("/login");
         setLoading(false);
         return;
       }
 
       // Fetch module-level permissions for non-super_admin users
       let allowedModules: string[] | null = null;
-      if (roleData.role !== 'super_admin') {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const { data: permsData } = await (supabase.from('staff_permissions') as any)
-          .select('allowed_modules')
-          .eq('user_id', authSession.user.id)
+      if (roleData.role !== "super_admin") {
+        const { data: permsData } = await supabase
+          .from("staff_permissions")
+          .select("allowed_modules")
+          .eq("user_id", authSession.user.id)
           .maybeSingle();
 
         if (permsData?.allowed_modules?.length) {
@@ -68,8 +72,8 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
 
       setSession({
         userId: authSession.user.id,
-        email: authSession.user.email || '',
-        name: authSession.user.user_metadata?.name || '',
+        email: authSession.user.email || "",
+        name: authSession.user.user_metadata?.name || "",
         role: roleData.role,
         department: roleData.department,
         allowedModules,
@@ -79,10 +83,12 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
 
     check();
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_OUT') {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
         setSession(null);
-        navigate('/login');
+        navigate("/login");
       }
     });
 

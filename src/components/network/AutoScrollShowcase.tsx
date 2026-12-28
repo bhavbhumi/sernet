@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronRight } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 export interface ShowcaseItem {
   icon: LucideIcon;
@@ -70,7 +70,10 @@ export const AutoScrollShowcase = ({
           onMouseLeave={() => setIsPaused(false)}
         >
           {/* Left — Item List (horizontal scroll on mobile) */}
-          <div className="lg:col-span-2 lg:border-r border-border flex lg:flex-col overflow-x-auto lg:overflow-x-visible" style={{ scrollbarWidth: 'none' }}>
+          <div
+            className="lg:col-span-2 lg:border-r border-border flex lg:flex-col overflow-x-auto lg:overflow-x-visible"
+            style={{ scrollbarWidth: "none" }}
+          >
             {items.map((item, index) => {
               const isActive = index === activeIndex;
               const Icon = item.icon;
@@ -79,9 +82,7 @@ export const AutoScrollShowcase = ({
                   key={item.title}
                   onClick={() => setActiveIndex(index)}
                   className={`text-left px-5 py-4 flex items-center gap-4 transition-all duration-300 border-b lg:border-b border-r lg:border-r-0 border-border last:border-b-0 last:border-r-0 relative whitespace-nowrap lg:whitespace-normal min-w-[200px] lg:min-w-0 w-auto lg:w-full ${
-                    isActive
-                      ? 'bg-primary/8'
-                      : 'hover:bg-muted/50'
+                    isActive ? "bg-primary/8" : "hover:bg-muted/50"
                   }`}
                 >
                   {/* Active indicator bar */}
@@ -89,13 +90,19 @@ export const AutoScrollShowcase = ({
                     <motion.div
                       layoutId="showcase-active-bar"
                       className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary rounded-r-full"
-                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 30,
+                      }}
                     />
                   )}
 
                   <div
                     className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors duration-300 ${
-                      isActive ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground'
+                      isActive
+                        ? "bg-primary/15 text-primary"
+                        : "bg-muted text-muted-foreground"
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -104,17 +111,21 @@ export const AutoScrollShowcase = ({
                   <div className="flex-1 min-w-0">
                     <p
                       className={`text-sm font-semibold transition-colors duration-300 ${
-                        isActive ? 'text-primary' : 'text-foreground'
+                        isActive ? "text-primary" : "text-foreground"
                       }`}
                     >
                       {item.title}
                     </p>
-                    <p className="text-xs text-muted-foreground truncate">{item.subtitle}</p>
+                    <p className="text-xs text-muted-foreground truncate">
+                      {item.subtitle}
+                    </p>
                   </div>
 
                   <ChevronRight
                     className={`w-4 h-4 flex-shrink-0 transition-all duration-300 ${
-                      isActive ? 'text-primary translate-x-0.5' : 'text-muted-foreground/50'
+                      isActive
+                        ? "text-primary translate-x-0.5"
+                        : "text-muted-foreground/50"
                     }`}
                   />
 
@@ -122,9 +133,9 @@ export const AutoScrollShowcase = ({
                   {isActive && !isPaused && (
                     <motion.div
                       className="absolute bottom-0 left-0 h-[2px] bg-primary/30"
-                      initial={{ width: '0%' }}
-                      animate={{ width: '100%' }}
-                      transition={{ duration: interval / 1000, ease: 'linear' }}
+                      initial={{ width: "0%" }}
+                      animate={{ width: "100%" }}
+                      transition={{ duration: interval / 1000, ease: "linear" }}
                       key={`progress-${activeIndex}`}
                     />
                   )}
@@ -147,7 +158,9 @@ export const AutoScrollShowcase = ({
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                     <active.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="heading-md text-foreground">{active.detail.heading}</h3>
+                  <h3 className="heading-md text-foreground">
+                    {active.detail.heading}
+                  </h3>
                 </div>
 
                 <p className="text-body text-sm mb-6 leading-relaxed max-w-lg">
@@ -165,9 +178,13 @@ export const AutoScrollShowcase = ({
                         className="flex items-start gap-3"
                       >
                         <span className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <span className="text-[10px] font-semibold text-primary">{i + 1}</span>
+                          <span className="text-[10px] font-semibold text-primary">
+                            {i + 1}
+                          </span>
                         </span>
-                        <span className="text-sm text-muted-foreground leading-relaxed">{point}</span>
+                        <span className="text-sm text-muted-foreground leading-relaxed">
+                          {point}
+                        </span>
                       </motion.li>
                     ))}
                   </ul>

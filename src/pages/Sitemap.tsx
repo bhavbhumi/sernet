@@ -1,95 +1,94 @@
-
-import { Link } from '@/lib/router-compat';
-import { Layout } from '@/components/layout/Layout';
-import { PageHero } from '@/components/layout/PageHero';
-import { SEOHead } from '@/components/shared/SEOHead';
-import { ExternalLink } from 'lucide-react';
+import { Link } from "@/lib/router-compat";
+import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { ExternalLink } from "lucide-react";
 
 const sitemapSections = [
   {
-    title: 'Main',
+    title: "Main",
     links: [
-      { label: 'Home', href: '/' },
-      { label: 'Services', href: '/services' },
-      { label: 'Pricing', href: '/pricing' },
-      { label: 'Open Account', href: '/open-account' },
+      { label: "Home", href: "/" },
+      { label: "Services", href: "/services" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Open Account", href: "/open-account" },
     ],
   },
   {
-    title: 'About',
+    title: "About",
     links: [
-      { label: 'Company', href: '/about?tab=Company' },
-      { label: 'Careers', href: '/about?tab=Careers' },
-      { label: 'Press & Media', href: '/about?tab=Press' },
-      { label: 'Recognition', href: '/about?tab=Recognition' },
-      { label: 'Reviews', href: '/about?tab=Reviews' },
+      { label: "Company", href: "/about?tab=Company" },
+      { label: "Careers", href: "/about?tab=Careers" },
+      { label: "Press & Media", href: "/about?tab=Press" },
+      { label: "Recognition", href: "/about?tab=Recognition" },
+      { label: "Reviews", href: "/about?tab=Reviews" },
     ],
   },
   {
-    title: 'Network',
+    title: "Network",
     links: [
-      { label: 'Our Network', href: '/network' },
-      { label: 'Tick Funds', href: '/tickfunds' },
-      { label: 'Tushil', href: '/tushil' },
-      { label: 'Choice FinX', href: '/choicefinx' },
-      { label: 'Awareness', href: '/awareness' },
+      { label: "Our Network", href: "/network" },
+      { label: "Tick Funds", href: "/tickfunds" },
+      { label: "Tushil", href: "/tushil" },
+      { label: "Choice FinX", href: "/choicefinx" },
+      { label: "Awareness", href: "/awareness" },
     ],
   },
   {
-    title: 'Insights',
+    title: "Insights",
     links: [
-      { label: 'Insights Hub', href: '/insights' },
-      { label: 'Updates (News & Circulars)', href: '/updates' },
+      { label: "Insights Hub", href: "/insights" },
+      { label: "Updates (News & Circulars)", href: "/updates" },
     ],
   },
   {
-    title: 'Tools & Calculators',
+    title: "Tools & Calculators",
     links: [
-      { label: 'All Calculators', href: '/calculators' },
-      { label: 'SIP Calculator', href: '/calculators/sip' },
-      { label: 'Lumpsum Calculator', href: '/calculators/lumpsum' },
-      { label: 'Brokerage Calculator', href: '/calculators/brokerage' },
-      { label: 'Margin Calculator', href: '/calculators/margin' },
-      { label: 'Calendars', href: '/calendars' },
-      { label: 'Market Holidays', href: '/market-holidays' },
-      { label: 'Economic Calendar', href: '/economic-calendar' },
+      { label: "All Calculators", href: "/calculators" },
+      { label: "SIP Calculator", href: "/calculators/sip" },
+      { label: "Lumpsum Calculator", href: "/calculators/lumpsum" },
+      { label: "Brokerage Calculator", href: "/calculators/brokerage" },
+      { label: "Margin Calculator", href: "/calculators/margin" },
+      { label: "Calendars", href: "/calendars" },
+      { label: "Market Holidays", href: "/market-holidays" },
+      { label: "Economic Calendar", href: "/economic-calendar" },
     ],
   },
   {
-    title: 'Engagement',
+    title: "Engagement",
     links: [
-      { label: 'Opinions (Surveys)', href: '/opinions' },
-      { label: 'Reviews', href: '/reviews' },
-      { label: 'Downloads', href: '/downloads' },
+      { label: "Opinions (Surveys)", href: "/opinions" },
+      { label: "Reviews", href: "/reviews" },
+      { label: "Downloads", href: "/downloads" },
     ],
   },
   {
-    title: 'Support & Contact',
+    title: "Support & Contact",
     links: [
-      { label: 'Contact Us', href: '/contact' },
-      { label: 'Help Desk', href: '/support' },
-      { label: 'Quick Links', href: '/quick-links' },
-      { label: 'Schedule a Call', href: '/schedule-call' },
-      { label: 'Lodge a Complaint', href: '/complaints' },
-      { label: 'Credit Claim', href: '/credit-claim' },
+      { label: "Contact Us", href: "/contact" },
+      { label: "Help Desk", href: "/support" },
+      { label: "Quick Links", href: "/quick-links" },
+      { label: "Schedule a Call", href: "/schedule-call" },
+      { label: "Lodge a Complaint", href: "/complaints" },
+      { label: "Credit Claim", href: "/credit-claim" },
     ],
   },
   {
-    title: 'Legal & Compliance',
+    title: "Legal & Compliance",
     links: [
-      { label: 'Legal', href: '/legal' },
-      { label: 'Terms & Conditions', href: '/legal?tab=terms' },
-      { label: 'Privacy Policy', href: '/legal?tab=privacy' },
-      { label: 'Policies', href: '/legal?tab=policies' },
-      { label: 'Disclosures', href: '/legal?tab=disclosures' },
-      { label: 'Investor Charter', href: '/investor-charter' },
+      { label: "Legal", href: "/legal" },
+      { label: "Terms & Conditions", href: "/legal?tab=terms" },
+      { label: "Privacy Policy", href: "/legal?tab=privacy" },
+      { label: "Policies", href: "/legal?tab=policies" },
+      { label: "Disclosures", href: "/legal?tab=disclosures" },
+      { label: "Investor Charter", href: "/investor-charter" },
     ],
   },
   {
-    title: 'Company',
+    title: "Company",
     links: [
-      { label: 'Philosophy', href: '/about/philosophy' },
-      { label: 'Media', href: '/media' },
+      { label: "Philosophy", href: "/about/philosophy" },
+      { label: "Media", href: "/media" },
     ],
   },
 ];
@@ -108,13 +107,13 @@ export default function Sitemap() {
       />
       <main className="container-sernet section-padding">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {sitemapSections.map(section => (
+          {sitemapSections.map((section) => (
             <div key={section.title}>
               <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-3 pb-2 border-b border-border">
                 {section.title}
               </h2>
               <ul className="space-y-2">
-                {section.links.map(link => (
+                {section.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       to={link.href}
