@@ -1,5 +1,10 @@
 # Roadmap
 
+## Compact Insights desktop and mobile overview
+- [x] Apply three-card previews for Editor’s Picks, Courses, Collections and Series; six desktop / three mobile article previews
+- [x] Add conditional View All links, mobile swipe rows and filter-preserving full lists; all 241 tests passed
+- [x] Verify desktop (1280), tablet (951) and phone (390): preview counts, swiping, full lists, reload, pagination and filter retention; save the verified changes
+
 ## Banking cybersecurity visual redesign — 28 December 2026
 - [x] Produce one integrated 1440×3600 flagship infographic with charts, nine-institution chronology, balanced cases, ecosystem, dated customer protection and emergency flow
 - [x] Replace the article’s explanatory visuals selectively; preserve text, interactive checklist and unpublished status

@@ -7,7 +7,7 @@ import { validInsightsDate, nextInsightsDate } from '@/lib/insightsCalendar';
 import { publishedArticles } from '@/lib/publicArticles';
 
 export const INSIGHTS_PAGE_SIZE = 12;
-export type InsightsSearch = { tab?: string; category?: string; sub?: string; tag?: string; format?: string; page?: string | number; q?: string; kind?: string; date?: string };
+export type InsightsSearch = { tab?: string; category?: string; sub?: string; tag?: string; format?: string; page?: string | number; q?: string; kind?: string; date?: string; view?: string };
 export type InsightsCollection = {
   id: string; slug: string; title: string; description: string; kind: CollectionKind;
   post_type: string | null; category: string | null; sub_category: string | null; cover_url: string | null;
@@ -32,7 +32,7 @@ type CollectionRow = Omit<InsightsCollection, 'parts' | 'format' | 'availableFor
 
 export function validateInsightsSearch(raw: Record<string, unknown>): InsightsSearch {
   const out: InsightsSearch = {};
-  for (const key of ['tab', 'category', 'sub', 'tag', 'format', 'page', 'q', 'kind', 'date'] as const) {
+  for (const key of ['tab', 'category', 'sub', 'tag', 'format', 'page', 'q', 'kind', 'date', 'view'] as const) {
     const value = raw[key];
     if (key === 'page') {
       if (typeof value === 'string' || typeof value === 'number') out.page = insightsPageNumber(value);
@@ -40,6 +40,7 @@ export function validateInsightsSearch(raw: Record<string, unknown>): InsightsSe
   }
   if (out.kind && !['course', 'collection', 'series', 'article'].includes(out.kind)) delete out.kind;
   if (out.date && !validInsightsDate(out.date)) delete out.date;
+  if (out.view !== 'picks') delete out.view;
   return out;
 }
 
@@ -50,7 +51,7 @@ export function insightsPageNumber(value?: string | number) {
 
 export function insightsPagePath(search: InsightsSearch, page = insightsPageNumber(search.page)) {
   const params = new URLSearchParams();
-  for (const key of ['tab', 'category', 'sub', 'tag', 'format', 'q', 'kind', 'date'] as const) {
+  for (const key of ['tab', 'category', 'sub', 'tag', 'format', 'q', 'kind', 'date', 'view'] as const) {
     const value = search[key];
     if (value && value !== 'All' && !(key === 'tab' && value === 'all')) params.set(key, value);
   }

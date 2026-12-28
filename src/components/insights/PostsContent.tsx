@@ -12,6 +12,8 @@ import {
 import { insightsQueryOptions, INSIGHTS_PAGE_SIZE } from '@/lib/insightsPosts';
 import { PublicationCalendar } from '@/components/insights/PublicationCalendar';
 import { InsightArticleCard, InsightCollectionCard } from '@/components/insights/InsightCards';
+import { InsightsPreviewSection } from '@/components/insights/InsightsPreviewSection';
+import { isInsightsOverview, insightsSectionSearch } from '@/lib/insightsPreview';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -86,8 +88,11 @@ export function PostsContent() {
   const series = collections.filter(collection => collection.kind === 'series');
   const curatedCollections = collections.filter(collection => collection.kind === 'collection');
   const hasPicks = editorPicks.length > 0;
-  const hasCollections = collections.length > 0;
-  const hasArticles = total > 0;
+  const picksOnly = search.view === 'picks';
+  const overview = isInsightsOverview(search);
+  const previewParents = <T,>(items: T[]) => overview ? items.slice(0, 3) : items;
+  const hasCollections = !picksOnly && collections.length > 0;
+  const hasArticles = !picksOnly && total > 0;
   const selectableFormats = MEDIA_GROUPS.filter(group => availableFormats.includes(group) || group === format);
 
   useEffect(() => {
@@ -136,12 +141,12 @@ export function PostsContent() {
   };
   const collectionSummary = [
     hasPicks ? `${editorPicks.length} ${editorPicks.length === 1 ? 'Editor’s Pick' : 'Editor’s Picks'}` : '',
-    courses.length ? `${courses.length} ${courses.length === 1 ? 'course' : 'courses'}` : '',
-    series.length ? `${series.length} series` : '',
-    curatedCollections.length ? `${curatedCollections.length} ${curatedCollections.length === 1 ? 'collection' : 'collections'}` : '',
+    !picksOnly && courses.length ? `${courses.length} ${courses.length === 1 ? 'course' : 'courses'}` : '',
+    !picksOnly && series.length ? `${series.length} series` : '',
+    !picksOnly && curatedCollections.length ? `${curatedCollections.length} ${curatedCollections.length === 1 ? 'collection' : 'collections'}` : '',
   ].filter(Boolean).join(' · ');
-  const articleSummary = total > 0
-    ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total.toLocaleString('en-IN')} articles`
+  const articleSummary = !picksOnly && total > 0
+    ? overview ? `${total.toLocaleString('en-IN')} articles` : `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total.toLocaleString('en-IN')} articles`
     : '';
   const resultSummary = [collectionSummary, articleSummary].filter(Boolean).join(' · ') || 'No content matches these filters';
 
@@ -149,7 +154,7 @@ export function PostsContent() {
     <section aria-label="Insights articles">
       <div className="sticky top-16 z-20 border-b border-border bg-background/95 backdrop-blur-xs">
         <div className="container-sernet grid grid-cols-2 gap-3 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.6fr)_auto_auto]">
-          <Select value={kind} onValueChange={value => update({ kind: value })}>
+          <Select value={kind} onValueChange={value => update({ kind: value, view: null })}>
             <SelectTrigger className="h-11 min-w-0 bg-background" aria-label="Publication type"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>All types</SelectItem>
@@ -197,10 +202,10 @@ export function PostsContent() {
             <Button type="button" variant="outline" size="icon" className="h-11 w-11 shrink-0" aria-label={searchOpen ? 'Close search' : 'Open search'} aria-expanded={searchOpen} onClick={searchOpen ? closeSearch : () => setSearchOpen(true)}>{searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}</Button>
           </div>
           {searchOpen && <Input ref={searchRef} id="insights-article-search" value={q} onChange={event => update({ q: event.target.value })} placeholder="Search articles…" className="col-span-2 h-11 min-w-0 lg:col-span-5" aria-label="Search articles" />}
-          {(date || tag || kind !== ALL || format !== ALL || category !== ALL || q) && <div className="col-span-2 flex flex-wrap items-center gap-2 text-xs lg:col-span-5">
+          {(picksOnly || date || tag || kind !== ALL || format !== ALL || category !== ALL || q) && <div className="col-span-2 flex flex-wrap items-center gap-2 text-xs lg:col-span-5">
             {date && <button className="rounded-md border border-border px-2 py-1" aria-label="Remove date filter" onClick={() => update({ date: null })}>{date} ×</button>}
             {tag && <button className="rounded-md border border-border px-2 py-1" onClick={() => update({ tag: null })}>{tag} ×</button>}
-            <button className="text-primary hover:underline" onClick={() => update({ kind: null, format: null, category: null, sub: null, q: null, date: null, tag: null, tab: null })}>Clear filters</button>
+            <button className="text-primary hover:underline" onClick={() => update({ kind: null, format: null, category: null, sub: null, q: null, date: null, tag: null, tab: null, view: null })}>Clear filters</button>
           </div>}
         </div>
       </div>
@@ -223,48 +228,32 @@ export function PostsContent() {
           <p className="py-16 text-center text-muted-foreground">Try another format, category or search.</p>
         ) : (
           <>
-            {hasPicks && (
-              <section aria-labelledby="insights-editor-picks-heading">
-                <h2 id="insights-editor-picks-heading" className="mb-4 flex items-center gap-2 text-xl font-semibold text-foreground"><Star className="h-5 w-5 fill-primary text-primary" />Editor’s Picks</h2>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {editorPicks.map(post => <InsightArticleCard key={post.id} post={post} />)}
-                </div>
-              </section>
-            )}
-            {courses.length > 0 && (
-              <section aria-labelledby="insights-courses-heading" className={hasPicks ? 'mt-10' : ''}>
-                <h2 id="insights-courses-heading" className="mb-4 text-xl font-semibold text-foreground">Courses</h2>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {courses.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
-                </div>
-              </section>
-            )}
-            {curatedCollections.length > 0 && (
-              <section aria-labelledby="insights-collections-heading" className={hasPicks || courses.length ? 'mt-10' : ''}>
-                <h2 id="insights-collections-heading" className="mb-4 text-xl font-semibold text-foreground">Collections</h2>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {curatedCollections.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
-                </div>
-              </section>
-            )}
-            {series.length > 0 && <section aria-labelledby="insights-series-heading" className={hasPicks || courses.length || curatedCollections.length ? 'mt-10' : ''}>
-              <h2 id="insights-series-heading" className="mb-4 text-xl font-semibold text-foreground">Series</h2>
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{series.map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}</div>
-            </section>}
+            {(search.kind || picksOnly) && <PageLink to="/insights" search={(() => { const next = { ...search }; delete next.kind; delete next.view; delete next.page; return next; })()} className="mb-6 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline"><ChevronLeft className="h-4 w-4" />Back to overview</PageLink>}
+            {hasPicks && <InsightsPreviewSection id="insights-editor-picks-heading" title={<><Star className="h-5 w-5 shrink-0 fill-primary text-primary" />Editor’s Picks</>} swipe={overview && editorPicks.length > 1} moreSearch={overview && editorPicks.length > 3 ? insightsSectionSearch(search, 'picks') : undefined}>
+              {previewParents(editorPicks).map(post => <InsightArticleCard key={post.id} post={post} />)}
+            </InsightsPreviewSection>}
+            {!picksOnly && courses.length > 0 && <InsightsPreviewSection id="insights-courses-heading" title="Courses" className={hasPicks ? 'mt-10' : ''} swipe={overview && courses.length > 1} moreSearch={overview && courses.length > 3 ? insightsSectionSearch(search, 'course') : undefined}>
+              {previewParents(courses).map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
+            </InsightsPreviewSection>}
+            {!picksOnly && curatedCollections.length > 0 && <InsightsPreviewSection id="insights-collections-heading" title="Collections" className={hasPicks || courses.length ? 'mt-10' : ''} swipe={overview && curatedCollections.length > 1} moreSearch={overview && curatedCollections.length > 3 ? insightsSectionSearch(search, 'collection') : undefined}>
+              {previewParents(curatedCollections).map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
+            </InsightsPreviewSection>}
+            {!picksOnly && series.length > 0 && <InsightsPreviewSection id="insights-series-heading" title="Series" className={hasPicks || courses.length || curatedCollections.length ? 'mt-10' : ''} swipe={overview && series.length > 1} moreSearch={overview && series.length > 3 ? insightsSectionSearch(search, 'series') : undefined}>
+              {previewParents(series).map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
+            </InsightsPreviewSection>}
             {hasArticles && (
-              <section aria-labelledby="insights-articles-heading" className={hasPicks || hasCollections ? 'mt-10' : ''}>
-                <h2 id="insights-articles-heading" className="mb-4 text-xl font-semibold text-foreground">Articles</h2>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {shown.map(post => <InsightArticleCard key={post.id} post={post} />)}
-                </div>
-                {totalPages > 1 && (
+              <div className={hasPicks || hasCollections ? 'mt-10' : ''}>
+                <InsightsPreviewSection id="insights-articles-heading" title="Articles" moreSearch={overview && total > 3 ? insightsSectionSearch(search, 'article') : undefined}>
+                  {(overview ? shown.slice(0, 6) : shown).map((post, index) => <div key={post.id} className={`${overview && index >= 3 ? 'hidden md:flex' : 'flex'} [&>article]:w-full`}><InsightArticleCard post={post} /></div>)}
+                </InsightsPreviewSection>
+                {!overview && totalPages > 1 && (
                   <div className="mt-10 flex items-center justify-center gap-3 text-sm">
                     {page > 1 ? <PageLink to="/insights" search={pageSearch(page - 1)} rel="prev" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2"><ChevronLeft className="h-4 w-4" />Previous</PageLink> : <span aria-disabled="true" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 opacity-40"><ChevronLeft className="h-4 w-4" />Previous</span>}
                     <span className="text-muted-foreground">Page {page} of {totalPages}</span>
                     {page < totalPages ? <PageLink to="/insights" search={pageSearch(page + 1)} rel="next" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2">Next<ChevronRight className="h-4 w-4" /></PageLink> : <span aria-disabled="true" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 opacity-40">Next<ChevronRight className="h-4 w-4" /></span>}
                   </div>
                 )}
-              </section>
+              </div>
             )}
           </>
         )}
