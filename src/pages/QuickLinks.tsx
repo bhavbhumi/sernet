@@ -2,6 +2,8 @@ import { Layout } from "@/components/layout/Layout";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { Link } from "@/lib/router-compat";
 import { ExternalLink } from "lucide-react";
+import { kycChecks } from "@/content/onboarding";
+import { KYC_LINKS } from "@/lib/appLinks";
 
 const quickLinksData = [
   {
@@ -81,6 +83,21 @@ const quickLinksData = [
       {
         name: "Investor Education - SEBI",
         href: "https://investor.sebi.gov.in",
+        external: true,
+      },
+    ],
+  },
+  {
+    category: "KYC & PAN Services",
+    links: [
+      ...kycChecks.map((check) => ({
+        name: check.label,
+        href: check.href,
+        external: true,
+      })),
+      {
+        name: "Complete Digital CKYC (UTI MF)",
+        href: KYC_LINKS.UTI_CKYC,
         external: true,
       },
     ],
