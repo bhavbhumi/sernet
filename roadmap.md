@@ -1,5 +1,10 @@
 # Roadmap
 
+## Readable infographic viewing
+- [x] Default to Fit width and natural page scrolling; retain an optional Fit whole image overview
+- [x] Add an enlarged, scrollable viewer with zoom controls and reset; retain cover-only sidebar and full-size access
+- [x] Verify 1280×1800, 951×575, 768×1024, 390×844, 360×640 and 844×390: width-first rendering, whole-image view, enlarged zoom/scroll/reset, closing and full-size access; all 243 tests pass
+
 ## Compact Insights desktop and mobile overview
 - [x] Apply three-card previews for Editor’s Picks, Courses, Collections and Series; six desktop / three mobile article previews
 - [x] Add conditional View All links, mobile swipe rows and filter-preserving full lists; all 241 tests passed
