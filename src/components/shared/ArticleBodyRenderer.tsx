@@ -1,4 +1,5 @@
 import React from 'react';
+import { CYBER_HELP_MARKER, SAFETY_CHECKLIST_MARKER, DigitalFinancialSafetyChecklist, FinancialCyberFraudHelp } from '@/components/insights/DigitalFinancialSafety';
 
 // Slugify a heading text to use as anchor id
 export function slugify(text: string): string {
@@ -572,6 +573,13 @@ export function ArticleBodyRenderer({ body }: Props) {
   while (i < lines.length) {
     // Detect table block: line contains pipes or tabs (potential table)
     const lineT = lines[i].trim();
+    if (lineT === SAFETY_CHECKLIST_MARKER || lineT === CYBER_HELP_MARKER) {
+      elements.push(lineT === SAFETY_CHECKLIST_MARKER
+        ? <DigitalFinancialSafetyChecklist key={`safety-${i}`} />
+        : <FinancialCyberFraudHelp key={`cyber-help-${i}`} />);
+      i++;
+      continue;
+    }
     const isPipeRow = lineT.startsWith('|') || (lineT.includes('|') && lineT.split('|').length >= 3);
     const isTabRow = lineT.includes('\t') && lineT.split('\t').length >= 2;
 
@@ -612,7 +620,7 @@ export function ArticleBodyRenderer({ body }: Props) {
         i++;
         while (i < lines.length) {
           const next = lines[i].trim();
-          if (!next || /^(?:#|[-*]\s|\d+\.\s|>|!\[|---+$)/.test(next) || next.includes('|') || next.includes('\t') || isArtifactLine(next)) break;
+          if (!next || next === SAFETY_CHECKLIST_MARKER || next === CYBER_HELP_MARKER || /^(?:#|[-*]\s|\d+\.\s|>|!\[|---+$)/.test(next) || next.includes('|') || next.includes('\t') || isArtifactLine(next)) break;
           paragraph.push(next);
           i++;
         }
