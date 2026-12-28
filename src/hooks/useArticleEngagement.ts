@@ -44,12 +44,9 @@ export function useArticleEngagement(articleId: string) {
   const { data: sharesData } = useQuery({
     queryKey: ['article-shares', articleId],
     queryFn: async () => {
-      const { count, error } = await supabase
-        .from('article_shares')
-        .select('*', { count: 'exact', head: true })
-        .eq('article_id', articleId);
+      const { data, error } = await supabase.rpc('get_article_share_count', { _article: articleId });
       if (error) throw error;
-      return count ?? 0;
+      return Number(data ?? 0);
     },
     enabled: !!articleId,
   });

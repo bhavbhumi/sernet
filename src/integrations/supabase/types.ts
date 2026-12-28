@@ -356,6 +356,13 @@ export type Database = {
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "attendance_logs_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       attendance_policies: {
@@ -1863,6 +1870,13 @@ export type Database = {
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "employee_documents_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       employee_exits: {
@@ -1935,6 +1949,13 @@ export type Database = {
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "employee_exits_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       employee_loans: {
@@ -1996,10 +2017,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "employee_loans_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "employee_loans_employee_id_fkey"
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_loans_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -2075,6 +2110,13 @@ export type Database = {
             columns: ["reporting_to"]
             isOneToOne: false
             referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_reporting_to_fkey"
+            columns: ["reporting_to"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -2272,10 +2314,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "expense_claims_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "expense_claims_employee_id_fkey"
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expense_claims_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -2452,6 +2508,13 @@ export type Database = {
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "increment_letters_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -2911,6 +2974,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "leave_balances_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "leave_balances_leave_type_id_fkey"
             columns: ["leave_type_id"]
             isOneToOne: false
@@ -2972,10 +3042,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "leave_requests_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "leave_requests_employee_id_fkey"
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -3503,6 +3587,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "payroll_entries_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "payroll_entries_payroll_run_id_fkey"
             columns: ["payroll_run_id"]
             isOneToOne: false
@@ -3571,6 +3662,13 @@ export type Database = {
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_records_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -4215,6 +4313,13 @@ export type Database = {
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "salary_structures_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "public_team_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -5362,6 +5467,37 @@ export type Database = {
           },
         ]
       }
+      public_team_profiles: {
+        Row: {
+          department: string | null
+          designation: string | null
+          full_name: string | null
+          id: string | null
+          photo_url: string | null
+          reporting_to: string | null
+          sort_order: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          department?: string | null
+          designation?: string | null
+          full_name?: string | null
+          id?: string | null
+          photo_url?: string | null
+          reporting_to?: never
+          sort_order?: number | null
+        }
+        Update: {
+          department?: string | null
+          designation?: string | null
+          full_name?: string | null
+          id?: string | null
+          photo_url?: string | null
+          reporting_to?: never
+          sort_order?: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       article_discovery_text: {
@@ -5370,6 +5506,10 @@ export type Database = {
           article_tags: string[]
           article_title: string
         }
+        Returns: string
+      }
+      attendance_status_for_hours: {
+        Args: { _full: number; _half: number; _hours: number }
         Returns: string
       }
       can_work_leads: { Args: { _module: string }; Returns: boolean }
@@ -5401,6 +5541,7 @@ export type Database = {
         }
         Returns: string
       }
+      get_article_share_count: { Args: { _article: string }; Returns: number }
       get_employee_id_for_user: { Args: { _user_id: string }; Returns: string }
       get_like_state: {
         Args: { _fp: string; _kind: string; _target: string }
@@ -5458,6 +5599,7 @@ export type Database = {
         Returns: boolean
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
+      portal_access_status: { Args: Record<PropertyKey, never>; Returns: Json }
       remove_like: {
         Args: { _fp: string; _kind: string; _target: string }
         Returns: undefined

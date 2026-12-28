@@ -684,10 +684,8 @@ function TeamTab() {
   useEffect(() => {
     const load = async () => {
       const { data } = await supabase
-        .from('employees')
-        .select('id, full_name, designation, department, photo_url, email')
-        .eq('status', 'active')
-        .eq('is_public', true)
+        .from('public_team_profiles')
+        .select('id, full_name, designation, department, photo_url')
         .order('sort_order', { ascending: true })
         .limit(50);
       setTeam(data || []);

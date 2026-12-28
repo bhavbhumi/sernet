@@ -1,4 +1,5 @@
 import { serverEnv } from "./env.server";
+import { accountRoleError } from "../securityCorrections";
 import { createClient } from "@supabase/supabase-js";
 
 const corsHeaders = {
@@ -168,6 +169,15 @@ export const handle = async (req: Request): Promise<Response> => {
       });
     }
 
+    // Privileged accounts cannot be taken over through password reset or deletion either.
+    if (['update_user', 'delete_user'].includes(action) && !isServiceRole && callerRole !== 'super_admin') {
+      const { data: target, error } = await supabaseAdmin.from('user_roles').select('role').eq('user_id', params.user_id).maybeSingle();
+      if (error) throw error;
+      if (target?.role === 'super_admin') return new Response(JSON.stringify({ error: 'Only super admins can change a super admin account.' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     // ─── Existing actions ───
 
     if (action === 'update_user') {
@@ -187,6 +197,11 @@ export const handle = async (req: Request): Promise<Response> => {
 
     if (action === 'create_user') {
       const { email, password, name, role, department, employee_id } = params;
+      const roleErrorMessage = accountRoleError(role, isServiceRole ? 'super_admin' : callerRole);
+      if (roleErrorMessage) return new Response(JSON.stringify({ error: roleErrorMessage }), {
+        status: roleErrorMessage === 'Invalid role.' ? 400 : 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
 
       const { data: authData, error: createError } = await supabaseAdmin.auth.admin.createUser({
         email,

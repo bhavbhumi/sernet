@@ -98,10 +98,8 @@ export const TeamContent = () => {
     queryKey: ['public-team'],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('employees' as any)
+        .from('public_team_profiles')
         .select('id, full_name, designation, department, photo_url, reporting_to, sort_order')
-        .eq('is_public', true)
-        .eq('status', 'active')
         .order('sort_order', { ascending: true });
       if (error) throw error;
       return buildTree(data || []);

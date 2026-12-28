@@ -13,6 +13,8 @@ import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { Plus, Printer, FileText } from 'lucide-react';
 
+import { escapeLetterText, sanitizeSalaryLetter } from '@/lib/securityCorrections';
+
 const fmt = (n: number) => Math.round(n).toLocaleString('en-IN');
 
 export default function AdminIncrementLetters() {
@@ -63,8 +65,8 @@ export default function AdminIncrementLetters() {
       <div style="font-family: 'Segoe UI', sans-serif; max-width: 700px; margin: 0 auto; padding: 40px; line-height: 1.8;">
         <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 30px;">SALARY REVISION LETTER</h2>
         <p><strong>Date:</strong> ${format(new Date(effectiveDate), 'dd MMMM yyyy')}</p>
-        <p><strong>To:</strong><br/>${emp.full_name}<br/>${emp.designation}, ${emp.department}</p>
-        <p>Dear ${emp.full_name.split(' ')[0]},</p>
+        <p><strong>To:</strong><br/>${escapeLetterText(emp.full_name)}<br/>${escapeLetterText(emp.designation)}, ${escapeLetterText(emp.department)}</p>
+        <p>Dear ${escapeLetterText(emp.full_name.split(' ')[0])},</p>
         <p>We are pleased to inform you that, in recognition of your valuable contributions and consistent performance, the management has decided to revise your compensation effective <strong>${format(new Date(effectiveDate), 'dd MMMM yyyy')}</strong>.</p>
         <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
           <tr style="background: #f5f5f5;">
@@ -127,9 +129,10 @@ export default function AdminIncrementLetters() {
   });
 
   const printLetter = (html: string) => {
+    const safeHtml = sanitizeSalaryLetter(html);
     const win = window.open('', '_blank');
     if (win) {
-      win.document.write(`<html><head><title>Increment Letter</title></head><body>${html}</body></html>`);
+      win.document.write(`<html><head><title>Increment Letter</title></head><body>${safeHtml}</body></html>`);
       win.document.close();
       win.print();
     }
@@ -221,7 +224,7 @@ export default function AdminIncrementLetters() {
                   <TableCell>
                     <div className="flex gap-1">
                       {l.letter_html && (
-                        <Button variant="ghost" size="sm" onClick={() => printLetter(l.letter_html)}>
+                        <Button aria-label="Print salary letter" variant="ghost" size="sm" onClick={() => printLetter(l.letter_html)}>
                           <Printer className="h-3.5 w-3.5" />
                         </Button>
                       )}
@@ -241,7 +244,7 @@ export default function AdminIncrementLetters() {
       <Dialog open={!!previewHtml} onOpenChange={() => setPreviewHtml(null)}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-auto">
           <DialogHeader><DialogTitle>Letter Preview</DialogTitle></DialogHeader>
-          {previewHtml && <div dangerouslySetInnerHTML={{ __html: previewHtml }} />}
+          {previewHtml && <div dangerouslySetInnerHTML={{ __html: sanitizeSalaryLetter(previewHtml) }} />}
         </DialogContent>
       </Dialog>
     </AdminLayout>

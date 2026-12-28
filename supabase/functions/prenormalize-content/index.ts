@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { removeLeadingToc } from "../_shared/contentLeadingToc.ts";
 import { requireAdmin } from "../_shared/adminAuth.ts";
 
 const corsHeaders = {
@@ -269,11 +270,7 @@ function normalizeBody(body: string): string {
   text = text.replace(/^(?:Table\s+of\s+Contents?|TOC|Contents)\s*$/gim, '');
 
   // Remove standalone TOC-like blocks at the very start (3+ short list items, possibly with blank lines between)
-  text = text.replace(/^\s*((?:[ \t]*-\s+[^\n]+\n(?:\s*\n)*){3,})/m, (match, tocBlock) => {
-    const items = tocBlock.trim().split('\n').filter((l: string) => l.trim().startsWith('-'));
-    const allShort = items.every((item: string) => item.trim().length < 100);
-    return allShort && items.length >= 3 ? '' : match;
-  });
+  text = removeLeadingToc(text);
 
   // Reconstruct flattened tables
   text = reconstructFlattenedTables(text);

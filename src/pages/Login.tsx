@@ -77,11 +77,8 @@ export default function Login() {
     }
 
     // Check portal profile (client/partner)
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('user_type, status')
-      .eq('user_id', data.user.id)
-      .maybeSingle();
+    const { data: access } = await supabase.rpc('portal_access_status');
+    const profile = access as { user_type: string; status: string } | null;
 
     if (profile) {
       if (profile.status === 'pending_approval') {

@@ -1,5 +1,14 @@
 # Roadmap
 
+## Selected security corrections
+- [x] Apply selected privacy and role-check corrections in Lovable Cloud
+- [x] Fix unsafe letter printing, privileged account creation, hidden-feed fetching and cleanup performance; deployed both affected existing functions
+- [x] Protect attendance dates, timestamps, completed checkouts and calculated checkout status; existing threshold assertions pass
+- [ ] Decide whether unfinished check-ins should count as unpaid until checkout, with HR exceptions; awaiting owner confirmation before changing payroll treatment
+- [x] Verify live anonymous privacy checks and seven safe public team profiles, caller-restricted lookups and authorised malicious-letter printing; all 276 tests pass and independent review is clean
+- [x] Update only selected findings: Security tab reports 17 grouped issues fixed, 1 remaining (unfinished-check-in payroll decision)
+- [ ] Publish checked website changes; Cloud rules and the two existing function corrections are already applied, website changes remain in preview
+
 ## Cybersecurity video publication and unified story viewing
 - [x] Upload approved original video and English captions; publish as an explicit companion without changing existing content
 - [x] Show all published companion formats in the main detail page and preserve portrait video proportions

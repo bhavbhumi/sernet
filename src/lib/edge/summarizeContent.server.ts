@@ -35,6 +35,14 @@ export const handle = async (req: Request): Promise<Response> => {
       serverEnv("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
+    // Summaries are only generated from the stored, published article text
+    const { data: art } = await supabase
+      .from("articles").select("title, excerpt, body").eq("id", contentId).eq("status", "published").maybeSingle();
+    if (!art) {
+      return new Response(JSON.stringify({ error: "Content not found" }),
+        { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
     // ── 1. Check cache first ──────────────────────────────────────────────
     if (contentId) {
       const { data: cached } = await supabase
@@ -61,13 +69,6 @@ export const handle = async (req: Request): Promise<Response> => {
       }
     }
 
-    // Summaries are only generated from the stored, published article text
-    const { data: art } = await supabase
-      .from("articles").select("title, excerpt, body").eq("id", contentId).eq("status", "published").maybeSingle();
-    if (!art) {
-      return new Response(JSON.stringify({ error: "Content not found" }),
-        { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-    }
     title = art.title ?? "";
     body = art.body || art.excerpt || "";
     if (body.trim().length < 10) {
