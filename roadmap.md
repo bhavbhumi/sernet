@@ -1,5 +1,9 @@
 # Roadmap
 
+## Compact matching exchange hours
+- [x] Combine NSE, BSE & MSEI into one row in each stock segment, retaining exchange-specific details and sources
+- [x] Verify six entries across four segments at 1280×1800, 905×575, 390×844 and 360×640; all stock source links, MSEI caveats, differing commodity/international sessions and holiday navigation preserved; no overflow
+
 ## Segment-based trading hours
 - [x] Group exchange sessions into Cash Market, Stocks F&O, Commodities & Weather F&O and International Markets
 - [x] Check MSEI derivatives implementation and disclose legacy timetable/contract-availability caveats

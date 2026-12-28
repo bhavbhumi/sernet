@@ -16,13 +16,16 @@ const segments = [
 const markets = [
   {
     segment: "cash",
-    name: "NSE & BSE — Shares",
+    name: "NSE, BSE & MSEI — Shares",
     sessions: ["Normal trading: 9:15 AM – 3:30 PM"],
     note: "Closing auction is separate and applies only to eligible stocks.",
     details: [
-      "Revised closing-auction framework effective 7 December 2026. Normal cash trading does not extend to 3:45 PM.",
-      "Closing auction: 3:30–3:40 PM, including transition at 3:30–3:31 PM and order entry from 3:31 PM. Random order-entry closure occurs in the final two minutes.",
-      "Matching/confirmation: up to 3:45 PM; transition: 3:45–3:50 PM; post-close session: 3:50–4:00 PM. These are not continuous trading sessions.",
+      "NSE/BSE: revised closing-auction framework effective 7 December 2026. Normal cash trading does not extend to 3:45 PM.",
+      "NSE/BSE closing auction: 3:30–3:40 PM, including transition at 3:30–3:31 PM and order entry from 3:31 PM. Random order-entry closure occurs in the final two minutes.",
+      "NSE/BSE matching/confirmation: up to 3:45 PM; transition: 3:45–3:50 PM; post-close session: 3:50–4:00 PM. These are not continuous trading sessions.",
+      "MSEI: the exchange equity timetable lists normal trading from 9:15 AM to 3:30 PM on weekdays, excluding exchange-declared holidays.",
+      "MSEI: pre-open begins at 9:00 AM. Consult the latest capital-market circular for the applicable auction structure and eligible securities; the general timetable may retain older session details.",
+      "MSEI: do not treat closing auctions, post-close activity or mock-trading schedules as an extension of continuous share trading. Special sessions follow separate exchange notices.",
     ],
     sources: [
       { label: "NSE session guidance", url: nseSource },
@@ -30,19 +33,6 @@ const markets = [
         label: "BSE cash-market guidance",
         url: "https://www.bseindia.com/downloads/UploadDocs/Notices/20261117-35/20261117-35.pdf",
       },
-    ],
-  },
-  {
-    segment: "cash",
-    name: "MSEI — Shares",
-    sessions: ["Normal trading: 9:15 AM – 3:30 PM"],
-    note: "Metropolitan Stock Exchange of India. Normal trading is distinct from auction and post-close sessions.",
-    details: [
-      "The exchange equity timetable lists normal trading from 9:15 AM to 3:30 PM on weekdays, excluding exchange-declared holidays.",
-      "Pre-open begins at 9:00 AM. Consult the latest capital-market circular for the applicable auction structure and eligible securities; the general timetable may retain older session details.",
-      "Do not treat closing auctions, post-close activity or mock-trading schedules as an extension of continuous share trading. Special sessions follow separate exchange notices.",
-    ],
-    sources: [
       {
         label: "MSEI equity timetable",
         url: "https://www.msei.in/markets/equity/timetable/default",
@@ -55,31 +45,21 @@ const markets = [
   },
   {
     segment: "equity-fo",
-    name: "NSE & BSE — Futures & Options",
+    name: "NSE, BSE & MSEI — Futures & Options",
     sessions: ["Normal trading: 9:15 AM – 3:45 PM"],
-    note: "Expiring index contracts close at 3:30 PM on their expiry day.",
+    note: "Expiring index contracts close at 3:30 PM on their expiry day. Confirm available contracts and exchange-specific notices.",
     details: [
       "Effective 7 December 2026. Stock derivatives trade until 3:45 PM, including on expiry days.",
       "Only the expiring index derivatives contracts cease trading at 3:30 PM on expiry day; other contracts follow their normal session.",
-      "The futures pre-open session begins at 9:00 AM. Trade modification until 4:15 PM is not an extension of trading hours.",
+      "NSE/BSE: the futures pre-open session begins at 9:00 AM. Trade modification until 4:15 PM is not an extension of trading hours.",
+      "MSE/TRD/20200/2026 requires the revised derivatives software for live trading from 7 December 2026 and references the revised SEBI market-timings framework. Its implementation schedule shows the 3:45 PM close.",
+      "MSEI: the exchange’s general derivatives timetable still lists the older 3:30 PM close; use the dated implementation notice rather than that older webpage. Mock-session schedules are not additional live trading sessions.",
+      "Under the revised framework, expiring index contracts stop at 3:30 PM on expiry day; stock derivatives and non-expiring index contracts continue until 3:45 PM. Check the applicable MSEI contract notice before trading.",
+      "MSEI: a published product or timetable does not guarantee an actively traded contract, liquidity or broker access. Check the current contract list; the exchange product page reports index and stock futures/options separately.",
     ],
     sources: [
       { label: "NSE derivatives guidance", url: nseSource },
       { label: "BSE derivatives guidance", url: bseSource },
-    ],
-  },
-  {
-    segment: "equity-fo",
-    name: "MSEI — Futures & Options",
-    sessions: ["Normal trading: 9:15 AM – 3:45 PM"],
-    note: "Revised framework from 7 December 2026. Confirm available contracts and expiry-day restrictions with the exchange and broker.",
-    details: [
-      "MSE/TRD/20200/2026 requires the revised derivatives software for live trading from 7 December 2026 and references the revised SEBI market-timings framework. Its implementation schedule shows the 3:45 PM close.",
-      "The exchange’s general derivatives timetable still lists the older 3:30 PM close; use the dated implementation notice rather than that older webpage. Mock-session schedules are not additional live trading sessions.",
-      "Under the revised framework, expiring index contracts stop at 3:30 PM on expiry day; stock derivatives and non-expiring index contracts continue until 3:45 PM. Check the applicable MSEI contract notice before trading.",
-      "A published product or timetable does not guarantee an actively traded contract, liquidity or broker access. Check the current contract list; the exchange product page reports index and stock futures/options separately.",
-    ],
-    sources: [
       {
         label: "MSEI derivatives implementation notice",
         url: "https://www.msei.in/SX-Content/Circulars/2026/December/Circular-20200.pdf",
