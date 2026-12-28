@@ -1,5 +1,10 @@
 # Roadmap
 
+## Homepage Insights showcase
+- [x] Show three published grouped stories with clear format actions and preserved editorial variety
+- [x] Add manual mobile swiping, header View All and Courses/Collections/Series/Articles links
+- [x] Verify 1280×1800, 951×575, 390×844 and 360×640 presentation, swiping and library navigation; all 264 tests pass
+
 ## Insights format labels and explicit companions
 - [x] Add durable, validated companion links and published-only grouped pagination; link the three verified article/infographic pairs in the shared preview/live Cloud instance
 - [x] Show precise format actions and available formats on parent cards; preserve standalone content and all detail URLs
