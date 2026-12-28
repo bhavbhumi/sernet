@@ -18,6 +18,9 @@ import { articlePath, articleShareImage, articleSeo } from '@/lib/articleMetadat
 import { sifUpdateLabel } from '@/lib/sifPlaybook';
 import { articleQueryOptions } from '@/lib/articleRoute';
 import { articleCollectionNavigationQueryOptions, courseNavigationFor } from '@/lib/articleNavigation';
+import { articleVersionsQueryOptions } from '@/lib/articleVersions';
+import { formatAction } from '@/lib/insightsCompanions';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const formatIcons: Record<string, React.ElementType> = {
   Text: FileText,
@@ -89,6 +92,7 @@ export default function ArticleDetail() {
   const { id } = useParams<{ id: string }>();
   const { toast } = useToast();
   const [activeSlug, setActiveSlug] = useState('');
+  const [selectedVersionId, setSelectedVersionId] = useState<string | null>(null);
 
   const { data: article, isLoading } = useQuery({
     ...articleQueryOptions(id ?? ''),
@@ -98,11 +102,17 @@ export default function ArticleDetail() {
     ...articleCollectionNavigationQueryOptions(article?.collection_id ?? null),
     enabled: !!article,
   });
+  const { data: versions, isError: versionsError } = useQuery({
+    ...articleVersionsQueryOptions(article?.companion_of ?? article?.id ?? ''),
+    enabled: !!article,
+  });
+  const viewed = versions?.find(version => version.id === selectedVersionId) ?? article;
+  useEffect(() => { setSelectedVersionId(null); }, [id]);
 
   const { likeCount, liked, shareCount, alreadyShared, toggleLike, recordShare } = useArticleEngagement(id ?? '');
 
   // Extract TOC from article body
-  const allToc: TocEntry[] = article?.body ? extractToc(article.body) : [];
+  const allToc: TocEntry[] = viewed?.body ? extractToc(viewed.body) : [];
   const toc = collectionNavigation?.collection.kind === 'course' && (article?.topic_number || article?.topic_title) ? allToc.filter(entry => /^Section /i.test(entry.text)) : allToc;
   // Only these headings become chips in the mobile topic index
   const mobileToc = toc;
@@ -124,7 +134,7 @@ export default function ArticleDetail() {
     );
     headingEls.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [toc.length, article?.body]);
+  }, [toc.length, viewed?.body]);
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -206,17 +216,18 @@ export default function ArticleDetail() {
   );
 
   const isImageUrl = (url: string | null) => url && /\.(jpg|jpeg|png|gif|webp|svg)(\?|$)/i.test(url);
-  const mk = (article as { media_kind?: string }).media_kind;
-  const mediaFormat = mk === 'audio' ? 'Audio' : mk === 'video' ? 'Video' : mk === 'image' || mk === 'gif' ? 'Image' : article.format;
-  const isVideoWatch = Boolean(article.media_url && mediaFormat === 'Video');
-  const isImageWatch = Boolean(isImageUrl(article.media_url) && mediaFormat === 'Image');
+  const currentVersion = viewed ?? article;
+  const mk = currentVersion.media_kind;
+  const mediaFormat = mk === 'audio' ? 'Audio' : mk === 'video' ? 'Video' : mk === 'image' || mk === 'gif' ? 'Image' : currentVersion.format;
+  const isVideoWatch = Boolean(currentVersion.media_url && mediaFormat === 'Video');
+  const isImageWatch = Boolean(isImageUrl(currentVersion.media_url) && mediaFormat === 'Image');
   const isWatch = isVideoWatch || isImageWatch;
   // Watch media belongs in the main viewing area; the sidebar contains only its cover.
   const sidebarImageUrl = article.thumbnail_url || (!isWatch && isImageUrl(article.media_url) ? article.media_url : null);
-  const hasMedia = Boolean(sidebarImageUrl || (article.media_url && mediaFormat === 'Audio'));
-  const displayedBody = isImageWatch && article.media_url
-    ? imageWatchBody(article.body ?? '', article.media_url)
-    : article.body;
+  const hasMedia = Boolean(sidebarImageUrl);
+  const displayedBody = isImageWatch && currentVersion.media_url
+    ? imageWatchBody(currentVersion.body ?? '', currentVersion.media_url)
+    : currentVersion.body;
 
   const seo = articleSeo(article);
   const parentKind = collectionNavigation?.collection.kind;
@@ -253,11 +264,6 @@ export default function ArticleDetail() {
               {/* Media / thumbnail at top of sidebar column */}
               {hasMedia && (
                 <div className="w-full shrink-0">
-                  {article.media_url && mediaFormat === 'Audio' && (
-                    <div className="p-3 bg-muted/40 rounded-xl border border-border mb-3">
-                      <audio controls className="w-full" src={article.media_url} />
-                    </div>
-                  )}
                   {sidebarImageUrl && (
                     <div className="rounded-xl overflow-hidden border border-border mb-3">
                       <img src={sidebarImageUrl} alt={article.title} width={1792} height={1008} fetchPriority="high" className="w-full aspect-video object-contain" />
@@ -277,11 +283,6 @@ export default function ArticleDetail() {
                 {!isWatch && sidebarImageUrl && (
                   <div className="rounded-xl overflow-hidden border border-border mb-4">
                     <img src={sidebarImageUrl} alt={article.title} width={1792} height={1008} className="w-full aspect-video object-contain" onError={(e) => { const wrapper = (e.target as HTMLElement).closest('.rounded-xl'); if (wrapper) (wrapper as HTMLElement).style.display = 'none'; }} />
-                  </div>
-                )}
-                {article.media_url && mediaFormat === 'Audio' && (
-                  <div className="p-4 bg-muted/40 rounded-xl border border-border mb-4">
-                    <audio controls className="w-full" src={article.media_url} />
                   </div>
                 )}
                 {mobileToc.length > 0 && (
@@ -352,23 +353,41 @@ export default function ArticleDetail() {
               </div>
             </div>
 
-            {isVideoWatch && article.media_url && (
+            {versions && versions.length > 1 && (
+              <div className="mb-6">
+                <Tabs value={currentVersion.id} onValueChange={setSelectedVersionId}>
+                  <TabsList aria-label="Story formats" className="h-auto max-w-full flex-wrap justify-start gap-1">
+                    {versions.map(version => (
+                      <TabsTrigger key={version.id} value={version.id} className="min-h-11 px-2 sm:px-3">
+                        {formatAction(version.media_kind)}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </Tabs>
+                {currentVersion.id !== article.id && <Link to={articlePath(currentVersion.id, currentVersion.content_type)} className="mt-3 inline-block text-sm text-primary hover:underline">Open this version for sharing</Link>}
+              </div>
+            )}
+            {versionsError && <p className="mb-4 text-sm text-muted-foreground">Other formats could not be loaded. Please refresh to try again.</p>}
+
+            {isVideoWatch && currentVersion.media_url && (
               <WatchExperience
-                title={article.title}
-                videoUrl={article.media_url}
-                posterUrl={article.thumbnail_url}
-                body={article.body ?? ''}
+                key={currentVersion.id}
+                title={currentVersion.title}
+                videoUrl={currentVersion.media_url}
+                posterUrl={currentVersion.thumbnail_url}
+                body={currentVersion.body ?? ''}
               />
             )}
 
-            {isImageWatch && article.media_url && (
-              <ImageWatchExperience title={article.title} imageUrl={article.media_url} />
+            {isImageWatch && currentVersion.media_url && (
+              <ImageWatchExperience key={currentVersion.id} title={currentVersion.title} imageUrl={currentVersion.media_url} />
             )}
+            {mediaFormat === 'Audio' && currentVersion.media_url && <audio controls preload="none" src={currentVersion.media_url} className="mb-6 w-full" aria-label={`Listen to ${currentVersion.title}`} />}
 
             {/* Watch media is the primary content; explanatory text follows it. */}
-            {article.excerpt && (
+            {currentVersion.excerpt && (
               <p className="text-lg text-muted-foreground mb-6 leading-relaxed border-l-4 border-primary/40 pl-4 italic">
-                {article.excerpt}
+                {currentVersion.excerpt}
               </p>
             )}
 
@@ -392,11 +411,11 @@ export default function ArticleDetail() {
             )}
 
             {/* AI Summarizer */}
-            {article.body && (
+            {currentVersion.body && (
               <AISummarizer
-                contentId={article.id}
-                title={article.title}
-                body={article.body}
+                contentId={currentVersion.id}
+                title={currentVersion.title}
+                body={currentVersion.body}
                 contentType="article"
               />
             )}

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { articleSeo, articleStructuredData, type ArticleMetadataRow } from "@/lib/articleMetadata";
 import { articleCollectionNavigationQueryOptions } from "@/lib/articleNavigation";
 import { publishedArticles } from "@/lib/publicArticles";
+import { articleVersionsQueryOptions } from '@/lib/articleVersions';
 
 /** Same query ArticleDetail uses, so server-rendered pages hydrate with identical data. */
 export function articleQueryOptions(id: string) {
@@ -25,6 +26,7 @@ export async function loadArticleForRoute(queryClient: QueryClient, id: string):
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) throw notFound();
   const article = await queryClient.ensureQueryData(articleQueryOptions(id));
   await queryClient.ensureQueryData(articleCollectionNavigationQueryOptions(article.collection_id));
+  await queryClient.ensureQueryData(articleVersionsQueryOptions(article.companion_of ?? article.id));
   return {
     id: article.id, title: article.title, excerpt: article.excerpt,
     thumbnail_url: article.thumbnail_url, media_url: article.media_url, content_type: article.content_type,

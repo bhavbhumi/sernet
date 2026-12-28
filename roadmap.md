@@ -1,5 +1,12 @@
 # Roadmap
 
+## Cybersecurity video publication and unified story viewing
+- [x] Upload approved original video and English captions; publish as an explicit companion without changing existing content
+- [x] Show all published companion formats in the main detail page and preserve portrait video proportions
+- [x] Verify five desktop/tablet/phone sizes, infographic zoom, portrait playback, 25 captions and grouped discovery; all 267 tests pass
+- [ ] Request publication of the checked story viewer
+- [ ] Compact post-card format actions await the owner's layout choice
+
 ## Homepage Insights showcase
 - [x] Show three published grouped stories with clear format actions and preserved editorial variety
 - [x] Add manual mobile swiping, header View All and Courses/Collections/Series/Articles links

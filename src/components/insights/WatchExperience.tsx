@@ -14,6 +14,7 @@ export function WatchExperience({ title, videoUrl, posterUrl, body }: WatchExper
   const chapters = useMemo(() => parseWatchChapters(body), [body]);
   const captionUrl = watchCaptionUrl(videoUrl);
   const [activeChapter, setActiveChapter] = useState(0);
+  const [aspectRatio, setAspectRatio] = useState(/vertical \(9:16\)/i.test(body) ? 9 / 16 : 16 / 9);
 
   const playChapter = (seconds: number) => {
     const video = videoRef.current;
@@ -33,17 +34,19 @@ export function WatchExperience({ title, videoUrl, posterUrl, body }: WatchExper
 
   return (
     <section className="mb-8" aria-label={`Watch ${title}`}>
-      <div className="overflow-hidden rounded-lg border border-border bg-black shadow-sm">
+      <div className="mx-auto overflow-hidden rounded-lg border border-border bg-black shadow-sm" style={{ maxWidth: `min(100%, calc((100svh - 10rem) * ${aspectRatio}))` }}>
         <video
           ref={videoRef}
           crossOrigin="anonymous"
           controls
           playsInline
-          preload="metadata"
+          preload="none"
           poster={posterUrl ?? undefined}
-          className="aspect-video max-h-[calc(100svh-10rem)] w-full object-contain"
+          className="block max-h-[calc(100svh-10rem)] w-full object-contain"
+          style={{ aspectRatio }}
           src={videoUrl}
           onTimeUpdate={syncActiveChapter}
+          onLoadedMetadata={() => { const video = videoRef.current; if (video?.videoWidth && video.videoHeight) setAspectRatio(video.videoWidth / video.videoHeight); }}
         >
           {captionUrl && <track kind="captions" src={captionUrl} srcLang="en" label="English" default />}
           Your browser does not support embedded video. <a href={videoUrl}>Open the video</a>.
