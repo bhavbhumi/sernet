@@ -6,6 +6,8 @@
 - [x] Save an unpublished Insights article and verify desktop/phone staff previews, seven decoded images, complete ending and public exclusion
 - [x] Original branded video storyboard and production approved; Hindi narration with English subtitles confirmed
 - [x] Render and check the 154.9-second portrait video, Hindi narration, English subtitles and dedicated five-second outro; finished review edition delivered
+- [x] Redesign all six article diagrams as illustrated visual stories with concise labels; inspect the complete review sheet and save compressed WebP editions
+- [ ] Replace the draft article visuals with the illustrated editions; waiting for visual review approval
 - [ ] Activate the explicit article companion and publish; waiting for approval of the finished video
 
 ## Compact matching exchange hours
