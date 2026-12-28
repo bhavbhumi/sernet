@@ -117,6 +117,13 @@ export type Database = {
             referencedRelation: "articles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "article_editorial_reviews_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: true
+            referencedRelation: "insights_story_posts"
+            referencedColumns: ["id"]
+          },
         ]
       }
       article_likes: {
@@ -170,6 +177,7 @@ export type Database = {
           category: string
           collection_id: string | null
           collection_part: number | null
+          companion_of: string | null
           content_type: Database["public"]["Enums"]["post_content_type"]
           created_at: string
           created_by: string | null
@@ -206,6 +214,7 @@ export type Database = {
           category: string
           collection_id?: string | null
           collection_part?: number | null
+          companion_of?: string | null
           content_type?: Database["public"]["Enums"]["post_content_type"]
           created_at?: string
           created_by?: string | null
@@ -241,6 +250,7 @@ export type Database = {
           category?: string
           collection_id?: string | null
           collection_part?: number | null
+          companion_of?: string | null
           content_type?: Database["public"]["Enums"]["post_content_type"]
           created_at?: string
           created_by?: string | null
@@ -276,6 +286,20 @@ export type Database = {
             columns: ["collection_id"]
             isOneToOne: false
             referencedRelation: "content_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "articles_companion_of_fkey"
+            columns: ["companion_of"]
+            isOneToOne: false
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "articles_companion_of_fkey"
+            columns: ["companion_of"]
+            isOneToOne: false
+            referencedRelation: "insights_story_posts"
             referencedColumns: ["id"]
           },
         ]
@@ -1113,6 +1137,13 @@ export type Database = {
             columns: ["article_id"]
             isOneToOne: false
             referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "content_distribution_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "insights_story_posts"
             referencedColumns: ["id"]
           },
           {
@@ -5254,6 +5285,83 @@ export type Database = {
           },
         ]
       }
+      content_story_collection_public_stats: {
+        Row: {
+          collection_id: string | null
+          has_listen: boolean | null
+          has_read: boolean | null
+          has_watch: boolean | null
+          parts: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "articles_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "content_collections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      insights_story_posts: {
+        Row: {
+          category: string | null
+          collection: Json | null
+          collection_id: string | null
+          collection_part: number | null
+          companion_of: string | null
+          companions: Json | null
+          content_type: Database["public"]["Enums"]["post_content_type"] | null
+          excerpt: string | null
+          id: string | null
+          is_featured: boolean | null
+          item_date: string | null
+          lesson_number: number | null
+          lesson_title: string | null
+          media_kind: string | null
+          media_url: string | null
+          post_type: string | null
+          published_at: string | null
+          read_time: string | null
+          search_text: string | null
+          status: Database["public"]["Enums"]["content_status"] | null
+          story_dates: string[] | null
+          story_kinds: string[] | null
+          story_published_at: string | null
+          sub_category: string | null
+          tags: string[] | null
+          thumbnail_url: string | null
+          title: string | null
+          topic_number: number | null
+          topic_title: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "articles_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "content_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "articles_companion_of_fkey"
+            columns: ["companion_of"]
+            isOneToOne: false
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "articles_companion_of_fkey"
+            columns: ["companion_of"]
+            isOneToOne: false
+            referencedRelation: "insights_story_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       article_discovery_text: {
@@ -5307,6 +5415,25 @@ export type Database = {
         Returns: boolean
       }
       insights_calendar_entries: {
+        Args: {
+          _category?: string
+          _format?: string
+          _kind?: string
+          _month: string
+          _query?: string
+          _sub?: string
+          _subject?: string
+          _tag?: string
+        }
+        Returns: {
+          article_count: number
+          collection_id: string
+          day: string
+          matching_article_id: string
+          matching_title: string
+        }[]
+      }
+      insights_story_calendar_entries: {
         Args: {
           _category?: string
           _format?: string

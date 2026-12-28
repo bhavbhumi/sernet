@@ -1,5 +1,11 @@
 # Roadmap
 
+## Insights format labels and explicit companions
+- [x] Add durable, validated companion links and published-only grouped pagination; link the three verified article/infographic pairs in the shared preview/live Cloud instance
+- [x] Show precise format actions and available formats on parent cards; preserve standalone content and all detail URLs
+- [x] Group staff Posts with expandable versions and editable deliberate companion links; verify saved linking/unlinking using temporary Draft Posts and remove them afterwards
+- [x] Verify public 1280×1800, 951×575 and 390×844, authorized staff 1280×1800 and 390×844, grouped pagination and date/format/category filters; rollback SQL privacy/validation tests pass and all 261 regression tests pass
+
 ## Readable infographic viewing
 - [x] Default to Fit width and natural page scrolling; retain an optional Fit whole image overview
 - [x] Add an enlarged, scrollable viewer with zoom controls and reset; retain cover-only sidebar and full-size access

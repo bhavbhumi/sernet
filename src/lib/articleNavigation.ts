@@ -54,14 +54,14 @@ export function articleCollectionNavigationQueryOptions(collectionId: string | n
       if (kind === 'series') return { collection: { ...collection, kind }, lessons: [] };
 
       const { data: lessons, error: lessonsError } = await publishedArticles(
-        supabase.from('articles').select('id,title,content_type,collection_part,topic_number,topic_title,lesson_number,lesson_title'),
+        supabase.from('insights_story_posts').select('id,title,content_type,collection_part,topic_number,topic_title,lesson_number,lesson_title'),
       )
         .eq('collection_id', collectionId)
         .order('topic_number', { ascending: true, nullsFirst: false })
         .order('collection_part', { ascending: true, nullsFirst: false })
         .order('id');
       if (lessonsError) throw lessonsError;
-      return { collection: { ...collection, kind }, lessons: lessons ?? [] };
+      return { collection: { ...collection, kind }, lessons: (lessons ?? []) as ArticleCollectionLesson[] };
     },
   };
 }

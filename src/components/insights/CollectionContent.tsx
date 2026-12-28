@@ -32,7 +32,7 @@ export function CollectionContent() {
             <div className="mb-3 flex flex-wrap gap-2 text-xs">
               <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{isCourse ? <GraduationCap className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}{label}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-muted-foreground"><Layers className="h-3.5 w-3.5" />{collection.parts} {isCourse ? 'lessons' : collection.kind === 'series' ? 'editions' : 'chapters / articles'}</span>
-              {collection.format && <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-muted-foreground"><BookOpen className="h-3.5 w-3.5" />{collection.format}</span>}
+              {collection.availableFormats.map(format => <span key={format} className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-muted-foreground">{format}</span>)}
             </div>
             <h2 id="collection-lessons-heading" className="text-xl font-semibold text-foreground">{isCourse ? 'Course lessons' : collection.kind === 'series' ? 'Series editions' : 'Collection chapters and articles'}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{isCourse ? 'Explore any part independently, or begin at the first lesson for the full learning journey.' : collection.kind === 'series' ? 'Follow dated editions, newest first. Historical editions describe their original period.' : 'Explore this focused subject library; numbered chapters offer a recommended reading sequence.'}</p>

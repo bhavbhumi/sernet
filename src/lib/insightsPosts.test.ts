@@ -13,7 +13,7 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn(), rp
 
 function builder(result: { data?: unknown; count?: number | null; error?: unknown }) {
   const chain: Record<string, ReturnType<typeof vi.fn>> = {};
-  for (const method of ['select', 'eq', 'in', 'is', 'not', 'or', 'contains', 'ilike', 'order', 'range', 'limit']) chain[method] = vi.fn().mockReturnValue(chain);
+  for (const method of ['select', 'eq', 'in', 'is', 'not', 'or', 'contains', 'overlaps', 'ilike', 'order', 'range', 'limit']) chain[method] = vi.fn().mockReturnValue(chain);
   chain['maybeSingle'] = vi.fn(() => Promise.resolve(result));
   chain['then'] = vi.fn((resolve) => Promise.resolve(result).then(resolve));
   return chain;
@@ -41,6 +41,26 @@ function mockFrom(...builders: ReturnType<typeof builder>[]) {
 
 describe('Insights public pagination and collections', () => {
   beforeEach(() => vi.clearAllMocks());
+
+  it('paginates story rows rather than independently paging companion versions', async () => {
+    const cards = builder({ data: [{ id: 'primary', title: 'Story', companions: [{ id: 'image', media_kind: 'image' }] }], count: 13, error: null });
+    const facets = builder({ data: [], error: null });
+    mockFrom(cards, facets);
+    const result = await insightsQueryOptions({ page: 2, kind: 'article' }).queryFn();
+    expect(supabase.from).toHaveBeenCalledWith('insights_story_posts');
+    expect(cards['range']).toHaveBeenCalledWith(12, 23);
+    expect(result.posts).toHaveLength(1);
+    expect(result.posts[0]?.companions).toHaveLength(1);
+    expect(result.total).toBe(13);
+  });
+
+  it.each([['Watch', ['image', 'gif', 'video']], ['Listen', ['audio']], ['Read', ['text', 'image_text']]])('matches %s across all published story versions', async (format, kinds) => {
+    const cards = builder({ data: [], count: 0, error: null });
+    const facets = builder({ data: [], error: null });
+    mockFrom(cards, facets);
+    await insightsQueryOptions({ q: 'story', format: format as string }).queryFn();
+    expect(cards['overlaps']).toHaveBeenCalledWith('story_kinds', kinds);
+  });
 
   it('keeps topic, category, tag and query in crawlable page links', () => {
     expect(insightsPagePath({ tab: 'investment', category: 'Mutual Funds', tag: 'SIP', q: 'Funds' }, 2)).toBe('/insights?tab=investment&category=Mutual+Funds&tag=SIP&q=Funds&page=2');
@@ -96,7 +116,7 @@ describe('Insights public pagination and collections', () => {
     expect(picks['eq']).toHaveBeenCalledWith('is_featured', true);
     expect(picks['eq']).toHaveBeenCalledWith('category', 'Mutual Funds');
     expect(picks['eq']).toHaveBeenCalledWith('sub_category', 'Equity');
-    expect(picks['in']).toHaveBeenCalledWith('media_kind', ['image', 'gif', 'video']);
+    expect(picks['overlaps']).toHaveBeenCalledWith('story_kinds', ['image', 'gif', 'video']);
     expect(data.editorPicks).toHaveLength(1);
     expect(data.availableFormats).toEqual(['Watch']);
   });
@@ -140,7 +160,7 @@ describe('Insights public pagination and collections', () => {
     const facets = builder({ data: [], error: null });
     mockFrom(cards, collections, builder({ data: [], error: null }), facets);
     await insightsQueryOptions({ category: 'Mutual Funds' }).queryFn();
-    expect(cards['order']).toHaveBeenNthCalledWith(1, 'published_at', { ascending: false, nullsFirst: false });
+    expect(cards['order']).toHaveBeenNthCalledWith(1, 'story_published_at', { ascending: false, nullsFirst: false });
   });
 
   it.each([{ tag: 'SIF Investor Playbook' }, { q: 'SIF Investor Playbook' }])('allows direct series discovery in descending part order: %j', async search => {
@@ -240,13 +260,13 @@ describe('Four publication types and calendar discovery', () => {
     const facets = builder({ data: [], error: null });
     mockFrom(cards, facets);
     await insightsQueryOptions({ kind: 'article', date: '2026-12-31' }).queryFn();
-    expect(cards['or']).toHaveBeenCalledWith('item_date.eq.2026-12-31,and(item_date.is.null,published_at.gte.2026-12-31T00:00:00+05:30,published_at.lt.2027-01-01T00:00:00+05:30)');
+    expect(cards['contains']).toHaveBeenCalledWith('story_dates', ['2026-12-31']);
     expect(cards['eq']).not.toHaveBeenCalledWith('is_featured', false);
   });
   it('sends all active filters to the database month aggregate, excluding pagination and selected date', async () => {
     vi.mocked(supabase.rpc).mockResolvedValue({ data: [{ day: '2026-12-17', article_count: 18 }], error: null } as never);
     const result = await insightsCalendarQueryOptions({ kind: 'collection', format: 'Read', category: 'Mutual Funds', sub: 'Equity', tag: 'SIP', q: 'cost', date: '2026-12-17', page: 3 }, '2026-12').queryFn();
-    expect(supabase.rpc).toHaveBeenCalledWith('insights_calendar_entries', expect.objectContaining({ _month: '2026-12-01', _kind: 'collection', _format: 'Read', _category: 'Mutual Funds', _sub: 'Equity', _tag: 'SIP', _query: 'cost' }));
+    expect(supabase.rpc).toHaveBeenCalledWith('insights_story_calendar_entries', expect.objectContaining({ _month: '2026-12-01', _kind: 'collection', _format: 'Read', _category: 'Mutual Funds', _sub: 'Equity', _tag: 'SIP', _query: 'cost' }));
     expect(result[0]?.article_count).toBe(18);
   });
   it('keeps numbered Collection chapters in descending cards after reclassification', async () => {

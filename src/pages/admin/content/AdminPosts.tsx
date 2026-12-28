@@ -1,7 +1,8 @@
 import { useMISAutoRefresh } from '@/hooks/useMISAutoRefresh';
 import { readAllMISRows } from '@/lib/misRefresh';
 import { POST_TYPES, MEDIA_GROUPS, MEDIA_KINDS, kindsFor, mediaGroupOf, categoriesFor, subCategoriesFor, isValidPostClassification, type MediaGroup } from '@/lib/insightsTaxonomy';
-import { useEffect, useState, useRef } from 'react';
+import { Fragment, useEffect, useState, useRef } from 'react';
+import { formatLabel, groupStaffStories } from '@/lib/insightsCompanions';
 import { useSearchParams } from '@/lib/router-compat';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { supabase } from '@/integrations/supabase/client';
@@ -85,6 +86,7 @@ interface Post {
   lesson_title: string | null;
   meta_title: string | null;
   meta_description: string | null;
+  companion_of: string | null;
 }
 
 type CollectionOption = CollectionClassification & { title: string; slug: string };
@@ -94,7 +96,7 @@ const emptyForm = {
   content_type: 'article' as ContentType, category: '', sub_category: '',
   media_url: '', status: 'draft', item_date: '', file_url: '', source_url: '',
   post_type: '', tags: '', media_kind: 'image_text', is_featured: false,
-  collection_id: '', collection_part: '', topic_number: '', topic_title: '', lesson_title: '', meta_title: '', meta_description: '', read_time: '',
+  collection_id: '', collection_part: '', topic_number: '', topic_title: '', lesson_title: '', meta_title: '', meta_description: '', read_time: '', companion_of: '',
 };
 
 function AdminPagination({ page, totalPages, total, onPage }: { page: number; totalPages: number; total: number; onPage: (p: number) => void }) {
@@ -145,6 +147,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const [filterEditorialReview, setFilterEditorialReview] = useState<EditorialReviewFilter>('all');
   const [editorialReviewItem, setEditorialReviewItem] = useState<Post | null>(null);
   const [page, setPage] = useState(1);
+  const [expandedStories, setExpandedStories] = useState<string[]>([]);
   const [dialogOpen, setDialogOpen] = useState(searchParams.get('action') === 'new');
   const [editItem, setEditItem] = useState<Post | null>(null);
   const [previewItem, setPreviewItem] = useState<Post | null>(null);
@@ -224,7 +227,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       media_kind: item.media_kind ?? 'image_text', is_featured: !!item.is_featured,
       collection_id: item.collection_id ?? '', collection_part: item.collection_part?.toString() ?? '',
       topic_number: item.topic_number?.toString() ?? '', topic_title: item.topic_title ?? '', lesson_title: item.lesson_title ?? '',
-      meta_title: item.meta_title ?? '', meta_description: item.meta_description ?? '', read_time: item.read_time ?? '',
+      meta_title: item.meta_title ?? '', meta_description: item.meta_description ?? '', read_time: item.read_time ?? '', companion_of: item.companion_of ?? '',
     });
     setDialogOpen(true);
   };
@@ -235,8 +238,13 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       return;
     }
     const selectedCollection = collections.find(collection => collection.id === form.collection_id) ?? null;
+    const companionParent = form.companion_of ? items.find(item => item.id === form.companion_of && !item.companion_of && item.id !== editItem?.id) : null;
+    if (form.companion_of && (!companionParent || companionParent.collection_id !== (form.collection_id || null) || companionParent.post_type !== (form.post_type || null) || companionParent.category !== form.category || companionParent.sub_category !== (form.sub_category || null))) {
+      toast({ title: 'Check companion link', description: 'Choose a primary post with the same publication, subject, category and subcategory.', variant: 'destructive' });
+      return;
+    }
     const collectionPart = form.collection_part.trim() ? Number(form.collection_part) : null;
-    const membershipError = collectionMembershipError(selectedCollection, collectionPart);
+    const membershipError = companionParent ? null : collectionMembershipError(selectedCollection, collectionPart);
     if ((form.collection_id && !selectedCollection) || membershipError) {
       toast({ title: 'Check publication membership', description: membershipError ?? 'Choose an available parent collection.', variant: 'destructive' });
       return;
@@ -249,7 +257,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       toast({ title: 'Collection classification mismatch', description: 'Choose a collection matching this post’s Subject, Category and Subcategory.', variant: 'destructive' });
       return;
     }
-    if (selectedCollection && hasDuplicateCollectionPart(items, selectedCollection.id, collectionPart, editItem?.id)) {
+    if (!companionParent && selectedCollection && hasDuplicateCollectionPart(items, selectedCollection.id, collectionPart, editItem?.id)) {
       toast({ title: 'Duplicate part number', description: 'Choose another part number or reorder the course from Courses, Collections & Series.', variant: 'destructive' });
       return;
     }
@@ -263,7 +271,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
         return;
       }
     }
-    const requestedEditorPick = form.is_featured && form.status === 'published' && !selectedCollection;
+    const requestedEditorPick = form.is_featured && form.status === 'published' && !selectedCollection && !companionParent;
     if (requestedEditorPick) {
       const rejection = editorPickRejection({
         id: editItem?.id,
@@ -285,11 +293,12 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       post_type: form.post_type || null, media_kind: form.media_kind, is_featured: requestedEditorPick,
       tags: form.tags.split(',').map(t => t.trim()).filter(Boolean),
       media_url: form.media_url || null,
-      thumbnail_url: ['audio', 'video'].includes(form.media_kind) ? (editItem?.thumbnail_url ?? null) : (form.media_url || null),
+      thumbnail_url: editItem && form.media_url === (editItem.media_url ?? editItem.thumbnail_url ?? '') ? editItem.thumbnail_url : ['audio', 'video'].includes(form.media_kind) ? (editItem?.thumbnail_url ?? null) : (form.media_url || null),
       status: form.status, item_date: form.item_date || null,
       file_url: form.file_url || null, source_url: form.source_url || null,
       collection_id: selectedCollection?.id ?? null,
-      collection_part: selectedCollection ? collectionPart : null,
+      collection_part: companionParent ? null : selectedCollection ? collectionPart : null,
+      companion_of: form.companion_of || null,
       topic_number: topicNumber,
       topic_title: selectedCollection?.kind === 'course' ? form.topic_title.trim() || null : null,
       lesson_title: selectedCollection?.kind === 'course' ? form.lesson_title.trim() || null : null,
@@ -338,6 +347,10 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   };
 
   const toggleEditorPick = async (item: Post) => {
+    if (item.companion_of) {
+      toast({ title: 'Feature the primary story', description: 'Companion versions appear with their primary story in Editor’s Picks.', variant: 'destructive' });
+      return;
+    }
     if (!item.is_featured) {
       const rejection = editorPickRejection(item, items);
       if (rejection) {
@@ -372,9 +385,10 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
     : filteredByDate;
 
   const categoryOptions = ['all', ...(filterPostType === 'all' ? Array.from(new Set(items.map(a => a.category).filter(Boolean))).sort() : categoriesFor(filterPostType))];
-  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const stories = groupStaffStories(filtered, items);
+  const totalPages = Math.ceil(stories.length / PAGE_SIZE);
   const editorPickCount = activeEditorPickCount(items);
-  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const paginated = stories.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   useEffect(() => {
     const lastPage = Math.max(1, totalPages);
@@ -402,7 +416,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const statusCounts = adminPostCounts(items);
   const reviewCounts = editorialReviewCounts(items.map(item => item.id), editorialReviews);
 
-  const kindLabel = (k: string | null) => { const m = MEDIA_KINDS.find(x => x.value === k); return m ? `${m.group} · ${m.label}` : 'Read'; };
+  const kindLabel = formatLabel;
   const formGroup = mediaGroupOf(form.media_kind);
   const selectedFormCollection = collections.find(collection => collection.id === form.collection_id) ?? null;
   const availableCollections = collections.filter(collection => collectionMatchesPost(collection, {
@@ -413,6 +427,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
   const catOpts = categoriesFor(form.post_type);
   const subOpts = subCategoriesFor(form.post_type, form.category);
   const mediaAccept = form.media_kind === 'audio' ? 'audio/*' : form.media_kind === 'video' ? 'video/*' : form.media_kind === 'gif' ? 'image/gif' : 'image/*';
+  const companionOptions = items.filter(item => item.id !== editItem?.id && !item.companion_of && item.collection_id === (form.collection_id || null) && item.post_type === (form.post_type || null) && item.category === form.category && item.sub_category === (form.sub_category || null));
 
   return (
     <AdminLayout
@@ -465,6 +480,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
       </div>
       {!loading && <p className="text-xs text-muted-foreground mb-2">Editorial states across all posts: {reviewCounts.in_review} In review · {reviewCounts.needs_follow_up} Needs follow-up · {reviewCounts.not_reviewed} Not reviewed · {reviewCounts.approved} Approved. Not reviewed posts are not in the open review queue.</p>}
       <p className="text-xs text-muted-foreground mb-5">Archived posts are hidden from public view. Use Publish in a row’s actions to make an archived post visible again. Editor’s Picks are published standalone articles only. Editorial reviews and notes are staff-only.</p>
+      <p className="mb-4 text-xs text-muted-foreground">Explicit companion versions are grouped by story. Expand a story to review or edit each matching version. Counters above count individual posts; pagination counts stories.</p>
 
       {/* Filters */}
       <div className="flex gap-3 mb-4 flex-wrap items-center">
@@ -518,7 +534,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
           </SelectContent>
         </Select>
         <div className="ml-auto">
-          <AdminPagination page={page} totalPages={totalPages} total={filtered.length} onPage={handlePage} />
+          <AdminPagination page={page} totalPages={totalPages} total={stories.length} onPage={handlePage} />
         </div>
       </div>
 
@@ -545,7 +561,15 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                 ))
               ) : paginated.length === 0 ? (
                 <tr><td colSpan={8} className="px-4 py-12 text-center text-muted-foreground">No posts found</td></tr>
-              ) : paginated.map(item => (
+              ) : paginated.map(story => (
+                <Fragment key={story.id}>
+                {story.versions.length > 1 && <tr className="bg-muted/30"><td colSpan={8} className="px-4 py-3">
+                  <button className="flex min-h-9 w-full flex-wrap items-center gap-2 text-left" aria-expanded={expandedStories.includes(story.id)} aria-label={`Show companion versions: ${story.primary.title}`} onClick={() => setExpandedStories(current => current.includes(story.id) ? current.filter(id => id !== story.id) : [...current, story.id])}>
+                    <ChevronRight className={`h-4 w-4 shrink-0 ${expandedStories.includes(story.id) ? 'rotate-90' : ''}`} /><span className="font-semibold">{story.primary.title}</span><Badge variant="outline">{story.versions.length} matching versions</Badge>
+                    {[...new Set(story.versions.map(version => formatLabel(version.media_kind)))].map(label => <Badge key={label} variant="secondary">{label}</Badge>)}
+                  </button>
+                </td></tr>}
+                {(story.versions.length === 1 || expandedStories.includes(story.id)) && story.versions.map(item => (
                 <tr key={item.id} className="hover:bg-muted/20">
                   <td className="px-4 py-3 align-top text-xs">{collections.find(collection => collection.id === item.collection_id)?.kind === 'course' ? <><p className="font-medium">{collections.find(collection => collection.id === item.collection_id)?.title}</p><p className="mt-1 text-primary">{topicLabel(item.topic_number, item.topic_title)}</p><p className="mt-1 text-muted-foreground">{lessonLabel(item) ?? 'Lesson not numbered'}</p></> : '—'}</td>
                   <td className="px-4 py-3 align-top">
@@ -591,13 +615,15 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                   </td>
                 </tr>
               ))}
+                </Fragment>
+              ))}
             </tbody>
           </table>
         </div>
       </div>
 
       <div className="mt-4 flex justify-end">
-        <AdminPagination page={page} totalPages={totalPages} total={filtered.length} onPage={handlePage} />
+        <AdminPagination page={page} totalPages={totalPages} total={stories.length} onPage={handlePage} />
       </div>
 
       <EditorialReviewDialog
@@ -652,6 +678,14 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
               <Input aria-label="Title" placeholder="Post title" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
             </div>
             <div className="col-span-2 space-y-2"><Label>SEO title</Label><Input aria-label="Post SEO title" value={form.meta_title} onChange={e => setForm(f => ({ ...f, meta_title: e.target.value }))} /><Label>SEO description</Label><Textarea aria-label="Post SEO description" value={form.meta_description} onChange={e => setForm(f => ({ ...f, meta_description: e.target.value }))} /><Label>Estimated lesson time</Label><Input aria-label="Estimated lesson time" value={form.read_time} onChange={e => setForm(f => ({ ...f, read_time: e.target.value }))} /></div>
+            <div className="col-span-2 space-y-1.5">
+              <Label>Companion of (optional)</Label>
+              <Select value={form.companion_of || 'standalone'} disabled={items.some(item => item.companion_of === editItem?.id)} onValueChange={value => { const parent = items.find(item => item.id === value); setForm(current => ({ ...current, companion_of: value === 'standalone' ? '' : value, ...(parent ? { collection_part: '', topic_number: parent.topic_number?.toString() ?? '', topic_title: parent.topic_title ?? '' } : {}) })); }}>
+                <SelectTrigger aria-label="Companion of"><SelectValue placeholder="Standalone story" /></SelectTrigger>
+                <SelectContent><SelectItem value="standalone">Standalone story</SelectItem>{companionOptions.map(item => <SelectItem key={item.id} value={item.id}>{item.title}</SelectItem>)}</SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground">Link only deliberate versions of the same story. Choose classification and publication first. Original URLs and statuses stay separate; never link by similar titles alone.</p>
+            </div>
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <Label>Format <span className="text-destructive">*</span></Label>
@@ -671,7 +705,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <Label>Subject <span className="text-destructive">*</span></Label>
-              <Select value={form.post_type || undefined} onValueChange={v => setForm(f => ({ ...f, post_type: v, category: '', sub_category: '', collection_id: '', collection_part: '' }))}>
+              <Select value={form.post_type || undefined} onValueChange={v => setForm(f => ({ ...f, post_type: v, category: '', sub_category: '', collection_id: '', collection_part: '', companion_of: '' }))}>
                 <SelectTrigger aria-label="Subject"><SelectValue placeholder="Choose Insights tab" /></SelectTrigger>
                 <SelectContent>
                   {POST_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
@@ -680,7 +714,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <Label>Category <span className="text-destructive">*</span></Label>
-              <Select value={form.category || undefined} disabled={!form.post_type} onValueChange={v => setForm(f => ({ ...f, category: v, sub_category: '', collection_id: '', collection_part: '' }))}>
+              <Select value={form.category || undefined} disabled={!form.post_type} onValueChange={v => setForm(f => ({ ...f, category: v, sub_category: '', collection_id: '', collection_part: '', companion_of: '' }))}>
                 <SelectTrigger aria-label="Category"><SelectValue placeholder={form.post_type ? 'Choose category' : 'Choose Subject first'} /></SelectTrigger>
                 <SelectContent>
                   {form.category && !catOpts.includes(form.category) && <SelectItem value={form.category}>{form.category} (old)</SelectItem>}
@@ -690,7 +724,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
             </div>
             <div className="space-y-1.5">
               <Label>Sub Category {subOpts.length > 0 && <span className="text-destructive">*</span>}</Label>
-              <Select value={form.sub_category || undefined} disabled={subOpts.length === 0} onValueChange={v => setForm(f => ({ ...f, sub_category: v, collection_id: '', collection_part: '' }))}>
+              <Select value={form.sub_category || undefined} disabled={subOpts.length === 0} onValueChange={v => setForm(f => ({ ...f, sub_category: v, collection_id: '', collection_part: '', companion_of: '' }))}>
                 <SelectTrigger aria-label="Sub Category"><SelectValue placeholder={subOpts.length ? 'Choose sub category' : 'None for this category'} /></SelectTrigger>
                 <SelectContent>
                   {form.sub_category && !subOpts.includes(form.sub_category) && <SelectItem value={form.sub_category}>{form.sub_category} (old)</SelectItem>}
@@ -703,7 +737,7 @@ export default function AdminPosts({ initialType }: { initialType?: ContentType 
                 <Label>Publication Type / Parent</Label>
                 <FieldInfoTooltip tip="Standalone is the default. Members disappear from ordinary browsing but remain available through their parent page, direct URLs and search." />
               </div>
-              <Select value={form.collection_id || 'standalone'} onValueChange={value => setForm(f => ({ ...f, collection_id: value === 'standalone' ? '' : value, collection_part: '', is_featured: value === 'standalone' ? f.is_featured : false }))}>
+              <Select value={form.collection_id || 'standalone'} onValueChange={value => setForm(f => ({ ...f, collection_id: value === 'standalone' ? '' : value, collection_part: '', companion_of: '', is_featured: value === 'standalone' ? f.is_featured : false }))}>
                 <SelectTrigger aria-label="Parent publication"><SelectValue /></SelectTrigger>
                 <SelectContent className="max-h-[50vh]">
                   <SelectItem value="standalone">Standalone article</SelectItem>

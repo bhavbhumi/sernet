@@ -3,7 +3,8 @@ import { notFound } from '@tanstack/react-router';
 import { MEDIA_GROUPS, typeFromSlug, mediaGroupOf, type MediaGroup } from '@/lib/insightsTaxonomy';
 import { isSifReadingOrder } from '@/lib/sifPlaybook';
 import { formatFromGroups, summariseCollectionFormats, type CollectionFormat, type CollectionKind } from '@/lib/insightCollections';
-import { validInsightsDate, nextInsightsDate } from '@/lib/insightsCalendar';
+import { validInsightsDate } from '@/lib/insightsCalendar';
+import { storyVersions, type CompanionVersion } from '@/lib/insightsCompanions';
 import { publishedArticles } from '@/lib/publicArticles';
 
 export const INSIGHTS_PAGE_SIZE = 12;
@@ -25,8 +26,10 @@ export type InsightsPost = {
   media_url: string | null; media_kind: string | null; is_featured: boolean | null; item_date: string | null; published_at: string | null; updated_at: string | null; read_time: string | null;
   collection_id: string | null; collection_part: number | null; topic_number?: number | null; topic_title?: string | null; lesson_number?: number | null; lesson_title?: string | null;
   collection: { slug: string; title: string; kind: CollectionKind } | null;
+  companions?: CompanionVersion[];
 };
 const COLUMNS = 'id,title,excerpt,category,sub_category,tags,post_type,content_type,thumbnail_url,media_url,media_kind,is_featured,item_date,published_at,updated_at,read_time,collection_id,collection_part,topic_number,topic_title,lesson_number,lesson_title,collection:content_collections(slug,title,kind)';
+const STORY_COLUMNS = 'id,title,excerpt,category,sub_category,tags,post_type,content_type,thumbnail_url,media_url,media_kind,is_featured,item_date,published_at,updated_at,read_time,collection_id,collection_part,topic_number,topic_title,lesson_number,lesson_title,collection,companions';
 const COLLECTION_COLUMNS = 'id,slug,title,description,kind,post_type,category,sub_category,cover_url,related_publication_ids,learning_path,estimated_learning_time,prerequisites,learning_outcomes,meta_title,meta_description';
 type CollectionRow = Omit<InsightsCollection, 'parts' | 'format' | 'availableFormats'>;
 
@@ -61,7 +64,7 @@ export function insightsPagePath(search: InsightsSearch, page = insightsPageNumb
 
 async function loadCollectionStats(collectionId: string) {
   const { data, error } = await supabase
-    .from('content_collection_public_stats')
+    .from('content_story_collection_public_stats')
     .select('parts,has_read,has_watch,has_listen')
     .eq('collection_id', collectionId)
     .maybeSingle();
@@ -111,15 +114,15 @@ async function loadCollectionCards(search: InsightsSearch, page: number, format:
 
 async function loadEditorPicks(search: InsightsSearch, page: number, format: string, type: string, category: string | null, sub: string | null) {
   if (page !== 1 || search.date || (search.kind && search.kind !== 'article') || search.tag || search.q?.trim()) return [];
-  let query = publishedArticles(supabase.from('articles').select(COLUMNS))
+  let query = publishedArticles(supabase.from('insights_story_posts').select(STORY_COLUMNS))
     .eq('is_featured', true)
     .is('collection_id', null);
   if (type !== 'All') query = query.eq('post_type', type);
   if (category) query = query.eq('category', category);
   if (sub) query = query.eq('sub_category', sub);
-  if (format === 'Watch') query = query.in('media_kind', ['image', 'gif', 'video']);
-  else if (format === 'Listen') query = query.eq('media_kind', 'audio');
-  else if (format === 'Read') query = query.or('media_kind.is.null,media_kind.not.in.(image,gif,video,audio)');
+  if (format === 'Watch') query = query.overlaps('story_kinds', ['image', 'gif', 'video']);
+  else if (format === 'Listen') query = query.overlaps('story_kinds', ['audio']);
+  else if (format === 'Read') query = query.overlaps('story_kinds', ['text', 'image_text']);
   const { data, error } = await query
     .order('published_at', { ascending: false, nullsFirst: false })
     .order('id');
@@ -145,25 +148,25 @@ export function insightsQueryOptions(search: InsightsSearch) {
         kindIds = (parents.data ?? []).map(row => row.id);
       }
       const baseQuery = () => {
-        let query = publishedArticles(supabase.from('articles').select(COLUMNS, { count: 'exact' }));
+        let query = publishedArticles(supabase.from('insights_story_posts').select(STORY_COLUMNS, { count: 'exact' }));
         if (type !== 'All') query = query.eq('post_type', type);
-        if (format === 'Watch') query = query.in('media_kind', ['image', 'gif', 'video']);
-        else if (format === 'Listen') query = query.eq('media_kind', 'audio');
-        else if (format === 'Read') query = query.or('media_kind.is.null,media_kind.not.in.(image,gif,video,audio)');
+        if (format === 'Watch') query = query.overlaps('story_kinds', ['image', 'gif', 'video']);
+        else if (format === 'Listen') query = query.overlaps('story_kinds', ['audio']);
+        else if (format === 'Read') query = query.overlaps('story_kinds', ['text', 'image_text']);
         return query;
       };
       let query = baseQuery();
       if (search.kind && search.kind !== 'article') query = query.in('collection_id', directDiscovery ? (kindIds.length ? kindIds : ['00000000-0000-0000-0000-000000000000']) : ['00000000-0000-0000-0000-000000000000']);
       else if (!directDiscovery || search.kind === 'article') query = query.is('collection_id', null);
       if (!directDiscovery && !search.date) query = query.eq('is_featured', false);
-      if (search.date) query = query.or(`item_date.eq.${search.date},and(item_date.is.null,published_at.gte.${search.date}T00:00:00+05:30,published_at.lt.${nextInsightsDate(search.date)}T00:00:00+05:30)`);
+      if (search.date) query = query.contains('story_dates', [search.date]);
       if (category) query = query.eq('category', category);
       if (sub) query = query.eq('sub_category', sub);
       if (search.tag) query = query.contains('tags', [search.tag]);
       if (search.q?.trim()) query = query.ilike('search_text', `%${search.q.trim().replace(/[\\%_]/g, '\\$&')}%`);
       const ordered = isSifReadingOrder(search)
         ? query.order('title', { ascending: false })
-        : query.order('published_at', { ascending: false, nullsFirst: false });
+        : query.order('story_published_at', { ascending: false, nullsFirst: false });
       const { data, count, error } = await ordered.order('id')
         .range((page - 1) * INSIGHTS_PAGE_SIZE, page * INSIGHTS_PAGE_SIZE - 1);
       if (page > 1 && error?.code === 'PGRST103') throw notFound();
@@ -235,7 +238,7 @@ export function insightsCollectionQueryOptions(slug: string) {
       const lessons: InsightsPost[] = [];
       const pageSize = 200;
       for (let offset = 0; ; offset += pageSize) {
-        let lessonsQuery = publishedArticles(supabase.from('articles').select(COLUMNS))
+        let lessonsQuery = publishedArticles(supabase.from('insights_story_posts').select(STORY_COLUMNS))
           .eq('collection_id', collection.id);
         lessonsQuery = collection.kind !== 'series'
           ? lessonsQuery.order('collection_part', { ascending: false, nullsFirst: false }).order('item_date', { ascending: false, nullsFirst: false }).order('published_at', { ascending: false, nullsFirst: false })
@@ -247,7 +250,7 @@ export function insightsCollectionQueryOptions(slug: string) {
         lessons.push(...((data ?? []) as InsightsPost[]));
         if (!data || data.length < pageSize) break;
       }
-      const stats = summariseCollectionFormats(lessons.map(lesson => lesson.media_kind));
+      const stats = summariseCollectionFormats(lessons.flatMap(lesson => storyVersions(lesson).map(version => version.media_kind)));
       const relatedIds = collection.related_publication_ids ?? [];
       const related = relatedIds.length ? await supabase.from('content_collections').select('id,slug,title,kind').in('id', relatedIds).eq('status', 'published') : { data: [], error: null };
       if (related.error) throw related.error;
@@ -265,7 +268,7 @@ export function insightsCalendarQueryOptions(search: InsightsSearch, month: stri
     queryFn: async (): Promise<InsightsCalendarEntry[]> => {
       if (!/^\d{4}-\d{2}$/.test(month) || !validInsightsDate(`${month}-01`)) throw new Error('Invalid calendar month');
       const subject = typeFromSlug(search.tab ?? null);
-      const { data, error } = await supabase.rpc('insights_calendar_entries', {
+      const { data, error } = await supabase.rpc('insights_story_calendar_entries', {
         _month: `${month}-01`, _kind: search.kind || undefined,
         _format: MEDIA_GROUPS.includes(search.format as MediaGroup) ? search.format : undefined,
         _subject: subject === 'All' ? undefined : subject,

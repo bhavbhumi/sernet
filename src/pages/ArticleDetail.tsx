@@ -223,7 +223,7 @@ export default function ArticleDetail() {
   const isCourseMember = parentKind === 'course';
   const isOrderedMember = Boolean(collectionNavigation && parentKind !== 'series' && collectionNavigation.lessons.some(lesson => lesson.collection_part !== null));
   const courseNavigation = isOrderedMember && collectionNavigation
-    ? courseNavigationFor(article.id, collectionNavigation.lessons)
+    ? courseNavigationFor(article.companion_of ?? article.id, collectionNavigation.lessons)
     : null;
 
   return (
