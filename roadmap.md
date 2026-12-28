@@ -1,5 +1,9 @@
 # Roadmap
 
+## Complete trading-hours exchange coverage
+- [x] Verify official MSEI, NCDEX and India INX hours and distinguish session/product exceptions
+- [x] Add the three omitted exchange entries and verify seven entries, session details/source links and all 23 holidays at four screen sizes; lint and build checks pass
+
 ## Separate calendar sections
 - [x] Move trading sessions into a dedicated Trading Hours tab with shareable section links
 - [x] Verify default holidays, direct links, reload/history and desktop/phone navigation at four screen sizes; all 23 holiday entries preserved

@@ -25,6 +25,26 @@ const markets = [
     ],
   },
   {
+    name: "MSEI — Shares",
+    sessions: ["Normal trading: 9:15 AM – 3:30 PM"],
+    note: "Metropolitan Stock Exchange of India. Normal trading is distinct from auction and post-close sessions.",
+    details: [
+      "The exchange equity timetable lists normal trading from 9:15 AM to 3:30 PM on weekdays, excluding exchange-declared holidays.",
+      "Pre-open begins at 9:00 AM. Consult the latest capital-market circular for the applicable auction structure and eligible securities; the general timetable may retain older session details.",
+      "Do not treat closing auctions, post-close activity or mock-trading schedules as an extension of continuous share trading. Special sessions follow separate exchange notices.",
+    ],
+    sources: [
+      {
+        label: "MSEI equity timetable",
+        url: "https://www.msei.in/markets/equity/timetable/default",
+      },
+      {
+        label: "MSEI circulars",
+        url: "https://beta.msei.in/downloads/Circulars/default",
+      },
+    ],
+  },
+  {
     name: "NSE & BSE — Futures & Options",
     sessions: ["Normal trading: 9:15 AM – 3:45 PM"],
     note: "Expiring index contracts close at 3:30 PM on their expiry day.",
@@ -58,6 +78,29 @@ const markets = [
     ],
   },
   {
+    name: "India INX (BSE INX) — International markets",
+    sessions: [
+      "Session 1: 4:30 AM – 5:00 PM",
+      "Session 2: 5:00:01 PM – 2:30 AM (next day)",
+    ],
+    note: "India International Exchange at GIFT IFSC. Separate from NSE IX and domestic BSE sessions.",
+    details: [
+      "The exchange timetable lists two sessions from Monday to Friday. Session 2 ends on the following calendar day.",
+      "The second session starts one second after 5:00 PM, as published by the exchange; this is not the 4:05 PM restart used for GIFT Nifty on NSE IX.",
+      "Confirm the relevant product specification, exchange holiday and any special-session circular before placing an order. Trading hours and settlement deadlines are different events.",
+    ],
+    sources: [
+      {
+        label: "India INX market timings",
+        url: "https://www.indiainx.com/markets/market_timings.aspx",
+      },
+      {
+        label: "India INX trading and settlement",
+        url: "https://www.indiainx.com/static/trad_settle.aspx",
+      },
+    ],
+  },
+  {
     name: "MCX — Commodities",
     sessions: [
       "Morning: 9:00 AM – 5:00 PM",
@@ -73,6 +116,30 @@ const markets = [
       {
         label: "MCX sessions and holidays",
         url: "https://www.mcxindia.com/market-operations/trading-surveillance/trading-holidays",
+      },
+    ],
+  },
+  {
+    name: "NCDEX — Commodities",
+    sessions: [
+      "Other commodities: 10:00 AM – 5:00 PM",
+      "Chennai Rainfall: 10:00 AM – 11:55 PM",
+    ],
+    note: "Current seasonal circular: 2 November 2026 – 12 March 2027, inclusive. Late trading is contract-specific, not for every commodity.",
+    details: [
+      "NCDEX/TRADING-044/2026 specifies 10:00 AM–5:00 PM for commodities other than Chennai Rainfall (RAINCHNNAI), which trades until 11:55 PM during the stated seasonal period.",
+      "The underlying trading-hours circular retains a 9:45–10:00 AM pre-open session. Client-code modification deadlines are not additional trading time.",
+      "Do not apply MCX evening hours or assume a general 9:00 PM NCDEX close. Check subsequent seasonal circulars after 12 March 2027 and the applicable contract specification.",
+      "NCDEX has its own full-day and part-day holiday notices; NSE/BSE holiday dates do not determine commodity-session availability.",
+    ],
+    sources: [
+      {
+        label: "NCDEX seasonal trading hours",
+        url: "https://www.ncdex.com/public/uploads/circulars/Trade%20Timings%20-%20Revised%20evening%20trading%20hours_1790768798.pdf",
+      },
+      {
+        label: "NCDEX trading-hours circular",
+        url: "https://www.ncdex.com/public/uploads/circulars/Trading_Hours_for_Commodity_Derivatives_Segment_1779452147.pdf",
       },
     ],
   },
