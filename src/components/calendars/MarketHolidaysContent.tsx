@@ -351,8 +351,9 @@ const MarketHolidaysContent = () => {
                 are both.
               </li>
               <li>
-                • MCX has separate holiday schedules. Holidays falling on
-                Saturday or Sunday are not included.
+                • MCX has separate holiday schedules. Weekend observances
+                are listed where supplied; markets are already closed on
+                Saturdays and Sundays, so these are not extra weekday closures.
               </li>
             </ul>
           </div>

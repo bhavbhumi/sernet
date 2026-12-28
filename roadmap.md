@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Calendar refresh — 28 December 2026
+- [x] Compare earlier-year observances and add all nine official 2027 weekend holidays, preserving trading/settlement classifications
+- [x] Verify November/December observances and unchanged trading totals on desktop and phone, preview and live
 - [x] Add verified 2027 exchange trading holidays without changing earlier years
 - [x] Correct December economic release dates and fill sourced results; retain blanks for unreleased or unverified values
 - [x] Verify saved records and public desktop/mobile calendars; document source and coverage limitations
