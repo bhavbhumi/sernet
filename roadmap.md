@@ -1,5 +1,11 @@
 # Roadmap
 
+## Banking cybersecurity visual redesign — 28 December 2026
+- [x] Produce one integrated 1440×3600 flagship infographic with charts, nine-institution chronology, balanced cases, ecosystem, dated customer protection and emergency flow
+- [x] Replace the article’s explanatory visuals selectively; preserve text, interactive checklist and unpublished status
+- [x] Inspect every updated visual and mobile preview; verify actual private previews and source qualifications; six targeted tests passed
+- [ ] Management approval and named editorial/compliance review before publication; omit QR until the destination is live
+
 ## Banking cybersecurity flagship article — 28 December 2026
 - [x] Read the complete supplied brief and reconcile primary CERT-In/RBI statistics, including previously reported fraud classifications and the 1 January 2027 liability-framework change
 - [x] Prepare the complete Read draft, eleven supporting visuals, interactive sixteen-point checklist and emergency reporting links in the existing article experience
