@@ -5,7 +5,8 @@
 - [x] Show all published companion formats in the main detail page and preserve portrait video proportions
 - [x] Verify five desktop/tablet/phone sizes, infographic zoom, portrait playback, 25 captions and grouped discovery; all 267 tests pass
 - [x] Request publication of the checked story viewer for sernetindia.com; deployment completion is not yet confirmed
-- [ ] Compact post-card format actions await the owner's layout choice
+- [x] Apply the chosen desktop icon tooltips and mobile labels beneath icons to shared post cards
+- [x] Verify compact action rows, desktop hover/keyboard tooltips and phone navigation at 1280, 951, 390 and 360px; all 268 tests pass
 
 ## Homepage Insights showcase
 - [x] Show three published grouped stories with clear format actions and preserved editorial variety

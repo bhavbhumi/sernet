@@ -5,6 +5,8 @@ import { publicationLabel, lessonLabel, topicLabel } from '@/lib/insightCollecti
 import { sifUpdateLabel } from '@/lib/sifPlaybook';
 import type { InsightsCollection, InsightsPost } from '@/lib/insightsPosts';
 import { formatAction, formatLabel, storyVersions } from '@/lib/insightsCompanions';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Portal as TooltipPortal } from '@radix-ui/react-tooltip';
 
 const FORMAT_ICON: Record<MediaGroup, LucideIcon> = { Read: BookOpen, Watch: PlayCircle, Listen: Headphones };
 
@@ -70,7 +72,27 @@ export function InsightArticleCard({ post, activeFormat }: { post: InsightsPost;
             {date && <time dateTime={date} className="flex items-center gap-1.5"><Calendar className="h-3 w-3 shrink-0" />{new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time>}
             {updated && <time dateTime={post.updated_at ?? undefined} className="mt-1 block text-[10px] leading-relaxed">{updated}</time>}
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-2">{versions.map(version => { const Icon = version.media_kind === 'image' || version.media_kind === 'gif' ? ImageIcon : FORMAT_ICON[mediaGroupOf(version.media_kind)]; return <Link key={version.id} to={postPath(version)} aria-label={`${formatAction(version.media_kind)}: ${version.title}`} className="inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-primary hover:underline"><Icon className="h-4 w-4 shrink-0" />{formatAction(version.media_kind)}<ArrowRight className="h-3.5 w-3.5" /></Link>; })}</div>
+          <TooltipProvider delayDuration={150}>
+            <nav aria-label="Available story formats" className="flex flex-nowrap items-start gap-1">
+              {versions.map(version => {
+                const kind = version.media_kind;
+                const Icon = kind === 'image' || kind === 'gif' ? ImageIcon : FORMAT_ICON[mediaGroupOf(kind)];
+                const shortLabel = kind === 'video' ? 'Video' : kind === 'image' ? 'Infographic' : kind === 'gif' ? 'Animation' : kind === 'audio' ? 'Podcast' : 'Read';
+                const action = kind === 'audio' ? 'Listen podcast' : formatAction(kind);
+                return (
+                  <Tooltip key={version.id}>
+                    <TooltipTrigger asChild>
+                      <Link to={postPath(version)} aria-label={`${action}: ${version.title}`} className="inline-flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 py-2 text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary md:flex-none">
+                        <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+                        <span aria-hidden="true" className="text-[11px] font-medium leading-tight md:hidden [@media(hover:none)]:block">{shortLabel}</span>
+                      </Link>
+                    </TooltipTrigger>
+                    <TooltipPortal><TooltipContent side="top">{action}</TooltipContent></TooltipPortal>
+                  </Tooltip>
+                );
+              })}
+            </nav>
+          </TooltipProvider>
         </div>
       </div>
     </article>

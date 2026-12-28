@@ -40,4 +40,15 @@ describe('format-aware story cards', () => {
     expect(screen.getByText('Watch')).toBeInTheDocument();
     expect(screen.queryByText('Listen')).not.toBeInTheDocument();
   });
+  it('keeps four available choices on one compact action row with descriptive names', () => {
+    render(<InsightArticleCard post={{ ...post, companions: [companion,
+      { id: 'video', title: 'Video edition', content_type: 'article', media_kind: 'video' },
+      { id: 'audio', title: 'Podcast edition', content_type: 'article', media_kind: 'audio' },
+    ] }} />);
+    const actions = screen.getByRole('navigation', { name: 'Available story formats' });
+    expect(actions.querySelectorAll('a')).toHaveLength(4);
+    expect(screen.getByRole('link', { name: 'Listen podcast: Podcast edition' })).toHaveAttribute('href', '/insights/articles/audio');
+    expect(actions.textContent).toBe('ReadInfographicVideoPodcast');
+    for (const link of actions.querySelectorAll('a')) expect(link).toHaveAttribute('aria-label');
+  });
 });
