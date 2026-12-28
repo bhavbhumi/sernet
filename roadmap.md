@@ -1,5 +1,10 @@
 # Roadmap
 
+## Segment-based trading hours
+- [x] Group exchange sessions into Cash Market, Stocks F&O, Commodities & Weather F&O and International Markets
+- [x] Check MSEI derivatives implementation and disclose legacy timetable/contract-availability caveats
+- [x] Verify all four groups and eight entries at 1280×1800, 905×575, 390×844 and 360×640; MSEI details/sources, weather/overnight exceptions, holiday navigation and no overflow pass; lint and build clean
+
 ## Exchange-specific holiday review
 - [x] Remove the redundant See Trading Hours link and cross-check available 2027 exchange notices
 - [x] Save verified MSEI/MCX/India ICC dates and NSE IX New Year exceptions without assuming unverified trading holidays
