@@ -1,34 +1,48 @@
 # Roadmap
 
+## Secure Your Wealth article and video
+
+- [x] Verify reference claims and write the detailed follow-up with original cover, six diagrams, comparison tables and a ten-point practical review
+- [x] Save an unpublished Insights article and verify desktop/phone staff previews, seven decoded images, complete ending and public exclusion
+- [ ] Original branded video storyboard prepared; waiting for script/production approval before rendering
+- [ ] Render and review the video, then prepare its explicit article companion; awaiting storyboard approval
+
 ## Compact matching exchange hours
+
 - [x] Combine NSE, BSE & MSEI into one row in each stock segment, retaining exchange-specific details and sources
 - [x] Verify six entries across four segments at 1280×1800, 905×575, 390×844 and 360×640; all stock source links, MSEI caveats, differing commodity/international sessions and holiday navigation preserved; no overflow
 
 ## Segment-based trading hours
+
 - [x] Group exchange sessions into Cash Market, Stocks F&O, Commodities & Weather F&O and International Markets
 - [x] Check MSEI derivatives implementation and disclose legacy timetable/contract-availability caveats
 - [x] Verify all four groups and eight entries at 1280×1800, 905×575, 390×844 and 360×640; MSEI details/sources, weather/overnight exceptions, holiday navigation and no overflow pass; lint and build clean
 
 ## Exchange-specific holiday review
+
 - [x] Remove the redundant See Trading Hours link and cross-check available 2027 exchange notices
 - [x] Save verified MSEI/MCX/India ICC dates and NSE IX New Year exceptions without assuming unverified trading holidays
 - [x] Verify 32 unique dates, 19 MSEI observances, 20 MCX trading/weekend dates, 14 MCXCCL and 22 India ICC settlement dates; earlier-year counts remain 14/30; four viewport checks and lint/build pass
 - [ ] Complete NCDEX, NSE IX and India INX 2027 trading lists; waiting for retrievable official full-year notices
 
 ## Complete trading-hours exchange coverage
+
 - [x] Verify official MSEI, NCDEX and India INX hours and distinguish session/product exceptions
 - [x] Add the three omitted exchange entries and verify seven entries, session details/source links and all 23 holidays at four screen sizes; lint and build checks pass
 
 ## Separate calendar sections
+
 - [x] Move trading sessions into a dedicated Trading Hours tab with shareable section links
 - [x] Verify default holidays, direct links, reload/history and desktop/phone navigation at four screen sizes; all 23 holiday entries preserved
 
 ## Market trading hours
+
 - [x] Verify current cash, derivatives, GIFT Nifty and MCX sessions with official sources
 - [x] Add desktop comparison and mobile cards with session details and verification dates
 - [x] Check desktop/phone layout, disclosures, source links and preserved holiday controls
 
 ## Calendar refresh — 28 December 2026
+
 - [x] Compare earlier-year observances and add all nine official 2027 weekend holidays, preserving trading/settlement classifications
 - [x] Verify November/December observances and unchanged trading totals on desktop and phone, preview and live
 - [x] Add verified 2027 exchange trading holidays without changing earlier years
@@ -36,6 +50,7 @@
 - [x] Verify saved records and public desktop/mobile calendars; document source and coverage limitations
 
 ## Current security verification and media safeguards
+
 - [x] Fix and verify the five newly confirmed access/privacy findings; all five marked fixed, none ignored
 - [x] Add automatic non-AI WebP compression, shared future-upload checks and media-library optimisation reporting
 - [x] Audit existing storage and bundled files without deleting originals or changing approved media
@@ -44,12 +59,14 @@
 - [ ] Publish new upload UI; awaiting a publication request
 
 ## Remaining warning corrections and full lint cleanup
+
 - [x] Correct and mark all 15 approved warnings; real anonymous/employee/file/export checks and rollback-only date/attendance/three-format ownership tests pass
 - [x] Standardise formatting and complete whole-project lint with zero errors/warnings across 636 targets, without weakening rules
 - [x] Pass 305 regression tests, platform build checks and representative desktop/phone/staff workflows; fix the independent review's portable-verification finding
 - [ ] Publish the checked revision and launch the final deep re-scan after the saved publication; awaiting publication service
 
 ## Whole-project review and safe cleanup
+
 - [x] Run whole-source lint, 288 regression tests, dependency checks and an independent structural/code review; document the existing lint backlog and coverage limits
 - [x] Remove three verified unused implementations, share pagination/table serialization and document non-obvious shared rules without rewriting unrelated modules
 - [x] Apply compatible dependency security updates; tests pass, React Email's incompatible nested domutils advisories remain documented
@@ -62,6 +79,7 @@
 - [ ] Confirm the requested deployment, then run the post-publication deep re-scan; awaiting deployment completion
 
 ## Selected security corrections
+
 - [x] Apply selected privacy and role-check corrections in Lovable Cloud
 - [x] Fix unsafe letter printing, privileged account creation, hidden-feed fetching and cleanup performance; deployed both affected existing functions
 - [x] Protect attendance dates, timestamps, completed checkouts and calculated checkout status; existing threshold assertions pass
@@ -72,6 +90,7 @@
 - [ ] Confirm publication completion; the last confirmed published revision still predates this cleanup
 
 ## Cybersecurity video publication and unified story viewing
+
 - [x] Upload approved original video and English captions; publish as an explicit companion without changing existing content
 - [x] Show all published companion formats in the main detail page and preserve portrait video proportions
 - [x] Verify five desktop/tablet/phone sizes, infographic zoom, portrait playback, 25 captions and grouped discovery; all 267 tests pass
@@ -80,27 +99,32 @@
 - [x] Verify compact action rows, desktop hover/keyboard tooltips and phone navigation at 1280, 951, 390 and 360px; all 268 tests pass
 
 ## Homepage Insights showcase
+
 - [x] Show three published grouped stories with clear format actions and preserved editorial variety
 - [x] Add manual mobile swiping, header View All and Courses/Collections/Series/Articles links
 - [x] Verify 1280×1800, 951×575, 390×844 and 360×640 presentation, swiping and library navigation; all 264 tests pass
 
 ## Insights format labels and explicit companions
+
 - [x] Add durable, validated companion links and published-only grouped pagination; link the three verified article/infographic pairs in the shared preview/live Cloud instance
 - [x] Show precise format actions and available formats on parent cards; preserve standalone content and all detail URLs
 - [x] Group staff Posts with expandable versions and editable deliberate companion links; verify saved linking/unlinking using temporary Draft Posts and remove them afterwards
 - [x] Verify public 1280×1800, 951×575 and 390×844, authorized staff 1280×1800 and 390×844, grouped pagination and date/format/category filters; rollback SQL privacy/validation tests pass and all 261 regression tests pass
 
 ## Readable infographic viewing
+
 - [x] Default to Fit width and natural page scrolling; retain an optional Fit whole image overview
 - [x] Add an enlarged, scrollable viewer with zoom controls and reset; retain cover-only sidebar and full-size access
 - [x] Verify 1280×1800, 951×575, 768×1024, 390×844, 360×640 and 844×390: width-first rendering, whole-image view, enlarged zoom/scroll/reset, closing and full-size access; all 243 tests pass
 
 ## Compact Insights desktop and mobile overview
+
 - [x] Apply three-card previews for Editor’s Picks, Courses, Collections and Series; six desktop / three mobile article previews
 - [x] Add conditional View All links, mobile swipe rows and filter-preserving full lists; all 241 tests passed
 - [x] Verify desktop (1280), tablet (951) and phone (390): preview counts, swiping, full lists, reload, pagination and filter retention; save the verified changes
 
 ## Banking cybersecurity visual redesign — 28 December 2026
+
 - [x] Produce one integrated 1440×3600 flagship infographic with charts, nine-institution chronology, balanced cases, ecosystem, dated customer protection and emergency flow
 - [x] Replace the article’s explanatory visuals selectively; preserve text, interactive checklist and unpublished status
 - [x] Inspect every updated visual and mobile preview; verify actual private previews and source qualifications; six targeted tests passed
@@ -108,6 +132,7 @@
 - [ ] Named editorial/compliance review and remaining original institution disclosures remain outstanding; publication does not mark these complete
 
 ## Banking cybersecurity flagship article — 28 December 2026
+
 - [x] Read the complete supplied brief and reconcile primary CERT-In/RBI statistics, including previously reported fraud classifications and the 1 January 2027 liability-framework change
 - [x] Prepare the complete Read draft, eleven supporting visuals, interactive sixteen-point checklist and emergency reporting links in the existing article experience
 - [x] Prepare and inspect the cover, blended-header 1080×1920 infographic and 1080×1350 evergreen safety creative with footer-only official branding
@@ -116,6 +141,7 @@
 - [ ] Named editorial/compliance review, remaining institution filings and later incident updates remain independent of publication
 
 ## Watch detail-page media placement
+
 - [x] Keep video and Image/GIF Watch media in the main detail-page viewing area; left panel shows only the cover and topic navigation
 - [x] Fit infographic viewing to available width and screen height without cropping; retain full-size access and suppress duplicate inline featured images without changing saved content
 - [x] Verify Watch-card clicks, cover-only sidebars, single main player/image, fitted height/width, full-size opening, caption loading and chapter playback at 1280×1800, 1280×900 and 390×844; all 235 tests pass
@@ -123,6 +149,7 @@
 - [ ] Confirm the newly deployed main-viewing-area correction on the live website after deployment completes
 
 ## Approved media branding corrections
+
 - [x] Prepare and inspect an EMI video review copy with small opening logo and existing-section closing branding; preserve timing, narration and captions
 - [x] Prepare and inspect a banking infographic review copy with footer-only logo and website/enquiry details; preserve all original content
 - [x] Prepare a compact 1080×1920 (9:16) phone review edition; inspect 360/390 px previews, retaining key figures, dates, sources and disclaimer
@@ -136,6 +163,7 @@
 - [x] Confirm 60 English caption cues and video playback on the live website at desktop/phone widths after deployment
 
 ## Banking liquidity article and infographic
+
 - [x] Publish the approved infographic as a standalone Image-format Watch post with source notes and a full-analysis link; verify live desktop/mobile display and Watch discovery
 - [x] Verify the supplied liquidity, banking balance-sheet, refinancing, policy and financial-stability claims against dated sources
 - [x] Write and save one detailed standalone Macro & Markets → Macro → Economy article as Draft with an open editorial review
@@ -144,6 +172,7 @@
 - [ ] Management review and publication approval; named editorial sign-off remains independent
 
 ## Watch pilot: EMI visual explainer
+
 - [x] Select the EMI pilot and prepare the outline, complete script, checked figures, source register and production brief
 - [x] Management approved the brief; prepare and inspect a representative opening frame and short narration sample
 - [x] Management approved the representative frame, Puck voice and full-video treatment
@@ -155,6 +184,7 @@
 - [ ] Discuss and approve improvements for future Watch videos before applying them to later productions; do not change the approved pilot based on unspoken preferences
 
 ## Taxation reference library — approved staged execution
+
 - [x] Inventory existing tax-related content and assign ownership without moving or rewriting published articles
 - [x] Record seven official sources, applicability and unresolved specialist checks; full later-amendment/instrument audit remains outside this pilot
 - [x] Add approved Personal Finance → Taxation taxonomy and draft Foundations Collection with three representative articles, four painted covers and three exact diagrams
@@ -198,6 +228,7 @@
 - [ ] Named specialist sign-off and disclosed legal checks remain outstanding; event-driven Taxation Updates Series remains future work
 
 ## Insights listing and parent-cover consistency
+
 - [x] Audit Courses, Collections, Series and Articles for cover ratios, labels and card text
 - [x] Standardise nine published parent covers and shared card image framing
 - [x] Verify desktop/mobile listings and all replacement covers; preserve article bodies, dates and status
@@ -227,45 +258,52 @@
 - [ ] Remaining cover consistency category: Mutual Funds (156); keep larger categories split into small review batches
 
 ## Behavioural Finance publication
+
 - [x] Publish the approved course and all twelve lessons atomically with actual publication timestamps
 - [x] Verify three Topics, twelve lessons, all images, Section Indexes, Next lesson links and sitemap inclusion on preview and sernetindia.com
 - [ ] Named editorial sign-off remains pending; companion guides remain Draft
 
 ## Behavioural Finance visual identity
+
 - [x] Match three newer lessons’ human scenes and covers to established painted artwork
 - [x] Verify replaced visuals in all twelve private previews and preserve lesson text, hierarchy and Draft status
 
 ## Behavioural Finance source-led expansion
+
 - [x] Expand the nine existing draft lessons and add three new lessons under the approved three Topics
 - [x] Retain useful artwork, create new conceptual visuals and distinct new-lesson covers, and align numbering
 - [x] Update course learning/search metadata and keep all twelve lessons Draft with editorial reviews open
 - [x] Verify all twelve staff previews, sections, visuals, calculations and anonymous exclusion
 
 ## Behavioural Finance draft course
+
 - [x] Draft three Topics and nine substantial lessons with numbered sections, worked cases, exercises and feedback
 - [x] Generate distinct covers and contextual behaviour-section artwork
 - [x] Save the course and lessons as Draft with learning/SEO metadata and open editorial reviews
 - [x] Verify staff previews, artwork, hierarchy, calculations and public draft exclusion
 
 ## Approved live and draft course hierarchy publication
+
 - [x] Apply four approved Topics to eight live Foundations lessons, with Topic-relative lesson and section numbering and course learning metadata
 - [x] Verify live-course hierarchy, all eight section prefixes, six-lesson draft preview and continued draft exclusion; 227 tests pass
 - [x] Request publication of the saved interface changes after the quick security check; deployment completion must be confirmed separately
 
 ## Course structure and presentation correction
+
 - [x] Save explicit course learning metadata and lesson topic/title fields
 - [x] Align admin tables/editors, private preview and public course/lesson presentation
 - [x] Audit concept captions, preserve fictional example disclosures and verify draft privacy
 - [x] Run hierarchy tests and browser checks: 224 tests, six private lessons, saved fields, public-layout fixture and actual draft exclusions
 
 ## Passive Investing course depth and human-centred visuals
+
 - [x] Benchmark public course learning design and audit current lessons
 - [x] Deepen six lessons with Topic → Lesson → Section hierarchy, guided practice and capstone assessment
 - [x] Replace repeated covers and add distinctive human-centred teaching illustrations
 - [x] Verify all draft lessons, visual quality, mobile reading and public exclusion; keep unpublished
 
-
 ## Course programme and Foundations naming
+
 - [x] Rename the Foundations course and lesson metadata; preservation hashes confirm all eight lessons, dates, images and links unchanged
 - [x] Verify the new course name, eight lesson titles, page metadata and Start link on preview and live pages
 - [x] Prepare the four-course design outline; Financial Planning combines Basic and Advanced paths
@@ -275,18 +313,21 @@
 - [x] Financial Planning Basic and Advanced drafting approved and completed; Taxation in the Securities Market course awaits separate instructions
 
 ## Series visibility check
+
 - [x] Confirm all three published Series and compare preview/admin with the older live interface
 - [x] Make publication types directly visible in Posts; verify Series filtering and all three Series in management
 - [x] Verify preview public Series and reload persistence; 221 regression tests pass
 - [x] The owner published the latest interface; verified live publication types, Series and calendar
 
 ## Approved four-type Insights structure
+
 - [x] Extend types and optional related-publication links; reclassify only approved parents and preserve article identity
 - [x] Update public type/format/category discovery and published-only date calendar with URL filters
 - [x] Align admin labels, counters, membership, ordering and previews across all three parent types
 - [x] Verify rules, regression tests, signed-in administration, public navigation and mobile filters; save changes
 
 ## NISM-led investor education overhaul
+
 - [x] Audit the 224-page workbook and inventory/triage the 1,058 published Insights articles; distinguish foundational gaps from historical commentary
 - [x] Create an original eight-part Investor Foundations Playbook and five complementary standalone drafts, with 26 cases, 14 covers and 13 teaching visuals
 - [x] Record the source/overlap map and prioritised wider-library programme; preserve original URLs, covers and dates
@@ -298,6 +339,7 @@
 - [ ] Source-sensitive library revisions (tax data, judicial/AT1 history, repeated CPI title) await primary-source verification; inventory/triage is not a line-by-line approval of every article
 
 ## Mutual Fund Investor Playbook publication (17 December 2026)
+
 - [x] Receive management's explicit approval to publish the current playbook and all 18 parts
 - [x] Publish the parent and all 18 lessons atomically, preserving other articles and editorial-review records
 - [x] Check signed-out access to every lesson and image, start/next navigation, mobile course layout and sitemap inclusion
@@ -305,17 +347,20 @@
 - [ ] Named staff editorial checklists remain open; periodic maintenance and the proposed stability improvements await a separate instruction
 
 ## Mutual Fund course: category depth and investor application
+
 - [x] Deepen category coverage with 13 equity teaching entries, 17 debt cases, seven hybrid cases, Life Cycle/legacy checks and 17 FoF subtype cases
 - [x] Add the four-choice matrix, category-specific performance scorecards and checked Sharpe/Sortino/Jensen alpha/Information Ratio examples
 - [x] Connect funding scenarios, allocation, rebalancing and adaptable review through the fictional Rao household workbook
 - [x] Verify all 18 drafts/images, ten expanded sections, six mobile samples, public exclusions, preservation and 204 tests; publication still waits for owner approval
 
 ## Mutual Fund course: visual and example enrichment
+
 - [x] Audit all 18 current drafts: six had no inline visual and twelve had only one
 - [x] Add 36 worked cases and 25 new visuals (17 charts, four labelled process maps, four concept illustrations), with source/assumption labels and supporting text/data
 - [x] Verify every lesson and image signed in, four mobile samples, public draft exclusions and all 204 tests; owner publication approval remains pending
 
 ## Mutual Fund Investor Playbook: draft-first course
+
 - [x] Read all 70 source pages and audit the existing Mutual Funds library for overlaps, gaps and consolidation candidates
 - [x] Verify regulatory, tax, cost, transaction and numerical claims against primary sources; record necessary corrections
 - [x] Design and write the complete expanded course with distinct lessons, practical worksheets, learning checks and a final glossary/assessment
@@ -325,6 +370,7 @@
 - [x] Owner reviewed the private 18-part course and explicitly approved publication on 17 December 2026; staff editorial checklists remain unapproved
 
 ## Insights Phase 3: editorial quality and series completion
+
 - [x] Add staff-only editorial review states, checklist, notes, reviewer/date, filters and side-by-side comparison; signed-in temporary workflow passed
 - [x] Audit and clean verified recurring series without inferring membership from titles or tags alone; 40 Impact/Capsule editions and 21 additional IPO members assigned with preserved-field hash
 - [x] Add automatic parent-collection links and ordered course previous/next navigation; desktop/mobile and sitemap checks passed
@@ -335,6 +381,7 @@
 - [x] Verify admin permissions/workflows, public desktop/mobile navigation, search, filters, sitemap and preservation checks; 202 regression tests pass
 
 ## Insights Phase 2: discovery and editorial curation
+
 - [x] Show only formats with published content, including featured and collection members
 - [x] Search database-maintained title, excerpt and tag text with partial, case-insensitive matching and safe wildcard handling
 - [x] Add a distinct Editor’s Picks section with three substantial evergreen guides; exclude picks from ordinary browsing without hiding them from direct search
@@ -344,6 +391,7 @@
 - [x] Verify public desktop/mobile, signed-in create/feature/unfeature/unpublish/delete workflows, database cleanup and all 194 regression tests
 
 ## Insights Phase 1 completion: formats, collections and admin
+
 - [x] Separate Courses and Collections in public browsing and support subcategory filtering
 - [x] Derive collection format summaries from member articles; support Read, Watch, Listen and genuinely mixed memberships
 - [x] Add an authorised Courses & Collections manager with classification, cover, status, membership and course-order controls
@@ -353,12 +401,14 @@
 - [x] Add focused regression tests and verify public/admin behaviour, mobile layout, sitemap and preservation checks; 189 tests and signed-in workflows pass
 
 ## Insights collections foundation
+
 - [x] Create reusable collection records and explicitly assign all 15 SIF lessons without changing article dates, covers, content or visibility
 - [x] Show relevant collection cards on the unfiltered and category listings while excluding member lessons from ordinary article browsing
 - [x] Add a dedicated SIF course page, preserve the old tag link, include the collection in the sitemap and align homepage article selection
 - [x] Verify direct search, counts, pagination, desktop/mobile presentation and regression tests
 
 ## Insights listing UI Version 2
+
 - [x] Replace the horizontal SIF banner and duplicate lessons with one vertical collection card; opening the course reveals its ordered lessons
 - [x] Verify the collection card, course view, mobile layout and focused regression tests in the running app
 - [x] Refine the approved listing on 16 December: remove visible filter labels, combine Category/Subcategory into a real nested tree, use stable varied brand-colour icons and match the sticky inner-page tab behaviour
@@ -370,37 +420,42 @@
 - [ ] Publish the checked Phase 1–3 Insights changes and confirm deployment
 
 ## SIF ordering and timestamp display
+
 - [x] Reverse listings to Part 15 through Part 01, retaining dates and in-article reading order; public category/tag/search pagination passed and admin grouping regression passed (signed-in browser check unavailable this turn)
 - [x] Keep all fifteen lessons together in the default Posts list and in category/tag/search reading order
 - [x] Show today's editorial date and the actual IST update time without fabricating publication history
 - [x] Verify default admin, public pagination and all fifteen articles; publication requested for display changes (deployment completion not yet confirmed)
 
 ## SIF Investor Playbook expansion
+
 - [x] Organise fifteen distinct lessons, preserve source coverage and remove unnecessary duplication
 - [x] Prepare six new substantive lessons with concept/flow visuals and educational examples
 - [x] Label all fifteen covers with series name, part number and topic; retain bright sans-serif direction
 - [x] Verify all fifteen current published lessons; synchronise titles, today’s edition dates and reading links following the owner’s latest instruction
 
-
 ## SIF full-source follow-up
+
 - [x] Map all 78 pages to the series and distinguish educational gaps from deliberate exclusions
 - [x] Restore strategy comparisons, glossary, learning checks, practical worksheets and tax-timing examples
 - [x] Audit all nine covers and six inline graphics; correct six serif covers and add two explanatory visuals
 - [x] Verify all nine revised articles in desktop/mobile and on the live website, preserving dates and unrelated articles
 
 ## SIF investor-book series
+
 - [x] Validate the full 78-page supplied book and record corrections, topic boundaries and evidence gaps
 - [x] Prepare six complementary articles with six new covers, three educational diagrams and 20 checked numerical illustrations; preserve existing covers
 - [x] Publish the verified series today with numbered reading navigation and real publication dates; do not fabricate October–December publication history
 - [x] Verify all nine SIF articles, original-field preservation, category listing, sitemap and live reader access; record unresolved product-data and tax-confirmation limits
 
 ## Category quality pilot: Specialized Investment Funds
+
 - [x] Fully read the three existing SIF articles and verify material regulatory claims against primary sources
 - [x] Give the articles distinct roles: product due diligence, long-short risk mechanics, and SIF/SIP threshold and transaction decisions
 - [x] Improve all three with dated review notes, practical examples and cross-links; preserve covers, URLs, publication dates and status
 - [x] Verify saved content, preserved fields and all three preview/live reader pages; record the category coverage and evidence limits for review
 
 ## Premium Insights reading experience
+
 - [x] Show a separate News archive counter/filter in Admin Posts without changing article status; 169 editions, pagination and hidden-status distinction verified signed in, with 14 regression tests passing
 - [x] Standardise article spacing, heading hierarchy and desktop/mobile Topic Index without changing stored content or covers
 - [x] Separate 169 identified historical daily-news editions into a URL-linked archive; keep public article URLs, dates and sitemap access
@@ -409,41 +464,49 @@
 - [x] Delete only the five bodyless placeholder reports authorised by the owner; all five missing-article pages and sitemap removal checked; all 1,194 other records unchanged
 
 ## Remaining Stocks covers
+
 - [x] Refresh only the 60 older Stocks covers in the approved bright style
 - [x] Verify all 60 updated article pages and preserved fields; 66 completed Stocks covers and all other categories unchanged; seven live samples passed
 - [x] Confirm the refreshed Stocks covers render on the published website; six sampled articles load fully with no page errors
 
 ## Final non-Stocks/non-Macro covers and app publication
+
 - [x] Refresh the 60 remaining covers across seven categories; leave Stocks and Macro unchanged
 - [x] Verify cover loading and preservation of article details
 - [x] Request publication of the checked app after the publication security scan; deployment confirmation remains separate
 
 ## IPO cover refresh
+
 - [x] Confirm current IPO workload: 188 articles with 188 distinct existing covers
 - [x] Refresh all 188 IPO covers in the approved bright style; spending approved up to 20 credits
 - [x] Verify all 188 preview article pages and preserved-field hashes; eight published samples and IPO search listings passed
 
 ## Insights classification correction
+
 - [x] Audit all 1,199 article titles/excerpts and verify ambiguous topics against article bodies
 - [x] Correct clear subject/category/subcategory mismatches and missing subject tabs; preserve content, covers, dates, status and URLs
 - [x] Validate all 1,199 classifications and preservation hashes; check all 277 corrected article pages plus 10 category searches in preview and on the published website
 
 ## Markets and Stocks cover refresh
+
 - [x] Inventory remaining Markets 33 and Stocks 77 articles; preserve the 241 completed Markets recurring editions
 - [x] Generate and review 90 new designs plus 11 matching existing-cover assignments; spending approved up to 25 credits
 - [x] Apply covers only and verify all 110 preserved-field hashes and preview pages; five published samples load and all 241 earlier recurring covers remain intact
 
 ## Mutual Funds cover refresh
+
 - [x] Inventory all 174 articles and capture non-cover field hashes
 - [x] Generate and review 75 bright covers for all 174 articles; batch spending approved up to 40 credits
 - [x] Apply covers only, verify all 174 preserved-field hashes and preview article pages; five representative published covers also load
 
 ## Recurring cover refresh
+
 - [x] Generate five approved-style signature covers and apply to the 241 matching Markets editions
 - [x] Verify all 241 recurring covers in preview and all five families on published pages; preserve all other article fields
 - [x] Count remaining covers: Markets 33, Stocks 77, Mutual Funds 174, IPO 187, Macro 403 (874 total)
 
 ## Other Insights category covers
+
 - [x] Count current categories and order remaining cover work from smallest to largest
 - [x] Prepare a bright Budgeting & Money Management sample (one article)
 - [x] Apply and verify the approved Budgeting & Money Management cover; content, dates and status preserved
@@ -458,6 +521,7 @@
 - [x] Macro deferral lifted by management on 17 December 2026; its consistency pass is tracked above
 
 ## Real estate audit corrections and publication
+
 - [x] Rebuild the five audited charts without changing their calculated values
 - [x] Correct stale publication notes, example labels, rounding, reserve references, tax-table heading and horizon wording
 - [x] Publish all 15 approved Real Estate drafts, preserving their actual dates and bright covers
@@ -465,6 +529,7 @@
 - [ ] Hiranandani case remains explicitly unverified until the signed order and current status are authenticated
 
 ## Real estate draft quality and cover review
+
 - [x] Audit all 15 drafts for evidence gaps, article depth and visual usefulness
 - [x] Prepare two brighter, brand-aligned cover samples for approval
 - [x] Replace all 23 Real Estate covers (15 drafts and 8 published) in the approved bright illustrated style
@@ -474,15 +539,18 @@
   - [x] Batch 3: family balance sheet, NRI/OCI, climate, business premises and ownership routes
 
 ## Eight additional property guides
+
 - [x] Prepare eight detailed drafts with unique covers, contextual visuals, tables, examples and references
 - [x] Save SEO summaries and verify all eight in authorized Posts review; retain draft status and actual dates
 
 ## Seven practical property guides
+
 - [x] Prepare seven detailed, source-backed drafts with topic covers, contextual diagrams, tables and worked examples
 - [x] Verify all seven in authorized Posts review; leave unpublished with 15 December 2026 draft dates
 - [x] Recommend eight further useful topics; defer recurring editions and never invent historical publication dates
 
 ## Property buyer-segment series
+
 - [x] Add dated sentiment/trend/momentum evidence, defined horizons and reader-specific scenarios to all four live guides
 - [x] Add explanatory outlook graphics and a housing-only geographic evidence map; verify all four in Posts review/public browser and primary-domain HTML, preserving dates/status
 - [x] Add one dated editorial geographic visual per guide, with source notes and location-specific explanations
@@ -498,6 +566,7 @@
 - [x] Confirm all four buyer-segment guides are published; private deeds and investor-specific eligibility remain outside this research
 
 ## Future real estate markets: two focused guides
+
 - [x] Add four business-model and transaction/operating-flow illustrations with source boundaries and reader explanations
 - [x] Verify both expanded drafts in authorized Posts review: four tables and five images each, all new headings present, no page errors
 - [x] Verify international property-rights and tokenisation models, separating operating frameworks from pilots and proposals
@@ -506,6 +575,7 @@
 - [ ] Publication waits for management review; current permissions, offering terms and investor-specific legal/cross-border eligibility need final checks
 
 ## Real estate ecosystem companion guide
+
 - [x] Add dated REIT history, geographical housing comparisons, demand checks and participation/due-diligence sections with source boundaries
 - [x] Verify the expanded guide and both new charts in authorized Posts review: fourteen sections, eight tables, six images; no page errors
 - [x] Prepare the separate Investment → Real Estate → Investment Ecosystem guide with dated industry scale, verified route examples, entry requirements, costs and exit mechanics
@@ -513,6 +583,7 @@
 - [ ] Publication waits for management review; leave both real estate articles unpublished
 
 ## Real estate beyond ownership article
+
 - [x] Add the focused real-world ecosystem section, participant/risk table and cash-flow graphic; keep the broader ecosystem guide a separate editorial topic
 - [x] Prepare an unnumbered illustrated Investment → Real Estate → Tax & Regulatory Intelligence draft
 - [x] Create the editorial cover and five contextual graphics, with qualified calculations and regulatory references
@@ -520,6 +591,7 @@
 - [ ] Publication waits for management review and independent authentication of the reported tribunal order/current tax treatment
 
 ## Insights SEO corrections
+
 - [x] Use saved SEO fields consistently and include article structured data in the first response
 - [x] Render bounded Insights pages for crawlers with linked pagination and working filters
 - [x] Return proper missing-article responses without hiding service errors
@@ -531,6 +603,7 @@
 - [x] Publish the verified website changes to update the live site
 
 ## CAS client guide
+
 - [x] Add the qualified FY 2024–25 scale snapshot, investor-needs explanation, access map and genuine report extract
 - [x] Verify the updated unpublished guide in authorized Posts review
 - [x] Prepare a source-checked draft with comparison, portal instructions and privacy cautions
@@ -539,47 +612,56 @@
 - [ ] Publication waits for management review; authenticated portal screens and DigiLocker CAS retrieval are not verified
 
 ## Golden Debt Trap article
+
 - [x] Condense the approved source into eight unnumbered sections, preserving Credit → Loans Against Assets → LAPM
 - [x] Retain the cover and consolidate visuals into two paired charts, the worked LTV example and editorial Riskometer
 - [x] Verify eight headings, four tables, cover and three inline images in authorized Posts review
 - [ ] Publication waits for management review and verification of the supplied market statistics/current directions
 
 ## 14 December draft covers
+
 - [x] Create eight topic-specific covers in the approved editorial style
 - [x] Assign matching signature covers to four recurring editions
 - [x] Verify all twelve covers in Posts review, preserving content, dates and status
 
 ## 10 December draft covers
+
 - [x] Create matching editorial covers for InCred Holdings, Veritas Finance and Milestone Gears
 - [x] Assign the existing Daily Market News signature cover to three new editions
 - [x] Verify all six draft covers and preserve content, dates and publication status
 
 ## Approved December batch publication
+
 - [x] Publish all 23 prepared drafts with the approved editorial and series covers, preserving dates and content
 
 ## Fresh covers matched to earlier editions
+
 - [x] Create 16 fresh full-scene topic covers matching the earlier editorial imagery
 - [x] Check every cover and replace only the current draft cover links
 - [x] Show the refreshed set; preserve series covers and publication status
 
 ## Topic-only cover cleanup
+
 - [x] Remove redundant brand and footer captions from all 16 new one-off covers
 - [x] Keep existing topic-only signature series covers unchanged
 - [x] Replace draft covers only and confirm all 23 articles remain unpublished
 - [x] Show the revised covers for review
 
 ## 7 December draft covers
+
 - [x] Create distinct covers for 16 one-off articles and verify two recurring-series covers
 - [x] Assign covers to the 23 approved drafts without changing content, dates or publication status
 - [x] Verify covers in authorized Posts review and leave all articles unpublished
 
 ## SIF vs SIP illustrated guide
+
 - [x] Edit the source into a balanced investor guide with verified regulatory wording
 - [x] Create a distinct cover and readable decision/threshold visuals
 - [x] Save with Investment classification, tags, sources, calculator links and approved disclosure
 - [x] Verify the complete draft in authorized Posts review; leave unpublished
 
 ## 28 November draft preparation batch
+
 - [x] Confirm nine unpublished drafts and preserve their dates/status
 - [x] Assign recurring-series covers and create distinct covers for the remaining drafts
 - [x] Add valid classification, tags, search summaries and required disclosures/CTAs
@@ -587,6 +669,7 @@
 - [x] Verify all nine in authorized Posts review; leave unpublished for user review
 
 ## Draft cover and review batch
+
 - [x] Confirm the approved 28 drafts and preserve dates/publication status
 - [x] Add distinct recurring-series covers and 17 unique one-off covers
 - [x] Check article tables and repair weekly trigger footnotes without changing source figures
@@ -594,6 +677,7 @@
 - [x] Batch ready in Posts → Draft → Actions → Review; none published
 
 ## Gradient accent rollout (done)
+
 - [x] Reusable GradientRing/GradientBar component
 - [x] Homepage hero button ring
 - [x] Product page main buttons (Tick Funds, Tushil, Choice FinX)
@@ -605,18 +689,21 @@
 - [ ] Propose a numbered Topic grouping for the live Investor Foundations course (8 lessons); apply only after management approval.
 
 ## Financial Planning — first review batch
+
 - [x] Recheck Basic/Advanced outline for skills, measurable outputs and meaningful visual coverage
 - [x] Create the unpublished course and Basic Topic 1 lessons 1.1–1.3 with worked cases, exercises, charts and flows
 - [x] Verify calculations, authorised desktop/mobile previews, navigation, images and public exclusions
 - [x] Record review evidence and keep the remaining nine Topics ungenerated until the first batch is reviewed
 
 ## Financial Planning — complete Basic path
+
 - [x] Generate Topics 2–5 (twelve new lessons), preserving the reviewed Topic 1
 - [x] Create twelve distinct contextual covers and twelve numerical/concept charts plus twelve decision flows
 - [x] Verify all fifteen private previews, numbering, images, calculations and public exclusions
 - [x] Update Basic course scope/time and review evidence; retained Draft status before separate Advanced approval
 
 ## Financial Planning — complete Advanced path
+
 - [x] Draft Topics 6–10 (fifteen new lessons), preserving all fifteen Basic lessons and the course cover
 - [x] Create fifteen distinct contextual covers, numerical/concept charts and decision flows with source boundaries
 - [x] Check calculations, thirty-lesson hierarchy and authorised desktop/mobile previews, navigation, images and public exclusion
@@ -627,29 +714,34 @@
 - [ ] Named professional/editorial sign-off remains independent and outstanding
 
 ## Financial Planning — honest time estimates
+
 - [x] Audit all thirty actual lesson texts and distinguish reading from optional applied work
 - [x] Correct parent and embedded lesson duration claims without adding filler or changing teaching examples
 - [x] Verify corrected estimates in private preview and preserve Draft status, artwork and non-time content
 
 ## Taxation dated updates and practical course — 21 December 2026
+
 - [x] Create the dated-updates Series first with three historical editions, source/operative-date distinctions and links to the existing six Collections
 - [x] Draft the six-lesson securities-tax practice course with three Topics, worked records, charts, decision flows and 25–35-minute reading-only estimate
 - [x] Verify nine staff desktop/mobile previews, 37 calculations, 228 regression tests, reference links and eleven anonymous draft/sitemap exclusions; publication and named specialist approval remain pending
 
 ## Taxation course release and Series imagery
+
 - [x] Publish the six-lesson course and parent, retaining independent specialist-review boundary
 - [x] Correct Series cover and three dated-edition covers to distinct contextual human artwork
 - [x] Verify public course/lesson links and sitemap; verify Series preview images and Draft exclusions
 
 ## Five standalone investor guides release
+
 - [x] Publish the five approved guides only, preserving covers and educational content
 - [x] Verify live pages and sitemap inclusion; confirm Taxation Updates Series remains Draft and publicly excluded
 
 ## 2026 year in review (LinkedIn/Instagram carousel)
+
 - [x] Six highlights approved 26 December 2026; eight-slide carousel, LinkedIn PDF and caption delivered
 
-
 ## Two-speed equity market article and infographic
+
 - [x] Verify dated market-breadth, screening and valuation sources; distinguish December snapshots from final-year results
 - [x] Create a detailed original Read draft, matching cover, four exact charts and mobile 1080×1920 standalone Image Watch draft
 - [x] Check eight calculations and inspect all visual assets; retain open editorial reviews and publication gating
