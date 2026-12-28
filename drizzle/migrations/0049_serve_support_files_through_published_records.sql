@@ -1,0 +1,1 @@
+DROP POLICY "Read published support files" ON storage.objects;

@@ -59,43 +59,54 @@ const AdminStatutoryDues = () => {
   const [history, setHistory] = useState<Row<"statutory_challans">[]>([]);
   const [statutoryTotals, setStatutoryTotals] = useState({ pt: 0, tds: 0 });
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [filing, setFiling] = useState<string | null>(null);
 
   const loadData = async () => {
     setLoading(true);
-    const [{ data: runs }, { data: challans }] = await Promise.all([
-      supabase
-        .from("payroll_runs")
-        .select("*")
-        .order("year", { ascending: false })
-        .order("month", { ascending: false })
-        .limit(1),
-      supabase
-        .from("statutory_challans")
-        .select("*")
-        .order("year", { ascending: false })
-        .order("month", { ascending: false }),
-    ]);
-    const latest = runs?.[0] ?? null;
-    setRun(latest);
-    const entries = latest
-      ? await readAllMISRows((from, to) =>
-          supabase
-            .from("payroll_entries")
-            .select("professional_tax,tds")
-            .eq("payroll_run_id", latest.id)
-            .order("id")
-            .range(from, to),
-        )
-      : [];
-    setStatutoryTotals(sumStatutoryTaxes(entries));
-    setHistory(challans || []);
-    const map: Partial<Record<string, Row<"statutory_challans">>> = {};
-    (challans || []).forEach((c) => {
-      map[`${c.challan_type}_${c.month}_${c.year}`] = c;
-    });
-    setFiledMap(map);
-    setLoading(false);
+    setLoadError(false);
+    try {
+      const [runsResult, challansResult] = await Promise.all([
+        supabase
+          .from("payroll_runs")
+          .select("*")
+          .order("year", { ascending: false })
+          .order("month", { ascending: false })
+          .limit(1),
+        supabase
+          .from("statutory_challans")
+          .select("*")
+          .order("year", { ascending: false })
+          .order("month", { ascending: false }),
+      ]);
+      if (runsResult.error) throw runsResult.error;
+      if (challansResult.error) throw challansResult.error;
+      const runs = runsResult.data;
+      const challans = challansResult.data;
+      const latest = runs?.[0] ?? null;
+      setRun(latest);
+      const entries = latest
+        ? await readAllMISRows((from, to) =>
+            supabase
+              .from("payroll_entries")
+              .select("professional_tax,tds")
+              .eq("payroll_run_id", latest.id)
+              .order("id")
+              .range(from, to),
+          )
+        : [];
+      setStatutoryTotals(sumStatutoryTaxes(entries));
+      setHistory(challans || []);
+      const map: Partial<Record<string, Row<"statutory_challans">>> = {};
+      (challans || []).forEach((c) => {
+        map[`${c.challan_type}_${c.month}_${c.year}`] = c;
+      });
+      setFiledMap(map);
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -209,6 +220,16 @@ const AdminStatutoryDues = () => {
             <div key={i} className="h-28 bg-muted animate-pulse rounded-xl" />
           ))}
         </div>
+      ) : loadError ? (
+        <Alert variant="destructive">
+          <AlertDescription>
+            Could not load statutory dues. No totals are shown until all data is
+            available.
+            <Button variant="outline" className="ml-3" onClick={loadData}>
+              Retry
+            </Button>
+          </AlertDescription>
+        </Alert>
       ) : !run ? (
         <div className="text-center py-16 text-muted-foreground">
           No payroll run found. Process payroll first.

@@ -1,10 +1,10 @@
 # Roadmap
 
 ## Remaining warning corrections and full lint cleanup
-- [ ] Correct all 15 approved warning issues with regression checks for public submissions, likes, private content, payroll, files, summaries and CSV export
-- [ ] Standardise formatting across owned lint targets and remove actionable typing, hook and correctness warnings without weakening lint rules
-- [ ] Run full lint, regression tests, build checks and representative public/staff workflows; request independent review
-- [ ] Mark only verified fixes, publish the checked revision and launch the final deep re-scan after publication
+- [x] Correct and mark all 15 approved warnings; real anonymous/employee/file/export checks and rollback-only date/attendance/three-format ownership tests pass
+- [x] Standardise formatting and complete whole-project lint with zero errors/warnings across 636 targets, without weakening rules
+- [x] Pass 305 regression tests, platform build checks and representative desktop/phone/staff workflows; fix the independent review's portable-verification finding
+- [ ] Publish the checked revision and launch the final deep re-scan after the saved publication; awaiting publication service
 
 ## Whole-project review and safe cleanup
 - [x] Run whole-source lint, 288 regression tests, dependency checks and an independent structural/code review; document the existing lint backlog and coverage limits

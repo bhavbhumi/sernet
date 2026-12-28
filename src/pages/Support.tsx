@@ -198,7 +198,7 @@ const Support = () => {
       return Promise.all(
         (data ?? []).map(async (document) => ({
           ...document,
-          file_url: await supportFileUrl(document.file_url),
+          file_url: supportFileUrl(document.file_url, document.id),
         })),
       );
     },

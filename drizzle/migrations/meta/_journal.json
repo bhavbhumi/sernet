@@ -344,6 +344,27 @@
       "when": 1798450378075,
       "tag": "0048_verify_public_warning_protections",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1798450887032,
+      "tag": "0049_serve_support_files_through_published_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1798450962617,
+      "tag": "0050_align_inactive_feedback_write_paths",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798451494528,
+      "tag": "0051_verify_public_protections_with_isolated_fixtures",
+      "breakpoints": true
     }
   ]
 }

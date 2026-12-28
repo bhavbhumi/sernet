@@ -3,10 +3,9 @@ DO $$
 DECLARE
   spec text[];
   actual timestamptz;
-  target uuid;
+  target uuid := gen_random_uuid();
   poll_target uuid := gen_random_uuid();
   survey_target uuid := gen_random_uuid();
-  before_count bigint;
 BEGIN
   BEGIN
     PERFORM set_config('request.jwt.claims','{"role":"anon"}',true);
@@ -26,8 +25,7 @@ BEGIN
     END LOOP;
     IF (SELECT attended FROM pg_temp.event_registrations) THEN RAISE EXCEPTION 'Public attendance was trusted'; END IF;
     IF has_function_privilege('anon','public.remove_like(text,uuid,text)','EXECUTE') OR has_function_privilege('authenticated','public.remove_like(text,uuid,text)','EXECUTE') THEN RAISE EXCEPTION 'Legacy unowned unlike remains callable'; END IF;
-    SELECT id INTO target FROM public.articles WHERE status='published' ORDER BY id LIMIT 1;
-    IF target IS NULL THEN RAISE EXCEPTION 'No published article for like check'; END IF;
+    INSERT INTO public.articles(id,title,category,status) VALUES(target,'Isolated ownership check','Security fixture','published');
     INSERT INTO public.polls(id,question,status) VALUES(poll_target,'Isolated ownership check','active');
     INSERT INTO public.surveys(id,title,status) VALUES(survey_target,'Isolated ownership check','active');
     FOREACH spec SLICE 1 IN ARRAY ARRAY[ARRAY['article',target::text],ARRAY['poll',poll_target::text],ARRAY['survey',survey_target::text]] LOOP
