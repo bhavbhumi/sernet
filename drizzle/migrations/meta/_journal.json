@@ -316,6 +316,20 @@
       "when": 1798448852378,
       "tag": "0044_verify_hr_attendance_status_compatibility",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1798449250848,
+      "tag": "0045_restricted_agreements_and_independent_expenses",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1798449324585,
+      "tag": "0046_verify_agreement_expense_access",
+      "breakpoints": true
     }
   ]
 }

@@ -39,17 +39,15 @@ export default function AdminExpenseClaims() {
 
   const updateStatus = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
-      const updates: any = { status };
-      if (status === 'approved' || status === 'rejected') {
-        updates.approved_at = new Date().toISOString();
-      }
-      const { error } = await supabase.from('expense_claims').update(updates).eq('id', id);
+      // The database validates independent review and records the approval time.
+      const { error } = await supabase.from('expense_claims').update({ status }).eq('id', id);
       if (error) throw error;
     },
     onSuccess: () => {
       toast.success('Claim updated');
       queryClient.invalidateQueries({ queryKey: ['expense-claims'] });
     },
+    onError: (error: Error) => toast.error(error.message),
   });
 
   const totalPending = claims.filter((c: any) => c.status === 'pending').reduce((s: number, c: any) => s + Number(c.amount), 0);
@@ -107,10 +105,10 @@ export default function AdminExpenseClaims() {
                   <TableCell>
                     {c.status === 'pending' && (
                       <div className="flex gap-1">
-                        <Button variant="outline" size="sm" className="text-emerald-600" onClick={() => updateStatus.mutate({ id: c.id, status: 'approved' })}>
+                        <Button aria-label="Approve expense claim" disabled={updateStatus.isPending} variant="outline" size="sm" className="text-emerald-600" onClick={() => updateStatus.mutate({ id: c.id, status: 'approved' })}>
                           <Check className="h-3.5 w-3.5" />
                         </Button>
-                        <Button variant="outline" size="sm" className="text-red-600" onClick={() => updateStatus.mutate({ id: c.id, status: 'rejected' })}>
+                        <Button aria-label="Reject expense claim" disabled={updateStatus.isPending} variant="outline" size="sm" className="text-red-600" onClick={() => updateStatus.mutate({ id: c.id, status: 'rejected' })}>
                           <X className="h-3.5 w-3.5" />
                         </Button>
                       </div>

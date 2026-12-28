@@ -5521,6 +5521,10 @@ export type Database = {
         Args: { _full: number; _half: number; _hours: number }
         Returns: string
       }
+      can_access_agreements: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       can_work_leads: { Args: { _module: string }; Returns: boolean }
       convert_shared_lead: {
         Args: {
