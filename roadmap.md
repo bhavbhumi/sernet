@@ -9,7 +9,8 @@
 - [ ] Confirm deployment completion and run the post-publication deep scan; awaiting the publication service
 - [x] Fix the two approved critical agreement/expense findings; isolated permission/approval checks and authorised staff viewing/approval/reimbursement/self-approval browser checks pass; all 288 tests pass
 - [x] Basic scan passes; mark both approved grouped issues fixed, leaving 15 warning issues unchanged
-- [ ] Publish the checked expense error-handling update and confirm deployment before the requested deep re-scan
+- [x] Request publication of the checked expense error-handling update for sernetindia.com
+- [ ] Confirm the requested deployment, then run the post-publication deep re-scan; awaiting deployment completion
 
 ## Selected security corrections
 - [x] Apply selected privacy and role-check corrections in Lovable Cloud
