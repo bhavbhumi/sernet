@@ -4,8 +4,9 @@
 
 - [x] Verify reference claims and write the detailed follow-up with original cover, six diagrams, comparison tables and a ten-point practical review
 - [x] Save an unpublished Insights article and verify desktop/phone staff previews, seven decoded images, complete ending and public exclusion
-- [ ] Original branded video storyboard prepared; waiting for script/production approval before rendering
-- [ ] Render and review the video, then prepare its explicit article companion; awaiting storyboard approval
+- [x] Original branded video storyboard and production approved; Hindi narration with English subtitles confirmed
+- [ ] Render and review the approved video; animation production is running
+- [ ] Activate the explicit article companion and publish; waiting for approval of the finished video
 
 ## Compact matching exchange hours
 
