@@ -1,5 +1,4 @@
 import { csvCell } from "@/lib/csv";
-import { Link } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -121,16 +120,6 @@ const MarketHolidaysContent = () => {
   return (
     <div className="section-padding">
       <div className="container-sernet">
-        <div className="max-w-5xl mx-auto mb-6 flex justify-end">
-          <Link
-            to="/calendars"
-            search={{ tab: "trading-hours" }}
-            resetScroll={false}
-            className="text-sm text-primary underline underline-offset-4 py-2"
-          >
-            See Trading Hours
-          </Link>
-        </div>
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           <div className="bg-muted/30 p-6 rounded-lg border border-border">
             <div className="flex items-center gap-3 mb-3">
@@ -140,7 +129,8 @@ const MarketHolidaysContent = () => {
               <h3 className="font-semibold text-foreground">Weekly Off</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Markets are closed on all Saturdays and Sundays
+              Markets normally close on Saturdays and Sundays, unless an
+              exchange announces a special session.
             </p>
           </div>
           <div className="bg-muted/30 p-6 rounded-lg border border-border">
@@ -157,6 +147,77 @@ const MarketHolidaysContent = () => {
             </p>
           </div>
         </div>
+
+        {selectedYear === 2027 && (
+          <section
+            aria-label="2027 exchange coverage"
+            className="max-w-5xl mx-auto mb-6 rounded-lg border border-border bg-muted/30 p-5 text-sm"
+          >
+            <h2 className="font-semibold text-foreground">
+              2027 exchange coverage
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Checked 28 December 2026. NSE/BSE equity dates are retained; MSEI
+              trading holidays, MCX morning/evening closures and MCXCCL
+              settlement holidays are included. India INX entries identify India
+              ICC settlement holidays, not trading closures. NSE IX has a
+              verified special New Year session.
+            </p>
+            <p className="mt-2 text-muted-foreground">
+              Complete 2027 trading lists for NCDEX, NSE IX and India INX could
+              not yet be verified from the retrieved official pages. Their
+              domestic-equity holiday dates have not been assumed.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+              {[
+                [
+                  "BSE holidays",
+                  "https://www.bseindia.com/downloads/UploadDocs/Notices/20261222-8/20261222-8.html",
+                ],
+                [
+                  "MSEI holidays",
+                  "https://www.msei.in/SX-Content/Circulars/2026/December/Circular-20321.pdf",
+                ],
+                [
+                  "MCX holidays",
+                  "https://www.mcxindia.com/docs/default-source/circulars/english/2026/december/circular-719-2026.pdf",
+                ],
+                [
+                  "MCXCCL settlement",
+                  "https://www.mcxindia.com/docs/default-source/circulars/english/2026/december/circular-734-20269b22b0cc-d837-4ff5-83bb-f431224bfc5b.pdf?sfvrsn=d7a4698f_1",
+                ],
+                [
+                  "India ICC settlement",
+                  "https://www.indiainx.com/circulars/20261224-3/20261224-3.pdf",
+                ],
+                [
+                  "NSE IX New Year",
+                  "https://www.nseix.com/api/content/circulars/NSEIFSC_TRADE_2918.pdf",
+                ],
+                [
+                  "NCDEX holiday publications",
+                  "https://www.ncdex.com/about/trading-holiday",
+                ],
+                ["NSE IX holidays", "https://www.nseix.com/resources/holidays"],
+                [
+                  "India INX holidays",
+                  "https://www.indiainx.com/static/trading_holidays.aspx",
+                ],
+              ].map(([label, url]) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-4"
+                >
+                  {label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Filters & Actions */}
         <div className="max-w-5xl mx-auto flex flex-wrap gap-3 items-center justify-between mb-6">
@@ -207,7 +268,7 @@ const MarketHolidaysContent = () => {
                 {selectedYear} Holiday Events
               </h2>
               <span className="text-xs text-muted-foreground">
-                {filtered.length} holidays
+                {filtered.length} dates
               </span>
             </div>
             <div className="overflow-x-auto">
@@ -250,7 +311,7 @@ const MarketHolidaysContent = () => {
                         Type
                       </th>
                       <th className="text-left py-4 px-6 font-semibold text-foreground">
-                        Markets Closed
+                        Exchange / Session Impact
                       </th>
                     </tr>
                   </thead>
@@ -280,11 +341,6 @@ const MarketHolidaysContent = () => {
                                     "MMMM d, yyyy",
                                   )}
                                 </p>
-                                {holiday.notes && (
-                                  <p className="text-xs text-muted-foreground mt-0.5 italic">
-                                    {holiday.notes}
-                                  </p>
-                                )}
                               </div>
                             </div>
                           </td>
@@ -308,9 +364,14 @@ const MarketHolidaysContent = () => {
                             </div>
                           </td>
                           <td className="py-4 px-6">
-                            <span className="inline-block px-3 py-1 bg-muted text-muted-foreground text-sm rounded-full">
+                            <span className="inline-block px-3 py-1 bg-muted text-muted-foreground text-sm rounded-lg">
                               {holiday.markets}
                             </span>
+                            {holiday.notes && (
+                              <p className="text-xs text-muted-foreground mt-2 min-w-48 max-w-sm leading-relaxed">
+                                {holiday.notes}
+                              </p>
+                            )}
                           </td>
                         </tr>
                       );
@@ -330,8 +391,8 @@ const MarketHolidaysContent = () => {
             </h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                • Holiday data sourced from NSE/BSE official calendars via
-                SERNET.
+                • Exchange scope and session impact are stated for each date; a
+                settlement holiday does not automatically stop trading.
               </li>
               <li>
                 • The holiday list is subject to change. Please check the
@@ -348,9 +409,10 @@ const MarketHolidaysContent = () => {
                 are both.
               </li>
               <li>
-                • MCX has separate holiday schedules. Weekend observances are
-                listed where supplied; markets are already closed on Saturdays
-                and Sundays, so these are not extra weekday closures.
+                • Commodity and IFSC exchanges have separate holiday schedules.
+                MCX can close only one session. Weekend observances are listed
+                where supplied; markets are already closed on Saturdays and
+                Sundays, so these are not extra weekday closures.
               </li>
             </ul>
           </div>

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Exchange-specific holiday review
+- [x] Remove the redundant See Trading Hours link and cross-check available 2027 exchange notices
+- [x] Save verified MSEI/MCX/India ICC dates and NSE IX New Year exceptions without assuming unverified trading holidays
+- [x] Verify 32 unique dates, 19 MSEI observances, 20 MCX trading/weekend dates, 14 MCXCCL and 22 India ICC settlement dates; earlier-year counts remain 14/30; four viewport checks and lint/build pass
+- [ ] Complete NCDEX, NSE IX and India INX 2027 trading lists; waiting for retrievable official full-year notices
+
 ## Complete trading-hours exchange coverage
 - [x] Verify official MSEI, NCDEX and India INX hours and distinguish session/product exceptions
 - [x] Add the three omitted exchange entries and verify seven entries, session details/source links and all 23 holidays at four screen sizes; lint and build checks pass
