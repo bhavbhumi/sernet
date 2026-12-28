@@ -229,21 +229,21 @@ export function PostsContent() {
         ) : (
           <>
             {(search.kind || picksOnly) && <PageLink to="/insights" search={(() => { const next = { ...search }; delete next.kind; delete next.view; delete next.page; return next; })()} className="mb-6 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline"><ChevronLeft className="h-4 w-4" />Back to overview</PageLink>}
-            {hasPicks && <InsightsPreviewSection id="insights-editor-picks-heading" title={<><Star className="h-5 w-5 shrink-0 fill-primary text-primary" />Editor’s Picks</>} swipe={overview && editorPicks.length > 1} moreSearch={overview && editorPicks.length > 3 ? insightsSectionSearch(search, 'picks') : undefined}>
+            {hasPicks && <InsightsPreviewSection id="insights-editor-picks-heading" title={<><Star className="h-5 w-5 shrink-0 fill-primary text-primary" />Editor’s Picks</>} swipe={overview && editorPicks.length > 1} moreSearch={overview ? insightsSectionSearch(search, 'picks') : undefined}>
               {previewParents(editorPicks).map(post => <InsightArticleCard key={post.id} post={post} />)}
             </InsightsPreviewSection>}
-            {!picksOnly && courses.length > 0 && <InsightsPreviewSection id="insights-courses-heading" title="Courses" className={hasPicks ? 'mt-10' : ''} swipe={overview && courses.length > 1} moreSearch={overview && courses.length > 3 ? insightsSectionSearch(search, 'course') : undefined}>
+            {!picksOnly && courses.length > 0 && <InsightsPreviewSection id="insights-courses-heading" title="Courses" className={hasPicks ? 'mt-10' : ''} swipe={overview && courses.length > 1} moreSearch={overview ? insightsSectionSearch(search, 'course') : undefined}>
               {previewParents(courses).map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
             </InsightsPreviewSection>}
-            {!picksOnly && curatedCollections.length > 0 && <InsightsPreviewSection id="insights-collections-heading" title="Collections" className={hasPicks || courses.length ? 'mt-10' : ''} swipe={overview && curatedCollections.length > 1} moreSearch={overview && curatedCollections.length > 3 ? insightsSectionSearch(search, 'collection') : undefined}>
+            {!picksOnly && curatedCollections.length > 0 && <InsightsPreviewSection id="insights-collections-heading" title="Collections" className={hasPicks || courses.length ? 'mt-10' : ''} swipe={overview && curatedCollections.length > 1} moreSearch={overview ? insightsSectionSearch(search, 'collection') : undefined}>
               {previewParents(curatedCollections).map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
             </InsightsPreviewSection>}
-            {!picksOnly && series.length > 0 && <InsightsPreviewSection id="insights-series-heading" title="Series" className={hasPicks || courses.length || curatedCollections.length ? 'mt-10' : ''} swipe={overview && series.length > 1} moreSearch={overview && series.length > 3 ? insightsSectionSearch(search, 'series') : undefined}>
+            {!picksOnly && series.length > 0 && <InsightsPreviewSection id="insights-series-heading" title="Series" className={hasPicks || courses.length || curatedCollections.length ? 'mt-10' : ''} swipe={overview && series.length > 1} moreSearch={overview ? insightsSectionSearch(search, 'series') : undefined}>
               {previewParents(series).map(collection => <InsightCollectionCard key={collection.id} collection={collection} />)}
             </InsightsPreviewSection>}
             {hasArticles && (
               <div className={hasPicks || hasCollections ? 'mt-10' : ''}>
-                <InsightsPreviewSection id="insights-articles-heading" title="Articles" moreSearch={overview && total > 3 ? insightsSectionSearch(search, 'article') : undefined}>
+                <InsightsPreviewSection id="insights-articles-heading" title="Articles" moreSearch={overview ? insightsSectionSearch(search, 'article') : undefined}>
                   {(overview ? shown.slice(0, 6) : shown).map((post, index) => <div key={post.id} className={`${overview && index >= 3 ? 'hidden md:flex' : 'flex'} [&>article]:w-full`}><InsightArticleCard post={post} /></div>)}
                 </InsightsPreviewSection>
                 {!overview && totalPages > 1 && (
