@@ -18,6 +18,8 @@ export function WatchExperience({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const chapters = useMemo(() => parseWatchChapters(body), [body]);
   const captionUrl = watchCaptionUrl(videoUrl);
+  // Embedded subtitles already appear in the picture; do not overlay a second track.
+  const embeddedCaptions = /^English captions: embedded\.$/im.test(body);
   const [activeChapter, setActiveChapter] = useState(0);
   const [aspectRatio, setAspectRatio] = useState(
     /vertical \(9:16\)/i.test(body) ? 9 / 16 : 16 / 9,
@@ -64,7 +66,7 @@ export function WatchExperience({
               setAspectRatio(video.videoWidth / video.videoHeight);
           }}
         >
-          {captionUrl && (
+          {captionUrl && !embeddedCaptions && (
             <track
               kind="captions"
               src={captionUrl}
@@ -81,7 +83,9 @@ export function WatchExperience({
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <Captions className="h-4 w-4 text-primary" />
-            English captions available
+            {embeddedCaptions
+              ? "English captions included in video"
+              : "English captions available"}
           </span>
           <a
             href={captionUrl}
