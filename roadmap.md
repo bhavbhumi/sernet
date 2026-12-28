@@ -4,14 +4,16 @@
 - [x] Produce one integrated 1440×3600 flagship infographic with charts, nine-institution chronology, balanced cases, ecosystem, dated customer protection and emergency flow
 - [x] Replace the article’s explanatory visuals selectively; preserve text, interactive checklist and unpublished status
 - [x] Inspect every updated visual and mobile preview; verify actual private previews and source qualifications; six targeted tests passed
-- [ ] Management approval and named editorial/compliance review before publication; omit QR until the destination is live
+- [x] Management approved publication on 28 December; publish Read with cover and Image Watch infographic, remove the redundant safety-guide link, verify live desktop/mobile cover, checklist and full-resolution viewing
+- [ ] Named editorial/compliance review and remaining original institution disclosures remain outstanding; publication does not mark these complete
 
 ## Banking cybersecurity flagship article — 28 December 2026
 - [x] Read the complete supplied brief and reconcile primary CERT-In/RBI statistics, including previously reported fraud classifications and the 1 January 2027 liability-framework change
 - [x] Prepare the complete Read draft, eleven supporting visuals, interactive sixteen-point checklist and emergency reporting links in the existing article experience
 - [x] Prepare and inspect the cover, blended-header 1080×1920 infographic and 1080×1350 evergreen safety creative with footer-only official branding
 - [x] Save unpublished article and Image Watch drafts; verify private previews, checklist, all twelve/two images and anonymous 404s on desktop and phone; nine arithmetic checks and all 238 tests pass
-- [ ] Management approval and named editorial/compliance review before publication; original institution filings and later incident updates need final checks
+- [x] Management approved publication; Read and Image Watch posts published and checked live at desktop/phone widths
+- [ ] Named editorial/compliance review, remaining institution filings and later incident updates remain independent of publication
 
 ## Watch detail-page media placement
 - [x] Keep video and Image/GIF Watch media in the main detail-page viewing area; left panel shows only the cover and topic navigation
