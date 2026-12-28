@@ -1,5 +1,10 @@
 # Roadmap
 
+## Calendar refresh — 28 December 2026
+- [x] Add verified 2027 exchange trading holidays without changing earlier years
+- [x] Correct December economic release dates and fill sourced results; retain blanks for unreleased or unverified values
+- [x] Verify saved records and public desktop/mobile calendars; document source and coverage limitations
+
 ## Current security verification and media safeguards
 - [x] Fix and verify the five newly confirmed access/privacy findings; all five marked fixed, none ignored
 - [x] Add automatic non-AI WebP compression, shared future-upload checks and media-library optimisation reporting
