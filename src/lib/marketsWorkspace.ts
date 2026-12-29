@@ -130,7 +130,7 @@ export const marketContext: Record<
   commodity: {
     dimension: "inflation",
     title: "Inflation",
-    note: "World Bank group indices and monthly averages are separate from weekly Brent spot references. Energy and metal prices provide context for inflation; they do not alone establish its cause.",
+    note: "World Bank group indices are not exchange contracts. Weekly Brent is an EIA spot reference; crude, gold and silver monthly averages are World Bank references. Energy and metal prices provide context for inflation; they do not alone establish its cause.",
     pending:
       "Individual agricultural benchmarks, weather derivatives, MCX/NCDEX contract activity and Indian reference prices await verified reusable sources.",
   },

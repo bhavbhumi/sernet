@@ -9,6 +9,7 @@ export function DashboardTileContent({
   label,
   period,
   change,
+  valueClassName = "text-xl sm:text-2xl",
 }: {
   icon: LucideIcon;
   title: string;
@@ -16,6 +17,7 @@ export function DashboardTileContent({
   label: string;
   period: string;
   change: ReactNode;
+  valueClassName?: string;
 }) {
   return (
     <>
@@ -23,9 +25,11 @@ export function DashboardTileContent({
         <h3 className="text-xs font-semibold">{title}</h3>
         <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
       </div>
-      <p className="mt-3 break-words text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
+      <div
+        className={`mt-3 break-words font-semibold tracking-tight tabular-nums ${valueClassName}`}
+      >
         {value}
-      </p>
+      </div>
       <p className="mt-2 text-[11px] text-muted-foreground">{label}</p>
       <p className="mt-2 text-[11px]">{period}</p>
       <div className="mt-3 flex items-end justify-between gap-2 border-t border-border pt-2">

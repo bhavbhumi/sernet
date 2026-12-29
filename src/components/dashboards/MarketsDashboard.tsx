@@ -42,6 +42,8 @@ import {
   frequency,
   tableGroups,
   viewMetrics,
+  overviewMetrics,
+  displayUnit,
 } from "@/lib/marketsPresentation";
 import {
   Trend,
@@ -54,6 +56,7 @@ import {
   Pending,
   Chart,
   FlowBars,
+  MarketOverviewValues,
 } from "./MarketsVisuals";
 import {
   DropdownMenu,
@@ -155,7 +158,17 @@ export function MarketsDashboard() {
   });
   const tile = (key: MarketAsset) => {
     const group = groups[assetKeys.indexOf(key)]!;
+    const metrics = overviewMetrics[key];
     const current = latestObservation(rows, representative[key]);
+    const multiple = metrics.length > 1;
+    const label =
+      key === "equity"
+        ? "NSE NIFTY 50 & BSE SENSEX · official closing values"
+        : key === "commodity"
+          ? "World Bank group indices · EIA/World Bank references · not exchange settlements"
+          : key === "currency"
+            ? "Five ECB-derived INR references · JPY per 100 yen"
+            : name(representative[key]);
     return (
       <Link
         key={key}
@@ -167,13 +180,42 @@ export function MarketsDashboard() {
           icon={group.icon}
           title={group.title}
           value={
-            current ? `${number(current.value)} ${current.unit}` : "Pending"
+            multiple ? (
+              <MarketOverviewValues
+                rows={rows}
+                metrics={metrics}
+                showDates={key === "commodity"}
+                showOrigins={key !== "currency"}
+              />
+            ) : current ? (
+              <span>
+                <span className="block">{number(current.value)}</span>
+                <span className="block text-xs font-normal tracking-normal">
+                  {displayUnit(current.unit)}
+                </span>
+              </span>
+            ) : (
+              "Pending"
+            )
           }
-          label={name(representative[key])}
+          valueClassName={
+            key === "property"
+              ? "text-lg sm:text-xl"
+              : multiple
+                ? "text-sm"
+                : "text-xl sm:text-2xl"
+          }
+          label={label}
           period={
-            current
-              ? `${current.period_label} · ${frequency(representative[key])}`
-              : "Awaiting verified source"
+            multiple
+              ? key === "commodity"
+                ? "Latest available · date shown by series"
+                : current
+                  ? `${current.period_label} · ${frequency(representative[key])}`
+                  : "Awaiting verified source"
+              : current
+                ? `${current.period_label} · ${frequency(representative[key])}`
+                : "Awaiting verified source"
           }
           change={<Trend rows={rows} metric={representative[key]} />}
         />
@@ -214,7 +256,7 @@ export function MarketsDashboard() {
               Verified observations · not live
             </span>
           </div>
-          <div className="grid min-[480px]:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid min-[480px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 items-start gap-3">
             {assetKeys.map(tile)}
           </div>
           <div className="grid sm:grid-cols-2 gap-3 mt-5">
@@ -483,6 +525,9 @@ export function MarketsDashboard() {
                               key={metric}
                               rows={available}
                               metric={metric}
+                              compact={
+                                asset === "commodity" || asset === "property"
+                              }
                             />
                           ))}
                         </div>
@@ -801,7 +846,11 @@ export function MarketsDashboard() {
                     <h3 className="text-sm font-semibold">
                       {groups[assetKeys.indexOf(key)]!.title}
                     </h3>
-                    <Metric rows={all[key]} metric={representative[key]} />
+                    <Metric
+                      rows={all[key]}
+                      metric={representative[key]}
+                      compact={key === "commodity" || key === "property"}
+                    />
                     <DashboardChangeNote>
                       {changeNote(all[key], representative[key], key)}
                     </DashboardChangeNote>

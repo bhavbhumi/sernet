@@ -27,6 +27,9 @@ import {
   colors,
   sectorMetrics,
   crossPairs,
+  displayUnit,
+  metricOrigin,
+  metricOriginDetail,
 } from "@/lib/marketsPresentation";
 export function Trend({
   rows,
@@ -39,26 +42,91 @@ export function Trend({
   return (
     <p className="text-xs text-muted-foreground mt-2">
       {change
-        ? `${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${number(Math.abs(change.value))} ${change.unit}` : ""} vs ${change.previous}`
+        ? `${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${number(Math.abs(change.value))} ${displayUnit(change.unit)}` : ""} vs ${change.previous}`
         : "Verified comparison pending"}
     </p>
   );
 }
+export function MarketOverviewValues({
+  rows,
+  metrics,
+  showDates = false,
+  showOrigins = true,
+}: {
+  rows: MacroObservation[];
+  metrics: string[];
+  showDates?: boolean;
+  showOrigins?: boolean;
+}) {
+  const dense = metrics.length > 2;
+  return (
+    <dl className={dense ? "grid grid-cols-2 gap-x-3 gap-y-3" : "space-y-3"}>
+      {metrics.map((metric) => {
+        const current = latestObservation(rows, metric);
+        const origin = metricOrigin(metric);
+        return (
+          <div key={metric} className="min-w-0 border-b border-border/60 pb-2">
+            <dt className="min-w-0">
+              <span className="block text-[10px] font-medium leading-tight">
+                {name(metric)}
+              </span>
+              {showOrigins && origin && (
+                <span className="mt-0.5 block text-[9px] leading-snug text-muted-foreground">
+                  {origin}
+                </span>
+              )}
+            </dt>
+            <dd className="mt-1 text-right">
+              <span
+                className={`block font-semibold tabular-nums ${dense ? "text-xs" : "text-sm"}`}
+              >
+                {current ? number(current.value) : "Pending"}
+              </span>
+              <span className="block text-[9px] leading-snug text-muted-foreground">
+                {current
+                  ? displayUnit(current.unit)
+                  : "Awaiting verified source"}
+              </span>
+              {showDates && current && (
+                <span className="block text-[9px] text-muted-foreground">
+                  {current.period_end}
+                </span>
+              )}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
 export function Metric({
   rows,
   metric,
+  compact = false,
 }: {
   rows: MacroObservation[];
   metric: string;
+  compact?: boolean;
 }) {
   const current = latestObservation(rows, metric);
+  const origin = metricOriginDetail(metric);
   return (
     <div className="min-w-0 border border-border rounded-md p-3 bg-background/60">
       <p className="text-xs text-muted-foreground">{name(metric)}</p>
-      <p className="text-xl font-semibold mt-2 tabular-nums">
+      <p
+        className={`${compact ? "text-lg" : "text-xl"} font-semibold mt-2 tabular-nums`}
+      >
         {current ? number(current.value) : "Not available"}
       </p>
-      <p className="text-xs text-muted-foreground mt-1">{current?.unit}</p>
+      <p className="text-xs text-muted-foreground mt-1">
+        {current ? displayUnit(current.unit) : "Unit pending"}
+      </p>
+      {origin && (
+        <p className="mt-2 text-[10px] leading-snug text-muted-foreground">
+          {origin}
+        </p>
+      )}
       <Trend rows={rows} metric={metric} />
       <p className="text-[11px] text-muted-foreground mt-2">
         {current?.period_label}
@@ -91,17 +159,22 @@ export function QuarterValues({
     <div className="mt-5">
       <section aria-label={title} className="md:hidden space-y-3">
         <h4 className="text-sm font-medium">{title}</h4>
-        {unit && <p className="text-[11px] text-muted-foreground">{unit}</p>}
+        {unit && (
+          <p className="text-[11px] text-muted-foreground">
+            {displayUnit(unit)}
+          </p>
+        )}
         {metrics.map((metric) => {
           const history = selectedRows
             .filter((row) => row.metric === metric)
             .sort((a, b) => a.period_end.localeCompare(b.period_end));
+          const latest = history[history.length - 1];
           return (
             <div key={metric} className="border border-border rounded-md">
               <div className="p-3 border-b border-border bg-muted/30">
                 <p className="text-xs font-medium">{name(metric)}</p>
                 <p className="text-[10px] text-muted-foreground mt-1">
-                  {history[history.length - 1]?.unit}
+                  {latest ? displayUnit(latest.unit) : "Unit pending"}
                 </p>
               </div>
               <dl className="p-3">
@@ -134,7 +207,7 @@ export function QuarterValues({
             {title}
             {unit && (
               <span className="block text-[11px] font-normal text-muted-foreground mt-1">
-                {unit}
+                {displayUnit(unit)}
               </span>
             )}
           </caption>
@@ -151,7 +224,7 @@ export function QuarterValues({
                   <th key={metric} className="text-right p-2 font-medium">
                     {name(metric)}
                     <span className="block text-[10px] font-normal text-muted-foreground mt-1">
-                      {latest?.unit}
+                      {latest ? displayUnit(latest.unit) : "Unit pending"}
                     </span>
                   </th>
                 );
@@ -238,7 +311,7 @@ export function Sources({
                 <td className="p-2">{name(row.metric)}</td>
                 <td className="p-2 whitespace-nowrap">{row.period_label}</td>
                 <td className="p-2">
-                  {number(row.value)} {row.unit}
+                  {number(row.value)} {displayUnit(row.unit)}
                 </td>
                 <td className="p-2 whitespace-nowrap">
                   {row.release_date}
@@ -301,7 +374,8 @@ export function History({
     <figure className="mt-5 min-w-0">
       <figcaption className="text-sm font-medium mb-2">{chartTitle}</figcaption>
       <p className="text-[11px] text-muted-foreground mb-2">
-        {selectedRows[0]?.unit} · observed dates only ·{" "}
+        {selectedRows[0] ? displayUnit(selectedRows[0].unit) : "Unit pending"} ·
+        observed dates only ·{" "}
         {zeroBase ? "zero included" : "non-zero vertical scale"}
       </p>
       <svg
@@ -353,7 +427,7 @@ export function History({
                   key={row.period_end}
                   role="button"
                   tabIndex={0}
-                  aria-label={`${name(metric)} · ${row.period_label}: ${number(row.value)} ${row.unit}`}
+                  aria-label={`${name(metric)} · ${row.period_label}: ${number(row.value)} ${displayUnit(row.unit)}`}
                   onClick={() => setInspected(row)}
                   onFocus={() => setInspected(row)}
                   onKeyDown={(event) => {
@@ -406,7 +480,7 @@ export function History({
         className="min-h-8 text-xs text-muted-foreground mb-3"
       >
         {inspected
-          ? `${name(inspected.metric)} · ${inspected.period_label}: ${number(inspected.value)} ${inspected.unit}`
+          ? `${name(inspected.metric)} · ${inspected.period_label}: ${number(inspected.value)} ${displayUnit(inspected.unit)}`
           : "Select a chart point by touch, pointer or keyboard to inspect its dated value."}
       </p>
       <DashboardSeriesLegend
@@ -638,7 +712,7 @@ export function CrossPairs({ rows }: { rows: MacroObservation[] }) {
               {latest ? number(latest.value) : "—"}
             </p>
             <p className="text-[11px] text-muted-foreground">
-              {latest?.unit} · {latest?.period_end}
+              {latest ? displayUnit(latest.unit) : "—"} · {latest?.period_end}
             </p>
             <p className="text-xs text-muted-foreground mt-2">
               Week: {week ? `${signed(week.value)}%` : "—"} · Quarter:{" "}
@@ -668,7 +742,9 @@ export function CrossPairs({ rows }: { rows: MacroObservation[] }) {
                   {pair.base} / {pair.quote}
                 </th>
                 <td className="p-2 tabular-nums">
-                  {latest ? `${number(latest.value)} ${latest.unit}` : "—"}
+                  {latest
+                    ? `${number(latest.value)} ${displayUnit(latest.unit)}`
+                    : "—"}
                 </td>
                 <td className="p-2 whitespace-nowrap">
                   {latest?.period_end ?? "—"}

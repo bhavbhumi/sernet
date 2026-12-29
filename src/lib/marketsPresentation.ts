@@ -186,6 +186,77 @@ export const representative: Record<MarketAsset, string> = {
   currency: "fx_weekly_USD",
   property: "market_re_hpi",
 };
+
+/** The overview exposes the requested series without copying observation values. */
+export const overviewMetrics: Record<MarketAsset, string[]> = {
+  equity: ["market_nifty50", "market_sensex"],
+  debt: ["market_gsec10"],
+  commodity: [
+    "market_agriculture_index",
+    "market_energy_index",
+    "market_metals_index",
+    "market_brent_weekly",
+    "market_crude",
+    "market_gold",
+    "market_silver",
+  ],
+  currency: currencies.map((currency) => `fx_weekly_${currency}`),
+  property: ["market_re_hpi"],
+};
+
+/** Keep source units meaningful while avoiding the ambiguous phrase "index points". */
+export const displayUnit = (unit: string) => {
+  const trimmed = unit.trim();
+  if (/^index points$/i.test(trimmed)) return "Index level";
+  const match = /^index \((.+)\)$/i.exec(trimmed);
+  return match?.[1] ? `Index level · ${match[1]}` : trimmed;
+};
+
+/** Short provenance labels for compact overview values. */
+export const metricOrigin = (metric: string) => {
+  if (["market_nifty50", "market_nifty500"].includes(metric)) return "NSE";
+  if (metric === "market_sensex") return "BSE";
+  if (
+    [
+      "market_agriculture_index",
+      "market_energy_index",
+      "market_metals_index",
+    ].includes(metric)
+  )
+    return "World Bank · non-exchange";
+  if (metric === "market_brent_weekly") return "EIA · spot";
+  if (["market_crude", "market_gold", "market_silver"].includes(metric))
+    return "World Bank · monthly";
+  if (metric.startsWith("fx_weekly_")) return "ECB-derived";
+  if (metric.startsWith("market_re_")) return "RBI";
+  return "";
+};
+
+/** Full provenance and instrument context for the analytical metric cards. */
+export const metricOriginDetail = (metric: string) => {
+  if (["market_nifty50", "market_nifty500"].includes(metric))
+    return "NSE · official closing index";
+  if (metric === "market_sensex") return "BSE · official closing index";
+  if (
+    [
+      "market_agriculture_index",
+      "market_energy_index",
+      "market_metals_index",
+    ].includes(metric)
+  )
+    return "World Bank group index · 2010=100 · not an exchange contract";
+  if (metric === "market_brent_weekly")
+    return "EIA · weekly Europe Brent spot · not an exchange settlement";
+  if (["market_crude", "market_gold", "market_silver"].includes(metric))
+    return "World Bank · monthly international reference · not an exchange settlement";
+  if (metric.startsWith("fx_weekly_"))
+    return "SERNET calculation from same-date ECB reference rates";
+  if (metric === "market_re_hpi") return "RBI · quarterly all-India HPI";
+  if (metric === "market_re_hpi_yoy") return "RBI · quarterly HPI growth";
+  if (metric === "market_re_nbfc_credit_yoy")
+    return "RBI · monthly commercial-real-estate credit growth";
+  return metricOrigin(metric);
+};
 export const frequency = (metric: string) =>
   metric.startsWith("market_re_hpi")
     ? "Quarterly"
@@ -285,11 +356,7 @@ export function viewMetrics(asset: MarketAsset, view: string): string[] {
           ? ["market_energy_index", "market_brent_weekly", "market_crude"]
           : view === "Metals"
             ? ["market_metals_index", "market_gold", "market_silver"]
-            : [
-                "market_agriculture_index",
-                "market_energy_index",
-                "market_metals_index",
-              ];
+            : overviewMetrics.commodity;
     case "currency":
       return currencies.map((c) => `fx_weekly_${c}`);
     case "property":
