@@ -1,5 +1,12 @@
 # Roadmap
 
+## Mutual Funds editorial grouping — 29 December 2026
+
+- [x] Review explicit membership for five Series and one Collection; preserve existing groups
+- [x] Compose six compressed parent covers using existing contextual artwork
+- [x] Save six published groups and link 115 existing published articles; fill six missing subject labels
+- [x] Verify whole-table content preservation, all six counts/covers, desktop/phone group-to-article return links and Collection Start with Part 01; 48 existing grouping tests pass
+
 ## Imported draft covers — 29 December 2026
 
 - [x] Confirm management's scope: covers for all 37 imported drafts; preserve Draft status and article content
