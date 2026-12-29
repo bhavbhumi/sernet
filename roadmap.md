@@ -6,7 +6,8 @@
 - [x] Create the agreed five-section Markets tab with dated histories, trends, source tables and concise explanations
 - [x] Store 54 verified debt, commodity and currency observations; explicitly hold exchange histories that lack confirmed display rights
 - [x] Six Markets numerical tests plus ten Macro regression tests pass; four viewport checks, charts, source tables, tab navigation and dark theme pass; build/lint clean and independent review clean
-- [ ] Equity/derivatives licensed histories and fuller yield-curve tenors await validated sources and display permission
+- [x] Add 48 verified Equity Cash/F&O observations: four week-end Nifty 50, Sensex and Nifty 500 closes, same-expiry Nifty December futures, and index/stock futures/options volume and open interest; charts, source tables, four-date desktop tables and phone cards pass
+- [ ] Sector performance, turnover, market breadth, FPI/DII flows and fuller yield-curve tenors await validated sources and display permission
 - [ ] One coordinated collection policy/task remains deferred until all dashboard scopes are identified
 
 ## Macro dashboard — ordered seven-section review

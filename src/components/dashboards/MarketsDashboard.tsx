@@ -32,16 +32,16 @@ const groups = [
     title: "Equity — Cash Market",
     short: "Cash market",
     icon: BarChart3,
-    metric: "nifty",
-    label: "Nifty 50 / Sensex",
+    metric: "market_nifty50",
+    label: "Nifty 50 · four week-end closes",
   },
   {
     id: "equity-derivatives",
     title: "Equity — Futures & Options",
     short: "Equity F&O",
     icon: ChartNoAxesCombined,
-    metric: "equity_fo",
-    label: "Volume / open interest",
+    metric: "market_nifty_futures",
+    label: "Nifty Dec futures · four closes",
   },
   {
     id: "debt-rates",
@@ -88,6 +88,18 @@ const labels: Record<string, string> = {
   fx_weekly_GBP: "Pound sterling",
   fx_weekly_JPY: "Japanese yen",
   fx_weekly_CHF: "Swiss franc",
+  market_nifty50: "Nifty 50",
+  market_nifty500: "Nifty 500",
+  market_sensex: "BSE SENSEX",
+  market_nifty_futures: "Nifty Dec-2026 futures",
+  market_fo_index_futures_volume: "Index futures · volume",
+  market_fo_index_futures_oi: "Index futures · open interest",
+  market_fo_stock_futures_volume: "Stock futures · volume",
+  market_fo_stock_futures_oi: "Stock futures · open interest",
+  market_fo_index_options_volume: "Index options · volume",
+  market_fo_index_options_oi: "Index options · open interest",
+  market_fo_stock_options_volume: "Stock options · volume",
+  market_fo_stock_options_oi: "Stock options · open interest",
 };
 const colors = [
   "hsl(var(--primary))",
@@ -142,21 +154,33 @@ function Metric({
 function RecentValues({
   rows,
   title,
+  metrics: metricFilter,
+  columns = "Indicator",
+  unit,
 }: {
   rows: MacroObservation[];
   title: string;
+  metrics?: string[];
+  columns?: string;
+  unit?: string;
 }) {
-  const dates = [...new Set(rows.map((row) => row.period_end))]
+  const selectedRows = metricFilter
+    ? rows.filter((row) => metricFilter.includes(row.metric))
+    : rows;
+  const dates = [...new Set(selectedRows.map((row) => row.period_end))]
     .sort()
     .slice(-4);
-  const metrics = [...new Set(rows.map((row) => row.metric))];
+  const metrics = metricFilter ?? [
+    ...new Set(selectedRows.map((row) => row.metric)),
+  ];
   if (!dates.length) return null;
   return (
     <div className="mt-5">
       <section aria-label={title} className="md:hidden space-y-3">
         <h4 className="text-sm font-medium">{title}</h4>
+        {unit && <p className="text-[11px] text-muted-foreground">{unit}</p>}
         {metrics.map((metric) => {
-          const latest = rows
+          const latest = selectedRows
             .filter((row) => row.metric === metric)
             .sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
           return (
@@ -169,7 +193,7 @@ function RecentValues({
               </div>
               <dl className="grid grid-cols-2 gap-x-3 gap-y-4 p-3">
                 {dates.map((date) => {
-                  const observation = rows.find(
+                  const observation = selectedRows.find(
                     (row) => row.metric === metric && row.period_end === date,
                   );
                   return (
@@ -189,15 +213,23 @@ function RecentValues({
         })}
       </section>
       <div className="hidden md:block overflow-x-auto border border-border rounded-md">
-        <table className="w-full min-w-[560px] text-xs">
+        <table className="w-full min-w-0 table-fixed text-xs">
           <caption className="text-left text-sm font-medium p-3 pb-2">
             {title}
+            {unit && (
+              <span className="block text-[11px] font-normal text-muted-foreground mt-1">
+                {unit}
+              </span>
+            )}
           </caption>
           <thead>
             <tr className="border-y border-border bg-muted/30">
-              <th className="text-left p-3 font-medium">Indicator</th>
+              <th className="w-[30%] text-left p-2 font-medium">{columns}</th>
               {dates.map((date) => (
-                <th key={date} className="text-right p-3 font-medium">
+                <th
+                  key={date}
+                  className="w-[17.5%] text-right p-2 font-medium whitespace-nowrap"
+                >
                   {date}
                 </th>
               ))}
@@ -205,7 +237,7 @@ function RecentValues({
           </thead>
           <tbody>
             {metrics.map((metric) => {
-              const latest = rows
+              const latest = selectedRows
                 .filter((row) => row.metric === metric)
                 .sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
               return (
@@ -213,18 +245,21 @@ function RecentValues({
                   key={metric}
                   className="border-b border-border/60 last:border-0"
                 >
-                  <th className="text-left p-3 font-medium">
+                  <th className="text-left p-2 font-medium break-words">
                     {name(metric)}
                     <span className="block text-[10px] font-normal text-muted-foreground mt-1">
                       {latest?.unit}
                     </span>
                   </th>
                   {dates.map((date) => {
-                    const observation = rows.find(
+                    const observation = selectedRows.find(
                       (row) => row.metric === metric && row.period_end === date,
                     );
                     return (
-                      <td key={date} className="text-right p-3 tabular-nums">
+                      <td
+                        key={date}
+                        className="text-right p-2 tabular-nums whitespace-nowrap"
+                      >
                         {observation ? number(observation.value) : "—"}
                       </td>
                     );
@@ -241,10 +276,15 @@ function RecentValues({
 function Sources({
   rows,
   title = "Data & sources",
+  metrics,
 }: {
   rows: MacroObservation[];
   title?: string;
+  metrics?: string[];
 }) {
+  const selectedRows = metrics
+    ? rows.filter((row) => metrics.includes(row.metric))
+    : rows;
   return (
     <details className="mt-4 border-t border-border pt-3">
       <summary className="text-xs font-medium cursor-pointer min-h-8">
@@ -271,7 +311,7 @@ function Sources({
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
+            {selectedRows.map((row) => (
               <tr
                 key={`${row.metric}-${row.period_end}`}
                 className="border-b border-border/60"
@@ -301,16 +341,30 @@ function Sources({
   );
 }
 /** Time uses actual observation dates; multiple series share a labelled scale. */
-function History({ rows, title }: { rows: MacroObservation[]; title: string }) {
-  const metrics = [...new Set(rows.map((row) => row.metric))];
-  const dates = [...new Set(rows.map((row) => row.period_end))].sort();
+function History({
+  rows,
+  title,
+  metrics: metricFilter,
+}: {
+  rows: MacroObservation[];
+  title?: string;
+  metrics?: string[];
+}) {
+  const selectedRows = metricFilter
+    ? rows.filter((row) => metricFilter.includes(row.metric))
+    : rows;
+  const metrics = metricFilter ?? [
+    ...new Set(selectedRows.map((row) => row.metric)),
+  ];
+  const dates = [...new Set(selectedRows.map((row) => row.period_end))].sort();
+  const chartTitle = title ?? metrics.map(name).join(" / ");
   if (dates.length < 2)
     return (
       <p className="text-xs text-muted-foreground p-4 border border-dashed rounded-md mt-4">
         History awaiting at least two verified observations.
       </p>
     );
-  const { low, high } = lineDomain(rows.map((row) => row.value));
+  const { low, high } = lineDomain(selectedRows.map((row) => row.value));
   const start = Date.parse(dates[0]!);
   const end = Date.parse(dates[dates.length - 1]!);
   const x = (date: string) =>
@@ -318,17 +372,17 @@ function History({ rows, title }: { rows: MacroObservation[]; title: string }) {
   const y = (value: number) => 174 - ((value - low) / (high - low)) * 142;
   return (
     <figure className="mt-5 min-w-0">
-      <figcaption className="text-sm font-medium mb-2">{title}</figcaption>
+      <figcaption className="text-sm font-medium mb-2">{chartTitle}</figcaption>
       <p className="text-[11px] text-muted-foreground mb-2">
-        {rows[0]?.unit} · observed dates only · non-zero vertical scale
+        {selectedRows[0]?.unit} · observed dates only · non-zero vertical scale
       </p>
       <svg
         viewBox="0 0 580 224"
         role="img"
-        aria-label={title}
+        aria-label={chartTitle}
         className="w-full h-auto"
       >
-        <title>{title}</title>
+        <title>{chartTitle}</title>
         {[low, (low + high) / 2, high].map((v) => (
           <g key={v}>
             <line
@@ -352,7 +406,7 @@ function History({ rows, title }: { rows: MacroObservation[]; title: string }) {
           </g>
         ))}
         {metrics.map((metric, index) => {
-          const points = rows
+          const points = selectedRows
             .filter((row) => row.metric === metric)
             .sort((a, b) => a.period_end.localeCompare(b.period_end));
           return (
@@ -673,72 +727,117 @@ export function MarketsDashboard() {
           id="equity-cash"
           title="Equity — Cash Market"
           index={1}
-          summary="Benchmarks describe the broad market; sector breadth and institutional flows explain participation. No unlicensed price history or sample figures are shown."
+          summary="Nifty 50, Sensex and Nifty 500 show four official week-end closing values. These are dated educational snapshots—not live quotes, return forecasts or complete long-term histories."
         >
-          <div className="grid grid-cols-2 gap-3 mt-5">
-            {[
-              "Nifty 50",
-              "Sensex",
-              "Sector performance",
-              "FPI / DII flows",
-            ].map((label) => (
-              <div key={label} className="border border-border rounded-md p-3">
-                <p className="text-xs text-muted-foreground">{label}</p>
-                <p className="text-sm font-medium mt-3">
-                  Source approval pending
-                </p>
-              </div>
-            ))}
+          <div className="grid gap-3 sm:grid-cols-3 mt-5">
+            <Metric rows={combined} metric="market_nifty50" />
+            <Metric rows={combined} metric="market_sensex" />
+            <Metric rows={combined} metric="market_nifty500" />
           </div>
+          <div className="grid gap-4">
+            <History rows={combined} metrics={["market_nifty50"]} />
+            <History rows={combined} metrics={["market_sensex"]} />
+            <History rows={combined} metrics={["market_nifty500"]} />
+          </div>
+          <RecentValues
+            rows={combined}
+            title="Four week-end closing values"
+            metrics={["market_nifty50", "market_sensex", "market_nifty500"]}
+            columns="Index"
+            unit="index points"
+          />
+          <Sources
+            rows={combined}
+            metrics={["market_nifty50", "market_sensex", "market_nifty500"]}
+          />
           <Pending>
-            Benchmark and broader-market histories, sector comparisons,
-            turnover, breadth and FPI/DII flows need verified sources with
-            confirmed reuse rights. This section is not yet a populated market
-            report.
+            Sector performance, turnover, market breadth and FPI/DII flows
+            remain pending. The three index series are official closing values;
+            no estimated sector or flow figures have been added.
           </Pending>
-          <a
-            href="https://www.nseindia.com/market-data/live-equity-market"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-primary mt-4"
-          >
-            NSE market data <ArrowUpRight className="h-3 w-3" />
-          </a>
         </Panel>
         <Panel
           id="equity-derivatives"
           title="Equity — Futures & Options"
           index={2}
-          summary="Open interest measures outstanding positions—not bullishness. Futures turnover, options premium turnover and notional exposure must remain separate."
+          summary="The Nifty December futures price uses the same expiry on all four dates. Volume is in million contracts; open interest is in million underlying shares/units. Both are daily snapshots, not weekly totals or directional signals."
         >
-          <div className="grid grid-cols-2 gap-3 mt-5">
-            {[
-              "Index futures",
-              "Stock futures",
-              "Index options",
-              "Stock options",
-            ].map((label) => (
-              <div key={label} className="border border-border rounded-md p-3">
-                <p className="text-xs text-muted-foreground">{label}</p>
-                <p className="text-sm font-medium mt-3">
-                  Verified history pending
-                </p>
-              </div>
-            ))}
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 mt-5">
+            <Metric rows={combined} metric="market_nifty_futures" />
+            <Metric rows={combined} metric="market_fo_index_futures_volume" />
+            <Metric rows={combined} metric="market_fo_stock_futures_volume" />
+            <Metric rows={combined} metric="market_fo_index_options_volume" />
+            <Metric rows={combined} metric="market_fo_stock_options_volume" />
           </div>
+          <History rows={combined} metrics={["market_nifty_futures"]} />
+          <div className="grid gap-4">
+            <History
+              rows={combined}
+              metrics={["market_fo_index_futures_volume"]}
+            />
+            <History
+              rows={combined}
+              metrics={["market_fo_stock_futures_volume"]}
+            />
+            <History
+              rows={combined}
+              metrics={["market_fo_index_options_volume"]}
+            />
+            <History
+              rows={combined}
+              metrics={["market_fo_stock_options_volume"]}
+            />
+          </div>
+          <RecentValues
+            rows={combined}
+            title="Nifty December futures — four weekly closes"
+            metrics={["market_nifty_futures"]}
+            columns="Contract"
+            unit="index points · expiry 29 Dec 2026"
+          />
+          <RecentValues
+            rows={combined}
+            title="F&O contracts traded — daily snapshot on each date"
+            metrics={[
+              "market_fo_index_futures_volume",
+              "market_fo_stock_futures_volume",
+              "market_fo_index_options_volume",
+              "market_fo_stock_options_volume",
+            ]}
+            columns="Instrument group"
+            unit="million contracts"
+          />
+          <RecentValues
+            rows={combined}
+            title="F&O open interest — end-of-day snapshot"
+            metrics={[
+              "market_fo_index_futures_oi",
+              "market_fo_stock_futures_oi",
+              "market_fo_index_options_oi",
+              "market_fo_stock_options_oi",
+            ]}
+            columns="Instrument group"
+            unit="million underlying shares/units"
+          />
+          <Sources
+            rows={combined}
+            metrics={[
+              "market_nifty_futures",
+              "market_fo_index_futures_volume",
+              "market_fo_stock_futures_volume",
+              "market_fo_index_options_volume",
+              "market_fo_stock_options_volume",
+              "market_fo_index_futures_oi",
+              "market_fo_stock_futures_oi",
+              "market_fo_index_options_oi",
+              "market_fo_stock_options_oi",
+            ]}
+          />
           <Pending>
-            Volume, open interest and consistently defined turnover for
-            index/stock derivatives. Activity charts will appear only after
-            source and display permission checks; no inferred trading signals.
+            Turnover and participant-wise positioning remain pending. Volume and
+            open interest describe activity and outstanding positions; they do
+            not by themselves indicate bullish or bearish sentiment.
           </Pending>
-          <a
-            href="https://www.nseindia.com/market-data/equity-derivatives-watch"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-primary mt-4"
-          >
-            NSE derivatives data <ArrowUpRight className="h-3 w-3" />
-          </a>
         </Panel>
         <div className="lg:col-span-2 min-w-0">
           <Panel
@@ -926,12 +1025,12 @@ export function MarketsDashboard() {
         </section>
       </div>
       <p className="text-xs text-muted-foreground leading-relaxed mt-7 border-t border-border pt-5">
-        Four-week review: debt, Brent and currency cross-rates show four weekly
-        observations; gold, silver and the crude composite retain monthly
-        references. Equity and derivative activity remain pending. Histories are
-        limited to verified observations—not complete long-term trends. Missing
-        data is never replaced with zero. For investor education only, not
-        investment advice.
+        Four-week review: cash indices, Nifty December futures, F&O activity,
+        debt, Brent and currency cross-rates show four weekly observations;
+        gold, silver and the crude composite retain monthly references.
+        Histories are limited to verified observations—not complete long-term
+        trends. Missing data is never replaced with zero. For investor education
+        only, not investment advice.
       </p>
     </>
   );

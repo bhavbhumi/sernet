@@ -442,6 +442,13 @@
       "when": 1798535350308,
       "tag": "0062_add_weekly_markets_dashboard_series",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1798535930554,
+      "tag": "0063_add_equity_markets_dashboard_series",
+      "breakpoints": true
     }
   ]
 }
