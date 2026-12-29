@@ -46,7 +46,6 @@ import {
   displayUnit,
 } from "@/lib/marketsPresentation";
 import {
-  Trend,
   Metric,
   QuarterValues,
   Sources,
@@ -160,7 +159,6 @@ export function MarketsDashboard() {
     const group = groups[assetKeys.indexOf(key)]!;
     const metrics = overviewMetrics[key];
     const current = latestObservation(rows, representative[key]);
-    const multiple = metrics.length > 1;
     const label =
       key === "equity"
         ? "NSE NIFTY 50 & BSE SENSEX · official closing values"
@@ -168,7 +166,7 @@ export function MarketsDashboard() {
           ? "World Bank groups (no exchange) · EIA Brent · World Bank monthly references"
           : key === "currency"
             ? "Five ECB-derived INR references · JPY per 100 yen"
-            : name(representative[key]);
+            : group.label;
     const period =
       key === "commodity"
         ? "Mixed frequencies · dates and sources inside"
@@ -186,36 +184,17 @@ export function MarketsDashboard() {
           icon={group.icon}
           title={group.title}
           value={
-            multiple ? (
-              <MarketOverviewValues
-                rows={rows}
-                metrics={metrics}
-                showOrigins={key === "equity"}
-                referenceStart={
-                  key === "commodity" ? "market_brent_weekly" : ""
-                }
-              />
-            ) : current ? (
-              <span>
-                <span className="block">{number(current.value)}</span>
-                <span className="block text-xs font-normal tracking-normal">
-                  {displayUnit(current.unit)}
-                </span>
-              </span>
-            ) : (
-              "Pending"
-            )
+            <MarketOverviewValues
+              rows={rows}
+              metrics={metrics}
+              showOrigins={key === "equity"}
+              referenceStart={key === "commodity" ? "market_brent_weekly" : ""}
+            />
           }
-          valueClassName={
-            key === "property"
-              ? "text-lg sm:text-xl"
-              : multiple
-                ? "text-base"
-                : "text-xl sm:text-2xl"
-          }
+          valueClassName="text-base"
           label={label}
           period={period}
-          change={<Trend rows={rows} metric={representative[key]} />}
+          change={null}
         />
       </Link>
     );
@@ -255,7 +234,7 @@ export function MarketsDashboard() {
             </span>
           </div>
           <div
-            className="columns-1 gap-4 sm:columns-2"
+            className="columns-1 gap-4 sm:columns-2 xl:columns-3"
             role="group"
             aria-label="Markets overview"
           >

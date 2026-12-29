@@ -32,10 +32,14 @@ export function DashboardTileContent({
       </div>
       <p className="mt-2 text-[11px] text-muted-foreground">{label}</p>
       <p className="mt-2 text-[11px]">{period}</p>
-      <div className="mt-3 flex items-end justify-between gap-2 border-t border-border pt-2">
-        <span className="min-w-0 text-[11px] text-muted-foreground">
-          {change}
-        </span>
+      <div
+        className={`mt-3 flex items-end justify-end gap-2 ${change ? "border-t border-border pt-2" : ""}`}
+      >
+        {change && (
+          <span className="mr-auto min-w-0 text-[11px] text-muted-foreground">
+            {change}
+          </span>
+        )}
         <ChevronRight
           className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
           aria-hidden="true"

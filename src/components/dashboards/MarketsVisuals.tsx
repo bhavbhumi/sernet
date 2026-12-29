@@ -47,6 +47,49 @@ export function Trend({
     </p>
   );
 }
+function OverviewTrend({
+  rows,
+  metric,
+}: {
+  rows: MacroObservation[];
+  metric: string;
+}) {
+  const change = marketChange(rows, metric);
+  if (!change)
+    return (
+      <span
+        data-testid="market-overview-trend"
+        className="text-[10px] text-muted-foreground"
+      >
+        Comparison pending
+      </span>
+    );
+  const arrow = change.value > 0 ? "↑" : change.value < 0 ? "↓" : "→";
+  const tone =
+    change.value > 0
+      ? "text-success"
+      : change.value < 0
+        ? "text-destructive"
+        : "text-muted-foreground";
+  return (
+    <span
+      data-testid="market-overview-trend"
+      className={`mt-1 inline-flex items-start gap-1 text-[10px] leading-snug ${tone}`}
+    >
+      <span aria-hidden="true" className="text-sm leading-none">
+        {arrow}
+      </span>
+      <span>
+        {change.direction}{" "}
+        {Math.abs(change.value) > 0.000001
+          ? `${number(Math.abs(change.value))} ${displayUnit(change.unit)} `
+          : ""}
+        vs {change.previous}
+      </span>
+    </span>
+  );
+}
+
 export function MarketOverviewValues({
   rows,
   metrics,
@@ -62,32 +105,38 @@ export function MarketOverviewValues({
   const primaryMetrics = split >= 0 ? metrics.slice(0, split) : metrics;
   const referenceMetrics = split >= 0 ? metrics.slice(split) : [];
   const renderValues = (items: string[]) => (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
+    <dl className="space-y-3">
       {items.map((metric) => {
         const current = latestObservation(rows, metric);
         const origin = metricOrigin(metric);
         return (
-          <div key={metric} className="min-w-0 border-b border-border/60 pb-3">
-            <dt className="min-w-0">
-              <span className="block text-xs font-medium leading-tight">
-                {name(metric)}
-              </span>
-              {showOrigins && origin && (
-                <span className="mt-1 block text-[10px] leading-snug text-muted-foreground">
-                  {origin}
+          <div
+            key={metric}
+            className="min-w-0 border-b border-border/60 pb-3 last:border-b-0 last:pb-0"
+          >
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
+              <dt className="min-w-0">
+                <span className="block text-xs font-medium leading-tight">
+                  {name(metric)}
                 </span>
-              )}
-            </dt>
-            <dd className="mt-2 text-right">
-              <span className="block text-base font-semibold tabular-nums">
-                {current ? number(current.value) : "Pending"}
-              </span>
-              <span className="block text-[10px] leading-snug text-muted-foreground">
-                {current
-                  ? displayUnit(current.unit)
-                  : "Awaiting verified source"}
-              </span>
-            </dd>
+                {showOrigins && origin && (
+                  <span className="mt-1 block text-[10px] leading-snug text-muted-foreground">
+                    {origin}
+                  </span>
+                )}
+              </dt>
+              <dd className="text-right">
+                <span className="block text-base font-semibold tabular-nums">
+                  {current ? number(current.value) : "Pending"}
+                </span>
+                <span className="block text-[10px] leading-snug text-muted-foreground">
+                  {current
+                    ? displayUnit(current.unit)
+                    : "Awaiting verified source"}
+                </span>
+                <OverviewTrend rows={rows} metric={metric} />
+              </dd>
+            </div>
           </div>
         );
       })}
