@@ -140,9 +140,13 @@ export function MarketOverviewValues({
                 <span
                   className={`block font-semibold tabular-nums ${index === 0 && items === primaryMetrics ? "text-2xl" : "text-sm"}`}
                 >
-                  {current
-                    ? dashboardValue(current.value, current.unit)
-                    : "Pending"}
+                  {current ? (
+                    <MarketValue
+                      value={dashboardValue(current.value, current.unit)}
+                    />
+                  ) : (
+                    "Pending"
+                  )}
                 </span>
                 <OverviewTrend rows={rows} metric={metric} />
               </dd>
@@ -167,6 +171,21 @@ export function MarketOverviewValues({
   );
 }
 
+/** Keep index bases readable without giving the unit the headline's size. */
+function MarketValue({ value }: { value: string }) {
+  const [amount, ...unit] = value.split(" · ");
+  return (
+    <>
+      {amount}
+      {unit.length > 0 && (
+        <span className="mt-1 block text-xs font-normal leading-snug text-muted-foreground">
+          {unit.join(" · ")}
+        </span>
+      )}
+    </>
+  );
+}
+
 export function Metric({
   rows,
   metric,
@@ -184,9 +203,11 @@ export function Metric({
       <p
         className={`${compact ? "text-lg" : "text-xl"} font-semibold mt-2 tabular-nums`}
       >
-        {current
-          ? dashboardValue(current.value, current.unit)
-          : "Not available"}
+        {current ? (
+          <MarketValue value={dashboardValue(current.value, current.unit)} />
+        ) : (
+          "Not available"
+        )}
       </p>
       {origin && (
         <p className="mt-2 text-[10px] leading-snug text-muted-foreground">

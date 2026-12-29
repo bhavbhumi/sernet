@@ -856,13 +856,13 @@ export function FundsDashboard() {
                         return (
                           <div
                             key={metric}
-                            className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 text-xs"
+                            className="grid grid-cols-[minmax(0,1fr)_minmax(0,48%)] gap-3 text-xs"
                           >
-                            <dt className="text-muted-foreground">
+                            <dt className="min-w-0 text-muted-foreground">
                               {name(metric)}
                             </dt>
                             <dd
-                              className={`font-medium tabular-nums ${metric.endsWith("_flow") ? dashboardDirectionClass(row?.value ?? 0) : ""}`}
+                              className={`min-w-0 text-right font-medium tabular-nums ${metric.endsWith("_flow") ? dashboardDirectionClass(row?.value ?? 0) : ""}`}
                             >
                               {formatMetric(row)}
                             </dd>
@@ -1054,7 +1054,7 @@ export function FundsDashboard() {
                   </p>
                   <nav
                     aria-label="Funds analytical views"
-                    className="flex gap-2 overflow-x-auto border-b border-border my-4 pb-2"
+                    className="flex flex-wrap gap-2 border-b border-border my-4 pb-2"
                   >
                     {views.map((item) => (
                       <Link
@@ -1062,7 +1062,7 @@ export function FundsDashboard() {
                         to="/dashboards"
                         search={link(family!, item)}
                         aria-current={view === item ? "page" : undefined}
-                        className={`shrink-0 px-3 py-2 text-xs rounded-md ${view === item ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground hover:bg-muted"}`}
+                        className={`min-h-11 inline-flex items-center px-3 py-2 text-xs rounded-md ${view === item ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground hover:bg-muted"}`}
                       >
                         {item}
                       </Link>
@@ -1074,7 +1074,7 @@ export function FundsDashboard() {
                     !(view === "Systematic Plans" && plan !== "SIP") && (
                       <nav
                         aria-label="Funds history period"
-                        className="flex gap-2 mt-3"
+                        className="flex flex-wrap gap-2 mt-3"
                       >
                         {[
                           { id: "all", title: "Available history" },

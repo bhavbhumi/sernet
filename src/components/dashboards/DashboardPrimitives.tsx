@@ -23,7 +23,7 @@ export function DashboardTileContent({
   return (
     <>
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-xs font-semibold">{title}</h3>
+        <h3 className="min-w-0 text-xs font-semibold">{title}</h3>
         <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
       </div>
       <div
@@ -103,8 +103,16 @@ export function DashboardSeriesLegend({
       {items.map((item, index) => {
         const style = dashboardSeriesStyle(index);
         return (
-          <span key={item.key} className="inline-flex items-center gap-1.5">
-            <svg width="20" height="8" aria-hidden="true">
+          <span
+            key={item.key}
+            className="min-w-0 inline-flex items-start gap-1.5"
+          >
+            <svg
+              width="20"
+              height="8"
+              className="mt-1 shrink-0"
+              aria-hidden="true"
+            >
               <line
                 x1="0"
                 x2="20"
@@ -115,7 +123,7 @@ export function DashboardSeriesLegend({
                 strokeDasharray={style.dash}
               />
             </svg>
-            {item.label}
+            <span className="min-w-0">{item.label}</span>
           </span>
         );
       })}

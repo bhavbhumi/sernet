@@ -1,5 +1,11 @@
 # Roadmap
 
+## Dashboard label review
+
+- [x] Audit 102 discovered Macro, Markets and Funds URLs at 320/390/905/1280px; inspect overview/detail screenshots and expanded evidence
+- [x] Give phone Macro metrics a full-width card, separate Markets index-base labels from headline values, protect Funds labels and wrap analytical/history navigation; preserve data and masonry
+- [x] Recheck all 102 URLs at 320/390px with no clipped text, 24 targeted overview/detail checks, current 905×575 preview, dark theme, keyboard/navigation/chart expansion and sources; 60 tests, changed-file lint and latest build pass; unpublished
+
 ## Dashboard direction colours and discovery
 
 - [x] Apply green positive/red negative indicators across overview, detailed comparisons, sector heat map and signed flows; preserve grey pending/unchanged

@@ -1360,7 +1360,7 @@ function Workspace({
         {view === "Overview" && (
           <>
             {dimension === "finances" && <Budget rows={rows} />}
-            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3">
+            <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">
               {config.highlights.map((metric) => (
                 <Metric key={metric} rows={rows} metric={metric} />
               ))}
