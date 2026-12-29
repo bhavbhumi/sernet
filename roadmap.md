@@ -1,5 +1,13 @@
 # Roadmap
 
+## Markets dashboard — first five-section review
+
+- [x] Create the agreed five-section Markets tab with dated histories, trends, source tables and concise explanations
+- [x] Store 54 verified debt, commodity and currency observations; explicitly hold exchange histories that lack confirmed display rights
+- [x] Six Markets numerical tests plus ten Macro regression tests pass; four viewport checks, charts, source tables, tab navigation and dark theme pass; build/lint clean and independent review clean
+- [ ] Equity/derivatives licensed histories and fuller yield-curve tenors await validated sources and display permission
+- [ ] One coordinated collection policy/task remains deferred until all dashboard scopes are identified
+
 ## Macro dashboard — ordered seven-section review
 
 - [x] Record the requested order, indicator scope, release cadence and concise summaries
@@ -14,7 +22,8 @@
 - [x] Verify and store official MoSPI/RBI figures with dates, units and sources; add verified-only public reads and bounded history
 - [x] Add Resources → Dashboards, Macro/Markets/Funds navigation, metric cards, comparison charts, source tables and explanatory links
 - [x] Desktop/tablet/phone checks at 1280, 951, 390 and 360px pass; tabs/reload/navigation/source tables, dark theme, reading links and failure/retry pass; four numerical tests and changed-file lint pass; independent review clean; public reads work and anonymous updates cannot match verified rows
-- [ ] Markets and Funds (MF/SIF); waiting for Macro review before expansion
+- [x] Markets first review presentation with populated reference histories and explicit equity/derivatives gaps
+- [ ] Funds (MF/SIF); awaits agreed indicator scope
 - [x] Extend Macro coverage to the approved seven-section review with verified official figures and available histories
 - [ ] Establish source-specific scheduled updates; automatic ingestion is not enabled in this UI review and requires validated source importers
 - [ ] Further consecutive-period/component histories and monthly services activity; waiting for comparable, verified official series and display-rights confirmation
