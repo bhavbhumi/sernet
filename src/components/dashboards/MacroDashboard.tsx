@@ -1129,11 +1129,11 @@ export function MacroDashboard() {
           refresh with their respective releases; annual indicators retain their
           annual cycle. Source release frequencies are shown beside each section
           and are distinct from this dashboard refresh target. Automatic
-          collection is not enabled yet. Figures are
-          stored in Lovable Cloud, dated and verified against official releases.
-          Some indicators have only two comparable points; they are not complete
-          long-term trends. Source revisions and base-year changes must be
-          checked before extending history.
+          collection is not enabled yet. Figures are stored in Lovable Cloud,
+          dated and verified against official releases. Some indicators have
+          only two comparable points; they are not complete long-term trends.
+          Source revisions and base-year changes must be checked before
+          extending history.
         </p>
         <p className="text-xs text-muted-foreground mt-3">
           A monthly services activity indicator, fuller BoP breakdown and
