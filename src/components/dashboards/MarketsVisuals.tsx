@@ -50,53 +50,61 @@ export function Trend({
 export function MarketOverviewValues({
   rows,
   metrics,
-  showDates = false,
-  showOrigins = true,
+  showOrigins = false,
+  referenceStart = "",
 }: {
   rows: MacroObservation[];
   metrics: string[];
-  showDates?: boolean;
   showOrigins?: boolean;
+  referenceStart?: string;
 }) {
-  const dense = metrics.length > 2;
-  return (
-    <dl className={dense ? "grid grid-cols-2 gap-x-3 gap-y-3" : "space-y-3"}>
-      {metrics.map((metric) => {
+  const split = referenceStart ? metrics.indexOf(referenceStart) : -1;
+  const primaryMetrics = split >= 0 ? metrics.slice(0, split) : metrics;
+  const referenceMetrics = split >= 0 ? metrics.slice(split) : [];
+  const renderValues = (items: string[]) => (
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
+      {items.map((metric) => {
         const current = latestObservation(rows, metric);
         const origin = metricOrigin(metric);
         return (
-          <div key={metric} className="min-w-0 border-b border-border/60 pb-2">
+          <div key={metric} className="min-w-0 border-b border-border/60 pb-3">
             <dt className="min-w-0">
-              <span className="block text-[10px] font-medium leading-tight">
+              <span className="block text-xs font-medium leading-tight">
                 {name(metric)}
               </span>
               {showOrigins && origin && (
-                <span className="mt-0.5 block text-[9px] leading-snug text-muted-foreground">
+                <span className="mt-1 block text-[10px] leading-snug text-muted-foreground">
                   {origin}
                 </span>
               )}
             </dt>
-            <dd className="mt-1 text-right">
-              <span
-                className={`block font-semibold tabular-nums ${dense ? "text-xs" : "text-sm"}`}
-              >
+            <dd className="mt-2 text-right">
+              <span className="block text-base font-semibold tabular-nums">
                 {current ? number(current.value) : "Pending"}
               </span>
-              <span className="block text-[9px] leading-snug text-muted-foreground">
+              <span className="block text-[10px] leading-snug text-muted-foreground">
                 {current
                   ? displayUnit(current.unit)
                   : "Awaiting verified source"}
               </span>
-              {showDates && current && (
-                <span className="block text-[9px] text-muted-foreground">
-                  {current.period_end}
-                </span>
-              )}
             </dd>
           </div>
         );
       })}
     </dl>
+  );
+  return (
+    <div className="space-y-4">
+      {renderValues(primaryMetrics)}
+      {referenceMetrics.length > 0 && (
+        <div>
+          <p className="mb-3 border-t border-border pt-3 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            Reference rates
+          </p>
+          {renderValues(referenceMetrics)}
+        </div>
+      )}
+    </div>
   );
 }
 

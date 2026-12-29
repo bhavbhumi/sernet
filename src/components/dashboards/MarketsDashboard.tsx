@@ -165,10 +165,16 @@ export function MarketsDashboard() {
       key === "equity"
         ? "NSE NIFTY 50 & BSE SENSEX · official closing values"
         : key === "commodity"
-          ? "World Bank group indices · EIA/World Bank references · not exchange settlements"
+          ? "World Bank groups (no exchange) · EIA Brent · World Bank monthly references"
           : key === "currency"
             ? "Five ECB-derived INR references · JPY per 100 yen"
             : name(representative[key]);
+    const period =
+      key === "commodity"
+        ? "Mixed frequencies · dates and sources inside"
+        : current
+          ? `${current.period_label} · ${frequency(representative[key])}`
+          : "Awaiting verified source";
     return (
       <Link
         key={key}
@@ -184,8 +190,10 @@ export function MarketsDashboard() {
               <MarketOverviewValues
                 rows={rows}
                 metrics={metrics}
-                showDates={key === "commodity"}
-                showOrigins={key !== "currency"}
+                showOrigins={key === "equity"}
+                referenceStart={
+                  key === "commodity" ? "market_brent_weekly" : ""
+                }
               />
             ) : current ? (
               <span>
@@ -202,21 +210,11 @@ export function MarketsDashboard() {
             key === "property"
               ? "text-lg sm:text-xl"
               : multiple
-                ? "text-sm"
+                ? "text-base"
                 : "text-xl sm:text-2xl"
           }
           label={label}
-          period={
-            multiple
-              ? key === "commodity"
-                ? "Latest available · date shown by series"
-                : current
-                  ? `${current.period_label} · ${frequency(representative[key])}`
-                  : "Awaiting verified source"
-              : current
-                ? `${current.period_label} · ${frequency(representative[key])}`
-                : "Awaiting verified source"
-          }
+          period={period}
           change={<Trend rows={rows} metric={representative[key]} />}
         />
       </Link>
@@ -256,7 +254,7 @@ export function MarketsDashboard() {
               Verified observations · not live
             </span>
           </div>
-          <div className="grid min-[480px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 items-start gap-3">
+          <div className="grid sm:grid-cols-2 items-start gap-4">
             {assetKeys.map(tile)}
           </div>
           <div className="grid sm:grid-cols-2 gap-3 mt-5">
