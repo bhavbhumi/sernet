@@ -20,6 +20,23 @@ export function latestObservation(rows: MacroObservation[], metric: string) {
     .sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
 }
 
+/** Indian grouping and large-amount units are shared by KPIs and comparisons. */
+export function formatMacroValue(value: number, unit: string) {
+  const absolute = Math.abs(value);
+  const sign = value < 0 ? "−" : "";
+  const digits = {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  } as const;
+  if (unit === "₹ crore") {
+    if (absolute >= 100000)
+      return `${sign}₹${(absolute / 100000).toLocaleString("en-IN", digits)} lakh crore`;
+    return `${sign}₹${absolute.toLocaleString("en-IN", digits)} crore`;
+  }
+  if (unit === "%") return `${sign}${absolute.toFixed(2)}%`;
+  return `${sign}${absolute.toLocaleString("en-IN", digits)} ${unit}`;
+}
+
 /** Percentage rates compare in percentage points, never percent change. */
 export function pointChange(rows: MacroObservation[], metric: string) {
   const history = rows
@@ -47,8 +64,11 @@ export function changeLabel(rows: MacroObservation[], metric: string) {
   const difference = Math.round((current.value - previous.value) * 100) / 100;
   const direction =
     difference > 0 ? "Up" : difference < 0 ? "Down" : "Unchanged";
-  const unit = current.unit === "%" ? "pp" : current.unit;
-  return `${direction}${difference === 0 ? "" : ` ${Math.abs(difference).toFixed(2)} ${unit}`} vs ${previous.period_label}`;
+  const change =
+    current.unit === "%"
+      ? `${Math.abs(difference).toFixed(2)} pp`
+      : formatMacroValue(Math.abs(difference), current.unit);
+  return `${direction}${difference === 0 ? "" : ` ${change}`} vs ${previous.period_label}`;
 }
 
 /** Explain the material movement without repeating the KPI's numerical change. */
@@ -79,7 +99,7 @@ export function materialChange(
     case "inflation":
       return `Headline CPI inflation ${increased ? "rose" : "eased"} between ${period}. Food and rural/urban lenses describe the movement, but do not by themselves establish its cause.`;
     case "activity":
-      return `Core-industry growth ${increased ? "improved" : "weakened"} between ${period}. Component comparisons show breadth across industries; they are not weighted contributions.`;
+      return `Headline IIP ${increased ? "improved" : "weakened"} between ${period}. Manufacturing IIP and core industries provide related but distinct measures; component rates are not weighted contributions.`;
     case "external":
       return `The total trade balance ${increased ? "increased" : "decreased"} between ${period}. Goods, services and the current account measure different parts of the external position.`;
     case "growth":
@@ -160,6 +180,42 @@ export function lineDomain(values: number[]) {
   const max = Math.max(...values);
   const padding = (max - min) * 0.1 || Math.abs(max) * 0.1 || 1;
   return { low: min - padding, high: max + padding };
+}
+
+/** Same-month goods/services components form an arithmetic trade bridge. */
+export function tradeBalanceBridge(rows: MacroObservation[]) {
+  const anchor = latestObservation(rows, "goods_exports");
+  if (!anchor) return null;
+  const find = (metric: string) =>
+    rows.find(
+      (row) =>
+        row.metric === metric &&
+        row.period_end === anchor.period_end &&
+        row.unit === anchor.unit &&
+        Number.isFinite(row.value),
+    );
+  const goodsExports = find("goods_exports");
+  const goodsImports = find("goods_imports");
+  const servicesExports = find("services_exports");
+  const servicesImports = find("services_imports");
+  if (!goodsExports || !goodsImports || !servicesExports || !servicesImports)
+    return null;
+  const goodsBalance = goodsExports.value - goodsImports.value;
+  const servicesBalance = servicesExports.value - servicesImports.value;
+  const combined = goodsBalance + servicesBalance;
+  const storedTotal = find("trade_balance");
+  if (storedTotal && Math.abs(storedTotal.value - combined) > 0.05) return null;
+  return {
+    period: anchor,
+    goodsExports,
+    goodsImports,
+    servicesExports,
+    servicesImports,
+    goodsBalance,
+    servicesBalance,
+    combined,
+    storedTotal,
+  };
 }
 
 export const macroDashboardQuery = queryOptions({

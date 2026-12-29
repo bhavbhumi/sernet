@@ -13,7 +13,6 @@ import {
   TrendingUp,
   ArrowLeft,
   CalendarDays,
-  Maximize2,
 } from "lucide-react";
 import {
   macroDashboardQuery,
@@ -24,6 +23,8 @@ import {
   policyCorridor,
   barScale,
   lineDomain,
+  formatMacroValue,
+  tradeBalanceBridge,
   type MacroObservation,
 } from "@/lib/macroDashboard";
 
@@ -40,13 +41,13 @@ import {
 } from "@/lib/macroWorkspace";
 import {
   Dialog,
-  DialogTrigger,
   DialogContent,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
 import {
   DashboardChangeNote,
+  DashboardExpandTrigger,
   DashboardSeriesLegend,
   DashboardTileContent,
 } from "@/components/dashboards/DashboardPrimitives";
@@ -54,6 +55,8 @@ import {
   dashboardSeriesStyle,
   dashboardTileClass,
   dashboardDirectionClass,
+  dashboardDirectionColor,
+  dashboardDateLabel,
 } from "@/lib/dashboardPresentation";
 
 const sections = [
@@ -84,8 +87,8 @@ const sections = [
   {
     id: "activity",
     title: "Economic Activity",
-    metric: "core",
-    label: "Core-industry growth",
+    metric: "iip",
+    label: "IIP & core-industry growth",
     cadence: "Monthly · year on year",
     icon: Factory,
   },
@@ -125,7 +128,7 @@ const overviewMetrics: Record<string, string[]> = {
     "capital_expenditure",
   ],
   inflation: ["cpi", "wpi", "food"],
-  activity: ["core", "iip", "manufacturing_iip"],
+  activity: ["iip", "core", "manufacturing_iip"],
   external: ["trade_balance", "forex", "current_account"],
   growth: ["gdp", "nominal_gdp", "real_gva", "nominal_gva"],
   global: ["us_lower", "us_upper"],
@@ -200,11 +203,10 @@ const labels: Record<string, string> = {
   us_upper: "US target · upper bound",
 };
 function format(row?: MacroObservation) {
-  if (!row) return "—";
-  if (row.unit === "₹ crore")
-    return `${row.value < 0 ? "−" : ""}₹${Math.abs(row.value).toLocaleString("en-IN", { maximumFractionDigits: 2 })} crore`;
-  if (row.unit === "%") return `${row.value.toFixed(2)}%`;
-  return `${row.value.toLocaleString("en-IN", { maximumFractionDigits: 2 })} ${row.unit}`;
+  return row ? formatMacroValue(row.value, row.unit) : "—";
+}
+function formatSigned(value: number, unit: string) {
+  return `${value > 0 ? "+" : ""}${formatMacroValue(value, unit)}`;
 }
 function MacroOverviewValues({
   rows,
@@ -221,7 +223,7 @@ function MacroOverviewValues({
     ),
   ];
   return (
-    <dl className="space-y-2">
+    <dl className="space-y-1.5">
       {metrics.map((metric, index) => {
         const row = latestObservation(rows, metric);
         const change = changeLabel(rows, metric);
@@ -238,7 +240,7 @@ function MacroOverviewValues({
         return (
           <div
             key={metric}
-            className="min-w-0 border-b border-border/60 pb-2 last:border-b-0 last:pb-0"
+            className="min-w-0 border-b border-border/60 pb-1.5 last:border-b-0 last:pb-0"
             data-testid="macro-overview-value"
           >
             <dt className="text-xs font-medium leading-tight">
@@ -257,7 +259,7 @@ function MacroOverviewValues({
               )}
               <span
                 data-testid="macro-overview-trend"
-                className={`mt-1 inline-flex items-start gap-1 text-[10px] font-normal leading-snug ${tone}`}
+                className={`mt-0.5 inline-flex items-start gap-1 text-[10px] font-normal leading-snug ${tone}`}
               >
                 {arrow && (
                   <span aria-hidden="true" className="text-sm leading-none">
@@ -295,10 +297,16 @@ function Source({ row }: { row: MacroObservation }) {
     </a>
   );
 }
-function DataTable({ rows }: { rows: MacroObservation[] }) {
+function DataTable({
+  rows,
+  open = false,
+}: {
+  rows: MacroObservation[];
+  open?: boolean;
+}) {
   if (!rows.length) return null;
   return (
-    <details open className="mt-5 border-t border-border pt-3">
+    <details open={open} className="mt-5 border-t border-border pt-3">
       <summary className="cursor-pointer text-xs font-medium text-primary min-h-8">
         View figures & source notes
       </summary>
@@ -332,11 +340,7 @@ function DataTable({ rows }: { rows: MacroObservation[] }) {
                   </p>
                 </td>
                 <td className="py-3 pr-3 tabular-nums whitespace-nowrap">
-                  {row.value.toLocaleString("en-IN", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}{" "}
-                  {row.unit}
+                  {format(row)}
                 </td>
                 <td className="py-3">
                   <Source row={row} />
@@ -364,6 +368,12 @@ function Metric({
   title?: string;
 }) {
   const row = latestObservation(rows, metric);
+  const change = changeLabel(rows, metric);
+  const direction = change.startsWith("Up")
+    ? 1
+    : change.startsWith("Down")
+      ? -1
+      : 0;
   return (
     <div className="min-w-0 rounded-md border border-border bg-muted/25 p-3">
       <p className="text-xs text-muted-foreground">{title ?? labels[metric]}</p>
@@ -373,12 +383,87 @@ function Metric({
       <p className="text-[11px] text-muted-foreground mt-1">
         {row?.period_label ?? "Awaiting verified source"}
       </p>
-      <p className="text-[11px] text-primary mt-2">
-        {changeLabel(rows, metric)}
+      <p className={`text-[11px] mt-2 ${dashboardDirectionClass(direction)}`}>
+        {change}
       </p>
     </div>
   );
 }
+function PairedComparison({
+  rows,
+  metrics,
+  title,
+}: {
+  rows: MacroObservation[];
+  metrics: string[];
+  title: string;
+}) {
+  const history = rows.filter((row) => metrics.includes(row.metric));
+  const dates = [...new Set(history.map((row) => row.period_end))].sort();
+  const label = (date: string) =>
+    dashboardDateLabel(
+      date,
+      history.find((row) => row.period_end === date)?.period_label,
+    );
+  return (
+    <figure
+      className="mt-5 min-w-0 rounded-md border border-border bg-muted/10 p-3"
+      data-testid="macro-paired-comparison"
+    >
+      <figcaption className="text-xs font-semibold">{title}</figcaption>
+      <p className="mt-1 text-[11px] text-muted-foreground">
+        Two stored periods · direct comparison, not a continuous trend
+      </p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[420px] text-xs">
+          <thead>
+            <tr className="border-b border-border text-muted-foreground">
+              <th className="py-2 pr-3 text-left font-medium">Indicator</th>
+              {dates.map((date) => (
+                <th key={date} className="py-2 px-2 text-right font-medium">
+                  {label(date)}
+                </th>
+              ))}
+              <th className="py-2 pl-2 text-right font-medium">Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            {metrics.map((metric) => {
+              const points = history.filter((row) => row.metric === metric);
+              return (
+                <tr
+                  key={metric}
+                  className="border-b border-border/60 last:border-0"
+                >
+                  <th className="py-3 pr-3 text-left font-medium">
+                    {labels[metric] ?? metric}
+                  </th>
+                  {dates.map((date) => {
+                    const row = points.find(
+                      (point) => point.period_end === date,
+                    );
+                    return (
+                      <td
+                        key={date}
+                        className="py-3 px-2 text-right tabular-nums"
+                      >
+                        {format(row)}
+                      </td>
+                    );
+                  })}
+                  <td className="py-3 pl-2 text-right text-muted-foreground">
+                    {changeLabel(rows, metric)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
 /** Native SVG renders identically on the server. Only real dated points are plotted. */
 function HistoryChart({
   rows,
@@ -404,6 +489,8 @@ function HistoryChart({
         has been inferred.
       </div>
     );
+  if (dates.length === 2)
+    return <PairedComparison rows={rows} metrics={metrics} title={title} />;
   const unit = history[0]?.unit ?? "%";
   const values = history.map((row) =>
     unit === "₹ crore" ? row.value / 100000 : row.value,
@@ -417,7 +504,10 @@ function HistoryChart({
   const y = (value: number) =>
     142 - (((unit === "₹ crore" ? value / 100000 : value) - low) / span) * 112;
   const dateLabel = (date: string) =>
-    history.find((row) => row.period_end === date)?.period_label ?? date;
+    dashboardDateLabel(
+      date,
+      history.find((row) => row.period_end === date)?.period_label,
+    );
   return (
     <figure className="mt-5 min-w-0">
       <figcaption className="text-xs font-semibold mb-2">{title}</figcaption>
@@ -583,7 +673,7 @@ function ComparisonBars({
         {comparable.map((row, index) => (
           <div
             key={row.metric}
-            className="grid grid-cols-[minmax(0,105px)_minmax(0,1fr)_64px] gap-2 items-center text-[11px]"
+            className="grid grid-cols-[minmax(0,105px)_minmax(0,1fr)_minmax(0,110px)] gap-2 items-center text-[11px]"
           >
             <span className="text-muted-foreground">{labels[row.metric]}</span>
             <div className="relative h-6 bg-muted/50 rounded-sm">
@@ -594,20 +684,14 @@ function ComparisonBars({
               <span
                 className="absolute top-1 bottom-1 rounded-sm"
                 style={{
-                  backgroundColor:
-                    row.value < 0
-                      ? "hsl(var(--destructive))"
-                      : dashboardSeriesStyle(index).color,
+                  backgroundColor: dashboardDirectionColor(row.value),
                   left: `${Math.min(scale.zero, scale.position(row.value))}%`,
                   width: `${Math.abs(scale.position(row.value) - scale.zero)}%`,
                 }}
               />
             </div>
             <span className="font-semibold tabular-nums text-right">
-              {row.unit === "₹ crore"
-                ? (row.value / 100000).toFixed(2)
-                : row.value.toFixed(2)}
-              {row.unit === "%" ? "%" : ""}
+              {format(row)}
             </span>
           </div>
         ))}
@@ -742,7 +826,7 @@ const content: Record<MacroDimension, DimensionContent> = {
   },
   activity: {
     cadence: "IIP: MoSPI monthly · Core industries: OEA monthly",
-    highlights: ["core", "manufacturing_iip"],
+    highlights: ["iip", "core", "manufacturing_iip"],
     connected: ["growth", "inflation"],
     insight: {
       slug: "india-industrial-activity-monitor",
@@ -753,8 +837,8 @@ const content: Record<MacroDimension, DimensionContent> = {
       "The current base-2022–23 release includes iron ore as a ninth constituent. Do not splice it into an older eight-industry series. Component growth rates are not contributions; quarterly services GVA appears in Growth Monitor, not as monthly output.",
     ],
     visuals: [
-      { title: "Core-industry growth history", metrics: ["core"] },
       { title: "Industrial production history", metrics: ["iip"] },
+      { title: "Core-industry growth history", metrics: ["core"] },
       {
         title: "Core-industry component comparison",
         metrics: [...macroDimensions.activity].filter((m) =>
@@ -1009,6 +1093,84 @@ function VisualChart({
     />
   );
 }
+function TradeBalanceBridge({ rows }: { rows: MacroObservation[] }) {
+  const bridge = tradeBalanceBridge(rows);
+  if (!bridge) return null;
+  const unit = bridge.period.unit;
+  const cells = [
+    {
+      title: "Merchandise trade",
+      exports: bridge.goodsExports,
+      imports: bridge.goodsImports,
+      balance: bridge.goodsBalance,
+      note: "Goods exports less goods imports",
+    },
+    {
+      title: "Services trade*",
+      exports: bridge.servicesExports,
+      imports: bridge.servicesImports,
+      balance: bridge.servicesBalance,
+      note: "Services exports less services imports",
+    },
+  ];
+  return (
+    <figure
+      className="mt-5 rounded-md border border-border bg-muted/20 p-4"
+      aria-label="Goods and services trade-balance bridge"
+      data-testid="trade-balance-bridge"
+    >
+      <figcaption className="text-xs font-semibold">
+        India’s external trade position
+      </figcaption>
+      <p className="mt-1 text-[11px] text-muted-foreground">
+        {bridge.period.period_label} · {unit} · same-period arithmetic from
+        stored observations
+      </p>
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
+        {cells.map((cell) => (
+          <div
+            key={cell.title}
+            className="rounded-md border border-border bg-card p-3"
+          >
+            <h4 className="text-xs font-semibold">{cell.title}</h4>
+            <dl className="mt-2 space-y-1 text-[11px]">
+              <div className="flex justify-between gap-2">
+                <dt className="text-muted-foreground">Exports</dt>
+                <dd className="tabular-nums">{format(cell.exports)}</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-muted-foreground">Imports</dt>
+                <dd className="tabular-nums">{format(cell.imports)}</dd>
+              </div>
+            </dl>
+            <p className="mt-3 border-t border-border pt-2 text-sm font-semibold tabular-nums">
+              {formatSigned(cell.balance, unit)}
+            </p>
+            <p className="mt-1 text-[10px] text-muted-foreground">
+              {cell.note}
+            </p>
+          </div>
+        ))}
+        <div className="rounded-md border border-primary/30 bg-primary/5 p-3">
+          <h4 className="text-xs font-semibold">Combined goods + services*</h4>
+          <p className="mt-3 text-lg font-semibold tabular-nums">
+            {formatSigned(bridge.combined, unit)}
+          </p>
+          <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+            Merchandise balance plus services balance. This is not the
+            current-account balance.
+          </p>
+        </div>
+      </div>
+      <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+        *Services figures are estimates where identified in the source notes.
+        The bridge explains trade components; it does not infer causation or
+        replace the quarterly current-account measure.
+      </p>
+    </figure>
+  );
+}
+
 function Budget({ rows }: { rows: MacroObservation[] }) {
   const fiscal = fiscalProgress(rows);
   if (!fiscal)
@@ -1166,6 +1328,7 @@ function Workspace({
               ))}
             </div>
             {dimension === "policy" && <PolicyCorridor rows={rows} />}
+            {dimension === "external" && <TradeBalanceBridge rows={rows} />}
             {visual && <VisualChart visual={visual} rows={rows} />}
             <DashboardChangeNote>
               {materialChange(rows, dimension, section.metric)}
@@ -1193,10 +1356,9 @@ function Workspace({
               </nav>
               <VisualChart key={visual.title} visual={visual} rows={rows} />
               <Dialog>
-                <DialogTrigger className={`${control} border-border mt-4`}>
-                  <Maximize2 className="h-4 w-4" />
-                  Expand chart
-                </DialogTrigger>
+                <div className="mt-4 flex justify-end">
+                  <DashboardExpandTrigger title={visual.title} />
+                </div>
                 <DialogContent className="max-w-5xl max-h-[90dvh] overflow-y-auto w-[calc(100%-2rem)]">
                   <DialogTitle>{visual.title}</DialogTitle>
                   <DialogDescription>
@@ -1236,6 +1398,62 @@ function Workspace({
                 </Link>
               ))}
             </div>
+            {dimension === "policy" && (
+              <>
+                <Link
+                  to="/dashboards"
+                  search={{
+                    tab: "markets",
+                    dimension: "debt",
+                    view: "Overview",
+                  }}
+                  className={`${control} border-border text-primary`}
+                >
+                  Markets · Debt & G-Sec yields
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+                <Link
+                  to="/dashboards"
+                  search={{
+                    tab: "funds",
+                    dimension: "mutual-funds",
+                    view: "AUM & Capital Flows",
+                  }}
+                  className={`${control} border-border text-primary`}
+                >
+                  Funds · Debt fund capital flows
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              </>
+            )}
+            {dimension === "external" && (
+              <>
+                <Link
+                  to="/dashboards"
+                  search={{
+                    tab: "markets",
+                    dimension: "currency",
+                    view: "Overview",
+                  }}
+                  className={`${control} border-border text-primary`}
+                >
+                  Markets · INR currency references
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+                <Link
+                  to="/dashboards"
+                  search={{
+                    tab: "markets",
+                    dimension: "commodity",
+                    view: "Overview",
+                  }}
+                  className={`${control} border-border text-primary`}
+                >
+                  Markets · Commodity references
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              </>
+            )}
             <Link
               to="/insights/collections/$slug"
               params={{ slug: config.insight.slug }}
@@ -1261,7 +1479,7 @@ function Workspace({
                 </p>
               ))}
             </div>
-            <DataTable rows={sectionRows} />
+            <DataTable rows={sectionRows} open />
           </>
         )}
         <div className="mt-6 border-t border-border pt-4">

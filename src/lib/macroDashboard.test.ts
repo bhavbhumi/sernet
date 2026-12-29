@@ -9,6 +9,8 @@ import {
   usPolicyRange,
   materialChange,
   policyCorridor,
+  formatMacroValue,
+  tradeBalanceBridge,
   type MacroObservation,
 } from "./macroDashboard";
 const row = (
@@ -100,6 +102,32 @@ describe("Macro dashboard comparisons", () => {
       fiscalProgress([actual, { ...target, period_end: "2025-10-31" }]),
     ).toBeNull();
     expect(fiscalProgress([actual, { ...target, value: 0 }])).toBeNull();
+  });
+  it("formats large fiscal comparisons with Indian grouping and lakh crore", () => {
+    const values = [
+      row("2026-10-31", 100000, "fiscal_deficit"),
+      row("2026-11-30", 339957, "fiscal_deficit"),
+    ].map((r) => ({ ...r, unit: "₹ crore" }));
+    expect(changeLabel(values, "fiscal_deficit")).toBe(
+      "Up ₹2.40 lakh crore vs 2026-10-31",
+    );
+    expect(formatMacroValue(239957, "₹ crore")).toBe("₹2.40 lakh crore");
+  });
+  it("builds a same-month goods and services trade bridge without inventing values", () => {
+    const values = [
+      row("2026-11-30", 42.08, "goods_exports"),
+      row("2026-11-30", 91.71, "goods_imports"),
+      row("2026-11-30", 37.4, "services_exports"),
+      row("2026-11-30", 21.31, "services_imports"),
+      row("2026-11-30", -33.54, "trade_balance"),
+    ].map((r) => ({ ...r, unit: "US$ bn" }));
+    const bridge = tradeBalanceBridge(values);
+    expect(bridge?.goodsBalance).toBeCloseTo(-49.63);
+    expect(bridge?.servicesBalance).toBeCloseTo(16.09);
+    expect(bridge?.combined).toBeCloseTo(-33.54);
+    expect(
+      tradeBalanceBridge(values.filter((r) => r.metric !== "services_imports")),
+    ).toBeNull();
   });
   it("never labels an amount change as percentage points", () => {
     const values = [

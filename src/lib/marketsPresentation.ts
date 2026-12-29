@@ -190,7 +190,7 @@ export const representative: Record<MarketAsset, string> = {
 /** The overview exposes the requested series without copying observation values. */
 export const overviewMetrics: Record<MarketAsset, string[]> = {
   equity: ["market_nifty50", "market_sensex"],
-  debt: ["market_gsec10"],
+  debt: ["market_gsec10", "market_tbill91", "market_call"],
   commodity: [
     "market_agriculture_index",
     "market_energy_index",
@@ -201,7 +201,7 @@ export const overviewMetrics: Record<MarketAsset, string[]> = {
     "market_silver",
   ],
   currency: currencies.map((currency) => `fx_weekly_${currency}`),
-  property: ["market_re_hpi"],
+  property: ["market_re_hpi", "market_re_hpi_yoy", "market_re_nbfc_credit_yoy"],
 };
 
 /** Keep source units meaningful while avoiding the ambiguous phrase "index points". */
@@ -344,7 +344,7 @@ export function viewMetrics(asset: MarketAsset, view: string): string[] {
         ? ["market_fii_net", "market_dii_net"]
         : view === "Derivatives"
           ? foMetrics
-          : view === "Sector Rotation"
+          : view === "Sector Performance" || view === "Sector Rotation"
             ? [...sectorMetrics]
             : cashMetrics;
     case "debt":

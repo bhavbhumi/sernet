@@ -13,11 +13,12 @@ describe("portrait Watch video", () => {
       />,
     );
     expect(container.querySelector("track")).toBeNull();
-    expect(screen.getByText("English captions included in video")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Download captions" })).toHaveAttribute(
-      "href",
-      "https://example.com/wealth.en.vtt",
-    );
+    expect(
+      screen.getByText("English captions included in video"),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Download captions" }),
+    ).toHaveAttribute("href", "https://example.com/wealth.en.vtt");
   });
   it("retains portrait proportions, controls and captions without autoplay", () => {
     const { container } = render(

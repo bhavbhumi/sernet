@@ -24,6 +24,7 @@ import {
   crossRateHistory,
   marketsDashboardQuery,
   marketChange,
+  periodChange,
 } from "@/lib/marketsDashboard";
 import { latestObservation, type MacroObservation } from "@/lib/macroDashboard";
 import {
@@ -44,6 +45,7 @@ import {
   viewMetrics,
   overviewMetrics,
   displayUnit,
+  signed,
 } from "@/lib/marketsPresentation";
 import {
   Metric,
@@ -93,6 +95,51 @@ function changeNote(
               : "The selected series does not by itself establish participation, capital flows or future performance.";
   return `${name(metric)} ${word} between ${change.previous} and ${latest.period_label}. ${context}`;
 }
+function ComparisonChanges({
+  rows,
+  metrics,
+}: {
+  rows: MacroObservation[];
+  metrics: string[];
+}) {
+  const items = metrics.flatMap((metric) => {
+    const change = periodChange(rows, metric);
+    return change ? [{ metric, change }] : [];
+  });
+  if (!items.length) return null;
+  return (
+    <section
+      className="mt-4 rounded-md border border-border bg-muted/20 p-3"
+      aria-label="Start-to-end comparison changes"
+      data-testid="market-comparison-summary"
+    >
+      <h3 className="text-xs font-semibold">Start-to-end change</h3>
+      <p className="mt-1 text-[11px] text-muted-foreground">
+        First and last matched observations in the selected period; rebased
+        index changes are not total returns.
+      </p>
+      <dl className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+        {items.map(({ metric, change }) => (
+          <div
+            key={metric}
+            className="rounded-md border border-border bg-card p-2"
+          >
+            <dt className="text-[11px] text-muted-foreground">
+              {name(metric)}
+            </dt>
+            <dd className="mt-1 text-sm font-semibold tabular-nums">
+              {signed(change.value)}%
+            </dd>
+            <dd className="mt-1 text-[10px] text-muted-foreground">
+              {change.from} → {change.to}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export function MarketsDashboard() {
   const { data: stored } = useSuspenseQuery(marketsDashboardQuery);
   const search = route.useSearch();
@@ -194,7 +241,11 @@ export function MarketsDashboard() {
           valueClassName="text-base"
           label={label}
           period={period}
-          change={null}
+          change={
+            key === "currency"
+              ? "INR per foreign currency · a rising quote means rupee depreciation"
+              : null
+          }
         />
       </Link>
     );
@@ -588,34 +639,35 @@ export function MarketsDashboard() {
                       </>
                     ) : (
                       <>
-                        {asset === "equity" && view === "Sector Rotation" && (
-                          <SectorHeatmap
-                            rows={(() => {
-                              const dates = [
-                                ...new Set(
-                                  available
-                                    .filter(
-                                      (r) => r.metric === sectorMetrics[0],
-                                    )
-                                    .map((r) => r.period_end),
-                                ),
-                              ].filter((date) =>
-                                sectorMetrics.every((m) =>
-                                  available.some(
-                                    (r) =>
-                                      r.metric === m && r.period_end === date,
+                        {asset === "equity" &&
+                          view === "Sector Performance" && (
+                            <SectorHeatmap
+                              rows={(() => {
+                                const dates = [
+                                  ...new Set(
+                                    available
+                                      .filter(
+                                        (r) => r.metric === sectorMetrics[0],
+                                      )
+                                      .map((r) => r.period_end),
                                   ),
-                                ),
-                              );
-                              return available.filter(
-                                (r) =>
-                                  sectorMetrics.includes(
-                                    r.metric as (typeof sectorMetrics)[number],
-                                  ) && dates.includes(r.period_end),
-                              );
-                            })()}
-                          />
-                        )}
+                                ].filter((date) =>
+                                  sectorMetrics.every((m) =>
+                                    available.some(
+                                      (r) =>
+                                        r.metric === m && r.period_end === date,
+                                    ),
+                                  ),
+                                );
+                                return available.filter(
+                                  (r) =>
+                                    sectorMetrics.includes(
+                                      r.metric as (typeof sectorMetrics)[number],
+                                    ) && dates.includes(r.period_end),
+                                );
+                              })()}
+                            />
+                          )}
                         {asset === "currency" && (
                           <div className="grid sm:grid-cols-2 gap-2 mt-4">
                             {currencies.map((c, i) => (
@@ -666,16 +718,17 @@ export function MarketsDashboard() {
                             title="Cash indices · matched-date price indices, base 100"
                           />
                         )}
-                        {asset === "equity" && view === "Sector Rotation" && (
-                          <Chart
-                            rows={rebaseSeries(
-                              sectorMetrics.map((m) =>
-                                available.filter((r) => r.metric === m),
-                              ),
-                            )}
-                            title="Sector rotation · common observation base = 100"
-                          />
-                        )}
+                        {asset === "equity" &&
+                          view === "Sector Performance" && (
+                            <Chart
+                              rows={rebaseSeries(
+                                sectorMetrics.map((m) =>
+                                  available.filter((r) => r.metric === m),
+                                ),
+                              )}
+                              title="Sector performance · common observation base = 100"
+                            />
+                          )}
                         {asset === "debt" && view === "Interest Rates" && (
                           <Chart
                             rows={available}
@@ -793,10 +846,19 @@ export function MarketsDashboard() {
                       rows={compared}
                       title="Matched-date comparison · common base 100"
                     />
-                    <QuarterValues
+                    <ComparisonChanges
                       rows={compared}
-                      title="Comparison · common base 100"
+                      metrics={compareMetrics}
                     />
+                    <details className="mt-4">
+                      <summary className="cursor-pointer min-h-11 text-xs text-primary flex items-center">
+                        View comparison data
+                      </summary>
+                      <QuarterValues
+                        rows={compared}
+                        title="Comparison · common base 100"
+                      />
+                    </details>
                   </>
                 ) : (
                   <Pending>

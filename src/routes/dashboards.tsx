@@ -27,6 +27,7 @@ export const Route = createFileRoute("/dashboards")({
     view?: string;
     chart?: string;
     period?: string;
+    month?: string;
   } => ({
     ...(typeof search["tab"] === "string" ? { tab: search["tab"] } : {}),
     ...(typeof search["dimension"] === "string"
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/dashboards")({
     ...(typeof search["period"] === "string"
       ? { period: search["period"] }
       : {}),
+    ...(typeof search["month"] === "string" ? { month: search["month"] } : {}),
   }),
   loaderDeps: ({ search }) => ({ tab: search.tab }),
   loader: ({ context, deps }) => {
@@ -122,6 +124,8 @@ function DashboardsPage() {
         dimension === "comparison" ||
         dimension === "developments",
       ));
+  const analyticalWorkspace =
+    macroWorkspace || (tab === "funds" && Boolean(dimension));
   const compact = true;
   return (
     <Layout>
@@ -134,12 +138,12 @@ function DashboardsPage() {
         <div
           className={
             compact
-              ? `container-sernet ${macroWorkspace ? "py-3" : "py-4 md:py-5"}`
+              ? `container-sernet ${analyticalWorkspace ? "py-3" : "py-4 md:py-5"}`
               : "container-sernet py-8 md:py-10"
           }
         >
           <div
-            className={`flex items-center gap-2 text-xs text-muted-foreground ${compact ? (macroWorkspace ? "mb-2" : "mb-3") : "mb-5"}`}
+            className={`flex items-center gap-2 text-xs text-muted-foreground ${compact ? (analyticalWorkspace ? "mb-2" : "mb-3") : "mb-5"}`}
           >
             <Link to="/">Home</Link>
             <ChevronRight className="h-3 w-3" />
@@ -147,7 +151,7 @@ function DashboardsPage() {
             <ChevronRight className="h-3 w-3" />
             <span className="text-foreground">Dashboards</span>
           </div>
-          {!macroWorkspace && (
+          {!analyticalWorkspace && (
             <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-widest">
               <BarChart3 className="h-4 w-4" />
               Data into perspective
@@ -156,7 +160,7 @@ function DashboardsPage() {
           <h1
             className={
               compact
-                ? macroWorkspace
+                ? analyticalWorkspace
                   ? "text-xl md:text-2xl font-semibold tracking-tight"
                   : "text-2xl md:text-3xl font-semibold tracking-tight mt-2"
                 : "text-4xl md:text-5xl font-semibold tracking-tight mt-3"
@@ -168,7 +172,7 @@ function DashboardsPage() {
                 ? "India Markets"
                 : "India Funds"}
           </h1>
-          {!macroWorkspace && (
+          {!analyticalWorkspace && (
             <p
               className={
                 compact
@@ -205,7 +209,7 @@ function DashboardsPage() {
           ))}
         </div>
       </nav>
-      <div className="container-sernet section-padding">
+      <div className="container-sernet py-5 md:py-6">
         <p className="text-[11px] text-muted-foreground mb-4">
           Direction key: ↑ increase · ↓ decrease · → unchanged. Blue and purple
           indicate numerical direction, not favourable or unfavourable outcomes.

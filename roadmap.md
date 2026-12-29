@@ -1,5 +1,14 @@
 # Roadmap
 
+## Final dashboard refinement and quality assurance
+
+- [x] Apply targeted shared presentation, Macro, Markets and Funds refinements without changing stored observations or approved architecture
+- [x] Add calculation and interaction regression tests for trade bridges, paired comparisons, comparison changes, radar months and SIP participation
+- [x] Verify seven requested widths, keyboard/dialog/navigation behaviour, light/dark themes, evidence disclosure and representative screenshots
+- [x] Audit source metadata, deep links and prerendered/searchable output; leave publication, automation and article archiving unchanged
+
+Completion evidence: 363 tests, full-repository lint and production build pass; all three overviews at 360/390/430/768/1024/1440/1920px have no page overflow. Macro trade bridge/corridor/paired comparison, Markets comparison changes and Funds month/SIP controls pass; keyboard dialog dismissal, back/refresh restoration, dark mode and SSR content checks pass. Screenshots are under `/tmp/browser/dashboard-final-review/screenshots/`; unpublished.
+
 ## Funds V2 and final overview refinements
 
 - [x] Compact MF/SIF discovery and URL-backed focused workspaces; retain all verified evidence and systematic-plan education

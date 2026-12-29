@@ -4,11 +4,16 @@ import {
   DialogContent,
   DialogTitle,
   DialogDescription,
-  DialogTrigger,
 } from "@/components/ui/dialog";
-import { DashboardSeriesLegend } from "./DashboardPrimitives";
-import { dashboardSeriesStyle } from "@/lib/dashboardPresentation";
-import { name, formatMetric } from "@/lib/fundsPresentation";
+import {
+  DashboardExpandTrigger,
+  DashboardSeriesLegend,
+} from "./DashboardPrimitives";
+import {
+  dashboardDateLabel,
+  dashboardSeriesStyle,
+} from "@/lib/dashboardPresentation";
+import { name, formatMetric, number } from "@/lib/fundsPresentation";
 import { lineDomain, type MacroObservation } from "@/lib/macroDashboard";
 
 export default function History({
@@ -34,9 +39,25 @@ export default function History({
       </p>
     );
   const values = selectedRows.map((row) => row.value);
-  const domain = lineDomain(zeroBase ? [...values, 0] : values);
+  const unit = selectedRows[0]?.unit ?? "";
+  const million = unit.startsWith("million");
+  const millionAsCrore =
+    million && Math.max(...values.map((value) => Math.abs(value))) >= 10;
+  const lakhCrore =
+    unit === "₹ crore" &&
+    Math.max(...values.map((value) => Math.abs(value))) >= 100000;
+  const scale = million ? (millionAsCrore ? 0.1 : 10) : lakhCrore ? 0.00001 : 1;
+  const chartUnit = million
+    ? millionAsCrore
+      ? "crore accounts"
+      : "lakh accounts"
+    : lakhCrore
+      ? "₹ lakh crore"
+      : unit;
+  const chartValues = values.map((value) => value * scale);
+  const domain = lineDomain(zeroBase ? [...chartValues, 0] : chartValues);
   const low =
-    !zeroBase && domain.low < 0 && values.every((value) => value >= 0)
+    !zeroBase && domain.low < 0 && chartValues.every((value) => value >= 0)
       ? 0
       : domain.low;
   const high = domain.high;
@@ -44,23 +65,21 @@ export default function History({
   const end = Date.parse(dates[dates.length - 1]!);
   const x = (date: string) =>
     62 + ((Date.parse(date) - start) / (end - start || 1)) * 486;
-  const y = (value: number) => 174 - ((value - low) / (high - low)) * 142;
-  const axis = (value: number) =>
-    Math.abs(value) >= 1000
-      ? value.toLocaleString("en-IN", { maximumFractionDigits: 0 })
-      : value.toFixed(1);
+  const y = (value: number) =>
+    174 - ((value * scale - low) / (high - low)) * 142;
+  const axis = (value: number) => number(value);
   return (
     <figure className="mt-5 min-w-0">
       <figcaption className="text-sm font-medium mb-2">{title}</figcaption>
       <p className="text-[11px] text-muted-foreground mb-2">
-        {selectedRows[0]?.unit} · observed dates only ·{" "}
+        {chartUnit} · observed dates only ·{" "}
         {zeroBase ? "zero included" : "non-zero vertical scale"}
       </p>
       {expandable && (
         <Dialog>
-          <DialogTrigger className="text-xs text-primary underline mb-2 min-h-8">
-            Expand chart · {title}
-          </DialogTrigger>
+          <div className="mb-2 flex justify-end">
+            <DashboardExpandTrigger title={title} />
+          </div>
           <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>
@@ -152,7 +171,11 @@ export default function History({
           fill="currentColor"
           className="text-muted-foreground"
         >
-          {dates[0]}
+          {dashboardDateLabel(
+            dates[0]!,
+            selectedRows.find((row) => row.period_end === dates[0])
+              ?.period_label,
+          )}
         </text>
         <text
           x="548"
@@ -162,7 +185,12 @@ export default function History({
           fill="currentColor"
           className="text-muted-foreground"
         >
-          {dates[dates.length - 1]}
+          {dashboardDateLabel(
+            dates[dates.length - 1]!,
+            selectedRows.find(
+              (row) => row.period_end === dates[dates.length - 1],
+            )?.period_label,
+          )}
         </text>
       </svg>
       <div

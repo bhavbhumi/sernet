@@ -5,12 +5,15 @@ import {
   DialogContent,
   DialogTitle,
   DialogDescription,
-  DialogTrigger,
 } from "@/components/ui/dialog";
-import { DashboardSeriesLegend } from "./DashboardPrimitives";
+import {
+  DashboardExpandTrigger,
+  DashboardSeriesLegend,
+} from "./DashboardPrimitives";
 import {
   dashboardDirectionClass,
   dashboardSeriesStyle,
+  dashboardDateLabel,
 } from "@/lib/dashboardPresentation";
 import {
   marketChange,
@@ -43,7 +46,9 @@ export function Trend({
 }) {
   const change = marketChange(rows, metric);
   return (
-    <p className="text-xs text-muted-foreground mt-2">
+    <p
+      className={`text-xs mt-2 ${dashboardDirectionClass(change?.value ?? 0)}`}
+    >
       {change
         ? `${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${number(Math.abs(change.value))} ${displayUnit(change.unit)}` : ""} vs ${change.previous}`
         : "Verified comparison pending"}
@@ -519,7 +524,11 @@ export function History({
           fill="currentColor"
           className="text-muted-foreground"
         >
-          {dates[0]}
+          {dashboardDateLabel(
+            dates[0]!,
+            selectedRows.find((row) => row.period_end === dates[0])
+              ?.period_label,
+          )}
         </text>
         <text
           x="548"
@@ -529,7 +538,12 @@ export function History({
           fill="currentColor"
           className="text-muted-foreground"
         >
-          {dates[dates.length - 1]}
+          {dashboardDateLabel(
+            dates[dates.length - 1]!,
+            selectedRows.find(
+              (row) => row.period_end === dates[dates.length - 1],
+            )?.period_label,
+          )}
         </text>
       </svg>
       <p
@@ -674,7 +688,7 @@ export function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
     <div className="mt-4">
       <div className="flex flex-wrap justify-between gap-2">
         <h4 className="text-sm font-medium">
-          Sector rotation · quarter heat map
+          Sector performance · quarter heat map
         </h4>
         <span className="text-[11px] text-muted-foreground">
           01 Oct → 24 Dec 2026
@@ -690,9 +704,9 @@ export function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
           const week = marketChange(rows, metric);
           const tone = quarter
             ? quarter.value > 0
-              ? "bg-success/10 border-success/20"
+              ? "bg-primary/10 border-primary/20"
               : quarter.value < 0
-                ? "bg-destructive/10 border-destructive/20"
+                ? "bg-stat-purple/10 border-stat-purple/20"
                 : "bg-muted/30"
             : "bg-muted/30";
           return (
@@ -701,7 +715,7 @@ export function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
               search={{
                 tab: "markets",
                 dimension: "equity",
-                view: "Sector Rotation",
+                view: "Sector Performance",
                 chart: metric,
               }}
               key={metric}
@@ -850,9 +864,9 @@ export function Chart({
         zeroBase={zeroBase}
       />
       <Dialog>
-        <DialogTrigger className="mt-3 min-h-11 text-xs text-primary underline">
-          Expand chart
-        </DialogTrigger>
+        <div className="mt-3 flex justify-end">
+          <DashboardExpandTrigger title={title} />
+        </div>
         <DialogContent className="max-w-5xl w-[calc(100%_-_2rem)] max-h-[90vh] overflow-y-auto">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>

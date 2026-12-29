@@ -8,7 +8,7 @@ export const marketViews = {
     "Indices",
     "Institutional Flows",
     "Derivatives",
-    "Sector Rotation",
+    "Sector Performance",
     "Context",
     "Data & Sources",
   ],
@@ -62,8 +62,13 @@ export function marketView(
   asset: MarketAsset,
   value: string | undefined,
 ): string {
-  return (marketViews[asset] as readonly string[]).includes(value ?? "")
-    ? value!
+  // Preserve previously shared links while using the more precise public label.
+  const normalized =
+    asset === "equity" && value === "Sector Rotation"
+      ? "Sector Performance"
+      : value;
+  return (marketViews[asset] as readonly string[]).includes(normalized ?? "")
+    ? normalized!
     : "Overview";
 }
 export const comparisonGroups = {

@@ -7,7 +7,7 @@ import {
   fundMonthlyInsight,
   sipParticipation,
 } from "./fundsDashboard";
-import { formatMetric } from "./fundsPresentation";
+import { formatMetric, formatSignedMetric } from "./fundsPresentation";
 import type { MacroObservation } from "./macroDashboard";
 
 const row = (
@@ -37,6 +37,13 @@ describe("Funds dashboard comparisons", () => {
       "1.90 lakh",
     );
     expect(formatMetric(row("sif_debt_aum", 0))).toBe("₹0.00 crore");
+    expect(formatSignedMetric(row("mf_equity_flow", 12))).toBe("+₹12.00 crore");
+    expect(formatSignedMetric(row("mf_equity_flow", -12))).toBe(
+      "−₹12.00 crore",
+    );
+    expect(formatSignedMetric(row("mf_equity_flow", 0))).toContain(
+      "reported zero",
+    );
   });
   it("reconciles omitted AUM against the same-month denominator", () => {
     const composition = fundComposition(

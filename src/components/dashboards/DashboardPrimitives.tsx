@@ -1,5 +1,6 @@
-import { ChevronRight, type LucideIcon } from "lucide-react";
+import { ChevronRight, Maximize2, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { DialogTrigger } from "@/components/ui/dialog";
 import { dashboardSeriesStyle } from "@/lib/dashboardPresentation";
 
 export function DashboardTileContent({
@@ -89,5 +90,18 @@ export function DashboardSeriesLegend({
         );
       })}
     </div>
+  );
+}
+
+/** One accessible, touch-sized expand action for every dashboard chart. */
+export function DashboardExpandTrigger({ title }: { title: string }) {
+  return (
+    <DialogTrigger
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+      aria-label={`Expand chart: ${title}`}
+      title={`Expand chart: ${title}`}
+    >
+      <Maximize2 className="h-4 w-4" aria-hidden="true" />
+    </DialogTrigger>
   );
 }

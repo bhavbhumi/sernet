@@ -32,6 +32,7 @@ describe("Markets V2 workspace safeguards", () => {
     expect(marketView("equity", "Institutional Flows")).toBe(
       "Institutional Flows",
     );
+    expect(marketView("equity", "Sector Rotation")).toBe("Sector Performance");
     expect(Object.keys(marketViews)).toHaveLength(5);
   });
   it("refuses mixed asset classes, rates, duplicate or single indicators", () => {

@@ -1,6 +1,12 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { getRouteApi, Link, useHydrated } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronRight, Layers3, Wallet } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronRight,
+  Layers3,
+  Wallet,
+} from "lucide-react";
 import { lazy, Suspense, type ReactNode } from "react";
 import {
   name,
@@ -8,13 +14,21 @@ import {
   colors,
   number,
   signed,
+  formatSignedMetric,
 } from "@/lib/fundsPresentation";
 import { DashboardChangeNote } from "./DashboardPrimitives";
 import {
   dashboardTileClass,
   dashboardDirectionClass,
+  dashboardDirectionColor,
 } from "@/lib/dashboardPresentation";
 import { SystematicPlanFlows } from "./SystematicPlanFlows";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   categoryShare,
   fundComposition,
@@ -501,7 +515,22 @@ function Composition({
   );
 }
 function FlowRadar({ rows }: { rows: MacroObservation[] }) {
-  const total = latestObservation(rows, "mf_net_flow");
+  const search = route.useSearch();
+  const periods = [
+    ...new Set(
+      rows
+        .filter((row) => row.metric === "mf_net_flow")
+        .map((row) => row.period_end),
+    ),
+  ]
+    .sort()
+    .reverse();
+  const selectedPeriod = periods.includes(search.month ?? "")
+    ? search.month!
+    : periods[0];
+  const total = rows.find(
+    (row) => row.metric === "mf_net_flow" && row.period_end === selectedPeriod,
+  );
   const selected = mfFlowMetrics.map((metric) =>
     rows.find(
       (row) =>
@@ -513,10 +542,49 @@ function FlowRadar({ rows }: { rows: MacroObservation[] }) {
   const max = Math.max(1, ...selected.map((row) => Math.abs(row?.value ?? 0)));
   return (
     <section aria-label="Capital Flow Radar" className="mt-5">
-      <h4 className="text-sm font-semibold">Capital Flow Radar</h4>
-      <p className="text-xs text-muted-foreground mt-1">
-        {total?.period_label ?? "Pending"} · selected categories · ₹ crore
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h4 className="text-sm font-semibold">Capital Flow Radar</h4>
+          <p className="text-xs text-muted-foreground mt-1">
+            {total?.period_label ?? "Pending"} · selected categories · ₹ crore
+          </p>
+        </div>
+        {periods.length > 1 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-xs"
+              aria-label="Select capital flow observation month"
+            >
+              {total?.period_label ?? "Select month"}
+              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {periods.map((period) => {
+                const row = rows.find(
+                  (item) =>
+                    item.metric === "mf_net_flow" && item.period_end === period,
+                );
+                return (
+                  <DropdownMenuItem key={period} asChild>
+                    <Link
+                      to="/dashboards"
+                      search={{
+                        tab: "funds",
+                        dimension: "mutual-funds",
+                        view: "Category Intelligence",
+                        month: period,
+                        ...(search.period ? { period: search.period } : {}),
+                      }}
+                    >
+                      {row?.period_label ?? period}
+                    </Link>
+                  </DropdownMenuItem>
+                );
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      </div>
       <div className="flex justify-between text-[11px] text-muted-foreground mt-4">
         <span>← Net outflow</span>
         <span>Net inflow →</span>
@@ -528,18 +596,17 @@ function FlowRadar({ rows }: { rows: MacroObservation[] }) {
             <div key={metric}>
               <div className="flex justify-between gap-3 text-xs">
                 <span>{name(metric)}</span>
-                <span className="tabular-nums">
-                  {row
-                    ? `${row.value > 0 ? "+" : ""}${formatMetric(row)}`
-                    : "Pending"}
+                <span className="tabular-nums text-right">
+                  {formatSignedMetric(row)}
                 </span>
               </div>
               <div className="relative mt-1 h-4 bg-muted/40 rounded-sm">
                 <span className="absolute inset-y-0 left-1/2 border-l border-foreground/40" />
-                {row && (
+                {row && row.value !== 0 && (
                   <span
-                    className="absolute inset-y-0 rounded-sm bg-primary/70"
+                    className="absolute inset-y-0 rounded-sm"
                     style={{
+                      backgroundColor: dashboardDirectionColor(row.value),
                       width: `${(Math.abs(row.value) / max) * 50}%`,
                       left:
                         row.value >= 0
@@ -554,12 +621,107 @@ function FlowRadar({ rows }: { rows: MacroObservation[] }) {
         })}
       </div>
       <p className="text-[11px] text-muted-foreground mt-3">
-        Signed, zero-centred monthly flows. Selected categories need not sum to
-        industry net flows. Flows do not establish future returns.
+        Signed, zero-centred monthly flows. Blue is inflow and purple is
+        outflow; reported zero is shown explicitly. Selected categories need not
+        sum to industry net flows. Flows do not establish future returns.
       </p>
     </section>
   );
 }
+
+function SipParticipation({ rows }: { rows: MacroObservation[] }) {
+  const outstanding = latestObservation(rows, "sip_accounts");
+  const contributing = latestObservation(rows, "sip_contributing_accounts");
+  const ratio = sipParticipation(rows);
+  if (!outstanding || !contributing) return null;
+  return (
+    <section
+      className="mt-5 rounded-md border border-border bg-muted/20 p-4"
+      aria-label="SIP participation"
+      data-testid="sip-participation"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="text-sm font-semibold">SIP participation</h4>
+        <p className="text-[11px] text-muted-foreground">
+          {outstanding.period_label}
+        </p>
+      </div>
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <p className="text-xs text-muted-foreground">
+          Contributing / outstanding accounts
+        </p>
+        <p className="text-2xl font-semibold tabular-nums">
+          {ratio === null ? "Pending" : `${ratio.toFixed(1)}%`}
+        </p>
+      </div>
+      <div
+        className="mt-2 h-3 overflow-hidden rounded-sm bg-muted"
+        role="meter"
+        aria-label="Contributing SIP accounts as a share of outstanding SIP accounts"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={ratio === null ? undefined : Number(ratio.toFixed(1))}
+      >
+        {ratio !== null && (
+          <div
+            className="h-full bg-primary"
+            style={{ width: `${Math.max(0, Math.min(100, ratio))}%` }}
+          />
+        )}
+      </div>
+      <dl className="mt-4 grid gap-2 sm:grid-cols-2">
+        <div>
+          <dt className="text-[11px] text-muted-foreground">
+            Outstanding SIP accounts
+          </dt>
+          <dd className="mt-1 text-sm font-semibold tabular-nums">
+            {formatMetric(outstanding)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-[11px] text-muted-foreground">
+            Contributing SIP accounts
+          </dt>
+          <dd className="mt-1 text-sm font-semibold tabular-nums">
+            {formatMetric(contributing)}
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+        Account counts are not unique investor counts. Completed plans are not
+        necessarily investor withdrawals.
+      </p>
+    </section>
+  );
+}
+
+function DevelopmentCard({
+  title,
+  children,
+  search,
+}: {
+  title: string;
+  children: ReactNode;
+  search: { tab: string; dimension?: string; view?: string; chart?: string };
+}) {
+  return (
+    <article className="rounded-md border border-border bg-muted/20 p-4">
+      <h3 className="text-sm font-semibold">{title}</h3>
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+        {children}
+      </p>
+      <Link
+        to="/dashboards"
+        search={search}
+        className="mt-3 inline-flex items-center gap-1 text-xs text-primary"
+      >
+        View related data{" "}
+        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+      </Link>
+    </article>
+  );
+}
+
 const route = getRouteApi("/dashboards");
 export function FundsDashboard() {
   const { data: rows } = useSuspenseQuery(fundsDashboardQuery);
@@ -812,12 +974,37 @@ export function FundsDashboard() {
               </h2>
               {developments ? (
                 <>
-                  <DashboardChangeNote>
-                    {fundMonthlyInsight(rows, "mf")}
-                  </DashboardChangeNote>
-                  <DashboardChangeNote>
-                    {fundMonthlyInsight(rows, "sif")}
-                  </DashboardChangeNote>
+                  <div className="mt-4 grid gap-3 md:grid-cols-2">
+                    <DevelopmentCard
+                      title="Mutual Fund Industry"
+                      search={link("mutual-funds", "Overview")}
+                    >
+                      {fundMonthlyInsight(rows, "mf")}
+                    </DevelopmentCard>
+                    <DevelopmentCard
+                      title="Capital Flow Developments"
+                      search={link("mutual-funds", "Category Intelligence")}
+                    >
+                      {latestObservation(rows, "mf_net_flow")
+                        ? `${latestObservation(rows, "mf_net_flow")!.period_label}: reported net industry flow ${formatSignedMetric(latestObservation(rows, "mf_net_flow"))}. Category flows are shown separately and do not represent the whole industry by themselves.`
+                        : "A verified monthly industry flow observation is pending."}
+                    </DevelopmentCard>
+                    <DevelopmentCard
+                      title="Systematic Investing"
+                      search={link("mutual-funds", "Systematic Plans", "SIP")}
+                    >
+                      {latestObservation(rows, "sip_contribution")
+                        ? `${latestObservation(rows, "sip_contribution")!.period_label}: SIP gross contributions were ${formatMetric(latestObservation(rows, "sip_contribution"))}. Contributing accounts represent ${sipParticipation(sip)?.toFixed(1) ?? "a pending share"}% of outstanding accounts; accounts are not unique investors.`
+                        : "Verified SIP contribution observations are pending."}
+                    </DevelopmentCard>
+                    <DevelopmentCard
+                      title="SIF Industry Expansion"
+                      search={link("sif", "Strategy Intelligence")}
+                    >
+                      {fundMonthlyInsight(rows, "sif")} Strategy composition is
+                      reported separately; no MF/SIF aggregation is implied.
+                    </DevelopmentCard>
+                  </div>
                   <p className="text-xs text-muted-foreground mt-4">
                     Monthly observations, not a regulatory news feed. Index
                     Funds and ETF classification is separately comparable from
@@ -855,35 +1042,37 @@ export function FundsDashboard() {
                     ))}
                   </nav>
                   <h3 className="text-sm font-semibold">{view}</h3>
-                  {view !== "Overview" && view !== "Data & Sources" && (
-                    <nav
-                      aria-label="Funds history period"
-                      className="flex gap-2 mt-3"
-                    >
-                      {[
-                        { id: "all", title: "Available history" },
-                        { id: "6m", title: "Last 6 observations" },
-                        { id: "3m", title: "Last 3 observations" },
-                      ].map((item) => (
-                        <Link
-                          key={item.id}
-                          to="/dashboards"
-                          search={{
-                            ...link(family!, view, search.chart),
-                            period: item.id,
-                          }}
-                          aria-current={
-                            (search.period ?? "all") === item.id
-                              ? "page"
-                              : undefined
-                          }
-                          className="text-[11px] border border-border rounded-md px-2 py-2 hover:bg-muted"
-                        >
-                          {item.title}
-                        </Link>
-                      ))}
-                    </nav>
-                  )}
+                  {view !== "Overview" &&
+                    view !== "Data & Sources" &&
+                    !(view === "Systematic Plans" && plan !== "SIP") && (
+                      <nav
+                        aria-label="Funds history period"
+                        className="flex gap-2 mt-3"
+                      >
+                        {[
+                          { id: "all", title: "Available history" },
+                          { id: "6m", title: "Last 6 observations" },
+                          { id: "3m", title: "Last 3 observations" },
+                        ].map((item) => (
+                          <Link
+                            key={item.id}
+                            to="/dashboards"
+                            search={{
+                              ...link(family!, view, search.chart),
+                              period: item.id,
+                            }}
+                            aria-current={
+                              (search.period ?? "all") === item.id
+                                ? "page"
+                                : undefined
+                            }
+                            className={`text-[11px] border rounded-md px-3 py-2 min-h-11 ${(search.period ?? "all") === item.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted"}`}
+                          >
+                            {item.title}
+                          </Link>
+                        ))}
+                      </nav>
+                    )}
                   {view === "Overview" && (
                     <>
                       {metricStrip(family === "sif" ? sifMetrics : mfMetrics)}
@@ -1064,12 +1253,8 @@ export function FundsDashboard() {
                       <SystematicPlanFlows selected={plan} />
                       {plan === "SIP" && (
                         <>
+                          <SipParticipation rows={sip} />
                           {metricStrip(sipMetrics, sip)}
-                          <p className="text-sm mt-4">
-                            Contributing / outstanding:{" "}
-                            {sipParticipation(sip)?.toFixed(1) ?? "Pending"}% ·
-                            same-month account counts, not unique investors.
-                          </p>
                           <div className="grid xl:grid-cols-2 gap-5">
                             <History
                               rows={history}
@@ -1130,13 +1315,35 @@ export function FundsDashboard() {
                     Available histories are not full long-term records. Missing
                     values are not zero; no interpolation is used.
                   </p>
-                  <Link
-                    to="/insights"
-                    className="inline-flex items-center gap-2 text-xs text-primary mt-4"
+                  <nav
+                    aria-label="Funds related context"
+                    className="mt-5 border-t border-border pt-4"
                   >
-                    Read SERNET investor education{" "}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
+                    <h3 className="text-xs font-semibold">Related context</h3>
+                    <p className="mt-1 text-[11px] text-muted-foreground">
+                      Associations for exploration, not demonstrated causation
+                      or investment signals.
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <Link
+                        to="/dashboards"
+                        search={{
+                          tab: "markets",
+                          dimension: family === "sif" ? "debt" : "equity",
+                          view: "Overview",
+                        }}
+                        className="text-xs text-primary underline"
+                      >
+                        Markets · {family === "sif" ? "Debt" : "Equity"}
+                      </Link>
+                      <Link
+                        to="/insights"
+                        className="inline-flex items-center gap-1 text-xs text-primary underline"
+                      >
+                        SERNET Insights <ArrowUpRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+                  </nav>
                 </>
               )}
             </section>

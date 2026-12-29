@@ -68,3 +68,12 @@ export function formatMetric(row?: MacroObservation) {
       : `${number(row.value * 10)} lakh`;
   return `${number(row.value, row.unit)} ${row.unit}`;
 }
+
+/** Signed flow values keep the reported currency unit and explicit zero state. */
+export function formatSignedMetric(row?: MacroObservation) {
+  if (!row) return "Pending";
+  const absolute = { ...row, value: Math.abs(row.value) };
+  const value = formatMetric(absolute);
+  if (row.value === 0) return `${value} · reported zero`;
+  return `${row.value > 0 ? "+" : "−"}${value}`;
+}

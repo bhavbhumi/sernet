@@ -29,3 +29,28 @@ export function dashboardDirectionClass(value: number) {
       ? "text-stat-purple"
       : "text-muted-foreground";
 }
+
+/** Inline SVG bars use the same neutral direction colours as text indicators. */
+export function dashboardDirectionColor(value: number) {
+  return value > 0
+    ? "hsl(var(--primary))"
+    : value < 0
+      ? "hsl(var(--stat-purple))"
+      : "hsl(var(--muted-foreground))";
+}
+
+/** Short axis labels keep monthly and weekly observations readable on phones. */
+export function dashboardDateLabel(date: string, periodLabel?: string) {
+  const label = periodLabel?.trim() ?? "";
+  if (/^(Q[1-4]|H[12]|FY)/i.test(label)) return label;
+  const monthOnly = /^([A-Za-z]+)\s+(\d{4})$/.exec(label);
+  const parsed = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return label || date;
+  const month = new Intl.DateTimeFormat("en-IN", {
+    month: "short",
+    timeZone: "UTC",
+  }).format(parsed);
+  const year = String(parsed.getUTCFullYear()).slice(-2);
+  if (monthOnly) return `${month} '${year}`;
+  return `${parsed.getUTCDate()} ${month} '${year}`;
+}
