@@ -1,0 +1,1 @@
+ALTER TABLE public.dashboard_observations DROP CONSTRAINT dashboard_observations_check; ALTER TABLE public.dashboard_observations ADD CONSTRAINT dashboard_observations_release_period_check CHECK (release_date >= period_end OR metric IN ('repo','sdf','msf','crr','slr','us_lower','us_upper'));

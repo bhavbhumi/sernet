@@ -24,17 +24,26 @@ export async function readMacroDashboard(): Promise<MacroObservation[]> {
       },
     },
   });
-  // The security-invoker view limits each of the 16 metrics to 24 observations.
-  const { data, error } = await client
-    .from("macro_dashboard_history")
-    .select(
-      "metric,period_end,period_label,value,unit,release_date,source_name,source_url,note,verified_on",
-    )
-    .order("metric")
-    .order("period_end")
-    .limit(384);
-  if (error)
-    throw new Error("Verified Macro figures are temporarily unavailable");
+  // 67 supported metrics × 24 periods = 1,608 maximum rows. Page beneath the
+  // Data API cap so expanding coverage cannot silently truncate later metrics.
+  const data = [];
+  let offset = 0;
+  while (offset < 1608) {
+    const { data: page, error } = await client
+      .from("macro_dashboard_history")
+      .select(
+        "metric,period_end,period_label,value,unit,release_date,source_name,source_url,note,verified_on",
+      )
+      .order("metric")
+      .order("period_end")
+      .order("id")
+      .range(offset, Math.min(offset + 199, 1607));
+    if (error)
+      throw new Error("Verified Macro figures are temporarily unavailable");
+    if (!page?.length) break;
+    data.push(...page);
+    offset += page.length;
+  }
   return (data ?? []).flatMap((row) =>
     row.metric &&
     row.period_end &&

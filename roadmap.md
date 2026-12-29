@@ -1,5 +1,13 @@
 # Roadmap
 
+## Macro dashboard — ordered seven-section review
+
+- [x] Record the requested order, indicator scope, release cadence and concise summaries
+- [x] Reorganise overview and seven sections; distinguish trade balance/current account and monthly activity/quarterly growth
+- [x] Expand to 135 official-source observations across 67 indicators, including RBI/Fed policy, fiscal accounts, CPI/WPI divisions, core industries, trade, quarterly current account and weekly reserves; label incomplete histories
+- [x] Ten numerical/date tests and changed-file lint pass; platform build clean; four viewport checks, source tables, section navigation, ≤3-line summaries and light/dark themes pass; independent review clean; verified-only RLS and bounded history preserved
+- [ ] Automatic release-specific ingestion remains separate from this UI review; requires validated official-source importers
+
 ## Resources Dashboards — Macro pilot
 
 - [x] Record Macro-first scope, MF/SIF-only Funds phase and deferred article archiving
@@ -7,7 +15,9 @@
 - [x] Add Resources → Dashboards, Macro/Markets/Funds navigation, metric cards, comparison charts, source tables and explanatory links
 - [x] Desktop/tablet/phone checks at 1280, 951, 390 and 360px pass; tabs/reload/navigation/source tables, dark theme, reading links and failure/retry pass; four numerical tests and changed-file lint pass; independent review clean; public reads work and anonymous updates cannot match verified rows
 - [ ] Markets and Funds (MF/SIF); waiting for Macro review before expansion
-- [ ] Extend Macro history/coverage and establish source-specific scheduled updates; waiting for first-page review
+- [x] Extend Macro coverage to the approved seven-section review with verified official figures and available histories
+- [ ] Establish source-specific scheduled updates; automatic ingestion is not enabled in this UI review and requires validated source importers
+- [ ] Further consecutive-period/component histories and monthly services activity; waiting for comparable, verified official series and display-rights confirmation
 - [ ] Archive replaced routine statistical articles only once dashboards are complete and verified
 
 ## Macro & Markets editorial grouping — 29 December 2026

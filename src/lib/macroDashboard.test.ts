@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   barScale,
+  lineDomain,
   latestObservation,
   pointChange,
+  changeLabel,
+  fiscalProgress,
+  usPolicyRange,
   type MacroObservation,
 } from "./macroDashboard";
 const row = (
@@ -22,6 +26,11 @@ const row = (
   verified_on: "2026-12-29",
 });
 describe("Macro dashboard comparisons", () => {
+  it("shows small US policy changes on a labelled non-zero line axis", () => {
+    expect(lineDomain([4, 4.25])).toEqual({ low: 3.975, high: 4.275 });
+    expect(lineDomain([-19.2, -18.8]).high).toBeLessThan(0);
+    expect(lineDomain([3, 3]).high).toBeGreaterThan(lineDomain([3, 3]).low);
+  });
   it("uses reporting period rather than array order or release date", () => {
     expect(
       latestObservation(
@@ -29,6 +38,18 @@ describe("Macro dashboard comparisons", () => {
         "cpi",
       )?.value,
     ).toBe(6.17);
+  });
+  it("keeps a next-day policy effective date distinct from its announcement", () => {
+    const policy = {
+      ...row("2026-12-10", 4.25, "us_upper"),
+      release_date: "2026-12-09",
+    };
+    expect(latestObservation([policy], "us_upper")?.period_end).toBe(
+      "2026-12-10",
+    );
+    expect(latestObservation([policy], "us_upper")?.release_date).toBe(
+      "2026-12-09",
+    );
   });
   it("compares inflation rates in percentage points", () => {
     expect(
@@ -45,5 +66,56 @@ describe("Macro dashboard comparisons", () => {
     expect(scale.position(0)).toBe(scale.zero);
     expect(scale.position(9.8)).toBe(100);
     expect(scale.zero).toBeGreaterThan(0);
+  });
+  it("distinguishes missing history, unchanged rates and rising rates", () => {
+    expect(changeLabel([row("2026-12-04", 6, "repo")], "repo")).toBe(
+      "Comparison awaiting verified history",
+    );
+    expect(
+      changeLabel(
+        [row("2026-10-07", 5.5, "repo"), row("2026-12-04", 6, "repo")],
+        "repo",
+      ),
+    ).toBe("Up 0.50 pp vs 2026-10-07");
+    expect(
+      changeLabel(
+        [row("2026-11-13", 3, "crr"), row("2026-12-11", 3, "crr")],
+        "crr",
+      ),
+    ).toBe("Unchanged vs 2026-11-13");
+  });
+  it("compares fiscal actuals against the annual amount, not GDP", () => {
+    const actual = {
+      ...row("2026-10-31", 954370, "fiscal_deficit"),
+      unit: "₹ crore",
+    };
+    const target = {
+      ...row("2026-10-31", 1695768, "fiscal_target"),
+      unit: "₹ crore",
+    };
+    expect(fiscalProgress([actual, target])?.percent).toBeCloseTo(56.3, 1);
+    expect(
+      fiscalProgress([actual, { ...target, period_end: "2025-10-31" }]),
+    ).toBeNull();
+    expect(fiscalProgress([actual, { ...target, value: 0 }])).toBeNull();
+  });
+  it("never labels an amount change as percentage points", () => {
+    const values = [
+      row("2025-11-30", -7.74, "trade_balance"),
+      row("2026-11-30", -33.54, "trade_balance"),
+    ].map((r) => ({ ...r, unit: "US$ bn" }));
+    expect(changeLabel(values, "trade_balance")).toBe(
+      "Down 25.80 US$ bn vs 2025-11-30",
+    );
+    expect(pointChange(values, "trade_balance")).toBeNull();
+  });
+  it("requires matching dates and ordered boundaries for the US range", () => {
+    const lower = row("2026-12-10", 4, "us_lower");
+    const upper = row("2026-12-10", 4.25, "us_upper");
+    expect(usPolicyRange([lower, upper])).toEqual({ lower, upper });
+    expect(
+      usPolicyRange([lower, { ...upper, period_end: "2026-10-29" }]),
+    ).toBeNull();
+    expect(usPolicyRange([lower, { ...upper, value: 3.75 }])).toBeNull();
   });
 });
