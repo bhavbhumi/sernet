@@ -1,5 +1,11 @@
 # Roadmap
 
+## Markets V2 design approval
+
+- [x] Read both supplied reviews, confirm the current 28 charts/20 tables in the preview and map preservation requirements
+- [x] Present desktop/mobile design, comparison safeguards and implementation acceptance checks
+- [ ] Implement and verify Markets V2; awaiting approval of the requested design-first step
+
 ## Macro V2 presentation pilot
 
 - [x] Compact navigable overview and URL-backed focused workspace; preserve all 67 existing indicators and evidence
