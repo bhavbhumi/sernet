@@ -379,6 +379,20 @@
       "when": 1798452503020,
       "tag": "0053_verify_current_access_with_rollback_fixtures",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798528805889,
+      "tag": "0054_create_macro_dashboard_observations",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1798528834892,
+      "tag": "0055_bound_macro_dashboard_history",
+      "breakpoints": true
     }
   ]
 }

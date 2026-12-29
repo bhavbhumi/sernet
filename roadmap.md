@@ -1,5 +1,15 @@
 # Roadmap
 
+## Resources Dashboards — Macro pilot
+
+- [x] Record Macro-first scope, MF/SIF-only Funds phase and deferred article archiving
+- [x] Verify and store official MoSPI/RBI figures with dates, units and sources; add verified-only public reads and bounded history
+- [x] Add Resources → Dashboards, Macro/Markets/Funds navigation, metric cards, comparison charts, source tables and explanatory links
+- [x] Desktop/tablet/phone checks at 1280, 951, 390 and 360px pass; tabs/reload/navigation/source tables, dark theme, reading links and failure/retry pass; four numerical tests and changed-file lint pass; independent review clean; public reads work and anonymous updates cannot match verified rows
+- [ ] Markets and Funds (MF/SIF); waiting for Macro review before expansion
+- [ ] Extend Macro history/coverage and establish source-specific scheduled updates; waiting for first-page review
+- [ ] Archive replaced routine statistical articles only once dashboards are complete and verified
+
 ## Macro & Markets editorial grouping — 29 December 2026
 
 - [x] Record approved exact scope and identify flagged candidates to hold

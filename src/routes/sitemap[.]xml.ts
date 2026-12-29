@@ -23,6 +23,7 @@ const STATIC_PATHS = [
   "/calculators/brokerage",
   "/calculators/margin",
   "/calendars",
+  "/dashboards",
   "/market-holidays",
   "/economic-calendar",
   "/tickfunds",

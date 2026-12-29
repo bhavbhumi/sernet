@@ -17,6 +17,7 @@ import { Route as ComplaintsRouteImport } from './routes/complaints'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreditClaimRouteImport } from './routes/credit-claim'
 import { Route as CsrRouteImport } from './routes/csr'
+import { Route as DashboardsRouteImport } from './routes/dashboards'
 import { Route as DisclosureRouteImport } from './routes/disclosure'
 import { Route as DownloadsRouteImport } from './routes/downloads'
 import { Route as EconomicCalendarRouteImport } from './routes/economic-calendar'
@@ -198,6 +199,11 @@ const CreditClaimRoute = CreditClaimRouteImport.update({
 const CsrRoute = CsrRouteImport.update({
   id: '/csr',
   path: '/csr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardsRoute = DashboardsRouteImport.update({
+  id: '/dashboards',
+  path: '/dashboards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclosureRoute = DisclosureRouteImport.update({
@@ -965,6 +971,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/credit-claim': typeof CreditClaimRoute
   '/csr': typeof CsrRoute
+  '/dashboards': typeof DashboardsRoute
   '/disclosure': typeof DisclosureRoute
   '/downloads': typeof DownloadsRoute
   '/economic-calendar': typeof EconomicCalendarRoute
@@ -1117,6 +1124,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/credit-claim': typeof CreditClaimRoute
   '/csr': typeof CsrRoute
+  '/dashboards': typeof DashboardsRoute
   '/disclosure': typeof DisclosureRoute
   '/downloads': typeof DownloadsRoute
   '/economic-calendar': typeof EconomicCalendarRoute
@@ -1270,6 +1278,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/credit-claim': typeof CreditClaimRoute
   '/csr': typeof CsrRoute
+  '/dashboards': typeof DashboardsRoute
   '/disclosure': typeof DisclosureRoute
   '/downloads': typeof DownloadsRoute
   '/economic-calendar': typeof EconomicCalendarRoute
@@ -1424,6 +1433,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/credit-claim'
     | '/csr'
+    | '/dashboards'
     | '/disclosure'
     | '/downloads'
     | '/economic-calendar'
@@ -1576,6 +1586,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/credit-claim'
     | '/csr'
+    | '/dashboards'
     | '/disclosure'
     | '/downloads'
     | '/economic-calendar'
@@ -1728,6 +1739,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/credit-claim'
     | '/csr'
+    | '/dashboards'
     | '/disclosure'
     | '/downloads'
     | '/economic-calendar'
@@ -1881,6 +1893,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CreditClaimRoute: typeof CreditClaimRoute
   CsrRoute: typeof CsrRoute
+  DashboardsRoute: typeof DashboardsRoute
   DisclosureRoute: typeof DisclosureRoute
   DownloadsRoute: typeof DownloadsRoute
   EconomicCalendarRoute: typeof EconomicCalendarRoute
@@ -2081,6 +2094,13 @@ declare module '@tanstack/react-router' {
       path: '/csr'
       fullPath: '/csr'
       preLoaderRoute: typeof CsrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboards': {
+      id: '/dashboards'
+      path: '/dashboards'
+      fullPath: '/dashboards'
+      preLoaderRoute: typeof DashboardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclosure': {
@@ -3089,6 +3109,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CreditClaimRoute: CreditClaimRoute,
   CsrRoute: CsrRoute,
+  DashboardsRoute: DashboardsRoute,
   DisclosureRoute: DisclosureRoute,
   DownloadsRoute: DownloadsRoute,
   EconomicCalendarRoute: EconomicCalendarRoute,

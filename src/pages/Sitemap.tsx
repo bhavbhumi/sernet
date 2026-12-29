@@ -50,6 +50,7 @@ const sitemapSections = [
       { label: "Brokerage Calculator", href: "/calculators/brokerage" },
       { label: "Margin Calculator", href: "/calculators/margin" },
       { label: "Calendars", href: "/calendars" },
+      { label: "Dashboards", href: "/dashboards" },
       { label: "Market Holidays", href: "/market-holidays" },
       { label: "Economic Calendar", href: "/economic-calendar" },
     ],

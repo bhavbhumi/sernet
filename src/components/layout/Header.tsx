@@ -58,6 +58,7 @@ const menuSections: { titleKey: string; links: MenuLink[] }[] = [
   {
     titleKey: "menu.resources",
     links: [
+      { name: "Dashboards", href: "/dashboards", external: false },
       { nameKey: "menu.calculators", href: "/calculators", external: false },
       { nameKey: "menu.calendars", href: "/calendars", external: false },
       { nameKey: "menu.downloads", href: "/downloads", external: false },

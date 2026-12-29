@@ -1,0 +1,3 @@
+CREATE VIEW public.macro_dashboard_history WITH (security_invoker=true) AS SELECT id, metric, period_end, period_label, value, unit, release_date, source_name, source_url, note, verified_on FROM (SELECT o.*, row_number() OVER (PARTITION BY metric ORDER BY period_end DESC, id) AS recency FROM public.dashboard_observations o WHERE verified_on IS NOT NULL AND metric IN ('cpi','food','rural_cpi','urban_cpi','gdp','primary_gva','secondary_gva','tertiary_gva','iip','mining_iip','manufacturing_iip','electricity_iip','water_iip','repo','sdf','msf')) ranked WHERE recency<=24;
+GRANT SELECT ON public.macro_dashboard_history TO anon, authenticated;
+GRANT ALL ON public.macro_dashboard_history TO service_role;
