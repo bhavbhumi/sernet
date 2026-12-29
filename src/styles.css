@@ -33,6 +33,8 @@
   --color-popover-foreground: hsl(var(--popover-foreground));
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
+  --color-dashboard-positive: hsl(var(--dashboard-positive));
+  --color-dashboard-negative: hsl(var(--dashboard-negative));
   --color-success: hsl(var(--success));
   --color-success-foreground: hsl(var(--success-foreground));
   --color-warning: hsl(var(--warning));
@@ -159,6 +161,16 @@
   --gradient-cta-wash: linear-gradient(110deg, hsl(var(--primary) / 0.12), hsl(var(--section-alt)) 48%, hsl(var(--success) / 0.08));
   --shadow-elevated: 0 1px 2px hsl(var(--background) / 0.35), 0 4px 8px -4px hsl(var(--background) / 0.5), 0 16px 28px -18px hsl(var(--background) / 0.8);
   --shadow-interaction: 0 2px 4px hsl(var(--background) / 0.4), 0 8px 16px -8px hsl(var(--background) / 0.6), 0 22px 36px -20px hsl(var(--background) / 0.9);
+}
+
+/* Direction colours apply only to dashboards, not the site's status palette. */
+.public-site :is([data-testid="macro-dashboard"], [data-testid="markets-dashboard"], [data-testid="funds-dashboard"]) {
+  --dashboard-positive: 142 76% 29%;
+  --dashboard-negative: 0 74% 42%;
+}
+.dark .public-site :is([data-testid="macro-dashboard"], [data-testid="markets-dashboard"], [data-testid="funds-dashboard"]) {
+  --dashboard-positive: 142 65% 60%;
+  --dashboard-negative: 0 85% 70%;
 }
 
 /* Dashboard text and lines need stronger light-surface contrast without

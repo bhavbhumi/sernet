@@ -365,11 +365,17 @@ function CategoryBreakdown({ rows }: { rows: MacroObservation[] }) {
               >
                 <th className="text-left p-2 font-medium">{category.label}</th>
                 <td className="p-2 tabular-nums">{formatMetric(aum)}</td>
-                <td className="p-2 tabular-nums">{formatMetric(flow)}</td>
+                <td
+                  className={`p-2 tabular-nums ${dashboardDirectionClass(flow?.value ?? 0)}`}
+                >
+                  {formatMetric(flow)}
+                </td>
                 <td className="p-2 tabular-nums">
                   {share === null ? "—" : `${share.toFixed(2)}%`}
                 </td>
-                <td className="p-2 tabular-nums">
+                <td
+                  className={`p-2 tabular-nums ${dashboardDirectionClass(period?.value ?? 0)}`}
+                >
                   {period ? `${signed(period.value)}%` : "—"}
                 </td>
               </tr>
@@ -425,7 +431,11 @@ function SifBreakdown({ rows }: { rows: MacroObservation[] }) {
                 <th className="text-left p-2 font-medium">{strategy.label}</th>
                 <td className="p-2 tabular-nums">{formatMetric(schemes)}</td>
                 <td className="p-2 tabular-nums">{formatMetric(aum)}</td>
-                <td className="p-2 tabular-nums">{formatMetric(flow)}</td>
+                <td
+                  className={`p-2 tabular-nums ${dashboardDirectionClass(flow?.value ?? 0)}`}
+                >
+                  {formatMetric(flow)}
+                </td>
                 <td className="p-2 tabular-nums">
                   {share === null ? "—" : `${share.toFixed(2)}%`}
                 </td>
@@ -601,7 +611,9 @@ function FlowRadar({ rows }: { rows: MacroObservation[] }) {
             <div key={metric}>
               <div className="flex justify-between gap-3 text-xs">
                 <span>{name(metric)}</span>
-                <span className="tabular-nums text-right">
+                <span
+                  className={`tabular-nums text-right ${dashboardDirectionClass(row?.value ?? 0)}`}
+                >
                   {formatSignedMetric(row)}
                 </span>
               </div>
@@ -626,9 +638,9 @@ function FlowRadar({ rows }: { rows: MacroObservation[] }) {
         })}
       </div>
       <p className="text-[11px] text-muted-foreground mt-3">
-        Signed, zero-centred monthly flows. Blue is inflow and purple is
-        outflow; reported zero is shown explicitly. Selected categories need not
-        sum to industry net flows. Flows do not establish future returns.
+        Signed, zero-centred monthly flows. Green is inflow and red is outflow;
+        reported zero is shown explicitly. Selected categories need not sum to
+        industry net flows. Flows do not establish future returns.
       </p>
     </section>
   );
@@ -846,7 +858,9 @@ export function FundsDashboard() {
                             <dt className="text-muted-foreground">
                               {name(metric)}
                             </dt>
-                            <dd className="font-medium tabular-nums">
+                            <dd
+                              className={`font-medium tabular-nums ${metric.endsWith("_flow") ? dashboardDirectionClass(row?.value ?? 0) : ""}`}
+                            >
                               {formatMetric(row)}
                             </dd>
                           </div>

@@ -21,21 +21,21 @@ export function dashboardSeriesStyle(index: number): DashboardSeriesStyle {
   return seriesStyles[safeIndex] ?? seriesStyles[0]!;
 }
 
-/** Direction is not a recommendation: blue up, purple down, muted unchanged. */
+/** Direction is not a recommendation: green up, red down, muted unchanged. */
 export function dashboardDirectionClass(value: number) {
   return value > 0
-    ? "text-primary"
+    ? "text-dashboard-positive"
     : value < 0
-      ? "text-stat-purple"
+      ? "text-dashboard-negative"
       : "text-muted-foreground";
 }
 
-/** Inline SVG bars use the same neutral direction colours as text indicators. */
+/** Signed SVG bars use the same direction colours as text indicators. */
 export function dashboardDirectionColor(value: number) {
   return value > 0
-    ? "hsl(var(--primary))"
+    ? "hsl(var(--dashboard-positive))"
     : value < 0
-      ? "hsl(var(--stat-purple))"
+      ? "hsl(var(--dashboard-negative))"
       : "hsl(var(--muted-foreground))";
 }
 

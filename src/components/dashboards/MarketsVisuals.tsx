@@ -12,6 +12,7 @@ import {
 } from "./DashboardPrimitives";
 import {
   dashboardDirectionClass,
+  dashboardDirectionColor,
   dashboardSeriesStyle,
   dashboardDateLabel,
   dashboardFullDate,
@@ -719,9 +720,9 @@ export function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
           const week = marketChange(rows, metric);
           const tone = quarter
             ? quarter.value > 0
-              ? "bg-primary/10 border-primary/20"
+              ? "bg-dashboard-positive/10 border-dashboard-positive/20"
               : quarter.value < 0
-                ? "bg-stat-purple/10 border-stat-purple/20"
+                ? "bg-dashboard-negative/10 border-dashboard-negative/20"
                 : "bg-muted/30"
             : "bg-muted/30";
           return (
@@ -737,7 +738,9 @@ export function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
               className={`rounded-md border p-3 hover:border-primary focus-visible:outline-primary ${tone}`}
             >
               <p className="text-xs font-medium">{name(metric)}</p>
-              <p className="text-2xl font-semibold mt-2 tabular-nums">
+              <p
+                className={`text-2xl font-semibold mt-2 tabular-nums ${dashboardDirectionClass(quarter?.value ?? 0)}`}
+              >
                 {quarter ? `${signed(quarter.value)}%` : "—"}
               </p>
               <p className="text-[10px] text-muted-foreground">
@@ -747,7 +750,9 @@ export function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
                 {latest ? number(latest.value) : "—"}
               </p>
               <p className="text-[10px] text-muted-foreground">Latest close</p>
-              <p className="text-[11px] text-muted-foreground mt-2">
+              <p
+                className={`text-[11px] mt-2 ${dashboardDirectionClass(week?.value ?? 0)}`}
+              >
                 {week
                   ? `Week: ${signed(week.value)}%`
                   : "Weekly comparison pending"}
@@ -801,8 +806,13 @@ export function CrossPairs({ rows }: { rows: MacroObservation[] }) {
               {latest ? displayUnit(latest.unit) : "—"} · {latest?.period_end}
             </p>
             <p className="text-xs text-muted-foreground mt-2">
-              Week: {week ? `${signed(week.value)}%` : "—"} · Quarter:{" "}
-              {quarter ? `${signed(quarter.value)}%` : "—"}
+              <span className={dashboardDirectionClass(week?.value ?? 0)}>
+                Week: {week ? `${signed(week.value)}%` : "—"}
+              </span>{" "}
+              ·{" "}
+              <span className={dashboardDirectionClass(quarter?.value ?? 0)}>
+                Quarter: {quarter ? `${signed(quarter.value)}%` : "—"}
+              </span>
             </p>
           </div>
         ))}
@@ -837,10 +847,14 @@ export function CrossPairs({ rows }: { rows: MacroObservation[] }) {
                     ? dashboardFullDate(latest.period_end)
                     : "—"}
                 </td>
-                <td className="p-2 tabular-nums">
+                <td
+                  className={`p-2 tabular-nums ${dashboardDirectionClass(week?.value ?? 0)}`}
+                >
                   {week ? `${signed(week.value)}%` : "—"}
                 </td>
-                <td className="p-2 tabular-nums">
+                <td
+                  className={`p-2 tabular-nums ${dashboardDirectionClass(quarter?.value ?? 0)}`}
+                >
                   {quarter ? `${signed(quarter.value)}%` : "—"}
                 </td>
               </tr>
@@ -932,7 +946,7 @@ export function FlowBars({ rows }: { rows: MacroObservation[] }) {
                       <span
                         className="absolute inset-y-1"
                         style={{
-                          background: dashboardSeriesStyle(i).color,
+                          background: dashboardDirectionColor(r.value),
                           left:
                             r.value >= 0
                               ? "50%"
@@ -942,7 +956,9 @@ export function FlowBars({ rows }: { rows: MacroObservation[] }) {
                       />
                     )}
                   </div>
-                  <span className="text-right tabular-nums">
+                  <span
+                    className={`text-right tabular-nums ${dashboardDirectionClass(r?.value ?? 0)}`}
+                  >
                     {r ? signed(r.value) : "Pending"}
                   </span>
                 </div>
@@ -951,12 +967,11 @@ export function FlowBars({ rows }: { rows: MacroObservation[] }) {
           </div>
         ))}
       </div>
-      <DashboardSeriesLegend
-        items={[
-          { key: "fii", label: "FII/FPI" },
-          { key: "dii", label: "DII" },
-        ]}
-      />
+      <p className="mt-3 text-xs text-muted-foreground">
+        <span className="text-dashboard-positive">Green: net buying</span> ·{" "}
+        <span className="text-dashboard-negative">Red: net selling</span>.
+        Colour indicates direction, not investment merit.
+      </p>
     </figure>
   );
 }

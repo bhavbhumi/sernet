@@ -3,7 +3,24 @@ import {
   dashboardValue,
   dashboardTicks,
   dashboardPeriodLabel,
+  dashboardDirectionClass,
+  dashboardDirectionColor,
 } from "./dashboardPresentation";
+
+describe("Dashboard direction colours", () => {
+  it("uses green for positive indicators and signed bars", () => {
+    expect(dashboardDirectionClass(1)).toBe("text-dashboard-positive");
+    expect(dashboardDirectionColor(1)).toBe("hsl(var(--dashboard-positive))");
+  });
+  it("uses red for negative indicators and signed bars", () => {
+    expect(dashboardDirectionClass(-1)).toBe("text-dashboard-negative");
+    expect(dashboardDirectionColor(-1)).toBe("hsl(var(--dashboard-negative))");
+  });
+  it("keeps unchanged indicators grey", () => {
+    expect(dashboardDirectionClass(0)).toBe("text-muted-foreground");
+    expect(dashboardDirectionColor(0)).toBe("hsl(var(--muted-foreground))");
+  });
+});
 
 describe("Dashboard financial presentation", () => {
   it("places a true minus before currency and rounds crore amounts without paise", () => {

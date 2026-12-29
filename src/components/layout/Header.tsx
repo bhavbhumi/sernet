@@ -34,6 +34,7 @@ type MenuLink = {
   external: boolean;
   newTab?: boolean;
   note?: string;
+  isNew?: boolean;
 };
 
 const menuSections: { titleKey: string; links: MenuLink[] }[] = [
@@ -58,7 +59,7 @@ const menuSections: { titleKey: string; links: MenuLink[] }[] = [
   {
     titleKey: "menu.resources",
     links: [
-      { name: "Dashboards", href: "/dashboards", external: false },
+      { name: "Dashboards", href: "/dashboards", external: false, isNew: true },
       { nameKey: "menu.calculators", href: "/calculators", external: false },
       { nameKey: "menu.calendars", href: "/calendars", external: false },
       { nameKey: "menu.downloads", href: "/downloads", external: false },
@@ -384,11 +385,16 @@ export const Header = () => {
                           ) : (
                             <Link
                               to={link.href}
-                              className="text-[15px] text-muted-foreground hover:text-primary active:text-primary transition-colors"
+                              className="inline-flex items-center gap-2 text-[15px] text-muted-foreground hover:text-primary active:text-primary transition-colors"
                               onClick={() => setMenuOpen(false)}
                             >
                               {link.name ||
                                 (link.nameKey ? t(link.nameKey) : "")}
+                              {link.isNew && (
+                                <span className="bg-primary text-primary-foreground py-0.5 pl-2 pr-3 text-[10px] font-semibold uppercase tracking-wide [clip-path:polygon(0_0,100%_0,85%_50%,100%_100%,0_100%)]">
+                                  New
+                                </span>
+                              )}
                             </Link>
                           )}
                         </li>

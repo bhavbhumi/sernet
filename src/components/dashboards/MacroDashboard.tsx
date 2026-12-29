@@ -473,7 +473,9 @@ function PairedComparison({
                       </td>
                     );
                   })}
-                  <td className="py-3 pl-2 text-right text-muted-foreground">
+                  <td
+                    className={`py-3 pl-2 text-right ${dashboardDirectionClass(changeLabel(rows, metric).startsWith("Up") ? 1 : changeLabel(rows, metric).startsWith("Down") ? -1 : 0)}`}
+                  >
                     {changeLabel(rows, metric)}
                   </td>
                 </tr>

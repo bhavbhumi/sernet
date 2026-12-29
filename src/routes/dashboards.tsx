@@ -211,8 +211,9 @@ function DashboardsPage() {
       </nav>
       <div className="container-sernet py-5 md:py-6">
         <p className="text-[11px] text-muted-foreground mb-4">
-          Direction key: ↑ increase · ↓ decrease · → unchanged. Blue and purple
-          indicate numerical direction, not favourable or unfavourable outcomes.
+          Direction key: ↑ increase (green) · ↓ decrease (red) · → unchanged
+          (grey). Colours indicate numerical direction, not favourable or
+          unfavourable outcomes.
         </p>
         {tab === "macro" ? (
           <MacroDashboard />

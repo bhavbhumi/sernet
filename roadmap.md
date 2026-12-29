@@ -1,5 +1,12 @@
 # Roadmap
 
+## Dashboard direction colours and discovery
+
+- [x] Apply green positive/red negative indicators across overview, detailed comparisons, sector heat map and signed flows; preserve grey pending/unchanged
+- [x] Add a blue New ribbon to Resources → Dashboards in the shared header
+- [x] Verify 44 dashboard tests, changed-file lint, 1280/905/390px overview/header checks, detailed views, dark-mode colours and latest platform build
+- [x] Present a compact data-freshness summary for management approval; no further improvement implemented
+
 ## Claude final-pass assessment
 
 - [x] Correct representative-series summaries, fiscal like-for-like comparisons and Funds equity-flow prominence without changing stored data
