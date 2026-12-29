@@ -20,7 +20,6 @@ import {
   latestObservation,
   changeLabel,
   fiscalProgress,
-  usPolicyRange,
   materialChange,
   policyCorridor,
   barScale,
@@ -114,6 +113,22 @@ const sections = [
     icon: Globe2,
   },
 ];
+// Keep overview headlines compact; full constituent coverage stays in each workspace.
+const overviewMetrics: Record<string, string[]> = {
+  policy: ["repo", "sdf", "msf", "crr", "slr"],
+  finances: [
+    "fiscal_deficit",
+    "fiscal_target",
+    "revenue_receipts",
+    "revenue_expenditure",
+    "capital_expenditure",
+  ],
+  inflation: ["cpi", "wpi", "food"],
+  activity: ["core", "iip", "manufacturing_iip"],
+  external: ["trade_balance", "forex", "current_account"],
+  growth: ["gdp", "nominal_gdp", "real_gva", "nominal_gva"],
+  global: ["us_lower", "us_upper"],
+};
 const labels: Record<string, string> = {
   repo: "Repo",
   sdf: "SDF",
@@ -189,6 +204,59 @@ function format(row?: MacroObservation) {
     return `${row.value < 0 ? "−" : ""}₹${(Math.abs(row.value) / 100000).toFixed(2)} lakh cr`;
   if (row.unit === "%") return `${row.value.toFixed(2)}%`;
   return `${row.value.toFixed(2)} ${row.unit}`;
+}
+function MacroOverviewValues({
+  rows,
+  metrics,
+}: {
+  rows: MacroObservation[];
+  metrics: string[];
+}) {
+  return (
+    <dl className="space-y-3">
+      {metrics.map((metric) => {
+        const row = latestObservation(rows, metric);
+        const change = changeLabel(rows, metric);
+        const arrow = change.startsWith("Up")
+          ? "↑"
+          : change.startsWith("Down")
+            ? "↓"
+            : change.startsWith("Unchanged")
+              ? "→"
+              : "";
+        return (
+          <div
+            key={metric}
+            className="min-w-0 border-b border-border/60 pb-3 last:border-b-0 last:pb-0"
+            data-testid="macro-overview-value"
+          >
+            <dt className="text-xs font-medium leading-tight">
+              {labels[metric] ?? metric}
+            </dt>
+            <dd className="mt-1">
+              <span className="block text-base font-semibold tabular-nums">
+                {row ? format(row) : "Pending"}
+              </span>
+              <span className="block text-[10px] font-normal text-muted-foreground mt-1">
+                {row?.period_label ?? "Awaiting verified source"}
+              </span>
+              <span
+                data-testid="macro-overview-trend"
+                className="mt-1 inline-flex items-start gap-1 text-[10px] font-normal leading-snug text-muted-foreground"
+              >
+                {arrow && (
+                  <span aria-hidden="true" className="text-sm leading-none">
+                    {arrow}
+                  </span>
+                )}
+                <span>{change}</span>
+              </span>
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
 }
 function formatReleaseDate(date: string) {
   return new Intl.DateTimeFormat("en-IN", {
@@ -868,7 +936,7 @@ function EconomicReleasesTile({ releases }: { releases: EconomicRelease[] }) {
       to="/calendars"
       search={{ tab: "economic" }}
       aria-label="Open economic releases calendar"
-      className={`${dashboardTileClass} flex flex-col`}
+      className={`${dashboardTileClass} mb-4 flex w-full break-inside-avoid flex-col`}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
@@ -1202,8 +1270,7 @@ export function MacroDashboard() {
   const dimension = macroDimension(
     rawDimension ?? (interactive ? legacyHash.replace(/^#/, "") : undefined),
   );
-  const fiscal = fiscalProgress(rows),
-    us = usPolicyRange(rows);
+  const fiscal = fiscalProgress(rows);
   const verified = rows
     .map((row) => row.verified_on)
     .sort()
@@ -1243,41 +1310,38 @@ export function MacroDashboard() {
         <Workspace dimension={dimension} rows={rows} />
       ) : (
         <div
-          className="grid grid-cols-2 lg:grid-cols-4 gap-3"
+          className="columns-1 gap-4 sm:columns-2 xl:columns-3"
+          role="group"
           aria-label="Macro overview"
         >
           {sections.map((section) => {
             const row = latestObservation(rows, section.metric);
-            const display =
-              section.id === "finances"
-                ? fiscal
-                  ? `${fiscal.percent.toFixed(1)}%`
-                  : "—"
-                : section.id === "global"
-                  ? us
-                    ? `${us.lower.value.toFixed(2)}–${us.upper.value.toFixed(2)}%`
-                    : "—"
-                  : format(row);
             return (
               <Link
                 key={section.id}
                 to="/dashboards"
                 search={{ tab: "macro", dimension: section.id }}
                 aria-label={`Explore ${section.title}`}
-                className={dashboardTileClass}
+                className={`${dashboardTileClass} mb-4 block w-full break-inside-avoid`}
               >
                 <DashboardTileContent
                   icon={section.icon}
                   title={section.title}
-                  value={display}
+                  value={
+                    <MacroOverviewValues
+                      rows={rows}
+                      metrics={overviewMetrics[section.id] ?? [section.metric]}
+                    />
+                  }
+                  valueClassName="text-base"
                   label={section.label}
                   period={row?.period_label ?? "Awaiting verification"}
                   change={
                     section.id === "finances"
                       ? fiscal
-                        ? `${format(fiscal.actual)} of ${format(fiscal.target)} · matching annual target`
+                        ? `${fiscal.percent.toFixed(1)}% of matching annual budget · ${format(fiscal.actual)} of ${format(fiscal.target)}`
                         : "Annual target awaiting verification"
-                      : changeLabel(rows, section.metric)
+                      : null
                   }
                 />
               </Link>
