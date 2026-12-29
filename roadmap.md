@@ -1,5 +1,10 @@
 # Roadmap
 
+## Dashboard article archiving
+
+- [ ] Wait until the Macro, Markets and Funds dashboards carry the same latest reporting periods as the 167 routine statistical posts, then archive those posts and retire their eleven Series; nothing archived yet
+- [ ] Keep RBI Monetary Policy & MPC Minutes, US Federal Reserve — Policy & Minutes, Weekly Market Impact, Weekly Market Triggers and all analytical/educational content published regardless
+
 ## Dashboard label review
 
 - [x] Audit 102 discovered Macro, Markets and Funds URLs at 320/390/905/1280px; inspect overview/detail screenshots and expanded evidence
