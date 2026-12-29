@@ -10,6 +10,7 @@ import { MacroDashboard } from "@/components/dashboards/MacroDashboard";
 import { MarketsDashboard } from "@/components/dashboards/MarketsDashboard";
 import { FundsDashboard } from "@/components/dashboards/FundsDashboard";
 import { macroDashboardQuery } from "@/lib/macroDashboard";
+import { marketAsset } from "@/lib/marketsWorkspace";
 import { macroDimension } from "@/lib/macroWorkspace";
 import { upcomingEconomicReleasesQuery } from "@/lib/economicReleases";
 import { marketsDashboardQuery } from "@/lib/marketsDashboard";
@@ -20,13 +21,22 @@ import { BarChart3, ChevronRight } from "lucide-react";
 export const Route = createFileRoute("/dashboards")({
   validateSearch: (
     search: Record<string, unknown>,
-  ): { tab?: string; dimension?: string; view?: string; chart?: string } => ({
+  ): {
+    tab?: string;
+    dimension?: string;
+    view?: string;
+    chart?: string;
+    period?: string;
+  } => ({
     ...(typeof search["tab"] === "string" ? { tab: search["tab"] } : {}),
     ...(typeof search["dimension"] === "string"
       ? { dimension: search["dimension"] }
       : {}),
     ...(typeof search["view"] === "string" ? { view: search["view"] } : {}),
     ...(typeof search["chart"] === "string" ? { chart: search["chart"] } : {}),
+    ...(typeof search["period"] === "string"
+      ? { period: search["period"] }
+      : {}),
   }),
   loaderDeps: ({ search }) => ({ tab: search.tab }),
   loader: ({ context, deps }) => {
@@ -104,7 +114,15 @@ function DashboardError({ reset }: ErrorComponentProps) {
 function DashboardsPage() {
   const { tab: rawTab, dimension } = Route.useSearch();
   const tab = rawTab === "markets" || rawTab === "funds" ? rawTab : "macro";
-  const macroWorkspace = tab === "macro" && Boolean(macroDimension(dimension));
+  const macroWorkspace =
+    (tab === "macro" && Boolean(macroDimension(dimension))) ||
+    (tab === "markets" &&
+      Boolean(
+        marketAsset(dimension) ||
+        dimension === "comparison" ||
+        dimension === "developments",
+      ));
+  const compact = tab !== "funds";
   return (
     <Layout>
       <SEOHead
@@ -115,13 +133,13 @@ function DashboardsPage() {
       <header className="border-b border-border bg-hero">
         <div
           className={
-            tab === "macro"
+            compact
               ? `container-sernet ${macroWorkspace ? "py-3" : "py-4 md:py-5"}`
               : "container-sernet py-8 md:py-10"
           }
         >
           <div
-            className={`flex items-center gap-2 text-xs text-muted-foreground ${tab === "macro" ? (macroWorkspace ? "mb-2" : "mb-3") : "mb-5"}`}
+            className={`flex items-center gap-2 text-xs text-muted-foreground ${compact ? (macroWorkspace ? "mb-2" : "mb-3") : "mb-5"}`}
           >
             <Link to="/">Home</Link>
             <ChevronRight className="h-3 w-3" />
@@ -137,19 +155,23 @@ function DashboardsPage() {
           )}
           <h1
             className={
-              tab === "macro"
+              compact
                 ? macroWorkspace
                   ? "text-xl md:text-2xl font-semibold tracking-tight"
                   : "text-2xl md:text-3xl font-semibold tracking-tight mt-2"
                 : "text-4xl md:text-5xl font-semibold tracking-tight mt-3"
             }
           >
-            {tab === "macro" ? "India Macro" : "Dashboards"}
+            {tab === "macro"
+              ? "India Macro"
+              : tab === "markets"
+                ? "India Markets"
+                : "Dashboards"}
           </h1>
           {!macroWorkspace && (
             <p
               className={
-                tab === "macro"
+                compact
                   ? "text-sm text-muted-foreground mt-2 max-w-2xl"
                   : "text-muted-foreground mt-3 max-w-2xl"
               }

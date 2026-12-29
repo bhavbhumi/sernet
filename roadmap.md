@@ -4,7 +4,8 @@
 
 - [x] Read both supplied reviews, confirm the current 28 charts/20 tables in the preview and map preservation requirements
 - [x] Present desktop/mobile design, comparison safeguards and implementation acceptance checks
-- [ ] Implement and verify Markets V2; awaiting approval of the requested design-first step
+- [x] Implement the approved Markets V2 workspaces, comparisons and context while preserving all evidence
+- [x] Verify all 30 views at six widths (320–1920px), browser history, keyboard/chart expansion, mobile switching, dark/light, source evidence and Macro/Funds openings; 37 tests, changed-file lint and latest build pass; leave unpublished
 
 ## Macro V2 presentation pilot
 
