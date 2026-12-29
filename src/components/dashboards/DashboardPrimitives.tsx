@@ -1,0 +1,85 @@
+import { ChevronRight, type LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import { dashboardSeriesStyle } from "@/lib/dashboardPresentation";
+
+export function DashboardTileContent({
+  icon: Icon,
+  title,
+  value,
+  label,
+  period,
+  change,
+}: {
+  icon: LucideIcon;
+  title: string;
+  value: ReactNode;
+  label: string;
+  period: string;
+  change: ReactNode;
+}) {
+  return (
+    <>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="text-xs font-semibold">{title}</h3>
+        <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+      </div>
+      <p className="mt-3 break-words text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
+        {value}
+      </p>
+      <p className="mt-2 text-[11px] text-muted-foreground">{label}</p>
+      <p className="mt-2 text-[11px]">{period}</p>
+      <div className="mt-3 flex items-end justify-between gap-2 border-t border-border pt-2">
+        <span className="min-w-0 text-[11px] text-muted-foreground">
+          {change}
+        </span>
+        <ChevronRight
+          className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
+          aria-hidden="true"
+        />
+      </div>
+    </>
+  );
+}
+
+/** A factual interpretation belongs here; the KPI already carries the number. */
+export function DashboardChangeNote({ children }: { children: ReactNode }) {
+  return (
+    <div className="mt-5 border-t border-border pt-4">
+      <h3 className="text-xs font-semibold">What changed?</h3>
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+        {children}
+      </p>
+    </div>
+  );
+}
+
+/** Colour, line pattern and a text label together distinguish every series. */
+export function DashboardSeriesLegend({
+  items,
+}: {
+  items: { key: string; label: string }[];
+}) {
+  return (
+    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+      {items.map((item, index) => {
+        const style = dashboardSeriesStyle(index);
+        return (
+          <span key={item.key} className="inline-flex items-center gap-1.5">
+            <svg width="20" height="8" aria-hidden="true">
+              <line
+                x1="0"
+                x2="20"
+                y1="4"
+                y2="4"
+                stroke={style.color}
+                strokeWidth="2.5"
+                strokeDasharray={style.dash}
+              />
+            </svg>
+            {item.label}
+          </span>
+        );
+      })}
+    </div>
+  );
+}

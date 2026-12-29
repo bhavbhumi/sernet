@@ -51,6 +51,46 @@ export function changeLabel(rows: MacroObservation[], metric: string) {
   return `${direction}${difference === 0 ? "" : ` ${Math.abs(difference).toFixed(2)} ${unit}`} vs ${previous.period_label}`;
 }
 
+/** Explain the material movement without repeating the KPI's numerical change. */
+export function materialChange(
+  rows: MacroObservation[],
+  dimension: string,
+  metric: string,
+) {
+  const history = rows
+    .filter((row) => row.metric === metric)
+    .sort((a, b) => b.period_end.localeCompare(a.period_end));
+  const current = history[0];
+  const previous = history[1];
+  if (!current || !previous)
+    return "A material-change note awaits two comparable stored periods; no movement is inferred.";
+  if (current.unit !== previous.unit)
+    return "The stored periods use different units, so no material-change comparison is made.";
+  const difference = current.value - previous.value;
+  const period = `${previous.period_label} and ${current.period_label}`;
+  if (difference === 0)
+    return `The selected indicator is unchanged between ${period}; this is a stored-period comparison, not a longer-term trend.`;
+  const increased = difference > 0;
+  switch (dimension) {
+    case "policy":
+      return `The policy setting moved ${increased ? "up" : "down"} between ${period}. Read SDF and MSF with Repo to see the corridor; CRR and SLR remain separate reserve requirements.`;
+    case "finances":
+      return `The cumulative fiscal deficit ${increased ? "increased" : "decreased"} between ${period}. This is a year-to-date cash-flow position, not a year-end forecast; receipts and expenditure provide the context.`;
+    case "inflation":
+      return `Headline CPI inflation ${increased ? "rose" : "eased"} between ${period}. Food and rural/urban lenses describe the movement, but do not by themselves establish its cause.`;
+    case "activity":
+      return `Core-industry growth ${increased ? "improved" : "weakened"} between ${period}. Component comparisons show breadth across industries; they are not weighted contributions.`;
+    case "external":
+      return `The total trade balance ${increased ? "increased" : "decreased"} between ${period}. Goods, services and the current account measure different parts of the external position.`;
+    case "growth":
+      return `Real GDP growth ${increased ? "strengthened" : "slowed"} between ${period}. Nominal GDP includes price changes, while GVA is a related but distinct aggregate.`;
+    case "global":
+      return `The US target range moved ${increased ? "up" : "down"} between ${period}. Both boundaries matter; the target range is not the traded overnight rate.`;
+    default:
+      return `The selected indicator ${increased ? "increased" : "decreased"} between ${period}; no broader conclusion is inferred.`;
+  }
+}
+
 /** Fiscal utilisation compares matching FYTD actuals with that year's budget amount. */
 export function fiscalProgress(rows: MacroObservation[]) {
   const actual = latestObservation(rows, "fiscal_deficit");
@@ -78,6 +118,28 @@ export function usPolicyRange(rows: MacroObservation[]) {
     lower.value <= upper.value
     ? { lower, upper }
     : null;
+}
+
+/** A policy corridor needs three same-date, ordered percentage observations. */
+export function policyCorridor(rows: MacroObservation[]) {
+  const floor = latestObservation(rows, "sdf");
+  const centre = latestObservation(rows, "repo");
+  const ceiling = latestObservation(rows, "msf");
+  if (
+    !floor ||
+    !centre ||
+    !ceiling ||
+    floor.period_end !== centre.period_end ||
+    centre.period_end !== ceiling.period_end ||
+    floor.unit !== "%" ||
+    centre.unit !== "%" ||
+    ceiling.unit !== "%" ||
+    floor.value > centre.value ||
+    centre.value > ceiling.value ||
+    floor.value === ceiling.value
+  )
+    return null;
+  return { floor, centre, ceiling };
 }
 
 /** A shared zero baseline preserves negative growth and comparable bar lengths. */

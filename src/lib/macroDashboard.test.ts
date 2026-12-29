@@ -7,6 +7,8 @@ import {
   changeLabel,
   fiscalProgress,
   usPolicyRange,
+  materialChange,
+  policyCorridor,
   type MacroObservation,
 } from "./macroDashboard";
 const row = (
@@ -108,6 +110,38 @@ describe("Macro dashboard comparisons", () => {
       "Down 25.80 US$ bn vs 2025-11-30",
     );
     expect(pointChange(values, "trade_balance")).toBeNull();
+  });
+  it("explains a material change without repeating the KPI number", () => {
+    const values = [
+      row("2026-10-07", 5.5, "repo"),
+      row("2026-12-04", 6, "repo"),
+    ];
+    const note = materialChange(values, "policy", "repo");
+    expect(note).toContain("corridor");
+    expect(note).toContain("2026-10-07");
+    expect(note).not.toContain("6.00%");
+    expect(materialChange([values[1]!], "policy", "repo")).toContain(
+      "awaits two comparable",
+    );
+  });
+  it("requires matching dates and ordered boundaries for the policy corridor", () => {
+    const floor = row("2026-12-04", 5.75, "sdf");
+    const centre = row("2026-12-04", 6, "repo");
+    const ceiling = row("2026-12-04", 6.25, "msf");
+    expect(policyCorridor([floor, centre, ceiling])).toEqual({
+      floor,
+      centre,
+      ceiling,
+    });
+    expect(
+      policyCorridor([floor, centre, { ...ceiling, period_end: "2026-10-07" }]),
+    ).toBeNull();
+    expect(
+      policyCorridor([floor, centre, { ...ceiling, value: 5.5 }]),
+    ).toBeNull();
+    expect(
+      policyCorridor([floor, centre, { ...ceiling, value: floor.value }]),
+    ).toBeNull();
   });
   it("requires matching dates and ordered boundaries for the US range", () => {
     const lower = row("2026-12-10", 4, "us_lower");

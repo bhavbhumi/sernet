@@ -21,12 +21,18 @@ import {
   changeLabel,
   fiscalProgress,
   usPolicyRange,
+  materialChange,
+  policyCorridor,
   barScale,
   lineDomain,
   type MacroObservation,
 } from "@/lib/macroDashboard";
 
 import { useEffect, useState } from "react";
+import {
+  upcomingEconomicReleasesQuery,
+  type EconomicRelease,
+} from "@/lib/economicReleases";
 import {
   macroDimensions,
   macroDimension,
@@ -40,6 +46,15 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import {
+  DashboardChangeNote,
+  DashboardSeriesLegend,
+  DashboardTileContent,
+} from "@/components/dashboards/DashboardPrimitives";
+import {
+  dashboardSeriesStyle,
+  dashboardTileClass,
+} from "@/lib/dashboardPresentation";
 
 const sections = [
   {
@@ -174,6 +189,14 @@ function format(row?: MacroObservation) {
     return `${row.value < 0 ? "−" : ""}₹${(Math.abs(row.value) / 100000).toFixed(2)} lakh cr`;
   if (row.unit === "%") return `${row.value.toFixed(2)}%`;
   return `${row.value.toFixed(2)} ${row.unit}`;
+}
+function formatReleaseDate(date: string) {
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
 }
 function Source({ row }: { row: MacroObservation }) {
   return (
@@ -343,6 +366,7 @@ function HistoryChart({
           </g>
         ))}
         {metrics.map((metric, index) => {
+          const style = dashboardSeriesStyle(index);
           const points = history.filter((row) => row.metric === metric);
           const first = points[0];
           if (!first) return null;
@@ -357,16 +381,14 @@ function HistoryChart({
               )
               .join(" ");
           return (
-            <g key={metric} opacity={index === 0 ? 1 : 0.6}>
+            <g key={metric}>
               {points.length > 1 && (
                 <path
                   d={path}
                   fill="none"
-                  stroke="currentColor"
+                  stroke={style.color}
                   strokeWidth="2.5"
-                  strokeDasharray={
-                    index === 0 ? undefined : index === 1 ? "6 4" : "2 4"
-                  }
+                  strokeDasharray={style.dash}
                 />
               )}
               {points.map((row) => (
@@ -375,7 +397,7 @@ function HistoryChart({
                   cx={x(row.period_end)}
                   cy={y(row.value)}
                   r="5"
-                  fill="currentColor"
+                  fill={style.color}
                   tabIndex={0}
                   role="button"
                   aria-label={`${labels[metric]} · ${row.period_label}: ${format(row)}`}
@@ -422,16 +444,14 @@ function HistoryChart({
           ? `${labels[active.metric]} · ${active.period_label}: ${format(active)} · released ${active.release_date}`
           : "Tap or focus a chart point to inspect its dated value."}
       </p>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
-        {metrics.map((metric, i) => (
-          <span key={metric} className="inline-flex items-center gap-1.5">
-            <span
-              className={`w-4 border-t-2 border-primary ${i === 0 ? "" : "border-dashed opacity-60"}`}
-            />
-            {labels[metric]}
-          </span>
-        ))}
-        <span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <DashboardSeriesLegend
+          items={metrics.map((metric) => ({
+            key: metric,
+            label: labels[metric] ?? metric,
+          }))}
+        />
+        <span className="text-[11px] text-muted-foreground">
           {unit === "₹ crore" ? "₹ lakh crore · FYTD" : unit} · dated
           observations only
         </span>
@@ -477,7 +497,7 @@ function ComparisonBars({
         role="img"
         aria-label={`${title}. ${comparable.map((row) => `${labels[row.metric]}: ${format(row)}`).join("; ")}`}
       >
-        {comparable.map((row) => (
+        {comparable.map((row, index) => (
           <div
             key={row.metric}
             className="grid grid-cols-[minmax(0,105px)_minmax(0,1fr)_64px] gap-2 items-center text-[11px]"
@@ -489,8 +509,12 @@ function ComparisonBars({
                 style={{ left: `${scale.zero}%` }}
               />
               <span
-                className={`absolute top-1 bottom-1 rounded-sm ${row.value < 0 ? "bg-destructive/75" : "bg-primary"}`}
+                className="absolute top-1 bottom-1 rounded-sm"
                 style={{
+                  backgroundColor:
+                    row.value < 0
+                      ? "hsl(var(--destructive))"
+                      : dashboardSeriesStyle(index).color,
                   left: `${Math.min(scale.zero, scale.position(row.value))}%`,
                   width: `${Math.abs(scale.position(row.value) - scale.zero)}%`,
                 }}
@@ -525,6 +549,7 @@ type DimensionContent = {
   visuals: Visual[];
   highlights: string[];
   connected: MacroDimension[];
+  insight: { slug: string; title: string };
 };
 const content: Record<MacroDimension, DimensionContent> = {
   policy: {
@@ -532,13 +557,17 @@ const content: Record<MacroDimension, DimensionContent> = {
       "RBI decisions · normally every two months; reserve ratios on notification",
     highlights: ["repo", "sdf", "msf", "crr", "slr"],
     connected: ["inflation", "growth", "global"],
+    insight: {
+      slug: "rbi-monetary-policy-and-mpc-minutes",
+      title: "RBI Monetary Policy & MPC Minutes",
+    },
     notes: [
       "SDF is the corridor floor; MSF is the ceiling. Effective decision dates are not assumed monthly observations.",
       "CRR is the cash reserve ratio; SLR is the statutory liquidity ratio. These are reserve requirements, not policy rates. Observed reserve-ratio dates do not necessarily indicate a new notification.",
     ],
     visuals: [
       {
-        title: "Policy-rate corridor & decision history",
+        title: "Policy-rate decision history",
         metrics: ["repo", "sdf", "msf"],
         stepped: true,
       },
@@ -557,6 +586,10 @@ const content: Record<MacroDimension, DimensionContent> = {
       "interest_payments",
     ],
     connected: ["growth", "policy"],
+    insight: {
+      slug: "india-fiscal-position-monitor",
+      title: "India Fiscal Position Monitor",
+    },
     notes: [
       "Fiscal utilisation compares actual cumulative deficit with the annual budget amount. Uneven cash flows mean this is not a year-end forecast.",
       "Interest payments are included within revenue expenditure—not an additional total. Compare prior-year constituents over the same elapsed April–October period; receipt and expenditure categories are not interchangeable.",
@@ -591,6 +624,10 @@ const content: Record<MacroDimension, DimensionContent> = {
       "CPI: MoSPI monthly · WPI: OEA monthly; provisional figures may be revised",
     highlights: ["cpi", "wpi", "food"],
     connected: ["policy", "activity"],
+    insight: {
+      slug: "india-inflation-monitor",
+      title: "India Inflation Monitor",
+    },
     notes: [
       "Retail and wholesale indices measure different price baskets. Rates shown are year-on-year inflation; movements compare explicitly labelled stored periods.",
       "Division inflation rates are not weighted contributions. Food & beverages is broader than CFPI; rural/urban are population lenses, not additive divisions. Division history remains to be verified.",
@@ -624,6 +661,10 @@ const content: Record<MacroDimension, DimensionContent> = {
     cadence: "IIP: MoSPI monthly · Core industries: OEA monthly",
     highlights: ["core", "manufacturing_iip"],
     connected: ["growth", "inflation"],
+    insight: {
+      slug: "india-industrial-activity-monitor",
+      title: "India Industrial Activity Monitor",
+    },
     notes: [
       "Monthly industrial output differs from quarterly services GVA. A freely redistributable monthly services series and longer manufacturing component history remain pending.",
       "The current base-2022–23 release includes iron ore as a ninth constituent. Do not splice it into an older eight-industry series. Component growth rates are not contributions; quarterly services GVA appears in Growth Monitor, not as monthly output.",
@@ -655,6 +696,10 @@ const content: Record<MacroDimension, DimensionContent> = {
       "Trade: monthly · BoP/current account: quarterly · forex reserves: weekly source",
     highlights: ["trade_balance", "current_account", "forex"],
     connected: ["growth", "global"],
+    insight: {
+      slug: "india-trade-and-external-balance",
+      title: "India Trade & External Balance",
+    },
     notes: [
       "A trade deficit is not the current-account deficit. Goods means all merchandise, not only manufacturing. November 2026 services figures are Department of Commerce estimates; RBI services data was available through October in that release.",
       "Current account includes goods, services, income and transfers; BoP is the wider framework. Quarterly reserve accretion on a BoP transaction basis is not weekly reserve-stock change, which also includes valuation effects.",
@@ -687,6 +732,7 @@ const content: Record<MacroDimension, DimensionContent> = {
       "MoSPI quarterly GDP/GVA · annual and advance estimates on official release",
     highlights: ["gdp", "nominal_gdp", "real_gva", "nominal_gva"],
     connected: ["activity", "finances"],
+    insight: { slug: "india-growth-monitor", title: "India Growth Monitor" },
     notes: [
       "Current-price growth includes price changes, not only output. GDP and GVA measure related but distinct aggregates.",
       "Consecutive-quarter GDP/GVA history and longer sector series remain pending. The two GDP points compare Q2 across financial years, not quarter-on-quarter growth. Sectoral real GVA rates are not weighted contributions.",
@@ -708,6 +754,10 @@ const content: Record<MacroDimension, DimensionContent> = {
       "US Federal Reserve · eight scheduled FOMC meetings a year; effective decision dates",
     highlights: ["us_lower", "us_upper"],
     connected: ["policy", "external"],
+    insight: {
+      slug: "us-federal-reserve-policy-and-minutes",
+      title: "US Federal Reserve — Policy & Minutes",
+    },
     notes: [
       "The federal funds target range is a policy target, not the traded overnight rate. Both boundaries are shown; no midpoint is presented as an official policy rate.",
       "Longer decision history and additional comparable country indicators remain to be verified. No country comparisons or predictions are inferred from missing observations.",
@@ -740,6 +790,124 @@ const perspectives: Record<MacroDimension, string> = {
 };
 const control =
   "min-h-11 inline-flex items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors";
+function PolicyCorridor({ rows }: { rows: MacroObservation[] }) {
+  const corridor = policyCorridor(rows);
+  if (!corridor) return null;
+  const items = [
+    { key: "sdf", label: "SDF · floor", row: corridor.floor },
+    { key: "repo", label: "Repo · policy", row: corridor.centre },
+    { key: "msf", label: "MSF · ceiling", row: corridor.ceiling },
+  ];
+  const low = corridor.floor.value;
+  const high = corridor.ceiling.value;
+  const span = high - low || 1;
+  const position = (value: number) => ((value - low) / span) * 100;
+  return (
+    <figure className="mt-5 rounded-md border border-border bg-muted/20 p-4">
+      <figcaption className="flex flex-wrap items-baseline justify-between gap-2 text-xs font-semibold">
+        <span>Current policy-rate corridor</span>
+        <span className="font-normal text-muted-foreground">
+          {corridor.centre.period_label}
+        </span>
+      </figcaption>
+      <p className="mt-1 text-[11px] text-muted-foreground">
+        SDF floor · Repo policy rate · MSF ceiling · same effective date
+      </p>
+      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+        {items.map((item, index) => {
+          const style = dashboardSeriesStyle(index);
+          return (
+            <div key={item.key} className="min-w-0">
+              <p
+                className="text-[10px] font-semibold leading-tight"
+                style={{ color: style.color }}
+              >
+                {item.label}
+              </p>
+              <p className="mt-1 text-xs tabular-nums">{format(item.row)}</p>
+            </div>
+          );
+        })}
+      </div>
+      <div
+        className="relative mx-3 mt-3 h-5"
+        role="img"
+        aria-label={`Policy corridor on ${corridor.centre.period_label}: SDF ${format(corridor.floor)}, Repo ${format(corridor.centre)}, MSF ${format(corridor.ceiling)}`}
+      >
+        <div className="absolute inset-x-0 top-1 h-3 rounded-full bg-muted" />
+        <div
+          className="absolute top-1 h-3 rounded-full bg-primary/25"
+          style={{
+            left: `${position(corridor.floor.value)}%`,
+            width: `${position(corridor.ceiling.value) - position(corridor.floor.value)}%`,
+          }}
+        />
+        {items.map((item, index) => {
+          const style = dashboardSeriesStyle(index);
+          return (
+            <span
+              key={item.key}
+              className="absolute top-0 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-card"
+              style={{
+                left: `${position(item.row.value)}%`,
+                backgroundColor: style.color,
+              }}
+            />
+          );
+        })}
+      </div>
+      <p className="mt-2 text-[11px] text-muted-foreground">
+        CRR and SLR are reserve requirements, not part of this rate corridor.
+      </p>
+    </figure>
+  );
+}
+function EconomicReleasesTile({ releases }: { releases: EconomicRelease[] }) {
+  return (
+    <Link
+      to="/calendars"
+      search={{ tab: "economic" }}
+      aria-label="Open economic releases calendar"
+      className={`${dashboardTileClass} flex flex-col`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h3 className="text-xs font-semibold">Economic releases</h3>
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            Next published dates
+          </p>
+        </div>
+        <CalendarDays className="h-5 w-5 shrink-0 text-primary" />
+      </div>
+      {releases.length ? (
+        <ul className="mt-3 space-y-2">
+          {releases.map((release) => (
+            <li
+              key={release.id}
+              className="border-l-2 border-primary/40 pl-2 text-left"
+            >
+              <p className="text-[11px] font-medium leading-snug">
+                {release.event_name}
+              </p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
+                {formatReleaseDate(release.event_date)}
+                {release.event_time ? ` · ${release.event_time} IST` : ""}
+              </p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 text-[11px] text-muted-foreground">
+          No future published release dates are currently listed.
+        </p>
+      )}
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3 text-xs text-primary">
+        <span>Open calendar</span>
+        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+      </div>
+    </Link>
+  );
+}
 function VisualChart({
   visual,
   rows,
@@ -914,15 +1082,11 @@ function Workspace({
                 <Metric key={metric} rows={rows} metric={metric} />
               ))}
             </div>
+            {dimension === "policy" && <PolicyCorridor rows={rows} />}
             {visual && <VisualChart visual={visual} rows={rows} />}
-            <div className="mt-5 border-t border-border pt-4">
-              <h3 className="text-xs font-semibold">What changed?</h3>
-              <p className="text-xs text-muted-foreground mt-2">
-                {changeLabel(rows, section.metric)}. Comparisons use the
-                labelled preceding stored period, not assumed consecutive
-                releases.
-              </p>
-            </div>
+            <DashboardChangeNote>
+              {materialChange(rows, dimension, section.metric)}
+            </DashboardChangeNote>
           </>
         )}
         {(view === "Trend" || view === "Breakdown" || view === "Comparison") &&
@@ -991,15 +1155,10 @@ function Workspace({
             </div>
             <Link
               to="/insights/collections/$slug"
-              params={{
-                slug:
-                  dimension === "policy"
-                    ? "rbi-monetary-policy-and-mpc-minutes"
-                    : "understanding-india-s-macro-indicators",
-              }}
+              params={{ slug: config.insight.slug }}
               className={`${control} border-border text-primary`}
             >
-              Explore related Insights
+              {config.insight.title}
               <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
@@ -1036,6 +1195,7 @@ export function MacroDashboard() {
   const [interactive, setInteractive] = useState(false);
   useEffect(() => setInteractive(true), []);
   const { data: rows } = useSuspenseQuery(macroDashboardQuery);
+  const { data: releases } = useSuspenseQuery(upcomingEconomicReleasesQuery);
   const { dimension: rawDimension } = route.useSearch();
   const legacyHash = useLocation({ select: (location) => location.hash });
   // Hash fragments never reach SSR; apply legacy links only after hydration.
@@ -1104,47 +1264,26 @@ export function MacroDashboard() {
                 to="/dashboards"
                 search={{ tab: "macro", dimension: section.id }}
                 aria-label={`Explore ${section.title}`}
-                className="min-w-0 rounded-lg border border-border bg-card p-3 sm:p-4 hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors"
+                className={dashboardTileClass}
               >
-                <div className="flex justify-between gap-2">
-                  <h3 className="text-xs font-semibold">{section.title}</h3>
-                  <section.icon className="h-4 w-4 text-primary shrink-0" />
-                </div>
-                <p className="text-xl sm:text-2xl font-semibold tracking-tight tabular-nums mt-3 break-words">
-                  {display}
-                </p>
-                <p className="text-[11px] text-muted-foreground mt-2">
-                  {section.label}
-                </p>
-                <p className="text-[11px] mt-2">
-                  {row?.period_label ?? "Awaiting verification"}
-                </p>
-                <p className="text-[11px] text-muted-foreground border-t border-border mt-3 pt-2">
-                  {section.id === "finances"
-                    ? fiscal
-                      ? `${format(fiscal.actual)} of ${format(fiscal.target)} · matching annual target`
-                      : "Annual target awaiting verification"
-                    : changeLabel(rows, section.metric)}
-                </p>
+                <DashboardTileContent
+                  icon={section.icon}
+                  title={section.title}
+                  value={display}
+                  label={section.label}
+                  period={row?.period_label ?? "Awaiting verification"}
+                  change={
+                    section.id === "finances"
+                      ? fiscal
+                        ? `${format(fiscal.actual)} of ${format(fiscal.target)} · matching annual target`
+                        : "Annual target awaiting verification"
+                      : changeLabel(rows, section.metric)
+                  }
+                />
               </Link>
             );
           })}
-          <Link
-            to="/calendars"
-            search={{ tab: "economic" }}
-            className="rounded-lg border border-border bg-muted/30 p-3 sm:p-4 min-w-0 focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            <CalendarDays className="h-5 w-5 text-primary mb-3" />
-            <h3 className="text-sm font-semibold">Economic releases</h3>
-            <p className="text-xs text-muted-foreground mt-2">
-              Check published event dates and release details in the calendar.
-              No next-release date is inferred.
-            </p>
-            <span className="inline-flex items-center gap-2 text-xs text-primary mt-3">
-              Open calendar
-              <ArrowRight className="h-3 w-3" />
-            </span>
-          </Link>
+          <EconomicReleasesTile releases={releases} />
         </div>
       )}
       <details className="mt-6 border-t border-border pt-4">

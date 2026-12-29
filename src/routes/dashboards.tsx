@@ -10,6 +10,8 @@ import { MacroDashboard } from "@/components/dashboards/MacroDashboard";
 import { MarketsDashboard } from "@/components/dashboards/MarketsDashboard";
 import { FundsDashboard } from "@/components/dashboards/FundsDashboard";
 import { macroDashboardQuery } from "@/lib/macroDashboard";
+import { macroDimension } from "@/lib/macroWorkspace";
+import { upcomingEconomicReleasesQuery } from "@/lib/economicReleases";
 import { marketsDashboardQuery } from "@/lib/marketsDashboard";
 import { fundsDashboardQuery } from "@/lib/fundsDashboard";
 import { pageHead } from "@/lib/routeHead";
@@ -27,12 +29,16 @@ export const Route = createFileRoute("/dashboards")({
     ...(typeof search["chart"] === "string" ? { chart: search["chart"] } : {}),
   }),
   loaderDeps: ({ search }) => ({ tab: search.tab }),
-  loader: ({ context, deps }) =>
-    deps.tab === "funds"
-      ? context.queryClient.ensureQueryData(fundsDashboardQuery)
-      : deps.tab === "markets"
-        ? context.queryClient.ensureQueryData(marketsDashboardQuery)
-        : context.queryClient.ensureQueryData(macroDashboardQuery),
+  loader: ({ context, deps }) => {
+    if (deps.tab === "funds")
+      return context.queryClient.ensureQueryData(fundsDashboardQuery);
+    if (deps.tab === "markets")
+      return context.queryClient.ensureQueryData(marketsDashboardQuery);
+    return Promise.all([
+      context.queryClient.ensureQueryData(macroDashboardQuery),
+      context.queryClient.ensureQueryData(upcomingEconomicReleasesQuery),
+    ]);
+  },
   head: () => {
     const head = pageHead({
       title: "Dashboards — Macro, Markets & Funds",
@@ -96,8 +102,9 @@ function DashboardError({ reset }: ErrorComponentProps) {
   );
 }
 function DashboardsPage() {
-  const { tab: rawTab } = Route.useSearch();
+  const { tab: rawTab, dimension } = Route.useSearch();
   const tab = rawTab === "markets" || rawTab === "funds" ? rawTab : "macro";
+  const macroWorkspace = tab === "macro" && Boolean(macroDimension(dimension));
   return (
     <Layout>
       <SEOHead
@@ -109,12 +116,12 @@ function DashboardsPage() {
         <div
           className={
             tab === "macro"
-              ? "container-sernet py-4 md:py-5"
+              ? `container-sernet ${macroWorkspace ? "py-3" : "py-4 md:py-5"}`
               : "container-sernet py-8 md:py-10"
           }
         >
           <div
-            className={`flex items-center gap-2 text-xs text-muted-foreground ${tab === "macro" ? "mb-3" : "mb-5"}`}
+            className={`flex items-center gap-2 text-xs text-muted-foreground ${tab === "macro" ? (macroWorkspace ? "mb-2" : "mb-3") : "mb-5"}`}
           >
             <Link to="/">Home</Link>
             <ChevronRight className="h-3 w-3" />
@@ -122,30 +129,36 @@ function DashboardsPage() {
             <ChevronRight className="h-3 w-3" />
             <span className="text-foreground">Dashboards</span>
           </div>
-          <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-widest">
-            <BarChart3 className="h-4 w-4" />
-            Data into perspective
-          </div>
+          {!macroWorkspace && (
+            <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-widest">
+              <BarChart3 className="h-4 w-4" />
+              Data into perspective
+            </div>
+          )}
           <h1
             className={
               tab === "macro"
-                ? "text-2xl md:text-3xl font-semibold tracking-tight mt-2"
+                ? macroWorkspace
+                  ? "text-xl md:text-2xl font-semibold tracking-tight"
+                  : "text-2xl md:text-3xl font-semibold tracking-tight mt-2"
                 : "text-4xl md:text-5xl font-semibold tracking-tight mt-3"
             }
           >
             {tab === "macro" ? "India Macro" : "Dashboards"}
           </h1>
-          <p
-            className={
-              tab === "macro"
-                ? "text-sm text-muted-foreground mt-2 max-w-2xl"
-                : "text-muted-foreground mt-3 max-w-2xl"
-            }
-          >
-            The numbers that matter. The context to understand them.
-            <br className="hidden sm:block" /> Explore India’s economy, markets
-            and investment funds—dated and sourced.
-          </p>
+          {!macroWorkspace && (
+            <p
+              className={
+                tab === "macro"
+                  ? "text-sm text-muted-foreground mt-2 max-w-2xl"
+                  : "text-muted-foreground mt-3 max-w-2xl"
+              }
+            >
+              The numbers that matter. The context to understand them.
+              <br className="hidden sm:block" /> Explore India’s economy,
+              markets and investment funds—dated and sourced.
+            </p>
+          )}
         </div>
       </header>
       <nav
