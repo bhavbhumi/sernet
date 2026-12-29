@@ -37,6 +37,27 @@ const labels: Record<string, string> = {
   sif_debt_flow: "Debt strategies · net flow",
   sif_debt_schemes: "Debt strategies · schemes",
 };
+
+/** AMFI scheme categories supported by the verified subcategory history. */
+export const fundSubcategories = [
+  { prefix: "mf_eq_multi_cap", label: "Multi Cap" },
+  { prefix: "mf_eq_large_cap", label: "Large Cap" },
+  { prefix: "mf_eq_large_mid_cap", label: "Large & Mid Cap" },
+  { prefix: "mf_eq_mid_cap", label: "Mid Cap" },
+  { prefix: "mf_eq_small_cap", label: "Small Cap" },
+  { prefix: "mf_eq_flexi_cap", label: "Flexi Cap" },
+  { prefix: "mf_eq_dividend_yield", label: "Dividend Yield" },
+  { prefix: "mf_eq_focused", label: "Focused" },
+  { prefix: "mf_eq_elss", label: "ELSS / Tax Saver" },
+  { prefix: "mf_eq_value", label: "Value" },
+  { prefix: "mf_eq_contra", label: "Contra" },
+  { prefix: "mf_eq_sectoral", label: "Sectoral" },
+  { prefix: "mf_eq_thematic", label: "Thematic" },
+  { prefix: "mf_etf_equity", label: "Equity ETFs" },
+  { prefix: "mf_etf_gold", label: "Gold ETFs" },
+  { prefix: "mf_etf_silver", label: "Silver ETFs" },
+] as const;
+
 export const colors = [
   "hsl(var(--primary))",
   "hsl(var(--success))",
@@ -44,7 +65,24 @@ export const colors = [
   "hsl(var(--warning))",
   "hsl(var(--foreground))",
 ];
-export const name = (metric: string) => labels[metric] ?? metric;
+export const name = (metric: string) => {
+  const direct = labels[metric];
+  if (direct) return direct;
+  const category = fundSubcategories.find((item) =>
+    metric.startsWith(`${item.prefix}_`),
+  );
+  if (!category) return metric;
+  const suffix = metric.slice(category.prefix.length + 1);
+  const measure =
+    suffix === "flow"
+      ? "net flow"
+      : suffix === "aum"
+        ? "AUM"
+        : suffix === "folios"
+          ? "folios"
+          : suffix;
+  return `${category.label} · ${measure}`;
+};
 export const number = (value: number, unit = "") =>
   value.toLocaleString("en-IN", {
     maximumFractionDigits: unit === "schemes" ? 0 : 2,

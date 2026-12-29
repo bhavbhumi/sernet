@@ -15,6 +15,7 @@ import {
   number,
   signed,
   formatSignedMetric,
+  fundSubcategories,
 } from "@/lib/fundsPresentation";
 import { DashboardChangeNote, DashboardTrendIcon } from "./DashboardPrimitives";
 import {
@@ -64,6 +65,19 @@ const mfFlowMetrics = [
   "mf_hybrid_flow",
   "mf_index_flow",
   "mf_etf_flow",
+];
+const mfSubcategoryMetrics = fundSubcategories.flatMap(({ prefix }) => [
+  `${prefix}_aum`,
+  `${prefix}_flow`,
+  `${prefix}_folios`,
+]);
+const mfSubcategoryFlowMetrics = [
+  "mf_eq_large_cap_flow",
+  "mf_eq_large_mid_cap_flow",
+  "mf_eq_mid_cap_flow",
+  "mf_eq_small_cap_flow",
+  "mf_eq_flexi_cap_flow",
+  "mf_eq_multi_cap_flow",
 ];
 const sipMetrics = [
   "sip_contribution",
@@ -386,6 +400,113 @@ function CategoryBreakdown({ rows }: { rows: MacroObservation[] }) {
           })}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+function SubcategoryBreakdown({ rows }: { rows: MacroObservation[] }) {
+  const categories = fundSubcategories
+    .map((category) => {
+      const aumMetric = `${category.prefix}_aum`;
+      const aum = latestObservation(rows, aumMetric);
+      const flow = latestObservation(rows, `${category.prefix}_flow`);
+      const folios = latestObservation(rows, `${category.prefix}_folios`);
+      const change = fundsChange(rows, aumMetric);
+      return { category, aum, flow, folios, change };
+    })
+    .filter(({ aum, flow, folios }) => aum || flow || folios);
+  const description =
+    "Latest available AMFI month · subcategory AUM, net flows and folios. Value/Contra, Sectoral/Thematic and Equity/Silver ETF histories begin Aug 2026; older combined classifications are not spliced.";
+  return (
+    <div className="mt-4">
+      <p className="text-xs text-muted-foreground mb-3">{description}</p>
+      <div className="grid gap-3 md:hidden">
+        {categories.map(({ category, aum, flow, folios, change }) => (
+          <article
+            key={category.prefix}
+            className="rounded-md border border-border p-3"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h4 className="text-sm font-medium">{category.label}</h4>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">
+                {aum?.period_label ?? flow?.period_label ?? "—"}
+              </span>
+            </div>
+            <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-3 text-xs">
+              <div>
+                <dt className="text-muted-foreground">AUM</dt>
+                <dd className="mt-1 tabular-nums">{formatMetric(aum)}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Net flow</dt>
+                <dd
+                  className={`mt-1 tabular-nums ${dashboardDirectionClass(flow?.value ?? 0)}`}
+                >
+                  {formatSignedMetric(flow)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Folios</dt>
+                <dd className="mt-1 tabular-nums">{formatMetric(folios)}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">AUM vs previous</dt>
+                <dd
+                  className={`mt-1 tabular-nums ${dashboardDirectionClass(change?.value ?? 0)}`}
+                >
+                  {change ? `${signed(change.value)}%` : "—"}
+                </dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+      <div className="hidden md:block overflow-x-auto border border-border rounded-md">
+        <table className="w-full min-w-[860px] text-xs">
+          <caption className="sr-only">{description}</caption>
+          <thead>
+            <tr className="border-y border-border bg-muted/30">
+              {[
+                "Category",
+                "Month",
+                "AUM",
+                "Net flow",
+                "Folios",
+                "AUM vs previous",
+              ].map((heading) => (
+                <th key={heading} className="text-left p-2 font-medium">
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {categories.map(({ category, aum, flow, folios, change }) => (
+              <tr
+                key={category.prefix}
+                className="border-b border-border/60 last:border-0"
+              >
+                <th className="text-left p-2 font-medium">{category.label}</th>
+                <td className="p-2 whitespace-nowrap">
+                  {aum?.period_label ?? flow?.period_label ?? "—"}
+                </td>
+                <td className="p-2 tabular-nums">{formatMetric(aum)}</td>
+                <td
+                  className={`p-2 tabular-nums ${dashboardDirectionClass(flow?.value ?? 0)}`}
+                >
+                  {formatSignedMetric(flow)}
+                </td>
+                <td className="p-2 tabular-nums">{formatMetric(folios)}</td>
+                <td
+                  className={`p-2 tabular-nums ${dashboardDirectionClass(change?.value ?? 0)}`}
+                >
+                  {change ? `${signed(change.value)}%` : "—"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -1174,6 +1295,12 @@ export function FundsDashboard() {
                         </summary>
                         <CategoryBreakdown rows={mf} />
                       </details>
+                      <details className="mt-3">
+                        <summary className="text-xs cursor-pointer py-2">
+                          View equity & ETF subcategory data
+                        </summary>
+                        <SubcategoryBreakdown rows={mf} />
+                      </details>
                       <div className="grid xl:grid-cols-2 gap-5">
                         <History
                           rows={history}
@@ -1187,14 +1314,25 @@ export function FundsDashboard() {
                           zeroBase
                         />
                       </div>
+                      <History
+                        rows={history}
+                        metrics={mfSubcategoryFlowMetrics}
+                        title="Equity subcategory net flows · monthly observations"
+                        zeroBase
+                      />
                       <p className="text-xs text-muted-foreground mt-4">
                         Index/ETF separation is comparable from August 2026
-                        only. Category-to-subcategory drill-down awaits verified
-                        subcategory data; no synthetic subdivisions.
+                        only. Separated value/contra, sectoral/thematic and
+                        equity/silver ETF histories also begin in August 2026;
+                        older combined AMFI classifications are not spliced.
                       </p>
                       {evidence(
-                        [...mfCategoryMetrics, ...mfFlowMetrics],
-                        "Category monthly history",
+                        [
+                          ...mfCategoryMetrics,
+                          ...mfFlowMetrics,
+                          ...mfSubcategoryMetrics,
+                        ],
+                        "Category and subcategory monthly history",
                       )}
                     </>
                   )}

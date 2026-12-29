@@ -5,6 +5,14 @@
 - [ ] Wait until the Macro, Markets and Funds dashboards carry the same latest reporting periods as the 167 routine statistical posts, then archive those posts and retire their eleven Series; nothing archived yet
 - [ ] Keep RBI Monetary Policy & MPC Minutes, US Federal Reserve — Policy & Minutes, Weekly Market Impact, Weekly Market Triggers and all analytical/educational content published regardless
 
+## Dashboard data collection and gap fill
+
+- [x] Save the source-led data-collection plan for management approval; no scheduled workflow enabled
+- [x] Import 456 verified observations: 432 AMFI subcategory rows, 14 GDP/GVA rows and 10 October 2026 trade rows, preserving metric/period uniqueness and source evidence
+- [x] Add Funds subcategory AUM/net-flow/folios history, responsive desktop/mobile presentation and calculation coverage; leave SWP/STP and unsupported measures pending
+- [ ] Await management approval before implementing the proposed single weekly App Workflow
+- [ ] Produce a post-by-post replacement report for the 167 statistical articles and request separate archiving approval only after the dashboards match their latest periods
+
 ## Dashboard label review
 
 - [x] Audit 102 discovered Macro, Markets and Funds URLs at 320/390/905/1280px; inspect overview/detail screenshots and expanded evidence

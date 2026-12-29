@@ -24,9 +24,9 @@ export async function readFundsDashboard(): Promise<MacroObservation[]> {
       },
     },
   });
-  // 40 metric slots × 24 periods leaves room for the current 34 metrics.
-  // Page beneath the Data API response cap so later metrics cannot be truncated.
-  const maxRows = 40 * 24;
+  // Reserve 100 metric slots × 24 periods for industry, subcategory and SIF
+  // history. Page beneath the Data API cap so expansion cannot truncate rows.
+  const maxRows = 100 * 24;
   const data = [];
   let offset = 0;
   while (offset < maxRows) {

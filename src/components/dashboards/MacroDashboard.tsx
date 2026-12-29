@@ -707,7 +707,7 @@ function ComparisonBars({
         role="img"
         aria-label={`${title}. ${comparable.map((row) => `${labels[row.metric]}: ${format(row)}`).join("; ")}`}
       >
-        {comparable.map((row, index) => (
+        {comparable.map((row) => (
           <div
             key={row.metric}
             className="grid grid-cols-[minmax(0,105px)_minmax(0,1fr)_minmax(0,110px)] gap-2 items-center text-[11px]"
@@ -908,7 +908,7 @@ const content: Record<MacroDimension, DimensionContent> = {
     notes: [
       "A trade deficit is not the current-account deficit. Goods means all merchandise, not only manufacturing. November 2026 services figures are Department of Commerce estimates; RBI services data was available through October in that release.",
       "Current account includes goods, services, income and transfers; BoP is the wider framework. Quarterly reserve accretion on a BoP transaction basis is not weekly reserve-stock change, which also includes valuation effects.",
-      "Consecutive-month trade history and a fuller BoP breakdown remain pending. Monthly, quarterly and weekly balances are plotted separately; the dashboard refresh target remains monthly, including reserves.",
+      "Longer monthly trade history and a fuller BoP breakdown remain pending. October and November 2026 now provide consecutive monthly observations; monthly, quarterly and weekly balances are plotted separately, and the dashboard refresh target remains monthly, including reserves.",
     ],
     visuals: [
       {
@@ -940,7 +940,7 @@ const content: Record<MacroDimension, DimensionContent> = {
     insight: { slug: "india-growth-monitor", title: "India Growth Monitor" },
     notes: [
       "Current-price growth includes price changes, not only output. GDP and GVA measure related but distinct aggregates.",
-      "Consecutive-quarter GDP/GVA history and longer sector series remain pending. The two GDP points compare Q2 across financial years, not quarter-on-quarter growth. Sectoral real GVA rates are not weighted contributions.",
+      "Longer GDP/GVA and sector histories remain pending. Q1 and Q2 FY2026–27 are now available; every growth rate is year-on-year, so adjacent quarters do not represent quarter-on-quarter output growth. Sectoral real GVA rates are not weighted contributions.",
     ],
     visuals: [
       {

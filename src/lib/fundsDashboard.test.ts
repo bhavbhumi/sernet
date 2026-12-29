@@ -149,6 +149,22 @@ describe("Funds dashboard comparisons", () => {
     ).toMatchObject({ value: 150, unit: "₹ crore", direction: "Up" });
   });
 
+  it("applies the same absolute-flow comparison to AMFI subcategories", () => {
+    expect(
+      fundsChange(
+        [
+          row("mf_eq_small_cap_flow", 5258.29),
+          row("mf_eq_small_cap_flow", 6407.5, "2026-10-31"),
+        ],
+        "mf_eq_small_cap_flow",
+      ),
+    ).toMatchObject({
+      value: -1149.21,
+      unit: "₹ crore",
+      direction: "Down",
+    });
+  });
+
   it("does not invent a percentage when the previous non-flow value is zero", () => {
     expect(
       fundsChange(
