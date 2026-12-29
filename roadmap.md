@@ -1,5 +1,12 @@
 # Roadmap
 
+## Imported draft covers — 29 December 2026
+
+- [x] Confirm management's scope: covers for all 37 imported drafts; preserve Draft status and article content
+- [x] Check existing covers and generation budget: all 37 have no cover; full labelled-cover batch estimated at about 3 credits, against 1.63 remaining
+- [ ] Generate, inspect and compress topic-matched 16:9 covers; waiting for management's budget choice
+- [ ] Attach covers to the confirmed drafts and verify staff desktop/mobile viewing and unchanged publication states; waiting for cover generation
+
 ## Secure Your Wealth article and video
 
 - [x] Verify reference claims and write the detailed follow-up with original cover, six diagrams, comparison tables and a ten-point practical review
