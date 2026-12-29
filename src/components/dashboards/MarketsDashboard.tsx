@@ -1023,6 +1023,25 @@ export function MarketsDashboard() {
             unit="index points · last available trading day of each week"
           />
           <Subsection
+            title="Cash market · FII & DII flows"
+            description="NSE provisional cash-market net buy less sell, shown alongside the cash indices. One daily observation per week, not a weekly sum; the historical compilation is credited in the source table."
+          >
+            <div className="grid sm:grid-cols-2 gap-3 mt-4">
+              <Metric rows={flows} metric="market_fii_net" />
+              <Metric rows={flows} metric="market_dii_net" />
+            </div>
+            <History
+              rows={flows}
+              title="FII/FPI and DII net flows · quarter weekly observations"
+              zeroBase
+            />
+            <QuarterValues
+              rows={flows}
+              title="FII/DII net flows · quarter observations"
+              unit="₹ crore"
+            />
+          </Subsection>
+          <Subsection
             title="Futures & Options"
             description="The same NIFTY December expiry is used on every date. Volume is in million contracts; open interest is in million underlying units. These are daily snapshots, not weekly totals."
           >
@@ -1048,25 +1067,6 @@ export function MarketsDashboard() {
               title="F&O open interest · quarter end-of-day snapshots"
               metrics={foMetrics.slice(5)}
               unit="million underlying units"
-            />
-          </Subsection>
-          <Subsection
-            title="FII & DII flows"
-            description="NSE provisional cash-market net buy less sell. One daily observation per week, not a weekly sum; the historical compilation is credited in the source table."
-          >
-            <div className="grid sm:grid-cols-2 gap-3 mt-4">
-              <Metric rows={flows} metric="market_fii_net" />
-              <Metric rows={flows} metric="market_dii_net" />
-            </div>
-            <History
-              rows={flows}
-              title="FII/FPI and DII net flows · quarter weekly observations"
-              zeroBase
-            />
-            <QuarterValues
-              rows={flows}
-              title="FII/DII net flows · quarter observations"
-              unit="₹ crore"
             />
           </Subsection>
           <Subsection
