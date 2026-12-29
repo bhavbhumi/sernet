@@ -4,8 +4,10 @@
 
 - [x] Confirm management's scope: covers for all 37 imported drafts; preserve Draft status and article content
 - [x] Check existing covers and generation budget: all 37 have no cover; full labelled-cover batch estimated at about 3 credits, against 1.63 remaining
-- [ ] Generate, inspect and compress topic-matched 16:9 covers; waiting for management's budget choice
-- [ ] Attach covers to the confirmed drafts and verify staff desktop/mobile viewing and unchanged publication states; waiting for cover generation
+- [x] Management selected the first 12: six IPO records plus Daily Market News, Weekly Triggers, FPI flows, RBI MPC communication, mutual-fund portfolio churn and SP Group ownership
+- [x] Generate and visually inspect 12 original 1280×720 illustrations with topic-only titles; non-AI WebP compression produces 50–98 KB covers
+- [x] Attach all 12 covers; verify every cover in authorized desktop/phone staff previews using a temporary test account, and verify all 37 remain Draft with non-cover fields unchanged
+- [ ] Generate the remaining 25 covers; waiting for additional generation-budget approval
 
 ## Secure Your Wealth article and video
 
