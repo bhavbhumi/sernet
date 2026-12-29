@@ -75,7 +75,7 @@ export const groups = [
     title: "Commodity",
     short: "Commodity",
     icon: Coins,
-    metric: "market_agriculture_index",
+    metric: "market_brent_weekly",
     label: "Agri, energy, metals & weather",
   },
   {
@@ -170,7 +170,7 @@ export const number = (value: number) =>
     minimumFractionDigits: 2,
   });
 export const signed = (value: number) =>
-  `${value > 0 ? "+" : ""}${number(value)}`;
+  `${value > 0 ? "+" : value < 0 ? "−" : ""}${number(Math.abs(value))}`;
 
 export const assetKeys: MarketAsset[] = [
   "equity",
@@ -182,7 +182,7 @@ export const assetKeys: MarketAsset[] = [
 export const representative: Record<MarketAsset, string> = {
   equity: "market_nifty50",
   debt: "market_gsec10",
-  commodity: "market_agriculture_index",
+  commodity: "market_brent_weekly",
   currency: "fx_weekly_USD",
   property: "market_re_hpi",
 };
@@ -192,10 +192,10 @@ export const overviewMetrics: Record<MarketAsset, string[]> = {
   equity: ["market_nifty50", "market_sensex"],
   debt: ["market_gsec10", "market_tbill91", "market_call"],
   commodity: [
+    "market_brent_weekly",
     "market_agriculture_index",
     "market_energy_index",
     "market_metals_index",
-    "market_brent_weekly",
     "market_crude",
     "market_gold",
     "market_silver",

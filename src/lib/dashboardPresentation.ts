@@ -54,3 +54,65 @@ export function dashboardDateLabel(date: string, periodLabel?: string) {
   if (monthOnly) return `${month} '${year}`;
   return `${parsed.getUTCDate()} ${month} '${year}`;
 }
+
+/** Human-readable dates preserve reporting labels while replacing ISO dates. */
+export function dashboardFullDate(date: string) {
+  const parsed = new Date(`${date}T00:00:00Z`);
+  return Number.isNaN(parsed.getTime())
+    ? date
+    : new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(parsed);
+}
+export function dashboardPeriodLabel(label: string) {
+  return label.replace(/\b\d{4}-\d{2}-\d{2}\b/g, dashboardFullDate);
+}
+
+/** Currency comes first, units last; presentation rounding never changes observations. */
+export function dashboardValue(value: number, unit: string) {
+  const absolute = Math.abs(value);
+  const sign = value < 0 ? "−" : "";
+  const digits = (
+    maximumFractionDigits = 2,
+    minimumFractionDigits = maximumFractionDigits,
+  ) =>
+    absolute.toLocaleString("en-IN", {
+      maximumFractionDigits,
+      minimumFractionDigits,
+    });
+  if (unit === "₹ crore")
+    return absolute >= 100000
+      ? `${sign}₹${(absolute / 100000).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lakh crore`
+      : `${sign}₹${digits(0)} crore`;
+  if (unit === "%") return `${sign}${digits()}%`;
+  if (unit === "bp") return `${sign}${digits(0)} bp`;
+  if (/^US\$/.test(unit))
+    return `${sign}$${digits()}${unit.replace(/^US\$\s*/, "") === "" ? "" : ` ${unit.replace(/^US\$\s*/, "")}`}`;
+  if (unit.startsWith("₹ /"))
+    return `${sign}₹${digits()} ${unit.slice(2).trim()}`;
+  if (/^index points$/i.test(unit)) return `${sign}${digits()} · Index level`;
+  if (/^index \(/i.test(unit))
+    return `${sign}${digits()} · ${unit.replace(/^index/i, "Index level")}`;
+  return `${sign}${digits()}${unit ? ` ${unit}` : ""}`;
+}
+
+/** Round ticks stay within the labelled domain; no observations are interpolated. */
+export function dashboardTicks(low: number, high: number) {
+  if (!Number.isFinite(low) || !Number.isFinite(high) || high <= low) return [];
+  const rough = (high - low) / 5;
+  const magnitude = 10 ** Math.floor(Math.log10(rough));
+  const factor =
+    [1, 2, 2.5, 5, 10].find((value) => value * magnitude >= rough) ?? 10;
+  const step = factor * magnitude;
+  const ticks: number[] = [];
+  for (
+    let value = Math.ceil(low / step) * step;
+    value <= high && ticks.length < 8;
+    value += step
+  )
+    ticks.push(Number(value.toPrecision(12)));
+  return ticks;
+}

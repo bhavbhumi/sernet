@@ -1,6 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 import { getFundsDashboard } from "./fundsDashboard.functions";
 import { latestObservation, type MacroObservation } from "./macroDashboard";
+import { dashboardPeriodLabel } from "./dashboardPresentation";
+import { formatMetric, formatSignedMetric } from "./fundsPresentation";
 
 const flowMetric = (metric: string) =>
   metric.endsWith("_flow") ||
@@ -135,7 +137,29 @@ export function fundComposition(
   return { total, items, remainder: Math.max(0, remainder) };
 }
 
-/** Describe asset growth separately from fresh money; never attribute a cause. */
+/** Positive equity inflows can be compared in percent; zero/sign crossings stay absolute. */
+export function equityFlowInsight(rows: MacroObservation[], period?: string) {
+  const history = rows
+    .filter(
+      (row) =>
+        row.metric === "mf_equity_flow" &&
+        (!period || row.period_end <= period),
+    )
+    .sort((a, b) => b.period_end.localeCompare(a.period_end));
+  const [current, previous] = history;
+  if (!current || (period && current.period_end !== period))
+    return "Equity net-flow data awaits a verified observation for this month.";
+  const movement =
+    previous &&
+    current.unit === previous.unit &&
+    current.value >= 0 &&
+    previous.value > 0
+      ? `, ${Math.abs((current.value / previous.value - 1) * 100).toFixed(0)}% ${current.value < previous.value ? "less" : current.value > previous.value ? "more" : "change"} than in ${dashboardPeriodLabel(previous.period_label)}`
+      : "";
+  return `Equity funds reported ${formatSignedMetric(current)} net flow in ${dashboardPeriodLabel(current.period_label)}${movement}.`;
+}
+
+/** AUM is a stock of assets, not an investment return; flows describe fresh money. */
 export function fundMonthlyInsight(
   rows: MacroObservation[],
   prefix: "mf" | "sif",
@@ -149,7 +173,9 @@ export function fundMonthlyInsight(
   );
   if (!current || !change || !flow)
     return "A monthly interpretation awaits comparable AUM history and a same-month net-flow observation.";
-  return `${current.period_label}: closing AUM ${change.value > 0 ? "increased" : change.value < 0 ? "decreased" : "was unchanged"} ${flow.value < 0 ? "despite net outflows" : flow.value > 0 ? "alongside net inflows" : "with reported zero net flow"}. AUM movement and fresh capital flows are distinct; these observations do not establish investment returns or the cause of asset changes.`;
+  const equity =
+    prefix === "mf" ? `${equityFlowInsight(rows, current.period_end)} ` : "";
+  return `${equity}${dashboardPeriodLabel(current.period_label)}: ${prefix === "mf" ? "industry" : "SIF"} AUM was ${formatMetric(current)} (${change.value > 0 ? "up" : change.value < 0 ? "down" : "unchanged"}${change.value === 0 ? "" : ` ${Math.abs(change.value).toFixed(2)}%`} from ${dashboardPeriodLabel(change.previous)}); net flow was ${formatSignedMetric(flow)}.`;
 }
 
 /** Participation ratios require aligned reporting periods and compatible units. */

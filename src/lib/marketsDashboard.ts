@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { getMarketsDashboard } from "./marketsDashboard.functions";
 import { latestObservation, type MacroObservation } from "./macroDashboard";
+import { dashboardValue, dashboardPeriodLabel } from "./dashboardPresentation";
 
 export const currencies = ["USD", "EUR", "GBP", "JPY", "CHF"] as const;
 export type MarketCurrency = (typeof currencies)[number];
@@ -134,6 +135,27 @@ export function marketChange(rows: MacroObservation[], metric: string) {
     previous: previous.period_label,
     direction: value > 0 ? "Up" : value < 0 ? "Down" : "Unchanged",
   };
+}
+
+/** The note follows the plotted metric, with values and dates—not causal guesses. */
+export function marketChangeSentence(
+  rows: MacroObservation[],
+  metric: string,
+  label: string,
+) {
+  const history = rows
+    .filter((row) => row.metric === metric)
+    .sort((a, b) => b.period_end.localeCompare(a.period_end));
+  const [current, previous] = history;
+  const change = marketChange(rows, metric);
+  if (!current || !previous || !change)
+    return "A change note awaits two comparable stored observations.";
+  const amount = Math.abs(change.value);
+  const movement =
+    amount < 0.000001
+      ? "unchanged"
+      : `${change.value > 0 ? "up" : "down"} ${dashboardValue(amount, change.unit)}`;
+  return `${label} was ${dashboardValue(current.value, current.unit)} on ${dashboardPeriodLabel(current.period_label)}, ${movement} from ${dashboardPeriodLabel(previous.period_label)}.`;
 }
 
 /** First-to-last change for a quarter or other displayed period. */

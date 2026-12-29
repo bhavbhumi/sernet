@@ -21,6 +21,8 @@ import {
   dashboardTileClass,
   dashboardDirectionClass,
   dashboardDirectionColor,
+  dashboardFullDate,
+  dashboardPeriodLabel,
 } from "@/lib/dashboardPresentation";
 import { SystematicPlanFlows } from "./SystematicPlanFlows";
 import {
@@ -33,6 +35,7 @@ import {
   categoryShare,
   fundComposition,
   fundMonthlyInsight,
+  equityFlowInsight,
   sipParticipation,
   fundViews,
   fundsChange,
@@ -279,14 +282,16 @@ function Sources({
                   {name(row.metric)}
                   <p className="text-muted-foreground mt-1">{row.note}</p>
                 </td>
-                <td className="p-2 whitespace-nowrap">{row.period_label}</td>
+                <td className="p-2 whitespace-nowrap">
+                  {dashboardPeriodLabel(row.period_label)}
+                </td>
                 <td className="p-2">
                   {number(row.value, row.unit)} {row.unit}
                 </td>
                 <td className="p-2 whitespace-nowrap">
-                  {row.release_date}
+                  {dashboardFullDate(row.release_date)}
                   <br />
-                  Verified {row.verified_on}
+                  Verified {dashboardFullDate(row.verified_on)}
                 </td>
                 <td className="p-2">
                   <a
@@ -823,6 +828,7 @@ export function FundsDashboard() {
                     <Trend rows={rows} metric={`${group.prefix}_aum`} />
                     <dl className="mt-4 space-y-2 border-t border-border pt-3">
                       {[
+                        ...(group.prefix === "mf" ? ["mf_equity_flow"] : []),
                         `${group.prefix}_net_flow`,
                         `${group.prefix}_folios`,
                         `${group.prefix}_schemes`,
@@ -985,6 +991,7 @@ export function FundsDashboard() {
                       title="Capital Flow Developments"
                       search={link("mutual-funds", "Category Intelligence")}
                     >
+                      {equityFlowInsight(rows)}{" "}
                       {latestObservation(rows, "mf_net_flow")
                         ? `${latestObservation(rows, "mf_net_flow")!.period_label}: reported net industry flow ${formatSignedMetric(latestObservation(rows, "mf_net_flow"))}. Category flows are shown separately and do not represent the whole industry by themselves.`
                         : "A verified monthly industry flow observation is pending."}
@@ -1008,8 +1015,7 @@ export function FundsDashboard() {
                   <p className="text-xs text-muted-foreground mt-4">
                     Monthly observations, not a regulatory news feed. Index
                     Funds and ETF classification is separately comparable from
-                    August 2026. Verified regulatory developments are not
-                    populated from illustrative content.
+                    August 2026.
                   </p>
                   <Link
                     to="/insights"
@@ -1022,8 +1028,12 @@ export function FundsDashboard() {
                 <>
                   <p className="text-xs text-muted-foreground mt-2">
                     {latest?.period_label ?? "Awaiting data"} · monthly ·
-                    observation date {lastDate || "pending"} · verified{" "}
-                    {latest?.verified_on ?? "pending"}
+                    observation date{" "}
+                    {lastDate ? dashboardFullDate(lastDate) : "pending"} ·
+                    verified{" "}
+                    {latest?.verified_on
+                      ? dashboardFullDate(latest.verified_on)
+                      : "pending"}
                   </p>
                   <nav
                     aria-label="Funds analytical views"
@@ -1351,7 +1361,7 @@ export function FundsDashboard() {
         )}
         <p className="mt-6 text-xs text-muted-foreground">
           Educational industry intelligence · no live NAVs, investment
-          recommendations or automated update promises.
+          recommendations or transaction prices.
         </p>
       </Suspense>
     </div>

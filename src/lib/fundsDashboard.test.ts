@@ -5,6 +5,7 @@ import {
   fundsPeriodChange,
   fundComposition,
   fundMonthlyInsight,
+  equityFlowInsight,
   sipParticipation,
 } from "./fundsDashboard";
 import { formatMetric, formatSignedMetric } from "./fundsPresentation";
@@ -36,11 +37,9 @@ describe("Funds dashboard comparisons", () => {
     expect(formatMetric(row("sif_folios", 0.19, "2026-11-30", "million"))).toBe(
       "1.90 lakh",
     );
-    expect(formatMetric(row("sif_debt_aum", 0))).toBe("₹0.00 crore");
-    expect(formatSignedMetric(row("mf_equity_flow", 12))).toBe("+₹12.00 crore");
-    expect(formatSignedMetric(row("mf_equity_flow", -12))).toBe(
-      "−₹12.00 crore",
-    );
+    expect(formatMetric(row("sif_debt_aum", 0))).toBe("₹0 crore");
+    expect(formatSignedMetric(row("mf_equity_flow", 12))).toBe("+₹12 crore");
+    expect(formatSignedMetric(row("mf_equity_flow", -12))).toBe("−₹12 crore");
     expect(formatSignedMetric(row("mf_equity_flow", 0))).toContain(
       "reported zero",
     );
@@ -92,8 +91,31 @@ describe("Funds dashboard comparisons", () => {
         ],
         "mf",
       ),
-    ).toContain("increased despite net outflows");
+    ).toContain(
+      "AUM was ₹110 crore (up 10.00% from 31 Oct 2026); net flow was −₹5 crore",
+    );
     expect(fundMonthlyInsight([row("mf_aum", 110)], "mf")).toContain("awaits");
+  });
+  it("leads with the verified equity inflow rather than interpreting AUM as returns", () => {
+    const rows = [
+      row("mf_equity_flow", 6929.26),
+      row("mf_equity_flow", 32993.64, "2026-10-31"),
+      row("mf_aum", 8888835.32),
+      row("mf_aum", 8338858.06, "2026-10-31"),
+      row("mf_net_flow", -4178.72),
+    ];
+    expect(fundMonthlyInsight(rows, "mf")).toMatch(
+      /^Equity funds reported \+₹6,929 crore/,
+    );
+    expect(equityFlowInsight(rows)).toContain("79% less");
+    expect(fundMonthlyInsight(rows, "mf")).toContain("₹88.89 lakh crore");
+    expect(
+      equityFlowInsight([
+        row("mf_equity_flow", 50),
+        row("mf_equity_flow", -100, "2026-10-31"),
+      ]),
+    ).not.toContain("% less");
+    expect(equityFlowInsight(rows, "2026-12-31")).toContain("awaits");
   });
   it("derives SIP participation only from same-month account counts", () => {
     expect(

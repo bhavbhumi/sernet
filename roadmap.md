@@ -1,5 +1,14 @@
 # Roadmap
 
+## Claude final-pass assessment
+
+- [x] Correct representative-series summaries, fiscal like-for-like comparisons and Funds equity-flow prominence without changing stored data
+- [x] Standardise financial formatting and readable chart ticks/default point details; remove internal public commentary
+- [x] Verify calculation tests, preview at representative mobile/desktop widths, links and latest build checks
+- [x] Report adopted corrections and recommendations not necessary to change; retain masonry, analytical tabs and publication status
+
+Completion evidence: 368 tests and full lint pass; latest platform build OK. Macro/Markets/Funds verified at 320/390/768/1024/1440px with no page overflow; corrected debt/Brent/CPI/Funds views and dark theme pass. Fiscal comparisons use same elapsed prior-year period, equity-flow summaries use stored positive baselines, chart grids use scaled coordinates and rounded ticks. Retained approved masonry, all requested overview measures, tabs, existing URLs and source records. No data writes, publishing, automatic collection or archiving. Claude list/sidebar overhaul and tab mergers are not adopted; expiry timing does not justify replacing regular weekly comparisons with selected dates. Release prioritisation is deferred rather than inventing unavailable CPI/core dates.
+
 ## Final dashboard refinement and quality assurance
 
 - [x] Apply targeted shared presentation, Macro, Markets and Funds refinements without changing stored observations or approved architecture

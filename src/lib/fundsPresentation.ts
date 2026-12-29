@@ -1,4 +1,5 @@
 import type { MacroObservation } from "./macroDashboard";
+import { dashboardValue } from "./dashboardPresentation";
 
 const labels: Record<string, string> = {
   mf_aum: "Industry AUM",
@@ -54,19 +55,14 @@ export const signed = (value: number) =>
 
 export function formatMetric(row?: MacroObservation) {
   if (!row) return "—";
-  if (
-    row.unit === "₹ crore" &&
-    row.value >= 100000 &&
-    !row.metric.endsWith("_flow")
-  )
-    return `₹${(row.value / 100000).toFixed(2)} lakh cr`;
-  if (row.unit === "₹ crore")
-    return `${row.value < 0 ? "-" : ""}₹${number(Math.abs(row.value))} crore`;
+
   if (row.unit.startsWith("million"))
     return row.value >= 10
       ? `${number(row.value / 10)} crore`
       : `${number(row.value * 10)} lakh`;
-  return `${number(row.value, row.unit)} ${row.unit}`;
+  return row.unit === "schemes"
+    ? `${number(row.value, row.unit)} ${row.unit}`
+    : dashboardValue(row.value, row.unit);
 }
 
 /** Signed flow values keep the reported currency unit and explicit zero state. */

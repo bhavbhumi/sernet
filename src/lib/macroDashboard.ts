@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { getMacroDashboard } from "./macroDashboard.functions";
+import { dashboardValue, dashboardPeriodLabel } from "./dashboardPresentation";
 
 export interface MacroObservation {
   metric: string;
@@ -22,19 +23,7 @@ export function latestObservation(rows: MacroObservation[], metric: string) {
 
 /** Indian grouping and large-amount units are shared by KPIs and comparisons. */
 export function formatMacroValue(value: number, unit: string) {
-  const absolute = Math.abs(value);
-  const sign = value < 0 ? "−" : "";
-  const digits = {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  } as const;
-  if (unit === "₹ crore") {
-    if (absolute >= 100000)
-      return `${sign}₹${(absolute / 100000).toLocaleString("en-IN", digits)} lakh crore`;
-    return `${sign}₹${absolute.toLocaleString("en-IN", digits)} crore`;
-  }
-  if (unit === "%") return `${sign}${absolute.toFixed(2)}%`;
-  return `${sign}${absolute.toLocaleString("en-IN", digits)} ${unit}`;
+  return dashboardValue(value, unit);
 }
 
 /** Percentage rates compare in percentage points, never percent change. */
@@ -58,7 +47,15 @@ export function changeLabel(rows: MacroObservation[], metric: string) {
     .filter((row) => row.metric === metric)
     .sort((a, b) => b.period_end.localeCompare(a.period_end));
   const current = history[0];
-  const previous = history[1];
+  // Cumulative fiscal actuals compare only the same elapsed period a year earlier.
+  const previous =
+    metric === "fiscal_deficit" && current
+      ? history.find(
+          (row) =>
+            row.period_end ===
+            `${Number(current.period_end.slice(0, 4)) - 1}${current.period_end.slice(4)}`,
+        )
+      : history[1];
   if (!current || !previous || current.unit !== previous.unit)
     return "Comparison awaiting verified history";
   const difference = Math.round((current.value - previous.value) * 100) / 100;
@@ -68,47 +65,49 @@ export function changeLabel(rows: MacroObservation[], metric: string) {
     current.unit === "%"
       ? `${Math.abs(difference).toFixed(2)} pp`
       : formatMacroValue(Math.abs(difference), current.unit);
-  return `${direction}${difference === 0 ? "" : ` ${change}`} vs ${previous.period_label}`;
+  return `${direction}${difference === 0 ? "" : ` ${change}`} vs ${dashboardPeriodLabel(previous.period_label)}`;
 }
 
-/** Explain the material movement without repeating the KPI's numerical change. */
+/** One factual sentence names the plotted metric and its stored comparison values. */
 export function materialChange(
   rows: MacroObservation[],
   dimension: string,
   metric: string,
 ) {
-  const history = rows
-    .filter((row) => row.metric === metric)
-    .sort((a, b) => b.period_end.localeCompare(a.period_end));
-  const current = history[0];
-  const previous = history[1];
-  if (!current || !previous)
-    return "A material-change note awaits two comparable stored periods; no movement is inferred.";
-  if (current.unit !== previous.unit)
-    return "The stored periods use different units, so no material-change comparison is made.";
-  const difference = current.value - previous.value;
-  const period = `${previous.period_label} and ${current.period_label}`;
-  if (difference === 0)
-    return `The selected indicator is unchanged between ${period}; this is a stored-period comparison, not a longer-term trend.`;
-  const increased = difference > 0;
-  switch (dimension) {
-    case "policy":
-      return `The policy setting moved ${increased ? "up" : "down"} between ${period}. Read SDF and MSF with Repo to see the corridor; CRR and SLR remain separate reserve requirements.`;
-    case "finances":
-      return `The cumulative fiscal deficit ${increased ? "increased" : "decreased"} between ${period}. This is a year-to-date cash-flow position, not a year-end forecast; receipts and expenditure provide the context.`;
-    case "inflation":
-      return `Headline CPI inflation ${increased ? "rose" : "eased"} between ${period}. Food and rural/urban lenses describe the movement, but do not by themselves establish its cause.`;
-    case "activity":
-      return `Headline IIP ${increased ? "improved" : "weakened"} between ${period}. Manufacturing IIP and core industries provide related but distinct measures; component rates are not weighted contributions.`;
-    case "external":
-      return `The total trade balance ${increased ? "increased" : "decreased"} between ${period}. Goods, services and the current account measure different parts of the external position.`;
-    case "growth":
-      return `Real GDP growth ${increased ? "strengthened" : "slowed"} between ${period}. Nominal GDP includes price changes, while GVA is a related but distinct aggregate.`;
-    case "global":
-      return `The US target range moved ${increased ? "up" : "down"} between ${period}. Both boundaries matter; the target range is not the traded overnight rate.`;
-    default:
-      return `The selected indicator ${increased ? "increased" : "decreased"} between ${period}; no broader conclusion is inferred.`;
+  const current = latestObservation(rows, metric);
+  if (dimension === "finances") {
+    const fiscal = fiscalProgress(rows);
+    if (!fiscal)
+      return "Fiscal-budget utilisation awaits matching verified actual and budget observations.";
+    return `${fiscal.percent.toFixed(1)}% of the annual fiscal-deficit budget was used through ${dashboardPeriodLabel(fiscal.actual.period_label)} (${formatMacroValue(fiscal.actual.value, fiscal.actual.unit)}); ${changeLabel(rows, "fiscal_deficit").toLowerCase()}.`;
   }
+  const previous = rows
+    .filter((row) => row.metric === metric)
+    .sort((a, b) => b.period_end.localeCompare(a.period_end))[1];
+  if (!current || !previous || current.unit !== previous.unit)
+    return "A change note awaits two comparable stored periods.";
+  const labels: Record<string, string> = {
+    repo: "Repo rate",
+    cpi: "Headline CPI inflation",
+    iip: "Headline IIP growth",
+    trade_balance: "Trade balance",
+    gdp: "Real GDP growth",
+  };
+  if (dimension === "global") {
+    const range = usPolicyRange(rows);
+    const previousLower = rows.find(
+      (row) =>
+        row.metric === "us_lower" && row.period_end === previous.period_end,
+    );
+    const previousUpper = rows.find(
+      (row) =>
+        row.metric === "us_upper" && row.period_end === previous.period_end,
+    );
+    if (!range || !previousLower || !previousUpper)
+      return "A change note awaits two comparable policy ranges.";
+    return `The US target range was ${range.lower.value.toFixed(2)}–${range.upper.value.toFixed(2)}% on ${dashboardPeriodLabel(current.period_label)}, compared with ${previousLower.value.toFixed(2)}–${previousUpper.value.toFixed(2)}% on ${dashboardPeriodLabel(previous.period_label)}.`;
+  }
+  return `${labels[metric] ?? "Selected indicator"} was ${formatMacroValue(current.value, current.unit)} in ${dashboardPeriodLabel(current.period_label)}, compared with ${formatMacroValue(previous.value, previous.unit)} in ${dashboardPeriodLabel(previous.period_label)}.`;
 }
 
 /** Fiscal utilisation compares matching FYTD actuals with that year's budget amount. */

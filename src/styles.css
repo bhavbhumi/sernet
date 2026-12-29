@@ -161,6 +161,18 @@
   --shadow-interaction: 0 2px 4px hsl(var(--background) / 0.4), 0 8px 16px -8px hsl(var(--background) / 0.6), 0 22px 36px -20px hsl(var(--background) / 0.9);
 }
 
+/* Dashboard text and lines need stronger light-surface contrast without
+   changing the site brand or the existing dark palette. */
+:root:not(.dark)
+  .public-site
+  :is(
+    [data-testid="macro-dashboard"],
+    [data-testid="markets-dashboard"],
+    [data-testid="funds-dashboard"]
+  ) {
+  --primary: 219 77% 44%;
+}
+
 /* Public dark surfaces: neutral charcoal, clear hierarchy, quieter washes.
    Keep the existing light theme and administrative palette untouched. */
 .dark .public-site {

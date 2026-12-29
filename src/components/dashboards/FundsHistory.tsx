@@ -11,6 +11,8 @@ import {
 } from "./DashboardPrimitives";
 import {
   dashboardDateLabel,
+  dashboardPeriodLabel,
+  dashboardTicks,
   dashboardSeriesStyle,
 } from "@/lib/dashboardPresentation";
 import { name, formatMetric, number } from "@/lib/fundsPresentation";
@@ -65,8 +67,8 @@ export default function History({
   const end = Date.parse(dates[dates.length - 1]!);
   const x = (date: string) =>
     62 + ((Date.parse(date) - start) / (end - start || 1)) * 486;
-  const y = (value: number) =>
-    174 - ((value * scale - low) / (high - low)) * 142;
+  const yScaled = (value: number) => 174 - ((value - low) / (high - low)) * 142;
+  const y = (value: number) => yScaled(value * scale);
   const axis = (value: number) => number(value);
   return (
     <figure className="mt-5 min-w-0">
@@ -103,19 +105,19 @@ export default function History({
         className="w-full h-auto"
       >
         <title>{title}</title>
-        {[low, (low + high) / 2, high].map((value) => (
+        {dashboardTicks(low, high).map((value) => (
           <g key={value}>
             <line
               x1="62"
               x2="548"
-              y1={y(value)}
-              y2={y(value)}
+              y1={yScaled(value)}
+              y2={yScaled(value)}
               stroke="currentColor"
               className="text-border"
             />
             <text
               x="55"
-              y={y(value) + 4}
+              y={yScaled(value) + 4}
               textAnchor="end"
               fill="currentColor"
               className="text-muted-foreground"
@@ -210,9 +212,22 @@ export default function History({
         ))}
       </div>
       <p aria-live="polite" className="text-xs mt-2">
-        {active
-          ? `${name(active.metric)} · ${active.period_label}: ${formatMetric(active)}`
-          : "Select a dated observation to inspect its value."}
+        {(() => {
+          const point =
+            selectedRows.find(
+              (row) =>
+                row.metric === active?.metric &&
+                row.period_end === active.period_end,
+            ) ??
+            selectedRows.find(
+              (row) =>
+                row.metric === metrics[0] && row.period_end === dates.at(-1),
+            ) ??
+            selectedRows.at(-1);
+          return point
+            ? `${name(point.metric)} · ${dashboardPeriodLabel(point.period_label)}: ${formatMetric(point)}`
+            : "No verified observation is available.";
+        })()}
       </p>
       <DashboardSeriesLegend
         items={metrics.map((metric) => ({ key: metric, label: name(metric) }))}

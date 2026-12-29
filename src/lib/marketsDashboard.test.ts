@@ -3,6 +3,7 @@ import {
   crossRateHistory,
   currencyHistory,
   marketChange,
+  marketChangeSentence,
   periodChange,
   recentHistory,
   rebaseSeries,
@@ -27,6 +28,20 @@ const row = (
   note: "",
 });
 describe("Markets comparisons", () => {
+  it("summarises the plotted yield instead of a different debt instrument", () => {
+    const rows = [
+      row("market_gsec10", 7.28, "2026-12-24"),
+      row("market_gsec10", 7.2, "2026-12-18"),
+      row("market_tbill91", 6.1, "2026-12-24"),
+      row("market_tbill91", 6.2, "2026-12-18"),
+    ];
+    expect(marketChangeSentence(rows, "market_gsec10", "10-year yield")).toBe(
+      "10-year yield was 7.28% on 24 Dec 2026, up 8 bp from 18 Dec 2026.",
+    );
+    expect(marketChangeSentence(rows, "missing", "Unavailable")).toContain(
+      "awaits",
+    );
+  });
   it("computes INR cross rates only on matching source dates", () => {
     expect(
       currencyHistory(

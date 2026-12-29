@@ -80,13 +80,13 @@ describe("Macro dashboard comparisons", () => {
         [row("2026-10-07", 5.5, "repo"), row("2026-12-04", 6, "repo")],
         "repo",
       ),
-    ).toBe("Up 0.50 pp vs 2026-10-07");
+    ).toBe("Up 0.50 pp vs 7 Oct 2026");
     expect(
       changeLabel(
         [row("2026-11-13", 3, "crr"), row("2026-12-11", 3, "crr")],
         "crr",
       ),
-    ).toBe("Unchanged vs 2026-11-13");
+    ).toBe("Unchanged vs 13 Nov 2026");
   });
   it("compares fiscal actuals against the annual amount, not GDP", () => {
     const actual = {
@@ -105,11 +105,11 @@ describe("Macro dashboard comparisons", () => {
   });
   it("formats large fiscal comparisons with Indian grouping and lakh crore", () => {
     const values = [
-      row("2026-10-31", 100000, "fiscal_deficit"),
+      row("2025-11-30", 100000, "fiscal_deficit"),
       row("2026-11-30", 339957, "fiscal_deficit"),
     ].map((r) => ({ ...r, unit: "₹ crore" }));
     expect(changeLabel(values, "fiscal_deficit")).toBe(
-      "Up ₹2.40 lakh crore vs 2026-10-31",
+      "Up ₹2.40 lakh crore vs 30 Nov 2025",
     );
     expect(formatMacroValue(239957, "₹ crore")).toBe("₹2.40 lakh crore");
   });
@@ -135,19 +135,18 @@ describe("Macro dashboard comparisons", () => {
       row("2026-11-30", -33.54, "trade_balance"),
     ].map((r) => ({ ...r, unit: "US$ bn" }));
     expect(changeLabel(values, "trade_balance")).toBe(
-      "Down 25.80 US$ bn vs 2025-11-30",
+      "Down $25.80 bn vs 30 Nov 2025",
     );
     expect(pointChange(values, "trade_balance")).toBeNull();
   });
-  it("explains a material change without repeating the KPI number", () => {
+  it("states the actual plotted policy values and dates without guessing causes", () => {
     const values = [
       row("2026-10-07", 5.5, "repo"),
       row("2026-12-04", 6, "repo"),
     ];
     const note = materialChange(values, "policy", "repo");
-    expect(note).toContain("corridor");
-    expect(note).toContain("2026-10-07");
-    expect(note).not.toContain("6.00%");
+    expect(note).toContain("Repo rate was 6.00% in 4 Dec 2026");
+    expect(note).toContain("5.50% in 7 Oct 2026");
     expect(materialChange([values[1]!], "policy", "repo")).toContain(
       "awaits two comparable",
     );

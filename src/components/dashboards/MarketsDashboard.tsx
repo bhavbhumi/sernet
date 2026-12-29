@@ -24,6 +24,7 @@ import {
   crossRateHistory,
   marketsDashboardQuery,
   marketChange,
+  marketChangeSentence,
   periodChange,
 } from "@/lib/marketsDashboard";
 import { latestObservation, type MacroObservation } from "@/lib/macroDashboard";
@@ -71,29 +72,7 @@ function changeNote(
   metric: string,
   asset: MarketAsset,
 ) {
-  const change = marketChange(rows, metric);
-  const latest = latestObservation(rows, metric);
-  if (!change || !latest)
-    return "Two comparable stored periods are needed before describing a change. Missing history is not treated as unchanged.";
-  const word =
-    change.value > 0
-      ? "increased"
-      : change.value < 0
-        ? "decreased"
-        : "was unchanged";
-  const context =
-    asset === "currency"
-      ? `The INR-per-currency quote ${change.value > 0 ? "indicates a weaker rupee" : change.value < 0 ? "indicates a stronger rupee" : "shows no change in the reference quote"} over these dates, not an investment return.`
-      : metric.includes("_net")
-        ? "This compares sampled daily net flows, not weekly cumulative buying."
-        : asset === "debt"
-          ? "This is an observed rate comparison; it does not imply the same change in borrowing costs."
-          : asset === "property"
-            ? "Housing prices and financing growth have different reporting frequencies; no market-wide return is inferred."
-            : asset === "commodity"
-              ? "Read this reference in its stated units and frequency, separately from futures-contract performance."
-              : "The selected series does not by itself establish participation, capital flows or future performance.";
-  return `${name(metric)} ${word} between ${change.previous} and ${latest.period_label}. ${context}`;
+  return marketChangeSentence(rows, metric, name(metric));
 }
 function ComparisonChanges({
   rows,
@@ -235,7 +214,7 @@ export function MarketsDashboard() {
               rows={rows}
               metrics={metrics}
               showOrigins={key === "equity"}
-              referenceStart={key === "commodity" ? "market_brent_weekly" : ""}
+              referenceStart={key === "commodity" ? "market_crude" : ""}
             />
           }
           valueClassName="text-base"
@@ -537,9 +516,6 @@ export function MarketsDashboard() {
                   </>
                 ) : (
                   <>
-                    <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
-                      {marketContext[asset].note}
-                    </p>
                     {asset === "equity" && view === "Derivatives" && (
                       <p className="mt-3 text-xs text-muted-foreground">
                         NIFTY futures use the December 2026 expiry throughout.
@@ -759,7 +735,9 @@ export function MarketsDashboard() {
                     <DashboardChangeNote>
                       {changeNote(
                         available,
-                        selected || representative[asset],
+                        view === "Overview"
+                          ? representative[asset]
+                          : selected || representative[asset],
                         asset,
                       )}
                     </DashboardChangeNote>
@@ -771,7 +749,9 @@ export function MarketsDashboard() {
                     {marketContext[asset].note}
                   </p>
                 </div>
-                <Pending>{marketContext[asset].pending}</Pending>
+                {view === "Data & Sources" && (
+                  <Pending>{marketContext[asset].pending}</Pending>
+                )}
               </>
             ) : search.dimension === "comparison" ? (
               <>
@@ -919,9 +899,8 @@ export function MarketsDashboard() {
           Q4 2026 weekly observations through 24 December where available; debt,
           monthly and quarterly datasets keep their original dates. A weekly
           educational refresh is the preferred target, not an automated promise.
-          Collection policy and one coordinated task remain deferred. Missing
-          data is never zero-filled. For investor education, not investment
-          advice. Routine articles remain unchanged.
+          Missing data is never zero-filled. For investor education, not
+          investment advice.
         </p>
       </details>
     </div>

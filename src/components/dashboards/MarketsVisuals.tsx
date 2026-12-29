@@ -14,6 +14,10 @@ import {
   dashboardDirectionClass,
   dashboardSeriesStyle,
   dashboardDateLabel,
+  dashboardFullDate,
+  dashboardPeriodLabel,
+  dashboardValue,
+  dashboardTicks,
 } from "@/lib/dashboardPresentation";
 import {
   marketChange,
@@ -50,7 +54,7 @@ export function Trend({
       className={`text-xs mt-2 ${dashboardDirectionClass(change?.value ?? 0)}`}
     >
       {change
-        ? `${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${number(Math.abs(change.value))} ${displayUnit(change.unit)}` : ""} vs ${change.previous}`
+        ? `${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${dashboardValue(Math.abs(change.value), change.unit)}` : ""} vs ${dashboardPeriodLabel(change.previous)}`
         : "Verified comparison pending"}
     </p>
   );
@@ -85,9 +89,9 @@ function OverviewTrend({
       <span>
         {change.direction}{" "}
         {Math.abs(change.value) > 0.000001
-          ? `${number(Math.abs(change.value))} ${displayUnit(change.unit)} `
+          ? `${dashboardValue(Math.abs(change.value), change.unit)} `
           : ""}
-        vs {change.previous}
+        vs {dashboardPeriodLabel(change.previous)}
       </span>
     </span>
   );
@@ -132,12 +136,9 @@ export function MarketOverviewValues({
                 <span
                   className={`block font-semibold tabular-nums ${index === 0 && items === primaryMetrics ? "text-2xl" : "text-sm"}`}
                 >
-                  {current ? number(current.value) : "Pending"}
-                </span>
-                <span className="block text-[10px] leading-snug text-muted-foreground">
                   {current
-                    ? displayUnit(current.unit)
-                    : "Awaiting verified source"}
+                    ? dashboardValue(current.value, current.unit)
+                    : "Pending"}
                 </span>
                 <OverviewTrend rows={rows} metric={metric} />
               </dd>
@@ -179,10 +180,9 @@ export function Metric({
       <p
         className={`${compact ? "text-lg" : "text-xl"} font-semibold mt-2 tabular-nums`}
       >
-        {current ? number(current.value) : "Not available"}
-      </p>
-      <p className="text-xs text-muted-foreground mt-1">
-        {current ? displayUnit(current.unit) : "Unit pending"}
+        {current
+          ? dashboardValue(current.value, current.unit)
+          : "Not available"}
       </p>
       {origin && (
         <p className="mt-2 text-[10px] leading-snug text-muted-foreground">
@@ -367,17 +367,17 @@ export function Sources({
           <tbody>
             {selectedRows.map((row) => (
               <tr
-                key={`${row.metric}-${row.period_end}`}
+                key={`${row.metric}-${dashboardFullDate(row.period_end)}`}
                 className="border-b border-border/60"
               >
                 <td className="p-2">{name(row.metric)}</td>
                 <td className="p-2 whitespace-nowrap">{row.period_label}</td>
-                <td className="p-2">
-                  {number(row.value)} {displayUnit(row.unit)}
-                </td>
+                <td className="p-2">{dashboardValue(row.value, row.unit)}</td>
                 <td className="p-2 whitespace-nowrap">
-                  {row.release_date}
-                  <span className="block">Verified {row.verified_on}</span>
+                  {dashboardFullDate(row.release_date)}
+                  <span className="block">
+                    Verified {dashboardFullDate(row.verified_on)}
+                  </span>
                 </td>
                 <td className="p-2">
                   <a
@@ -433,7 +433,7 @@ export function History({
     62 + ((Date.parse(date) - start) / (end - start || 1)) * 486;
   const y = (value: number) => 174 - ((value - low) / (high - low)) * 142;
   return (
-    <figure className="mt-5 min-w-0">
+    <figure className="mt-5 min-w-0 pt-2">
       <figcaption className="text-sm font-medium mb-2">{chartTitle}</figcaption>
       <p className="text-[11px] text-muted-foreground mb-2">
         {selectedRows[0] ? displayUnit(selectedRows[0].unit) : "Unit pending"} ·
@@ -447,7 +447,7 @@ export function History({
         className="w-full h-auto"
       >
         <title>{chartTitle}</title>
-        {[low, (low + high) / 2, high].map((value) => (
+        {dashboardTicks(low, high).map((value) => (
           <g key={value}>
             <line
               x1="62"
@@ -465,7 +465,7 @@ export function History({
               className="text-muted-foreground"
               fontSize="12"
             >
-              {value.toFixed(1)}
+              {value.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
             </text>
           </g>
         ))}
@@ -486,7 +486,7 @@ export function History({
               />
               {points.map((row) => (
                 <g
-                  key={row.period_end}
+                  key={dashboardFullDate(row.period_end)}
                   role="button"
                   tabIndex={0}
                   aria-label={`${name(metric)} · ${row.period_label}: ${number(row.value)} ${displayUnit(row.unit)}`}
@@ -550,9 +550,22 @@ export function History({
         aria-live="polite"
         className="min-h-8 text-xs text-muted-foreground mb-3"
       >
-        {inspected
-          ? `${name(inspected.metric)} · ${inspected.period_label}: ${number(inspected.value)} ${displayUnit(inspected.unit)}`
-          : "Select a chart point by touch, pointer or keyboard to inspect its dated value."}
+        {(() => {
+          const point =
+            selectedRows.find(
+              (row) =>
+                row.metric === inspected?.metric &&
+                row.period_end === inspected.period_end,
+            ) ??
+            selectedRows.find(
+              (row) =>
+                row.metric === metrics[0] && row.period_end === dates.at(-1),
+            ) ??
+            selectedRows.at(-1);
+          return point
+            ? `${name(point.metric)} · ${dashboardPeriodLabel(point.period_label)}: ${dashboardValue(point.value, point.unit)}`
+            : "No verified observation is available.";
+        })()}
       </p>
       <DashboardSeriesLegend
         items={metrics.map((metric) => ({ key: metric, label: name(metric) }))}
@@ -596,7 +609,7 @@ export function YieldCurve({ rows }: { rows: MacroObservation[] }) {
         className="w-full h-auto"
       >
         <title>Yield term structure comparison</title>
-        {[low, (low + high) / 2, high].map((value) => (
+        {dashboardTicks(low, high).map((value) => (
           <g key={value}>
             <line
               x1="62"
@@ -659,7 +672,9 @@ export function YieldCurve({ rows }: { rows: MacroObservation[] }) {
                 {current ? `${number(current.value)}%` : "Pending"}
               </p>
               <p className="mt-1 text-[10px] text-muted-foreground">
-                {current?.period_end ?? "No same-date observation"}
+                {current?.period_end
+                  ? dashboardFullDate(current.period_end)
+                  : "No same-date observation"}
               </p>
               <p className="mt-1 text-[10px] text-muted-foreground">
                 Previous: {prior ? `${number(prior.value)}%` : "Pending"}
@@ -818,7 +833,9 @@ export function CrossPairs({ rows }: { rows: MacroObservation[] }) {
                     : "—"}
                 </td>
                 <td className="p-2 whitespace-nowrap">
-                  {latest?.period_end ?? "—"}
+                  {latest?.period_end
+                    ? dashboardFullDate(latest.period_end)
+                    : "—"}
                 </td>
                 <td className="p-2 tabular-nums">
                   {week ? `${signed(week.value)}%` : "—"}

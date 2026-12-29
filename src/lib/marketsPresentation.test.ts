@@ -20,10 +20,10 @@ describe("Markets overview presentation", () => {
 
   it("keeps commodity groups and crude, gold and silver references together", () => {
     expect(overviewMetrics.commodity).toEqual([
+      "market_brent_weekly",
       "market_agriculture_index",
       "market_energy_index",
       "market_metals_index",
-      "market_brent_weekly",
       "market_crude",
       "market_gold",
       "market_silver",

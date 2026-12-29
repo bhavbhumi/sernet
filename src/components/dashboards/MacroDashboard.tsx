@@ -19,6 +19,7 @@ import {
   latestObservation,
   changeLabel,
   fiscalProgress,
+  usPolicyRange,
   materialChange,
   policyCorridor,
   barScale,
@@ -57,6 +58,9 @@ import {
   dashboardDirectionClass,
   dashboardDirectionColor,
   dashboardDateLabel,
+  dashboardFullDate,
+  dashboardPeriodLabel,
+  dashboardTicks,
 } from "@/lib/dashboardPresentation";
 
 const sections = [
@@ -222,9 +226,14 @@ function MacroOverviewValues({
         .filter(Boolean),
     ),
   ];
+  const fiscal = fiscalProgress(rows);
+  const range = usPolicyRange(rows);
+  const visibleMetrics = range
+    ? metrics.filter((metric) => metric !== "us_upper")
+    : metrics;
   return (
     <dl className="space-y-1.5">
-      {metrics.map((metric, index) => {
+      {visibleMetrics.map((metric, index) => {
         const row = latestObservation(rows, metric);
         const change = changeLabel(rows, metric);
         const arrow = change.startsWith("Up")
@@ -244,14 +253,27 @@ function MacroOverviewValues({
             data-testid="macro-overview-value"
           >
             <dt className="text-xs font-medium leading-tight">
-              {labels[metric] ?? metric}
+              {metric === "us_lower" && range
+                ? "US federal funds target range"
+                : (labels[metric] ?? metric)}
             </dt>
             <dd className="mt-1">
               <span
                 className={`block font-semibold tabular-nums ${index === 0 ? "text-2xl" : "text-sm"}`}
               >
-                {row ? format(row) : "Pending"}
+                {metric === "fiscal_deficit" && fiscal
+                  ? `${fiscal.percent.toFixed(1)}% of annual budget used`
+                  : metric === "us_lower" && range
+                    ? `${range.lower.value.toFixed(2)}–${range.upper.value.toFixed(2)}%`
+                    : row
+                      ? format(row)
+                      : "Pending"}
               </span>
+              {metric === "fiscal_deficit" && fiscal && (
+                <span className="block text-xs font-normal mt-1">
+                  {format(fiscal.actual)}
+                </span>
+              )}
               {periods.length > 1 && (
                 <span className="block text-[10px] font-normal text-muted-foreground mt-1">
                   {row?.period_label ?? "Awaiting verified source"}
@@ -345,7 +367,7 @@ function DataTable({
                 <td className="py-3">
                   <Source row={row} />
                   <div className="mt-1 text-muted-foreground">
-                    Released {row.release_date}
+                    Released {dashboardFullDate(row.release_date)}
                     <br />
                     Verified {row.verified_on}
                   </div>
@@ -517,24 +539,24 @@ function HistoryChart({
         role="img"
         aria-label={`${title}. ${history.map((row) => `${labels[row.metric]} ${row.period_label}: ${format(row)}`).join("; ")}`}
       >
-        {[0, 0.5, 1].map((f) => (
-          <g key={f}>
+        {dashboardTicks(low, high).map((value) => (
+          <g key={value}>
             <line
               x1="82"
               x2="546"
-              y1={142 - f * 112}
-              y2={142 - f * 112}
+              y1={142 - ((value - low) / span) * 112}
+              y2={142 - ((value - low) / span) * 112}
               stroke="currentColor"
               opacity="0.12"
             />
             <text
               x="76"
-              y={146 - f * 112}
+              y={146 - ((value - low) / span) * 112}
               textAnchor="end"
               fill="currentColor"
               className="text-[26px] sm:text-[14px]"
             >
-              {(low + span * f).toFixed(1)}
+              {value.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
             </text>
           </g>
         ))}
@@ -613,9 +635,22 @@ function HistoryChart({
         aria-live="polite"
         className="min-h-10 text-xs text-foreground bg-muted/40 rounded-md p-2 mb-3"
       >
-        {active
-          ? `${labels[active.metric]} · ${active.period_label}: ${format(active)} · released ${active.release_date}`
-          : "Tap or focus a chart point to inspect its dated value."}
+        {(() => {
+          const selectedPoint =
+            history.find(
+              (row) =>
+                row.metric === active?.metric &&
+                row.period_end === active.period_end,
+            ) ??
+            history.find(
+              (row) =>
+                row.metric === metrics[0] && row.period_end === dates.at(-1),
+            ) ??
+            history.at(-1);
+          return selectedPoint
+            ? `${labels[selectedPoint.metric]} · ${dashboardPeriodLabel(selectedPoint.period_label)}: ${format(selectedPoint)} · released ${dashboardFullDate(selectedPoint.release_date)}`
+            : "No verified observation is available.";
+        })()}
       </p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <DashboardSeriesLegend
@@ -801,9 +836,10 @@ const content: Record<MacroDimension, DimensionContent> = {
     ],
     visuals: [
       {
-        title: "Retail & wholesale inflation history",
-        metrics: ["cpi", "wpi"],
+        title: "Headline CPI inflation history",
+        metrics: ["cpi"],
       },
+      { title: "Wholesale inflation history", metrics: ["wpi"] },
       { title: "CPI & food inflation history", metrics: ["cpi", "food"] },
       {
         title: "Retail price lenses",
@@ -1536,7 +1572,8 @@ export function MacroDashboard() {
         </div>
         <p className="flex gap-2 items-center text-xs text-muted-foreground">
           <CheckCircle2 className="h-4 w-4 text-primary" />
-          Verified {verified} · official sources
+          Verified {verified ? dashboardFullDate(verified) : "pending"} ·
+          official sources
         </p>
       </div>
       {dimension ? (
@@ -1590,17 +1627,15 @@ export function MacroDashboard() {
         <p className="text-xs text-muted-foreground leading-relaxed mt-2">
           Macro refresh target: once a month, including forex reserves despite
           weekly source publication. Quarterly, half-yearly and annual
-          indicators follow their release cycles. Automatic collection is not
-          enabled. All numerical visuals use stored verified observations, not
-          article summaries. Some indicators have only two comparable periods,
-          not complete long-term trends; source revisions and base-year changes
-          must be checked before extending history.
+          indicators follow their release cycles. Figures show their observation
+          and verification dates. Some indicators have only two comparable
+          periods, not complete long-term trends; source revisions and base-year
+          changes must be checked before extending history.
         </p>
         <p className="text-xs text-muted-foreground mt-3">
           Monthly services activity, fuller BoP and further component/decision
           histories remain pending. No missing values are replaced with zero.
           For investor education only—not investment advice or a forecast.
-          Existing articles remain preserved.
         </p>
       </details>
     </div>
