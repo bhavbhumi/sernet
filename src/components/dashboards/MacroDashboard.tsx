@@ -1124,8 +1124,12 @@ export function MacroDashboard() {
       <section className="mt-8 border-t border-border pt-6">
         <h3 className="text-sm font-semibold">Coverage & update policy</h3>
         <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-          Seven-section review edition. Release frequencies are shown beside
-          each section; automatic collection is not enabled yet. Figures are
+          Macro refresh target: once a month, including forex reserves even
+          though RBI publishes them weekly. Quarterly and half-yearly indicators
+          refresh with their respective releases; annual indicators retain their
+          annual cycle. Source release frequencies are shown beside each section
+          and are distinct from this dashboard refresh target. Automatic
+          collection is not enabled yet. Figures are
           stored in Lovable Cloud, dated and verified against official releases.
           Some indicators have only two comparable points; they are not complete
           long-term trends. Source revisions and base-year changes must be
