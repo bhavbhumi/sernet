@@ -180,7 +180,7 @@ export function MarketsDashboard() {
         key={key}
         to="/dashboards"
         search={link(key)}
-        className={dashboardTileClass}
+        className={`${dashboardTileClass} mb-4 block w-full break-inside-avoid`}
       >
         <DashboardTileContent
           icon={group.icon}
@@ -254,7 +254,11 @@ export function MarketsDashboard() {
               Verified observations · not live
             </span>
           </div>
-          <div className="grid sm:grid-cols-2 items-start gap-4">
+          <div
+            className="columns-1 gap-4 sm:columns-2"
+            role="group"
+            aria-label="Markets overview"
+          >
             {assetKeys.map(tile)}
           </div>
           <div className="grid sm:grid-cols-2 gap-3 mt-5">
