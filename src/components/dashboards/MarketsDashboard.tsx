@@ -15,6 +15,7 @@ import {
   currencies,
   currencyHistory,
   marketChange,
+  recentHistory,
   rebaseSeries,
   yieldSnapshot,
 } from "@/lib/marketsDashboard";
@@ -55,16 +56,16 @@ const groups = [
     title: "Commodities — Futures & Options",
     short: "Commodities",
     icon: Coins,
-    metric: "market_crude",
-    label: "Crude reference average",
+    metric: "market_brent_weekly",
+    label: "Brent · weekly spot reference",
   },
   {
     id: "currency-markets",
     title: "Currency Markets",
     short: "Currencies",
     icon: Globe2,
-    metric: "fx_USD",
-    label: "USD / INR · derived",
+    metric: "fx_weekly_USD",
+    label: "USD / INR · weekly derived reference",
   },
 ];
 const labels: Record<string, string> = {
@@ -74,6 +75,7 @@ const labels: Record<string, string> = {
   market_gsec10: "10-year G-Sec par yield",
   market_call: "Weighted-average call rate",
   market_crude: "Crude oil · composite",
+  market_brent_weekly: "Brent crude · weekly spot",
   market_gold: "Gold",
   market_silver: "Silver",
   fx_USD: "US dollar",
@@ -81,6 +83,11 @@ const labels: Record<string, string> = {
   fx_GBP: "Pound sterling",
   fx_JPY: "Japanese yen",
   fx_CHF: "Swiss franc",
+  fx_weekly_USD: "US dollar",
+  fx_weekly_EUR: "Euro",
+  fx_weekly_GBP: "Pound sterling",
+  fx_weekly_JPY: "Japanese yen",
+  fx_weekly_CHF: "Swiss franc",
 };
 const colors = [
   "hsl(var(--primary))",
@@ -91,7 +98,10 @@ const colors = [
 ];
 const name = (metric: string) =>
   labels[metric] ??
-  metric.replace("market_ecb_", "ECB units / EUR · ").toUpperCase();
+  metric
+    .replace("market_ecb_weekly_", "ECB weekly units / EUR · ")
+    .replace("market_ecb_", "ECB units / EUR · ")
+    .toUpperCase();
 const number = (value: number) =>
   value.toLocaleString("en-IN", {
     maximumFractionDigits: 2,
@@ -126,6 +136,105 @@ function Metric({
       <p className="text-[11px] text-muted-foreground mt-2">
         {current?.period_label}
       </p>
+    </div>
+  );
+}
+function RecentValues({
+  rows,
+  title,
+}: {
+  rows: MacroObservation[];
+  title: string;
+}) {
+  const dates = [...new Set(rows.map((row) => row.period_end))]
+    .sort()
+    .slice(-4);
+  const metrics = [...new Set(rows.map((row) => row.metric))];
+  if (!dates.length) return null;
+  return (
+    <div className="mt-5">
+      <section aria-label={title} className="md:hidden space-y-3">
+        <h4 className="text-sm font-medium">{title}</h4>
+        {metrics.map((metric) => {
+          const latest = rows
+            .filter((row) => row.metric === metric)
+            .sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
+          return (
+            <div key={metric} className="border border-border rounded-md">
+              <div className="p-3 border-b border-border bg-muted/30">
+                <p className="text-xs font-medium">{name(metric)}</p>
+                <p className="text-[10px] text-muted-foreground mt-1">
+                  {latest?.unit}
+                </p>
+              </div>
+              <dl className="grid grid-cols-2 gap-x-3 gap-y-4 p-3">
+                {dates.map((date) => {
+                  const observation = rows.find(
+                    (row) => row.metric === metric && row.period_end === date,
+                  );
+                  return (
+                    <div key={date}>
+                      <dt className="text-[10px] text-muted-foreground">
+                        {date}
+                      </dt>
+                      <dd className="text-sm font-semibold tabular-nums mt-1">
+                        {observation ? number(observation.value) : "—"}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </div>
+          );
+        })}
+      </section>
+      <div className="hidden md:block overflow-x-auto border border-border rounded-md">
+        <table className="w-full min-w-[560px] text-xs">
+          <caption className="text-left text-sm font-medium p-3 pb-2">
+            {title}
+          </caption>
+          <thead>
+            <tr className="border-y border-border bg-muted/30">
+              <th className="text-left p-3 font-medium">Indicator</th>
+              {dates.map((date) => (
+                <th key={date} className="text-right p-3 font-medium">
+                  {date}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {metrics.map((metric) => {
+              const latest = rows
+                .filter((row) => row.metric === metric)
+                .sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
+              return (
+                <tr
+                  key={metric}
+                  className="border-b border-border/60 last:border-0"
+                >
+                  <th className="text-left p-3 font-medium">
+                    {name(metric)}
+                    <span className="block text-[10px] font-normal text-muted-foreground mt-1">
+                      {latest?.unit}
+                    </span>
+                  </th>
+                  {dates.map((date) => {
+                    const observation = rows.find(
+                      (row) => row.metric === metric && row.period_end === date,
+                    );
+                    return (
+                      <td key={date} className="text-right p-3 tabular-nums">
+                        {observation ? number(observation.value) : "—"}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -453,18 +562,33 @@ function Panel({
 
 export function MarketsDashboard() {
   const { data: rows } = useSuspenseQuery(marketsDashboardQuery);
-  const fx = currencies.map((currency) => currencyHistory(rows, currency));
-  const combined = [...rows, ...fx.flat()];
-  const debt = rows.filter((row) =>
-    [
-      "market_tbill91",
-      "market_tbill182",
-      "market_tbill364",
-      "market_gsec10",
-      "market_call",
-    ].includes(row.metric),
+  const fxWeekly = currencies.map((currency) =>
+    currencyHistory(rows, currency, "market_ecb_weekly", "fx_weekly"),
+  );
+  const combined = [...rows, ...fxWeekly.flat()];
+  const debt = recentHistory(
+    rows.filter((row) =>
+      [
+        "market_tbill91",
+        "market_tbill182",
+        "market_tbill364",
+        "market_gsec10",
+        "market_call",
+      ].includes(row.metric),
+    ),
   );
   const commodities = rows.filter((row) =>
+    [
+      "market_brent_weekly",
+      "market_crude",
+      "market_gold",
+      "market_silver",
+    ].includes(row.metric),
+  );
+  const brentWeekly = commodities.filter(
+    (row) => row.metric === "market_brent_weekly",
+  );
+  const monthlyCommodities = commodities.filter((row) =>
     ["market_crude", "market_gold", "market_silver"].includes(row.metric),
   );
   const show = (metric: string) => {
@@ -476,14 +600,15 @@ export function MarketsDashboard() {
       <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
         <div>
           <p className="text-xs uppercase tracking-widest font-semibold text-primary">
-            Markets · first review edition
+            Markets · four-week review
           </p>
           <h2 className="text-2xl font-semibold mt-2">
-            Five markets. One clear perspective.
+            Weekly context, not live prices.
           </h2>
           <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
-            Dated reference snapshots—not live quotes. Compare performance,
-            rates and market activity without mixing unlike measures.
+            Four recent weekly observations where official series support them.
+            Monthly references remain monthly, with dates, units and sources
+            always visible.
           </p>
         </div>
         <span className="inline-flex items-center gap-2 text-xs border border-border rounded-md px-3 py-2">
@@ -537,10 +662,10 @@ export function MarketsDashboard() {
       <div className="flex gap-3 p-4 bg-primary/5 border border-primary/15 rounded-lg mb-6">
         <CircleHelp className="h-5 w-5 shrink-0 text-primary" />
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Direction is not an investment signal. Yields change in basis points;
-          prices change in percent. An increase in foreign-currency/INR means
-          the rupee weakened against that currency. Every chart retains its
-          observation dates.
+          Built for investor education, not live trading. Direction is not an
+          investment signal: yields change in basis points, prices in percent,
+          and a higher foreign-currency/INR quote means the rupee weakened.
+          Every chart and table retains its observation dates.
         </p>
       </div>
       <div className="grid lg:grid-cols-2 gap-5">
@@ -642,9 +767,10 @@ export function MarketsDashboard() {
                 rows={debt.filter((row) =>
                   ["market_gsec10", "market_tbill91"].includes(row.metric),
                 )}
-                title="Short and long rates · observed history"
+                title="Short and long rates · last four weekly observations"
               />
             </div>
+            <RecentValues rows={debt} title="Four weekly debt observations" />
             <Pending>
               Intermediate sovereign tenors and a consistent full yield curve,
               corporate-debt spreads, and interest-rate futures volume/open
@@ -657,28 +783,41 @@ export function MarketsDashboard() {
         <div className="lg:col-span-2 min-w-0">
           <Panel
             id="commodity-markets"
-            title="Commodities — Futures & Options"
+            title="Commodities — Reference Prices"
             index={4}
-            summary={`Crude reference: ${show("market_crude")}. These international monthly averages provide context; Indian prices also reflect currency, duties and local market conditions.`}
+            summary={`Brent weekly reference: ${show("market_brent_weekly")}. Gold, silver and the crude composite use separate monthly averages; their frequencies are not mixed with the weekly chart.`}
           >
             <p className="text-xs text-muted-foreground mt-3">
-              World Bank · September–November 2026 monthly averages · released 2
-              Dec 2026
+              EIA weekly Brent through 18 Dec 2026 · World Bank monthly averages
+              through Nov 2026
             </p>
-            <div className="grid sm:grid-cols-3 gap-3 mt-4">
-              {["market_crude", "market_gold", "market_silver"].map(
-                (metric) => (
-                  <Metric key={metric} rows={commodities} metric={metric} />
-                ),
-              )}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+              {[
+                "market_brent_weekly",
+                "market_crude",
+                "market_gold",
+                "market_silver",
+              ].map((metric) => (
+                <Metric key={metric} rows={commodities} metric={metric} />
+              ))}
             </div>
+            <History
+              rows={brentWeekly}
+              title="Brent crude · last four weekly observations"
+            />
+            <RecentValues
+              rows={brentWeekly}
+              title="Four weekly Brent observations"
+            />
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {["market_crude", "market_gold", "market_silver"].map(
                 (metric) => (
                   <History
                     key={metric}
-                    rows={commodities.filter((row) => row.metric === metric)}
-                    title={`${name(metric)} · reference history`}
+                    rows={monthlyCommodities.filter(
+                      (row) => row.metric === metric,
+                    )}
+                    title={`${name(metric)} · monthly reference history`}
                   />
                 ),
               )}
@@ -686,16 +825,16 @@ export function MarketsDashboard() {
             <History
               rows={rebaseSeries(
                 ["market_crude", "market_gold", "market_silver"].map((metric) =>
-                  commodities.filter((row) => row.metric === metric),
+                  monthlyCommodities.filter((row) => row.metric === metric),
                 ),
               )}
-              title="Commodity performance · common September base = 100"
+              title="Monthly commodity performance · common September base = 100"
             />
             <Pending>
               MCX/NCDEX contract-specific futures/options activity and Indian
-              reference prices. Futures charts must name the contract month and
-              handle contract rolls; these references are not exchange
-              settlements.
+              reference prices. Gold and silver remain monthly because their
+              official weekly history requires a licence. Futures charts must
+              name the contract month and handle contract rolls.
             </Pending>
             <Sources rows={commodities} />
           </Panel>
@@ -705,45 +844,54 @@ export function MarketsDashboard() {
             id="currency-markets"
             title="Currency Markets"
             index={5}
-            summary={`USD reference cross-rate: ${show("fx_USD")}. A higher INR quote means rupee depreciation; these derived information rates are not executable prices or FBIL benchmarks.`}
+            summary={`USD weekly reference cross-rate: ${show("fx_weekly_USD")}. A higher INR quote means rupee depreciation; these derived information rates are not executable prices or FBIL benchmarks.`}
           >
             <p className="text-xs text-muted-foreground mt-3">
-              USD · EUR · GBP · JPY · CHF against INR · source snapshots through
-              28 Dec 2026
+              USD · EUR · GBP · JPY · CHF against INR · four week-end
+              observations through 24 Dec 2026
             </p>
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
               {currencies.map((currency) => (
                 <Metric
                   key={currency}
-                  rows={fx.flat()}
-                  metric={`fx_${currency}`}
+                  rows={fxWeekly.flat()}
+                  metric={`fx_weekly_${currency}`}
                 />
               ))}
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {fx.map((history, index) => (
+              {fxWeekly.map((history, index) => (
                 <History
                   key={currencies[index]}
                   rows={history}
-                  title={`${currencies[index]} / INR · dated reference history`}
+                  title={`${currencies[index]} / INR · last four weekly observations`}
                 />
               ))}
             </div>
+            <RecentValues
+              rows={fxWeekly.flat()}
+              title="Four weekly currency cross-rates"
+            />
             <History
-              rows={rebaseSeries(fx)}
-              title="Currency comparison · common 30 September base = 100"
+              rows={rebaseSeries(fxWeekly)}
+              title="Currency comparison · common 4 December base = 100"
             />
             <p className="text-xs text-muted-foreground mt-4">
               Source: ECB statistics. SERNET calculates INR per currency as INR
               per EUR ÷ currency per EUR, using the same source date. EUR is
-              direct; JPY is per 100 yen. Snapshots are month-end business days
-              plus the latest available December observation—not monthly
-              averages. Original ECB observations are preserved below.
+              direct; JPY is per 100 yen. The week ending 25 Dec uses 24 Dec,
+              the last ECB publication day that week. These are dated reference
+              observations, not live or transaction rates.
             </p>
-            <Sources rows={fx.flat()} title="Derived quotes & sources" />
             <Sources
-              rows={rows.filter((row) => row.metric.startsWith("market_ecb_"))}
-              title="Original ECB observations"
+              rows={fxWeekly.flat()}
+              title="Derived weekly quotes & sources"
+            />
+            <Sources
+              rows={rows.filter((row) =>
+                row.metric.startsWith("market_ecb_weekly_"),
+              )}
+              title="Original weekly ECB observations"
             />
           </Panel>
         </div>
@@ -770,18 +918,20 @@ export function MarketsDashboard() {
             One coordinated update policy
           </h3>
           <p className="text-xs text-muted-foreground mt-2">
-            Collection policy and scheduling remain deferred until Macro,
-            Markets and Funds coverage is agreed. No automatic collection or new
-            scheduled task has been enabled.
+            A weekly educational refresh is the preferred target. Collection
+            policy and scheduling remain deferred until Macro, Markets and Funds
+            coverage is agreed; no automatic collection or scheduled task has
+            been enabled.
           </p>
         </section>
       </div>
       <p className="text-xs text-muted-foreground leading-relaxed mt-7 border-t border-border pt-5">
-        First review edition: debt, commodity references and currency
-        cross-rates are populated; equity and derivative activity remain
-        pending. Histories are limited to verified observations—not complete
-        long-term trends. Missing data is never replaced with zero. For investor
-        education only, not investment advice.
+        Four-week review: debt, Brent and currency cross-rates show four weekly
+        observations; gold, silver and the crude composite retain monthly
+        references. Equity and derivative activity remain pending. Histories are
+        limited to verified observations—not complete long-term trends. Missing
+        data is never replaced with zero. For investor education only, not
+        investment advice.
       </p>
     </>
   );

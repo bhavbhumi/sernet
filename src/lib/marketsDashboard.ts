@@ -5,20 +5,22 @@ import { latestObservation, type MacroObservation } from "./macroDashboard";
 export const currencies = ["USD", "EUR", "GBP", "JPY", "CHF"] as const;
 export type MarketCurrency = (typeof currencies)[number];
 
-/** Preserve the published ECB observations; derived INR quotes are a separate series. */
+/** Preserve published ECB observations; derived INR quotes are a separate series. */
 export function currencyHistory(
   rows: MacroObservation[],
   currency: MarketCurrency,
+  sourcePrefix = "market_ecb",
+  resultPrefix = "fx",
 ): MacroObservation[] {
   return rows
-    .filter((row) => row.metric === "market_ecb_inr")
+    .filter((row) => row.metric === `${sourcePrefix}_inr`)
     .flatMap((inr) => {
       const foreign =
         currency === "EUR"
           ? null
           : rows.find(
               (row) =>
-                row.metric === `market_ecb_${currency.toLowerCase()}` &&
+                row.metric === `${sourcePrefix}_${currency.toLowerCase()}` &&
                 row.period_end === inr.period_end,
             );
       if (
@@ -29,7 +31,7 @@ export function currencyHistory(
       return [
         {
           ...inr,
-          metric: `fx_${currency}`,
+          metric: `${resultPrefix}_${currency}`,
           value:
             (inr.value / (foreign?.value ?? 1)) *
             (currency === "JPY" ? 100 : 1),
@@ -40,6 +42,18 @@ export function currencyHistory(
       ];
     })
     .sort((a, b) => a.period_end.localeCompare(b.period_end));
+}
+
+/** Keep the latest four observations per indicator, without mixing frequencies. */
+export function recentHistory(rows: MacroObservation[], count = 4) {
+  if (!Number.isInteger(count) || count < 1) return [];
+  return [...new Set(rows.map((row) => row.metric))].flatMap((metric) =>
+    rows
+      .filter((row) => row.metric === metric)
+      .sort((a, b) => b.period_end.localeCompare(a.period_end))
+      .slice(0, count)
+      .reverse(),
+  );
 }
 
 /** Rates move in basis points; prices move in percent. Unknown history stays unknown. */
@@ -120,7 +134,7 @@ export function yieldSnapshot(rows: MacroObservation[]) {
 }
 
 export const marketsDashboardQuery = queryOptions({
-  queryKey: ["markets-dashboard-v1"],
+  queryKey: ["markets-dashboard-v2"],
   staleTime: 5 * 60_000,
   queryFn: () => getMarketsDashboard(),
 });

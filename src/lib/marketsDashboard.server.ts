@@ -24,11 +24,11 @@ export async function readMarketsDashboard(): Promise<MacroObservation[]> {
       },
     },
   });
-  // 13 supported metrics × 24 periods = 312 maximum rows. Page beneath the
+  // 19 supported metrics × 24 periods = 456 maximum rows. Page beneath the
   // Data API cap so expanding coverage cannot silently truncate later metrics.
   const data = [];
   let offset = 0;
-  while (offset < 312) {
+  while (offset < 456) {
     const { data: page, error } = await client
       .from("markets_dashboard_history")
       .select(
@@ -37,7 +37,7 @@ export async function readMarketsDashboard(): Promise<MacroObservation[]> {
       .order("metric")
       .order("period_end")
       .order("id")
-      .range(offset, Math.min(offset + 199, 311));
+      .range(offset, Math.min(offset + 199, 455));
     if (error)
       throw new Error("Verified Markets figures are temporarily unavailable");
     if (!page?.length) break;

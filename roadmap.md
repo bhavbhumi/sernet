@@ -2,6 +2,7 @@
 
 ## Markets dashboard — first five-section review
 
+- [x] Four-week educational review: verified weekly debt, Brent and currency observations with visible tables/cards; monthly gold/silver references remain separate; 18 tests, lint and four viewport checks pass
 - [x] Create the agreed five-section Markets tab with dated histories, trends, source tables and concise explanations
 - [x] Store 54 verified debt, commodity and currency observations; explicitly hold exchange histories that lack confirmed display rights
 - [x] Six Markets numerical tests plus ten Macro regression tests pass; four viewport checks, charts, source tables, tab navigation and dark theme pass; build/lint clean and independent review clean

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   currencyHistory,
   marketChange,
+  recentHistory,
   rebaseSeries,
   yieldSnapshot,
 } from "./marketsDashboard";
@@ -99,5 +100,36 @@ describe("Markets comparisons", () => {
     ]);
     expect(result.map((r) => r.label)).toEqual(["91D", "10Y"]);
     expect(result[0]?.tenor).toBeCloseTo(91 / 365);
+  });
+  it("keeps four recent observations per indicator without mixing dates", () => {
+    const result = recentHistory([
+      row("a", 1, "2026-11-01"),
+      row("a", 2, "2026-11-08"),
+      row("a", 3, "2026-11-15"),
+      row("a", 4, "2026-11-22"),
+      row("a", 5, "2026-11-29"),
+      row("b", 10, "2026-11-15"),
+      row("b", 20, "2026-11-29"),
+    ]);
+    expect(result.filter((r) => r.metric === "a").map((r) => r.value)).toEqual([
+      2, 3, 4, 5,
+    ]);
+    expect(result.filter((r) => r.metric === "b").map((r) => r.value)).toEqual([
+      10, 20,
+    ]);
+  });
+  it("keeps weekly currency cross-rates separate from monthly references", () => {
+    const rows = [
+      row("market_ecb_weekly_inr", 100),
+      row("market_ecb_weekly_usd", 2),
+    ];
+    const result = currencyHistory(
+      rows,
+      "USD",
+      "market_ecb_weekly",
+      "fx_weekly",
+    );
+    expect(result[0]?.metric).toBe("fx_weekly_USD");
+    expect(result[0]?.value).toBe(50);
   });
 });
