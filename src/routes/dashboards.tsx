@@ -122,7 +122,7 @@ function DashboardsPage() {
         dimension === "comparison" ||
         dimension === "developments",
       ));
-  const compact = tab !== "funds";
+  const compact = true;
   return (
     <Layout>
       <SEOHead
@@ -166,7 +166,7 @@ function DashboardsPage() {
               ? "India Macro"
               : tab === "markets"
                 ? "India Markets"
-                : "Dashboards"}
+                : "India Funds"}
           </h1>
           {!macroWorkspace && (
             <p
@@ -176,9 +176,9 @@ function DashboardsPage() {
                   : "text-muted-foreground mt-3 max-w-2xl"
               }
             >
-              The numbers that matter. The context to understand them.
-              <br className="hidden sm:block" /> Explore India’s economy,
-              markets and investment funds—dated and sourced.
+              {tab === "funds"
+                ? "Capital flows, industry growth and investor participation."
+                : "The numbers that matter. The context to understand them. Explore India’s economy and markets—dated and sourced."}
             </p>
           )}
         </div>
@@ -206,6 +206,10 @@ function DashboardsPage() {
         </div>
       </nav>
       <div className="container-sernet section-padding">
+        <p className="text-[11px] text-muted-foreground mb-4">
+          Direction key: ↑ increase · ↓ decrease · → unchanged. Blue and purple
+          indicate numerical direction, not favourable or unfavourable outcomes.
+        </p>
         {tab === "macro" ? (
           <MacroDashboard />
         ) : tab === "markets" ? (

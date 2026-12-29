@@ -3,7 +3,11 @@ import {
   categoryShare,
   fundsChange,
   fundsPeriodChange,
+  fundComposition,
+  fundMonthlyInsight,
+  sipParticipation,
 } from "./fundsDashboard";
+import { formatMetric } from "./fundsPresentation";
 import type { MacroObservation } from "./macroDashboard";
 
 const row = (
@@ -25,6 +29,79 @@ const row = (
 });
 
 describe("Funds dashboard comparisons", () => {
+  it("formats participation in Indian units without changing stored counts", () => {
+    expect(
+      formatMetric(row("sip_accounts", 107.9, "2026-11-30", "million")),
+    ).toBe("10.79 crore");
+    expect(formatMetric(row("sif_folios", 0.19, "2026-11-30", "million"))).toBe(
+      "1.90 lakh",
+    );
+    expect(formatMetric(row("sif_debt_aum", 0))).toBe("₹0.00 crore");
+  });
+  it("reconciles omitted AUM against the same-month denominator", () => {
+    const composition = fundComposition(
+      [row("mf_aum", 100), row("mf_equity_aum", 40), row("mf_debt_aum", 50)],
+      ["mf_equity_aum", "mf_debt_aum"],
+      "mf_aum",
+    );
+    expect(composition?.remainder).toBe(10);
+    expect(composition?.items[0]?.share).toBe(40);
+  });
+  it("rejects mismatched months and overlapping composition totals", () => {
+    expect(
+      fundComposition(
+        [row("mf_aum", 100), row("mf_equity_aum", 40, "2026-10-31")],
+        ["mf_equity_aum"],
+        "mf_aum",
+      ),
+    ).toBeNull();
+    expect(
+      fundComposition(
+        [row("mf_aum", 100), row("mf_equity_aum", 110)],
+        ["mf_equity_aum"],
+        "mf_aum",
+      ),
+    ).toBeNull();
+  });
+  it("keeps reported zero distinct from missing strategy data", () => {
+    expect(
+      fundComposition(
+        [row("sif_aum", 100), row("sif_debt_aum", 0)],
+        ["sif_debt_aum"],
+        "sif_aum",
+      )?.items[0]?.value,
+    ).toBe(0);
+    expect(
+      fundComposition([row("sif_aum", 100)], ["sif_debt_aum"], "sif_aum"),
+    ).toBeNull();
+  });
+  it("does not infer investment returns from AUM growth with outflows", () => {
+    expect(
+      fundMonthlyInsight(
+        [
+          row("mf_aum", 110),
+          row("mf_aum", 100, "2026-10-31"),
+          row("mf_net_flow", -5),
+        ],
+        "mf",
+      ),
+    ).toContain("increased despite net outflows");
+    expect(fundMonthlyInsight([row("mf_aum", 110)], "mf")).toContain("awaits");
+  });
+  it("derives SIP participation only from same-month account counts", () => {
+    expect(
+      sipParticipation([
+        row("sip_accounts", 100, "2026-11-30", "million"),
+        row("sip_contributing_accounts", 90, "2026-11-30", "million"),
+      ]),
+    ).toBe(90);
+    expect(
+      sipParticipation([
+        row("sip_accounts", 100),
+        row("sip_contributing_accounts", 90, "2026-10-31"),
+      ]),
+    ).toBeNull();
+  });
   it("uses percentage change for AUM", () => {
     const change = fundsChange(
       [row("mf_aum", 110), row("mf_aum", 100, "2026-10-31")],

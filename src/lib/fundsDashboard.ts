@@ -82,3 +82,89 @@ export const fundsDashboardQuery = queryOptions({
   staleTime: 5 * 60_000,
   queryFn: () => getFundsDashboard(),
 });
+
+export const fundViews = {
+  "mutual-funds": [
+    "Overview",
+    "AUM & Capital Flows",
+    "Category Intelligence",
+    "Investor Participation",
+    "Systematic Plans",
+    "Data & Sources",
+  ],
+  sif: [
+    "Overview",
+    "AUM & Capital Flows",
+    "Strategy Intelligence",
+    "Investor Participation",
+    "Data & Sources",
+  ],
+} as const;
+
+/** Only same-month, same-unit components can form an industry composition. */
+export function fundComposition(
+  rows: MacroObservation[],
+  metrics: string[],
+  totalMetric: string,
+) {
+  const total = latestObservation(rows, totalMetric);
+  if (!total || !Number.isFinite(total.value) || total.value <= 0) return null;
+  const components = metrics.map((metric) =>
+    rows.find(
+      (row) => row.metric === metric && row.period_end === total.period_end,
+    ),
+  );
+  if (
+    components.some(
+      (row) =>
+        !row ||
+        row.unit !== total.unit ||
+        !Number.isFinite(row.value) ||
+        row.value < 0,
+    )
+  )
+    return null;
+  const items = components.map((row) => ({
+    metric: row!.metric,
+    value: row!.value,
+    share: (row!.value / total.value) * 100,
+  }));
+  const remainder =
+    total.value - items.reduce((sum, item) => sum + item.value, 0);
+  if (remainder < -0.01) return null;
+  return { total, items, remainder: Math.max(0, remainder) };
+}
+
+/** Describe asset growth separately from fresh money; never attribute a cause. */
+export function fundMonthlyInsight(
+  rows: MacroObservation[],
+  prefix: "mf" | "sif",
+) {
+  const current = latestObservation(rows, `${prefix}_aum`);
+  const change = fundsChange(rows, `${prefix}_aum`);
+  const flow = rows.find(
+    (row) =>
+      row.metric === `${prefix}_net_flow` &&
+      row.period_end === current?.period_end,
+  );
+  if (!current || !change || !flow)
+    return "A monthly interpretation awaits comparable AUM history and a same-month net-flow observation.";
+  return `${current.period_label}: closing AUM ${change.value > 0 ? "increased" : change.value < 0 ? "decreased" : "was unchanged"} ${flow.value < 0 ? "despite net outflows" : flow.value > 0 ? "alongside net inflows" : "with reported zero net flow"}. AUM movement and fresh capital flows are distinct; these observations do not establish investment returns or the cause of asset changes.`;
+}
+
+/** Participation ratios require aligned reporting periods and compatible units. */
+export function sipParticipation(rows: MacroObservation[]) {
+  const outstanding = latestObservation(rows, "sip_accounts");
+  const contributing = latestObservation(rows, "sip_contributing_accounts");
+  if (
+    !outstanding ||
+    !contributing ||
+    outstanding.period_end !== contributing.period_end ||
+    outstanding.unit !== contributing.unit ||
+    outstanding.value <= 0 ||
+    contributing.value < 0 ||
+    contributing.value > outstanding.value
+  )
+    return null;
+  return (contributing.value / outstanding.value) * 100;
+}

@@ -53,6 +53,7 @@ import {
 import {
   dashboardSeriesStyle,
   dashboardTileClass,
+  dashboardDirectionClass,
 } from "@/lib/dashboardPresentation";
 
 const sections = [
@@ -201,9 +202,9 @@ const labels: Record<string, string> = {
 function format(row?: MacroObservation) {
   if (!row) return "—";
   if (row.unit === "₹ crore")
-    return `${row.value < 0 ? "−" : ""}₹${(Math.abs(row.value) / 100000).toFixed(2)} lakh cr`;
+    return `${row.value < 0 ? "−" : ""}₹${Math.abs(row.value).toLocaleString("en-IN", { maximumFractionDigits: 2 })} crore`;
   if (row.unit === "%") return `${row.value.toFixed(2)}%`;
-  return `${row.value.toFixed(2)} ${row.unit}`;
+  return `${row.value.toLocaleString("en-IN", { maximumFractionDigits: 2 })} ${row.unit}`;
 }
 function MacroOverviewValues({
   rows,
@@ -212,9 +213,16 @@ function MacroOverviewValues({
   rows: MacroObservation[];
   metrics: string[];
 }) {
+  const periods = [
+    ...new Set(
+      metrics
+        .map((metric) => latestObservation(rows, metric)?.period_label)
+        .filter(Boolean),
+    ),
+  ];
   return (
-    <dl className="space-y-3">
-      {metrics.map((metric) => {
+    <dl className="space-y-2">
+      {metrics.map((metric, index) => {
         const row = latestObservation(rows, metric);
         const change = changeLabel(rows, metric);
         const arrow = change.startsWith("Up")
@@ -224,27 +232,29 @@ function MacroOverviewValues({
             : change.startsWith("Unchanged")
               ? "→"
               : "";
-        const tone = change.startsWith("Up")
-          ? "text-success"
-          : change.startsWith("Down")
-            ? "text-destructive"
-            : "text-muted-foreground";
+        const tone = dashboardDirectionClass(
+          change.startsWith("Up") ? 1 : change.startsWith("Down") ? -1 : 0,
+        );
         return (
           <div
             key={metric}
-            className="min-w-0 border-b border-border/60 pb-3 last:border-b-0 last:pb-0"
+            className="min-w-0 border-b border-border/60 pb-2 last:border-b-0 last:pb-0"
             data-testid="macro-overview-value"
           >
             <dt className="text-xs font-medium leading-tight">
               {labels[metric] ?? metric}
             </dt>
             <dd className="mt-1">
-              <span className="block text-base font-semibold tabular-nums">
+              <span
+                className={`block font-semibold tabular-nums ${index === 0 ? "text-2xl" : "text-sm"}`}
+              >
                 {row ? format(row) : "Pending"}
               </span>
-              <span className="block text-[10px] font-normal text-muted-foreground mt-1">
-                {row?.period_label ?? "Awaiting verified source"}
-              </span>
+              {periods.length > 1 && (
+                <span className="block text-[10px] font-normal text-muted-foreground mt-1">
+                  {row?.period_label ?? "Awaiting verified source"}
+                </span>
+              )}
               <span
                 data-testid="macro-overview-trend"
                 className={`mt-1 inline-flex items-start gap-1 text-[10px] font-normal leading-snug ${tone}`}

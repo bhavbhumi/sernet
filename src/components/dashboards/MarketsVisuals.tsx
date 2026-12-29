@@ -8,7 +8,10 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { DashboardSeriesLegend } from "./DashboardPrimitives";
-import { dashboardSeriesStyle } from "@/lib/dashboardPresentation";
+import {
+  dashboardDirectionClass,
+  dashboardSeriesStyle,
+} from "@/lib/dashboardPresentation";
 import {
   marketChange,
   periodChange,
@@ -65,12 +68,7 @@ function OverviewTrend({
       </span>
     );
   const arrow = change.value > 0 ? "↑" : change.value < 0 ? "↓" : "→";
-  const tone =
-    change.value > 0
-      ? "text-success"
-      : change.value < 0
-        ? "text-destructive"
-        : "text-muted-foreground";
+  const tone = dashboardDirectionClass(change.value);
   return (
     <span
       data-testid="market-overview-trend"
@@ -105,14 +103,14 @@ export function MarketOverviewValues({
   const primaryMetrics = split >= 0 ? metrics.slice(0, split) : metrics;
   const referenceMetrics = split >= 0 ? metrics.slice(split) : [];
   const renderValues = (items: string[]) => (
-    <dl className="space-y-3">
-      {items.map((metric) => {
+    <dl className="space-y-2">
+      {items.map((metric, index) => {
         const current = latestObservation(rows, metric);
         const origin = metricOrigin(metric);
         return (
           <div
             key={metric}
-            className="min-w-0 border-b border-border/60 pb-3 last:border-b-0 last:pb-0"
+            className="min-w-0 border-b border-border/60 pb-2 last:border-b-0 last:pb-0"
           >
             <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
               <dt className="min-w-0">
@@ -126,7 +124,9 @@ export function MarketOverviewValues({
                 )}
               </dt>
               <dd className="text-right">
-                <span className="block text-base font-semibold tabular-nums">
+                <span
+                  className={`block font-semibold tabular-nums ${index === 0 && items === primaryMetrics ? "text-2xl" : "text-sm"}`}
+                >
                   {current ? number(current.value) : "Pending"}
                 </span>
                 <span className="block text-[10px] leading-snug text-muted-foreground">

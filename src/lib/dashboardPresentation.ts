@@ -20,3 +20,12 @@ export function dashboardSeriesStyle(index: number): DashboardSeriesStyle {
   const safeIndex = Math.max(0, index) % seriesStyles.length;
   return seriesStyles[safeIndex] ?? seriesStyles[0]!;
 }
+
+/** Direction is not a recommendation: blue up, purple down, muted unchanged. */
+export function dashboardDirectionClass(value: number) {
+  return value > 0
+    ? "text-primary"
+    : value < 0
+      ? "text-stat-purple"
+      : "text-muted-foreground";
+}

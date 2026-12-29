@@ -1,5 +1,13 @@
 # Roadmap
 
+## Funds V2 and final overview refinements
+
+- [x] Compact MF/SIF discovery and URL-backed focused workspaces; retain all verified evidence and systematic-plan education
+- [x] Same-month signed flow radar, reconciled composition and participation interpretation with calculation tests
+- [x] Refine Macro/Markets hierarchy, common dates and neutral direction colours without changing architecture
+- [x] All 11 Funds analytical views at 360/390/430/768/1024/1440px; Macro/Markets masonry and neutral colours at six widths; navigation/history/reload, chart expansion/point selection, collapsible evidence, 3-period control and dark theme pass; 47 tests, changed-file lint and platform build pass; unpublished
+
+
 ## Markets V2 design approval
 
 - [x] Read both supplied reviews, confirm the current 28 charts/20 tables in the preview and map preservation requirements
