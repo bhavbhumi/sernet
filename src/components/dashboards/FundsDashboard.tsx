@@ -5,11 +5,11 @@ import {
   CircleHelp,
   Clock3,
   Layers3,
-  Repeat2,
   Users,
   Wallet,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { SystematicPlanFlows } from "./SystematicPlanFlows";
 import {
   categoryShare,
   fundsChange,
@@ -653,15 +653,8 @@ export function FundsDashboard() {
       id: "mutual-funds",
       title: "Mutual Funds",
       metric: "mf_aum",
-      label: "Industry AUM, flows & categories",
+      label: "Industry, categories · SIP, SWP & STP",
       icon: Wallet,
-    },
-    {
-      id: "sip",
-      title: "SIP",
-      metric: "sip_contribution",
-      label: "Monthly investor participation",
-      icon: Repeat2,
     },
     {
       id: "sif",
@@ -696,7 +689,7 @@ export function FundsDashboard() {
           Verified 29 Dec 2026
         </span>
       </div>
-      <div className="grid sm:grid-cols-3 gap-3 mb-5">
+      <div className="grid sm:grid-cols-2 gap-3 mb-5">
         {groups.map((group) => {
           const current = latestObservation(rows, group.metric);
           return (
@@ -746,7 +739,7 @@ export function FundsDashboard() {
           id="mutual-funds"
           title="Mutual Funds"
           index={1}
-          summary={`Industry AUM: ${show("mf_aum")}. Equity, debt and hybrid categories are shown alongside net flows; index/ETF histories begin in Aug 2026 when AMFI's comparable split starts.`}
+          summary={`Industry AUM: ${show("mf_aum")}; SIP contribution: ${show("sip_contribution")}. SIP, SWP and STP are mutual-fund facilities; SWP/STP industry history remains pending separately verified data.`}
         >
           <p className="text-xs text-muted-foreground mt-3">
             AMFI monthly observations · Dec 2025–Nov 2026 · index/ETF split from
@@ -808,58 +801,64 @@ export function FundsDashboard() {
             Read Mutual Fund investor education{" "}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
-        </Panel>
-
-        <Panel
-          id="sip"
-          title="SIP"
-          index={2}
-          summary={`Latest SIP contribution: ${show("sip_contribution")}. AMFI's Apr–Nov 2026 table tracks contributions, SIP AUM and account activity; discontinued accounts are not the same as investment losses.`}
-        >
-          <p className="text-xs text-muted-foreground mt-3">
-            AMFI SIP observations · Apr–Nov 2026 · account counts converted from
-            lakh to million
-          </p>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mt-4">
-            {sipMetrics.map((metric) => (
-              <Metric key={metric} rows={sip} metric={metric} />
-            ))}
-          </div>
-          <div className="grid lg:grid-cols-2 gap-5">
-            <History
-              rows={sip}
-              metrics={["sip_contribution"]}
-              title="SIP contribution · monthly history"
-            />
-            <History
-              rows={sip}
-              metrics={["sip_aum"]}
-              title="SIP AUM · monthly history"
-            />
-          </div>
-          <History
-            rows={sip}
-            metrics={["sip_accounts", "sip_contributing_accounts"]}
-            title="SIP accounts · outstanding and contributing"
-          />
-          <DataTable
-            rows={sip}
-            title="SIP participation · monthly observations"
-            metrics={sipMetrics}
-            unit="Contribution/AUM in ₹ crore · account measures in million"
-          />
-          <Sources rows={sip} />
-          <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
-            AMFI treats SIPs as ceased/discontinued after the specified
-            consecutive failed instalments; tenure completions are included in
-            the reported discontinued/tenure-completed column.
-          </p>
+          <Subsection
+            title="Systematic plans · SIP, SWP & STP"
+            description="Three facilities within Mutual Funds: invest, withdraw or transfer regularly. Verified SIP statistics are shown below; unavailable SWP/STP totals remain pending, not zero."
+          >
+            <SystematicPlanFlows />
+            <div
+              id="sip"
+              className="scroll-mt-36 mt-6 border-t border-border pt-5"
+            >
+              <h4 className="text-sm font-semibold">
+                SIP · industry participation
+              </h4>
+              <p className="text-xs text-muted-foreground mt-3">
+                AMFI SIP observations · Apr–Nov 2026 · account counts converted
+                from lakh to million
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mt-4">
+                {sipMetrics.map((metric) => (
+                  <Metric key={metric} rows={sip} metric={metric} />
+                ))}
+              </div>
+              <div className="grid lg:grid-cols-2 gap-5">
+                <History
+                  rows={sip}
+                  metrics={["sip_contribution"]}
+                  title="SIP contribution · monthly history"
+                />
+                <History
+                  rows={sip}
+                  metrics={["sip_aum"]}
+                  title="SIP AUM · monthly history"
+                />
+              </div>
+              <History
+                rows={sip}
+                metrics={["sip_accounts", "sip_contributing_accounts"]}
+                title="SIP accounts · outstanding and contributing"
+              />
+              <DataTable
+                rows={sip}
+                title="SIP participation · monthly observations"
+                metrics={sipMetrics}
+                unit="Contribution/AUM in ₹ crore · account measures in million"
+              />
+              <Sources rows={sip} />
+              <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
+                AMFI treats SIPs as ceased/discontinued after the specified
+                consecutive failed instalments; tenure completions are included
+                in the reported discontinued/tenure-completed column.
+              </p>
+            </div>
+          </Subsection>
         </Panel>
 
         <Panel
           id="sif"
           title="SIF"
-          index={3}
+          index={2}
           summary={`SIF AUM: ${show("sif_aum")}. Equity and hybrid strategy totals are shown separately; debt strategies are reported as zero in the November 2026 AMFI report. These are industry observations, not performance rankings.`}
         >
           <p className="text-xs text-muted-foreground mt-3">

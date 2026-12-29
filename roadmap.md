@@ -1,5 +1,11 @@
 # Roadmap
 
+## Funds systematic plans
+
+- [x] Group SIP, SWP and STP within Mutual Funds; retain verified SIP history and show flow diagrams for all three
+- [x] Four viewport checks verify grouping, source links, SIP history and pending-data labels; 26 dashboard tests, changed-file lint and platform build pass
+- [ ] SWP/STP industry history awaits separately reported verified statistics; do not substitute total redemptions or switches
+
 ## Markets dashboard — five-market quarter review
 
 - [x] Reshape Markets into Equity, Debt, Commodity, Currency and Real Estate; show Q4 2026 observations through 24 Dec with 13 weekly observations where official sources support them
