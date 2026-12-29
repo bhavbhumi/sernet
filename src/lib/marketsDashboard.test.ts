@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  crossRateHistory,
   currencyHistory,
   marketChange,
+  periodChange,
   recentHistory,
   rebaseSeries,
   yieldSnapshot,
@@ -117,6 +119,44 @@ describe("Markets comparisons", () => {
     expect(result.filter((r) => r.metric === "b").map((r) => r.value)).toEqual([
       10, 20,
     ]);
+  });
+  it("calculates cross pairs from matching ECB dates and bases", () => {
+    const rows = [
+      row("market_ecb_weekly_inr", 100, "2026-12-24", "currency units / EUR"),
+      row("market_ecb_weekly_usd", 2, "2026-12-24", "currency units / EUR"),
+      row("market_ecb_weekly_gbp", 0.8, "2026-12-24", "currency units / EUR"),
+      row("market_ecb_weekly_usd", 3, "2026-12-18", "currency units / EUR"),
+    ];
+    expect(crossRateHistory(rows, "EUR", "USD")[0]?.value).toBe(2);
+    expect(crossRateHistory(rows, "GBP", "USD")[0]?.value).toBe(2.5);
+    expect(crossRateHistory(rows, "USD", "JPY")).toEqual([]);
+    expect(crossRateHistory(rows, "USD", "USD")).toEqual([]);
+  });
+  it("measures quarter change from the first to the last observation", () => {
+    expect(
+      periodChange(
+        [
+          row("sector", 100, "2026-10-01", "index points"),
+          row("sector", 110, "2026-10-09", "index points"),
+          row("sector", 120, "2026-12-24", "index points"),
+        ],
+        "sector",
+      )?.value,
+    ).toBeCloseTo(20);
+    expect(
+      periodChange([row("sector", 0), row("sector", 10)], "sector"),
+    ).toBeNull();
+  });
+  it("uses absolute rupee changes for flows instead of dividing by zero", () => {
+    expect(
+      marketChange(
+        [
+          row("flow", 100, "2026-12-24", "₹ crore"),
+          row("flow", -50, "2026-12-18", "₹ crore"),
+        ],
+        "flow",
+      ),
+    ).toMatchObject({ value: 150, unit: "₹ crore", direction: "Up" });
   });
   it("keeps weekly currency cross-rates separate from monthly references", () => {
     const rows = [

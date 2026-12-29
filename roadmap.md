@@ -1,13 +1,12 @@
 # Roadmap
 
-## Markets dashboard — first five-section review
+## Markets dashboard — five-market quarter review
 
-- [x] Four-week educational review: verified weekly debt, Brent and currency observations with visible tables/cards; monthly gold/silver references remain separate; 18 tests, lint and four viewport checks pass
-- [x] Create the agreed five-section Markets tab with dated histories, trends, source tables and concise explanations
-- [x] Store 54 verified debt, commodity and currency observations; explicitly hold exchange histories that lack confirmed display rights
-- [x] Six Markets numerical tests plus ten Macro regression tests pass; four viewport checks, charts, source tables, tab navigation and dark theme pass; build/lint clean and independent review clean
-- [x] Add 48 verified Equity Cash/F&O observations: four week-end Nifty 50, Sensex and Nifty 500 closes, same-expiry Nifty December futures, and index/stock futures/options volume and open interest; charts, source tables, four-date desktop tables and phone cards pass
-- [ ] Sector performance, turnover, market breadth, FPI/DII flows and fuller yield-curve tenors await validated sources and display permission
+- [x] Reshape Markets into Equity, Debt, Commodity, Currency and Real Estate; show Q4 2026 observations through 24 Dec with 13 weekly observations where official sources support them
+- [x] Add quarter histories for cash indices, same-expiry Nifty futures, F&O volume/open interest, FII/DII flows, eight sector indices, RBI debt rates, OIS swaps, commodity groups, five currencies and real-estate indicators
+- [x] Add the sector-rotation heat map, same-date cross-pair calculations, real-estate HPI/credit panel, quarter tables, mobile dated cards, source tables and explicit pending coverage
+- [x] Reconcile public-view counts and units against source files; 21 Macro/Markets tests, changed-file lint, four viewport checks and the latest platform build pass
+- [ ] Turnover, market breadth, participant-wise positioning, intermediate yield tenors, weather derivatives, currency F&O and city-level real-estate indicators await verified reusable sources and display permission
 - [ ] One coordinated collection policy/task remains deferred until all dashboard scopes are identified
 
 ## Macro dashboard — ordered seven-section review

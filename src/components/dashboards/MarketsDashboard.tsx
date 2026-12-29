@@ -3,69 +3,120 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   BarChart3,
+  Building2,
   ChartNoAxesCombined,
+  CircleHelp,
+  Clock3,
   Coins,
   Globe2,
   Landmark,
-  Clock3,
-  CircleHelp,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import {
-  marketsDashboardQuery,
+  crossRateHistory,
   currencies,
   currencyHistory,
   marketChange,
-  recentHistory,
+  marketsDashboardQuery,
+  periodChange,
   rebaseSeries,
+  recentHistory,
   yieldSnapshot,
+  type MarketCurrency,
 } from "@/lib/marketsDashboard";
 import {
   latestObservation,
   lineDomain,
   type MacroObservation,
 } from "@/lib/macroDashboard";
-import type { ReactNode } from "react";
 
+const sectorMetrics = [
+  "market_sector_bank",
+  "market_sector_it",
+  "market_sector_auto",
+  "market_sector_fmcg",
+  "market_sector_pharma",
+  "market_sector_realty",
+  "market_sector_metal",
+  "market_sector_energy",
+] as const;
+const cashMetrics = ["market_nifty50", "market_sensex", "market_nifty500"];
+const foMetrics = [
+  "market_nifty_futures",
+  "market_fo_index_futures_volume",
+  "market_fo_stock_futures_volume",
+  "market_fo_index_options_volume",
+  "market_fo_stock_options_volume",
+  "market_fo_index_futures_oi",
+  "market_fo_stock_futures_oi",
+  "market_fo_index_options_oi",
+  "market_fo_stock_options_oi",
+];
+const debtMetrics = [
+  "market_tbill91",
+  "market_tbill182",
+  "market_tbill364",
+  "market_gsec10",
+  "market_call",
+];
+const oisMetrics = ["market_ois_3m", "market_ois_1y", "market_ois_5y"];
+const commodityMetrics = [
+  "market_agriculture_index",
+  "market_energy_index",
+  "market_metals_index",
+  "market_brent_weekly",
+  "market_crude",
+  "market_gold",
+  "market_silver",
+];
+const crossPairs: { base: MarketCurrency; quote: MarketCurrency }[] = [
+  { base: "EUR", quote: "USD" },
+  { base: "GBP", quote: "USD" },
+  { base: "EUR", quote: "GBP" },
+  { base: "USD", quote: "JPY" },
+  { base: "EUR", quote: "JPY" },
+  { base: "GBP", quote: "JPY" },
+];
 const groups = [
   {
-    id: "equity-cash",
-    title: "Equity — Cash Market",
-    short: "Cash market",
+    id: "equity-markets",
+    title: "Equity",
+    short: "Equity",
     icon: BarChart3,
     metric: "market_nifty50",
-    label: "Nifty 50 · four week-end closes",
-  },
-  {
-    id: "equity-derivatives",
-    title: "Equity — Futures & Options",
-    short: "Equity F&O",
-    icon: ChartNoAxesCombined,
-    metric: "market_nifty_futures",
-    label: "Nifty Dec futures · four closes",
+    label: "Cash, F&O, flows & sector rotation",
   },
   {
     id: "debt-rates",
-    title: "Debt & Interest Rates",
-    short: "Debt & rates",
+    title: "Debt",
+    short: "Debt",
     icon: Landmark,
     metric: "market_gsec10",
-    label: "10-year G-Sec par yield",
+    label: "Rates, yield curve & OIS swaps",
   },
   {
     id: "commodity-markets",
-    title: "Commodities — Futures & Options",
-    short: "Commodities",
+    title: "Commodity",
+    short: "Commodity",
     icon: Coins,
-    metric: "market_brent_weekly",
-    label: "Brent · weekly spot reference",
+    metric: "market_agriculture_index",
+    label: "Agri, energy, metals & weather",
   },
   {
     id: "currency-markets",
-    title: "Currency Markets",
-    short: "Currencies",
+    title: "Currency",
+    short: "Currency",
     icon: Globe2,
     metric: "fx_weekly_USD",
-    label: "USD / INR · weekly derived reference",
+    label: "Five INR references & cross pairs",
+  },
+  {
+    id: "real-estate",
+    title: "Real Estate",
+    short: "Real Estate",
+    icon: Building2,
+    metric: "market_re_hpi",
+    label: "HPI & commercial-real-estate credit",
   },
 ];
 const labels: Record<string, string> = {
@@ -83,11 +134,11 @@ const labels: Record<string, string> = {
   fx_GBP: "Pound sterling",
   fx_JPY: "Japanese yen",
   fx_CHF: "Swiss franc",
-  fx_weekly_USD: "US dollar",
-  fx_weekly_EUR: "Euro",
-  fx_weekly_GBP: "Pound sterling",
-  fx_weekly_JPY: "Japanese yen",
-  fx_weekly_CHF: "Swiss franc",
+  fx_weekly_USD: "USD / INR",
+  fx_weekly_EUR: "EUR / INR",
+  fx_weekly_GBP: "GBP / INR",
+  fx_weekly_JPY: "JPY / INR · per 100 yen",
+  fx_weekly_CHF: "CHF / INR",
   market_nifty50: "Nifty 50",
   market_nifty500: "Nifty 500",
   market_sensex: "BSE SENSEX",
@@ -100,6 +151,25 @@ const labels: Record<string, string> = {
   market_fo_index_options_oi: "Index options · open interest",
   market_fo_stock_options_volume: "Stock options · volume",
   market_fo_stock_options_oi: "Stock options · open interest",
+  market_fii_net: "FII/FPI · net cash flow",
+  market_dii_net: "DII · net cash flow",
+  market_sector_bank: "Nifty Bank",
+  market_sector_it: "Nifty IT",
+  market_sector_auto: "Nifty Auto",
+  market_sector_fmcg: "Nifty FMCG",
+  market_sector_pharma: "Nifty Pharma",
+  market_sector_realty: "Nifty Realty",
+  market_sector_metal: "Nifty Metal",
+  market_sector_energy: "Nifty Energy",
+  market_ois_3m: "3-month MIBOR-OIS",
+  market_ois_1y: "1-year MIBOR-OIS",
+  market_ois_5y: "5-year MIBOR-OIS",
+  market_agriculture_index: "Agriculture index",
+  market_energy_index: "Energy index",
+  market_metals_index: "Metals & minerals index",
+  market_re_hpi: "All-India House Price Index",
+  market_re_hpi_yoy: "HPI · year-on-year",
+  market_re_nbfc_credit_yoy: "Commercial real-estate credit · YoY",
 };
 const colors = [
   "hsl(var(--primary))",
@@ -108,17 +178,26 @@ const colors = [
   "hsl(var(--warning))",
   "hsl(var(--foreground))",
 ];
-const name = (metric: string) =>
-  labels[metric] ??
-  metric
-    .replace("market_ecb_weekly_", "ECB weekly units / EUR · ")
-    .replace("market_ecb_", "ECB units / EUR · ")
-    .toUpperCase();
+const name = (metric: string) => {
+  if (metric.startsWith("fx_cross_")) {
+    const [, , base, quote] = metric.split("_");
+    return `${base} / ${quote}`;
+  }
+  return (
+    labels[metric] ??
+    metric
+      .replace("market_ecb_weekly_", "ECB weekly units / EUR · ")
+      .replace("market_ecb_", "ECB units / EUR · ")
+      .toUpperCase()
+  );
+};
 const number = (value: number) =>
   value.toLocaleString("en-IN", {
     maximumFractionDigits: 2,
     minimumFractionDigits: 2,
   });
+const signed = (value: number) => `${value > 0 ? "+" : ""}${number(value)}`;
+
 function Trend({ rows, metric }: { rows: MacroObservation[]; metric: string }) {
   const change = marketChange(rows, metric);
   return (
@@ -151,11 +230,11 @@ function Metric({
     </div>
   );
 }
-function RecentValues({
+function QuarterValues({
   rows,
   title,
   metrics: metricFilter,
-  columns = "Indicator",
+  columns = "Date",
   unit,
 }: {
   rows: MacroObservation[];
@@ -167,9 +246,7 @@ function RecentValues({
   const selectedRows = metricFilter
     ? rows.filter((row) => metricFilter.includes(row.metric))
     : rows;
-  const dates = [...new Set(selectedRows.map((row) => row.period_end))]
-    .sort()
-    .slice(-4);
+  const dates = [...new Set(selectedRows.map((row) => row.period_end))].sort();
   const metrics = metricFilter ?? [
     ...new Set(selectedRows.map((row) => row.metric)),
   ];
@@ -180,28 +257,31 @@ function RecentValues({
         <h4 className="text-sm font-medium">{title}</h4>
         {unit && <p className="text-[11px] text-muted-foreground">{unit}</p>}
         {metrics.map((metric) => {
-          const latest = selectedRows
+          const history = selectedRows
             .filter((row) => row.metric === metric)
-            .sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
+            .sort((a, b) => a.period_end.localeCompare(b.period_end));
           return (
             <div key={metric} className="border border-border rounded-md">
               <div className="p-3 border-b border-border bg-muted/30">
                 <p className="text-xs font-medium">{name(metric)}</p>
                 <p className="text-[10px] text-muted-foreground mt-1">
-                  {latest?.unit}
+                  {history[history.length - 1]?.unit}
                 </p>
               </div>
-              <dl className="grid grid-cols-2 gap-x-3 gap-y-4 p-3">
+              <dl className="p-3">
                 {dates.map((date) => {
-                  const observation = selectedRows.find(
-                    (row) => row.metric === metric && row.period_end === date,
+                  const observation = history.find(
+                    (row) => row.period_end === date,
                   );
                   return (
-                    <div key={date}>
-                      <dt className="text-[10px] text-muted-foreground">
+                    <div
+                      key={date}
+                      className="flex justify-between gap-3 py-2 border-b border-border/50 last:border-0"
+                    >
+                      <dt className="text-[11px] text-muted-foreground">
                         {date}
                       </dt>
-                      <dd className="text-sm font-semibold tabular-nums mt-1">
+                      <dd className="text-sm font-semibold tabular-nums">
                         {observation ? number(observation.value) : "—"}
                       </dd>
                     </div>
@@ -213,7 +293,7 @@ function RecentValues({
         })}
       </section>
       <div className="hidden md:block overflow-x-auto border border-border rounded-md">
-        <table className="w-full min-w-0 table-fixed text-xs">
+        <table className="w-full min-w-[720px] text-xs">
           <caption className="text-left text-sm font-medium p-3 pb-2">
             {title}
             {unit && (
@@ -224,49 +304,48 @@ function RecentValues({
           </caption>
           <thead>
             <tr className="border-y border-border bg-muted/30">
-              <th className="w-[30%] text-left p-2 font-medium">{columns}</th>
-              {dates.map((date) => (
-                <th
-                  key={date}
-                  className="w-[17.5%] text-right p-2 font-medium whitespace-nowrap"
-                >
-                  {date}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {metrics.map((metric) => {
-              const latest = selectedRows
-                .filter((row) => row.metric === metric)
-                .sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
-              return (
-                <tr
-                  key={metric}
-                  className="border-b border-border/60 last:border-0"
-                >
-                  <th className="text-left p-2 font-medium break-words">
+              <th className="text-left p-2 font-medium whitespace-nowrap">
+                {columns}
+              </th>
+              {metrics.map((metric) => {
+                const latest = selectedRows
+                  .filter((row) => row.metric === metric)
+                  .sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
+                return (
+                  <th key={metric} className="text-right p-2 font-medium">
                     {name(metric)}
                     <span className="block text-[10px] font-normal text-muted-foreground mt-1">
                       {latest?.unit}
                     </span>
                   </th>
-                  {dates.map((date) => {
-                    const observation = selectedRows.find(
-                      (row) => row.metric === metric && row.period_end === date,
-                    );
-                    return (
-                      <td
-                        key={date}
-                        className="text-right p-2 tabular-nums whitespace-nowrap"
-                      >
-                        {observation ? number(observation.value) : "—"}
-                      </td>
-                    );
-                  })}
-                </tr>
-              );
-            })}
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            {dates.map((date) => (
+              <tr
+                key={date}
+                className="border-b border-border/60 last:border-0"
+              >
+                <th className="text-left p-2 font-medium whitespace-nowrap">
+                  {date}
+                </th>
+                {metrics.map((metric) => {
+                  const observation = selectedRows.find(
+                    (row) => row.metric === metric && row.period_end === date,
+                  );
+                  return (
+                    <td
+                      key={metric}
+                      className="text-right p-2 tabular-nums whitespace-nowrap"
+                    >
+                      {observation ? number(observation.value) : "—"}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -282,9 +361,13 @@ function Sources({
   title?: string;
   metrics?: string[];
 }) {
-  const selectedRows = metrics
-    ? rows.filter((row) => metrics.includes(row.metric))
-    : rows;
+  const selectedRows = (
+    metrics ? rows.filter((row) => metrics.includes(row.metric)) : rows
+  ).sort(
+    (a, b) =>
+      a.metric.localeCompare(b.metric) ||
+      b.period_end.localeCompare(a.period_end),
+  );
   return (
     <details className="mt-4 border-t border-border pt-3">
       <summary className="text-xs font-medium cursor-pointer min-h-8">
@@ -303,9 +386,9 @@ function Sources({
                 "Value / unit",
                 "Release",
                 "Source",
-              ].map((t) => (
-                <th key={t} className="text-left p-2 font-medium">
-                  {t}
+              ].map((heading) => (
+                <th key={heading} className="text-left p-2 font-medium">
+                  {heading}
                 </th>
               ))}
             </tr>
@@ -345,10 +428,12 @@ function History({
   rows,
   title,
   metrics: metricFilter,
+  zeroBase = false,
 }: {
   rows: MacroObservation[];
   title?: string;
   metrics?: string[];
+  zeroBase?: boolean;
 }) {
   const selectedRows = metricFilter
     ? rows.filter((row) => metricFilter.includes(row.metric))
@@ -364,7 +449,8 @@ function History({
         History awaiting at least two verified observations.
       </p>
     );
-  const { low, high } = lineDomain(selectedRows.map((row) => row.value));
+  const values = selectedRows.map((row) => row.value);
+  const { low, high } = lineDomain(zeroBase ? [...values, 0] : values);
   const start = Date.parse(dates[0]!);
   const end = Date.parse(dates[dates.length - 1]!);
   const x = (date: string) =>
@@ -374,7 +460,8 @@ function History({
     <figure className="mt-5 min-w-0">
       <figcaption className="text-sm font-medium mb-2">{chartTitle}</figcaption>
       <p className="text-[11px] text-muted-foreground mb-2">
-        {selectedRows[0]?.unit} · observed dates only · non-zero vertical scale
+        {selectedRows[0]?.unit} · observed dates only ·{" "}
+        {zeroBase ? "zero included" : "non-zero vertical scale"}
       </p>
       <svg
         viewBox="0 0 580 224"
@@ -383,25 +470,25 @@ function History({
         className="w-full h-auto"
       >
         <title>{chartTitle}</title>
-        {[low, (low + high) / 2, high].map((v) => (
-          <g key={v}>
+        {[low, (low + high) / 2, high].map((value) => (
+          <g key={value}>
             <line
               x1="62"
               x2="548"
-              y1={y(v)}
-              y2={y(v)}
+              y1={y(value)}
+              y2={y(value)}
               stroke="currentColor"
               className="text-border"
             />
             <text
               x="55"
-              y={y(v) + 4}
+              y={y(value) + 4}
               textAnchor="end"
               fill="currentColor"
               className="text-muted-foreground"
               fontSize="12"
             >
-              {v.toFixed(1)}
+              {value.toFixed(1)}
             </text>
           </g>
         ))}
@@ -486,7 +573,7 @@ function YieldCurve({ rows }: { rows: MacroObservation[] }) {
     [...points, ...previous].map((row) => row.value),
   );
   const x = (tenor: number) => 62 + (tenor / 10) * 486;
-  const y = (v: number) => 174 - ((v - low) / (high - low)) * 142;
+  const y = (value: number) => 174 - ((value - low) / (high - low)) * 142;
   return (
     <figure className="mt-5">
       <figcaption className="text-sm font-medium">
@@ -503,24 +590,24 @@ function YieldCurve({ rows }: { rows: MacroObservation[] }) {
         className="w-full h-auto"
       >
         <title>Yield term structure comparison</title>
-        {[low, (low + high) / 2, high].map((v) => (
-          <g key={v}>
+        {[low, (low + high) / 2, high].map((value) => (
+          <g key={value}>
             <line
               x1="62"
               x2="548"
-              y1={y(v)}
-              y2={y(v)}
+              y1={y(value)}
+              y2={y(value)}
               stroke="currentColor"
               className="text-border"
             />
             <text
               x="55"
-              y={y(v) + 4}
+              y={y(value) + 4}
               textAnchor="end"
               fontSize="12"
               fill="currentColor"
             >
-              {v.toFixed(2)}
+              {value.toFixed(2)}
             </text>
           </g>
         ))}
@@ -531,31 +618,33 @@ function YieldCurve({ rows }: { rows: MacroObservation[] }) {
               stroke={colors[index]}
               strokeWidth="2.5"
               strokeDasharray={index === 1 ? "5 4" : undefined}
-              points={list.map((p) => `${x(p.tenor)},${y(p.value)}`).join(" ")}
+              points={list
+                .map((point) => `${x(point.tenor)},${y(point.value)}`)
+                .join(" ")}
             />
-            {list.map((p) => (
+            {list.map((point) => (
               <circle
-                key={p.metric}
-                cx={x(p.tenor)}
-                cy={y(p.value)}
+                key={point.metric}
+                cx={x(point.tenor)}
+                cy={y(point.value)}
                 r="3.5"
                 fill={colors[index]}
               >
-                <title>{`${p.label} · ${p.period_label}: ${p.value}%`}</title>
+                <title>{`${point.label} · ${point.period_label}: ${point.value}%`}</title>
               </circle>
             ))}
           </g>
         ))}
-        {[0, 1, 5, 10].map((t) => (
+        {[0, 1, 5, 10].map((tenor) => (
           <text
-            key={t}
-            x={x(t)}
+            key={tenor}
+            x={x(tenor)}
             y="207"
-            textAnchor={t === 0 ? "start" : t === 10 ? "end" : "middle"}
+            textAnchor={tenor === 0 ? "start" : tenor === 10 ? "end" : "middle"}
             fontSize="12"
             fill="currentColor"
           >
-            {t}Y
+            {tenor}Y
           </text>
         ))}
       </svg>
@@ -570,12 +659,172 @@ function YieldCurve({ rows }: { rows: MacroObservation[] }) {
     </figure>
   );
 }
+function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
+  return (
+    <div className="mt-4">
+      <div className="flex flex-wrap justify-between gap-2">
+        <h4 className="text-sm font-medium">
+          Sector rotation · quarter heat map
+        </h4>
+        <span className="text-[11px] text-muted-foreground">
+          01 Oct → 24 Dec 2026
+        </span>
+      </div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+        {sectorMetrics.map((metric) => {
+          const history = rows
+            .filter((row) => row.metric === metric)
+            .sort((a, b) => a.period_end.localeCompare(b.period_end));
+          const latest = history[history.length - 1];
+          const quarter = periodChange(rows, metric);
+          const week = marketChange(rows, metric);
+          const tone = quarter
+            ? quarter.value > 0
+              ? "bg-success/10 border-success/20"
+              : quarter.value < 0
+                ? "bg-destructive/10 border-destructive/20"
+                : "bg-muted/30"
+            : "bg-muted/30";
+          return (
+            <div key={metric} className={`rounded-md border p-3 ${tone}`}>
+              <p className="text-xs font-medium">{name(metric)}</p>
+              <p className="text-2xl font-semibold mt-2 tabular-nums">
+                {quarter ? `${signed(quarter.value)}%` : "—"}
+              </p>
+              <p className="text-[10px] text-muted-foreground">
+                Quarter change
+              </p>
+              <p className="text-sm font-semibold mt-3 tabular-nums">
+                {latest ? number(latest.value) : "—"}
+              </p>
+              <p className="text-[10px] text-muted-foreground">Latest close</p>
+              <p className="text-[11px] text-muted-foreground mt-2">
+                {week
+                  ? `Week: ${signed(week.value)}%`
+                  : "Weekly comparison pending"}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+      <p className="text-xs text-muted-foreground mt-3">
+        Colour indicates the direction of each NSE sector index’s quarter
+        change; it is not a recommendation or a measure of future performance.
+      </p>
+    </div>
+  );
+}
+function CrossPairs({ rows }: { rows: MacroObservation[] }) {
+  const pairs = crossPairs.map((pair) => {
+    const history = crossRateHistory(rows, pair.base, pair.quote);
+    const metric = `fx_cross_${pair.base}_${pair.quote}`;
+    return {
+      pair,
+      metric,
+      history,
+      latest: history[history.length - 1],
+      week: marketChange(history, metric),
+      quarter: periodChange(history, metric),
+    };
+  });
+  return (
+    <div className="mt-5">
+      <h4 className="text-sm font-medium">
+        Cross pairs · derived from the same ECB dates
+      </h4>
+      <p className="text-xs text-muted-foreground mt-1">
+        Latest reference, latest weekly change and quarter change. No separate
+        market quotes are mixed into these calculations.
+      </p>
+      <div className="md:hidden grid gap-3 mt-3">
+        {pairs.map(({ pair, latest, week, quarter }) => (
+          <div
+            key={`${pair.base}-${pair.quote}`}
+            className="border border-border rounded-md p-3"
+          >
+            <p className="text-sm font-medium">
+              {pair.base} / {pair.quote}
+            </p>
+            <p className="text-xl font-semibold mt-2 tabular-nums">
+              {latest ? number(latest.value) : "—"}
+            </p>
+            <p className="text-[11px] text-muted-foreground">
+              {latest?.unit} · {latest?.period_end}
+            </p>
+            <p className="text-xs text-muted-foreground mt-2">
+              Week: {week ? `${signed(week.value)}%` : "—"} · Quarter:{" "}
+              {quarter ? `${signed(quarter.value)}%` : "—"}
+            </p>
+          </div>
+        ))}
+      </div>
+      <div className="hidden md:block overflow-x-auto border border-border rounded-md mt-3">
+        <table className="w-full min-w-[640px] text-xs">
+          <thead>
+            <tr className="border-b border-border bg-muted/30">
+              {["Pair", "Latest", "Date", "Week", "Quarter"].map((heading) => (
+                <th key={heading} className="text-left p-2 font-medium">
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {pairs.map(({ pair, latest, week, quarter }) => (
+              <tr
+                key={`${pair.base}-${pair.quote}`}
+                className="border-b border-border/60 last:border-0"
+              >
+                <th className="text-left p-2 font-medium">
+                  {pair.base} / {pair.quote}
+                </th>
+                <td className="p-2 tabular-nums">
+                  {latest ? `${number(latest.value)} ${latest.unit}` : "—"}
+                </td>
+                <td className="p-2 whitespace-nowrap">
+                  {latest?.period_end ?? "—"}
+                </td>
+                <td className="p-2 tabular-nums">
+                  {week ? `${signed(week.value)}%` : "—"}
+                </td>
+                <td className="p-2 tabular-nums">
+                  {quarter ? `${signed(quarter.value)}%` : "—"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
 function Pending({ children }: { children: ReactNode }) {
   return (
     <div className="rounded-md border border-dashed border-border p-4 mt-4 text-xs leading-relaxed text-muted-foreground">
       <span className="font-semibold text-foreground">Coverage pending. </span>
       {children}
     </div>
+  );
+}
+function Subsection({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="mt-6 border-t border-border pt-5">
+      <h4 className="text-sm font-semibold">{title}</h4>
+      {description && (
+        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+          {description}
+        </p>
+      )}
+      {children}
+    </section>
   );
 }
 function Panel({
@@ -620,30 +869,55 @@ export function MarketsDashboard() {
     currencyHistory(rows, currency, "market_ecb_weekly", "fx_weekly"),
   );
   const combined = [...rows, ...fxWeekly.flat()];
-  const debt = recentHistory(
-    rows.filter((row) =>
+  const equity = recentHistory(
+    combined.filter((row) =>
       [
-        "market_tbill91",
-        "market_tbill182",
-        "market_tbill364",
-        "market_gsec10",
-        "market_call",
+        ...cashMetrics,
+        ...foMetrics,
+        "market_fii_net",
+        "market_dii_net",
+        ...sectorMetrics,
       ].includes(row.metric),
     ),
+    13,
+  );
+  const equityCash = equity.filter((row) => cashMetrics.includes(row.metric));
+  const equityFo = equity.filter((row) => foMetrics.includes(row.metric));
+  const flows = equity.filter((row) =>
+    ["market_fii_net", "market_dii_net"].includes(row.metric),
+  );
+  const sectors = equity.filter((row) =>
+    sectorMetrics.includes(row.metric as (typeof sectorMetrics)[number]),
+  );
+  const debt = recentHistory(
+    rows.filter((row) => debtMetrics.includes(row.metric)),
+    13,
+  );
+  const ois = recentHistory(
+    rows.filter((row) => oisMetrics.includes(row.metric)),
+    13,
   );
   const commodities = rows.filter((row) =>
-    [
-      "market_brent_weekly",
-      "market_crude",
-      "market_gold",
-      "market_silver",
-    ].includes(row.metric),
+    commodityMetrics.includes(row.metric),
   );
-  const brentWeekly = commodities.filter(
-    (row) => row.metric === "market_brent_weekly",
+  const brentWeekly = recentHistory(
+    commodities.filter((row) => row.metric === "market_brent_weekly"),
+    13,
+  );
+  const commodityGroups = commodities.filter((row) =>
+    [
+      "market_agriculture_index",
+      "market_energy_index",
+      "market_metals_index",
+    ].includes(row.metric),
   );
   const monthlyCommodities = commodities.filter((row) =>
     ["market_crude", "market_gold", "market_silver"].includes(row.metric),
+  );
+  const currencyRows = recentHistory(fxWeekly.flat(), 13);
+  const realEstate = recentHistory(
+    rows.filter((row) => row.metric.startsWith("market_re_")),
+    13,
   );
   const show = (metric: string) => {
     const row = latestObservation(combined, metric);
@@ -654,15 +928,15 @@ export function MarketsDashboard() {
       <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
         <div>
           <p className="text-xs uppercase tracking-widest font-semibold text-primary">
-            Markets · four-week review
+            Markets · quarter review
           </p>
           <h2 className="text-2xl font-semibold mt-2">
-            Weekly context, not live prices.
+            Five markets, one educational reference.
           </h2>
-          <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
-            Four recent weekly observations where official series support them.
-            Monthly references remain monthly, with dates, units and sources
-            always visible.
+          <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
+            Q4 2026 observations through 24 December where weekly sources are
+            available. Monthly, quarterly and slower-release series retain their
+            own dates and frequencies; nothing is presented as a live price.
           </p>
         </div>
         <span className="inline-flex items-center gap-2 text-xs border border-border rounded-md px-3 py-2">
@@ -722,278 +996,368 @@ export function MarketsDashboard() {
           Every chart and table retains its observation dates.
         </p>
       </div>
-      <div className="grid lg:grid-cols-2 gap-5">
+      <div className="grid gap-5">
         <Panel
-          id="equity-cash"
-          title="Equity — Cash Market"
+          id="equity-markets"
+          title="Equity"
           index={1}
-          summary="Nifty 50, Sensex and Nifty 500 show four official week-end closing values. These are dated educational snapshots—not live quotes, return forecasts or complete long-term histories."
+          summary="Cash indices, F&O activity, FII/DII flows and sector rotation now share one quarter view. Flows are daily net figures, while sector colours describe past index performance—not a trading signal."
         >
-          <div className="grid gap-3 sm:grid-cols-3 mt-5">
-            <Metric rows={combined} metric="market_nifty50" />
-            <Metric rows={combined} metric="market_sensex" />
-            <Metric rows={combined} metric="market_nifty500" />
+          <p className="text-xs text-muted-foreground mt-3">
+            NSE/BSE week-end observations · 01 Oct–24 Dec 2026
+          </p>
+          <div className="grid gap-3 sm:grid-cols-3 mt-4">
+            {cashMetrics.map((metric) => (
+              <Metric key={metric} rows={equityCash} metric={metric} />
+            ))}
           </div>
-          <div className="grid gap-4">
-            <History rows={combined} metrics={["market_nifty50"]} />
-            <History rows={combined} metrics={["market_sensex"]} />
-            <History rows={combined} metrics={["market_nifty500"]} />
+          <div className="grid lg:grid-cols-2 gap-5">
+            <History rows={equityCash} metrics={["market_nifty50"]} />
+            <History rows={equityCash} metrics={["market_sensex"]} />
           </div>
-          <RecentValues
-            rows={combined}
-            title="Four week-end closing values"
-            metrics={["market_nifty50", "market_sensex", "market_nifty500"]}
-            columns="Index"
-            unit="index points"
+          <History rows={equityCash} metrics={["market_nifty500"]} />
+          <QuarterValues
+            rows={equityCash}
+            title="Cash market · quarter closing values"
+            metrics={cashMetrics}
+            unit="index points · last available trading day of each week"
           />
-          <Sources
-            rows={combined}
-            metrics={["market_nifty50", "market_sensex", "market_nifty500"]}
-          />
-          <Pending>
-            Sector performance, turnover, market breadth and FPI/DII flows
-            remain pending. The three index series are official closing values;
-            no estimated sector or flow figures have been added.
-          </Pending>
-        </Panel>
-        <Panel
-          id="equity-derivatives"
-          title="Equity — Futures & Options"
-          index={2}
-          summary="The Nifty December futures price uses the same expiry on all four dates. Volume is in million contracts; open interest is in million underlying shares/units. Both are daily snapshots, not weekly totals or directional signals."
-        >
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 mt-5">
-            <Metric rows={combined} metric="market_nifty_futures" />
-            <Metric rows={combined} metric="market_fo_index_futures_volume" />
-            <Metric rows={combined} metric="market_fo_stock_futures_volume" />
-            <Metric rows={combined} metric="market_fo_index_options_volume" />
-            <Metric rows={combined} metric="market_fo_stock_options_volume" />
-          </div>
-          <History rows={combined} metrics={["market_nifty_futures"]} />
-          <div className="grid gap-4">
-            <History
-              rows={combined}
-              metrics={["market_fo_index_futures_volume"]}
-            />
-            <History
-              rows={combined}
-              metrics={["market_fo_stock_futures_volume"]}
-            />
-            <History
-              rows={combined}
-              metrics={["market_fo_index_options_volume"]}
-            />
-            <History
-              rows={combined}
-              metrics={["market_fo_stock_options_volume"]}
-            />
-          </div>
-          <RecentValues
-            rows={combined}
-            title="Nifty December futures — four weekly closes"
-            metrics={["market_nifty_futures"]}
-            columns="Contract"
-            unit="index points · expiry 29 Dec 2026"
-          />
-          <RecentValues
-            rows={combined}
-            title="F&O contracts traded — daily snapshot on each date"
-            metrics={[
-              "market_fo_index_futures_volume",
-              "market_fo_stock_futures_volume",
-              "market_fo_index_options_volume",
-              "market_fo_stock_options_volume",
-            ]}
-            columns="Instrument group"
-            unit="million contracts"
-          />
-          <RecentValues
-            rows={combined}
-            title="F&O open interest — end-of-day snapshot"
-            metrics={[
-              "market_fo_index_futures_oi",
-              "market_fo_stock_futures_oi",
-              "market_fo_index_options_oi",
-              "market_fo_stock_options_oi",
-            ]}
-            columns="Instrument group"
-            unit="million underlying shares/units"
-          />
-          <Sources
-            rows={combined}
-            metrics={[
-              "market_nifty_futures",
-              "market_fo_index_futures_volume",
-              "market_fo_stock_futures_volume",
-              "market_fo_index_options_volume",
-              "market_fo_stock_options_volume",
-              "market_fo_index_futures_oi",
-              "market_fo_stock_futures_oi",
-              "market_fo_index_options_oi",
-              "market_fo_stock_options_oi",
-            ]}
-          />
-          <Pending>
-            Turnover and participant-wise positioning remain pending. Volume and
-            open interest describe activity and outstanding positions; they do
-            not by themselves indicate bullish or bearish sentiment.
-          </Pending>
-        </Panel>
-        <div className="lg:col-span-2 min-w-0">
-          <Panel
-            id="debt-rates"
-            title="Debt & Interest Rates"
-            index={3}
-            summary={`10-year par yield: ${show("market_gsec10")}. Short-term auction yields and long-term par yields describe different points on the rate spectrum—not identical instruments.`}
+          <Subsection
+            title="Futures & Options"
+            description="The same NIFTY December expiry is used on every date. Volume is in million contracts; open interest is in million underlying units. These are daily snapshots, not weekly totals."
           >
-            <p className="text-xs text-muted-foreground mt-3">
-              RBI published 25 Dec 2026 · observations through 18 Dec 2026
-            </p>
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
-              {[
-                "market_tbill91",
-                "market_tbill182",
-                "market_tbill364",
-                "market_gsec10",
-                "market_call",
-              ].map((metric) => (
-                <Metric key={metric} rows={debt} metric={metric} />
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 mt-4">
+              {foMetrics.slice(0, 5).map((metric) => (
+                <Metric key={metric} rows={equityFo} metric={metric} />
               ))}
             </div>
-            <div className="grid lg:grid-cols-2 gap-6">
-              <YieldCurve rows={debt} />
+            <History rows={equityFo} metrics={["market_nifty_futures"]} />
+            <div className="grid lg:grid-cols-2 gap-5">
+              {foMetrics.slice(1, 5).map((metric) => (
+                <History key={metric} rows={equityFo} metrics={[metric]} />
+              ))}
+            </div>
+            <QuarterValues
+              rows={equityFo}
+              title="F&O volume · quarter daily snapshots"
+              metrics={foMetrics.slice(1, 5)}
+              unit="million contracts"
+            />
+            <QuarterValues
+              rows={equityFo}
+              title="F&O open interest · quarter end-of-day snapshots"
+              metrics={foMetrics.slice(5)}
+              unit="million underlying units"
+            />
+          </Subsection>
+          <Subsection
+            title="FII & DII flows"
+            description="NSE provisional cash-market net buy less sell. One daily observation per week, not a weekly sum; the historical compilation is credited in the source table."
+          >
+            <div className="grid sm:grid-cols-2 gap-3 mt-4">
+              <Metric rows={flows} metric="market_fii_net" />
+              <Metric rows={flows} metric="market_dii_net" />
+            </div>
+            <History
+              rows={flows}
+              title="FII/FPI and DII net flows · quarter weekly observations"
+              zeroBase
+            />
+            <QuarterValues
+              rows={flows}
+              title="FII/DII net flows · quarter observations"
+              unit="₹ crore"
+            />
+          </Subsection>
+          <Subsection
+            title="Industry & sector rotation"
+            description="Eight NSE sector indices compared from the same 01 October base. The heat map uses quarter change; the rebased chart preserves the underlying dated observations."
+          >
+            <SectorHeatmap rows={sectors} />
+            <History
+              rows={rebaseSeries(
+                sectorMetrics.map((metric) =>
+                  sectors.filter((row) => row.metric === metric),
+                ),
+              )}
+              title="Sector rotation · common 01 October base = 100"
+            />
+          </Subsection>
+          <Sources rows={equity} />
+          <Pending>
+            Turnover, market breadth and participant-wise positioning remain
+            pending verified, reusable series. Volume and open interest describe
+            activity and outstanding positions; they do not by themselves
+            indicate bullish or bearish sentiment.
+          </Pending>
+        </Panel>
+
+        <Panel
+          id="debt-rates"
+          title="Debt"
+          index={2}
+          summary={`10-year par yield: ${show("market_gsec10")}. RBI weekly rates, selected yield-curve points and FBIL OIS monthly averages are shown separately so different instruments are not treated as identical.`}
+        >
+          <p className="text-xs text-muted-foreground mt-3">
+            RBI weekly observations through 18 Dec 2026 · OIS monthly averages
+            through Nov 2026
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
+            {debtMetrics.map((metric) => (
+              <Metric key={metric} rows={debt} metric={metric} />
+            ))}
+          </div>
+          <div className="grid lg:grid-cols-2 gap-6">
+            <YieldCurve rows={debt} />
+            <History
+              rows={debt}
+              metrics={["market_gsec10", "market_tbill91"]}
+              title="Short and long rates · quarter weekly observations"
+            />
+          </div>
+          <QuarterValues
+            rows={debt}
+            title="Debt rates · quarter weekly observations"
+            metrics={debtMetrics}
+            unit="%"
+          />
+          <Subsection
+            title="Swaps · MIBOR-OIS"
+            description="FBIL monthly averages for 3-month, 1-year and 5-year OIS. Swap rates are not loan rates and are not merged into the government-bond yield curve."
+          >
+            <div className="grid sm:grid-cols-3 gap-3 mt-4">
+              {oisMetrics.map((metric) => (
+                <Metric key={metric} rows={ois} metric={metric} />
+              ))}
+            </div>
+            <History rows={ois} title="MIBOR-OIS · monthly average history" />
+            <QuarterValues
+              rows={ois}
+              title="OIS swap rates · monthly observations"
+              metrics={oisMetrics}
+              unit="%"
+            />
+          </Subsection>
+          <Pending>
+            Intermediate sovereign tenors, corporate-debt spreads and
+            interest-rate futures volume/open interest remain to be verified.
+            RBI policy rates stay in Macro, avoiding duplicate coverage.
+          </Pending>
+          <Sources rows={[...debt, ...ois]} />
+        </Panel>
+
+        <Panel
+          id="commodity-markets"
+          title="Commodity"
+          index={3}
+          summary={`Brent weekly reference: ${show("market_brent_weekly")}. Agriculture, energy and metals group indices use World Bank monthly data; gold, silver and the crude composite retain their separate monthly references.`}
+        >
+          <p className="text-xs text-muted-foreground mt-3">
+            World Bank monthly indices through Nov 2026 · weekly Brent and
+            monthly price references remain distinct
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+            {[
+              "market_agriculture_index",
+              "market_energy_index",
+              "market_metals_index",
+              "market_brent_weekly",
+            ].map((metric) => (
+              <Metric key={metric} rows={commodities} metric={metric} />
+            ))}
+          </div>
+          <Subsection
+            title="Agriculture"
+            description="World Bank agriculture group index, 2010=100. Monthly observations are not converted into weekly values."
+          >
+            <History
+              rows={commodityGroups}
+              metrics={["market_agriculture_index"]}
+            />
+            <QuarterValues
+              rows={commodityGroups}
+              title="Agriculture index · monthly observations"
+              metrics={["market_agriculture_index"]}
+              unit="index (2010=100)"
+            />
+          </Subsection>
+          <Subsection
+            title="Energy"
+            description="Energy group index and crude references. Brent weekly observations and the crude composite monthly average answer different questions."
+          >
+            <div className="grid lg:grid-cols-2 gap-5">
               <History
-                rows={debt.filter((row) =>
-                  ["market_gsec10", "market_tbill91"].includes(row.metric),
-                )}
-                title="Short and long rates · last four weekly observations"
+                rows={commodityGroups}
+                metrics={["market_energy_index"]}
+              />
+              <History
+                rows={brentWeekly}
+                title="Brent crude · quarter weekly observations"
               />
             </div>
-            <RecentValues rows={debt} title="Four weekly debt observations" />
-            <Pending>
-              Intermediate sovereign tenors and a consistent full yield curve,
-              corporate-debt spreads, and interest-rate futures volume/open
-              interest remain to be verified. RBI policy rates stay in Macro,
-              avoiding duplicate coverage.
-            </Pending>
-            <Sources rows={debt} />
-          </Panel>
-        </div>
-        <div className="lg:col-span-2 min-w-0">
-          <Panel
-            id="commodity-markets"
-            title="Commodities — Reference Prices"
-            index={4}
-            summary={`Brent weekly reference: ${show("market_brent_weekly")}. Gold, silver and the crude composite use separate monthly averages; their frequencies are not mixed with the weekly chart.`}
+            <QuarterValues
+              rows={commodityGroups}
+              title="Energy index · monthly observations"
+              metrics={["market_energy_index"]}
+              unit="index (2010=100)"
+            />
+            <QuarterValues
+              rows={brentWeekly}
+              title="Brent crude · weekly observations"
+              unit="US$ / barrel"
+            />
+          </Subsection>
+          <Subsection
+            title="Metals"
+            description="Metals & minerals group index alongside gold and silver monthly reference prices. Precious-metal prices are not treated as base-metal futures."
           >
-            <p className="text-xs text-muted-foreground mt-3">
-              EIA weekly Brent through 18 Dec 2026 · World Bank monthly averages
-              through Nov 2026
-            </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-              {[
-                "market_brent_weekly",
-                "market_crude",
-                "market_gold",
-                "market_silver",
-              ].map((metric) => (
-                <Metric key={metric} rows={commodities} metric={metric} />
-              ))}
-            </div>
-            <History
-              rows={brentWeekly}
-              title="Brent crude · last four weekly observations"
-            />
-            <RecentValues
-              rows={brentWeekly}
-              title="Four weekly Brent observations"
-            />
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {["market_crude", "market_gold", "market_silver"].map(
+              {["market_metals_index", "market_gold", "market_silver"].map(
                 (metric) => (
                   <History
                     key={metric}
-                    rows={monthlyCommodities.filter(
-                      (row) => row.metric === metric,
-                    )}
-                    title={`${name(metric)} · monthly reference history`}
+                    rows={[...commodityGroups, ...monthlyCommodities]}
+                    metrics={[metric]}
                   />
                 ),
               )}
             </div>
-            <History
-              rows={rebaseSeries(
-                ["market_crude", "market_gold", "market_silver"].map((metric) =>
-                  monthlyCommodities.filter((row) => row.metric === metric),
-                ),
-              )}
-              title="Monthly commodity performance · common September base = 100"
+            <QuarterValues
+              rows={[...commodityGroups, ...monthlyCommodities]}
+              title="Metals · monthly group and reference observations"
+              metrics={["market_metals_index", "market_gold", "market_silver"]}
             />
-            <Pending>
-              MCX/NCDEX contract-specific futures/options activity and Indian
-              reference prices. Gold and silver remain monthly because their
-              official weekly history requires a licence. Futures charts must
-              name the contract month and handle contract rolls.
-            </Pending>
-            <Sources rows={commodities} />
-          </Panel>
-        </div>
-        <div className="lg:col-span-2 min-w-0">
-          <Panel
-            id="currency-markets"
-            title="Currency Markets"
-            index={5}
-            summary={`USD weekly reference cross-rate: ${show("fx_weekly_USD")}. A higher INR quote means rupee depreciation; these derived information rates are not executable prices or FBIL benchmarks.`}
+          </Subsection>
+          <Pending>
+            Weather derivatives, MCX/NCDEX contract-specific futures/options
+            activity and Indian reference prices remain pending. Futures charts
+            must name the contract month and handle contract rolls; no weather
+            or contract values have been estimated.
+          </Pending>
+          <Sources rows={commodities} />
+        </Panel>
+
+        <Panel
+          id="currency-markets"
+          title="Currency"
+          index={4}
+          summary={`USD / INR weekly reference: ${show("fx_weekly_USD")}. Five INR references and six cross pairs use same-date ECB observations. A higher INR quote means rupee depreciation; these are not executable prices or FBIL benchmarks.`}
+        >
+          <p className="text-xs text-muted-foreground mt-3">
+            USD · EUR · GBP · JPY · CHF against INR · 13 week-end observations
+            through 24 Dec 2026
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
+            {currencies.map((currency) => (
+              <Metric
+                key={currency}
+                rows={currencyRows}
+                metric={`fx_weekly_${currency}`}
+              />
+            ))}
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {fxWeekly.map((history, index) => (
+              <History
+                key={currencies[index]}
+                rows={history}
+                title={`${currencies[index]} / INR · quarter weekly observations`}
+              />
+            ))}
+          </div>
+          <QuarterValues
+            rows={currencyRows}
+            title="Currency references · quarter observations"
+            unit="INR per currency · JPY per 100 yen"
+          />
+          <History
+            rows={rebaseSeries(fxWeekly)}
+            title="Currency comparison · common 02 October base = 100"
+          />
+          <CrossPairs rows={rows} />
+          <p className="text-xs text-muted-foreground mt-4">
+            Source: ECB statistics. SERNET calculates INR per currency as INR
+            per EUR ÷ currency per EUR, using the same source date. EUR is
+            direct; JPY is per 100 yen. The week ending 25 Dec uses 24 Dec, the
+            last ECB publication day that week. These are dated reference
+            observations, not live or transaction rates.
+          </p>
+          <Sources
+            rows={currencyRows}
+            title="Derived weekly quotes & sources"
+          />
+          <Sources
+            rows={rows.filter((row) =>
+              row.metric.startsWith("market_ecb_weekly_"),
+            )}
+            title="Original weekly ECB observations"
+          />
+          <Pending>
+            Currency futures/options activity remains pending a verified,
+            reusable exchange history. Cross pairs are calculations from the
+            published ECB observations, not independently sourced market quotes.
+          </Pending>
+        </Panel>
+
+        <Panel
+          id="real-estate"
+          title="Real Estate"
+          index={5}
+          summary={`All-India HPI: ${show("market_re_hpi")}. The quarterly housing-price index is shown separately from monthly commercial-real-estate credit growth; neither is a live property valuation.`}
+        >
+          <p className="text-xs text-muted-foreground mt-3">
+            RBI HPI through Q2 FY2026–27 · commercial-real-estate credit through
+            Oct 2026
+          </p>
+          <div className="grid sm:grid-cols-3 gap-3 mt-4">
+            {[
+              "market_re_hpi",
+              "market_re_hpi_yoy",
+              "market_re_nbfc_credit_yoy",
+            ].map((metric) => (
+              <Metric key={metric} rows={realEstate} metric={metric} />
+            ))}
+          </div>
+          <div className="grid lg:grid-cols-2 gap-5">
+            <History
+              rows={realEstate}
+              metrics={["market_re_hpi"]}
+              title="All-India HPI · quarterly history"
+            />
+            <History
+              rows={realEstate}
+              metrics={["market_re_hpi_yoy"]}
+              title="HPI growth · year-on-year"
+            />
+          </div>
+          <QuarterValues
+            rows={realEstate}
+            title="Housing prices · quarterly observations"
+            metrics={["market_re_hpi", "market_re_hpi_yoy"]}
+          />
+          <Subsection
+            title="Commercial real-estate credit"
+            description="RBI sectoral NBFC/HFC credit growth is a financing indicator, not a property-price index."
           >
-            <p className="text-xs text-muted-foreground mt-3">
-              USD · EUR · GBP · JPY · CHF against INR · four week-end
-              observations through 24 Dec 2026
-            </p>
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
-              {currencies.map((currency) => (
-                <Metric
-                  key={currency}
-                  rows={fxWeekly.flat()}
-                  metric={`fx_weekly_${currency}`}
-                />
-              ))}
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {fxWeekly.map((history, index) => (
-                <History
-                  key={currencies[index]}
-                  rows={history}
-                  title={`${currencies[index]} / INR · last four weekly observations`}
-                />
-              ))}
-            </div>
-            <RecentValues
-              rows={fxWeekly.flat()}
-              title="Four weekly currency cross-rates"
-            />
             <History
-              rows={rebaseSeries(fxWeekly)}
-              title="Currency comparison · common 4 December base = 100"
+              rows={realEstate}
+              metrics={["market_re_nbfc_credit_yoy"]}
             />
-            <p className="text-xs text-muted-foreground mt-4">
-              Source: ECB statistics. SERNET calculates INR per currency as INR
-              per EUR ÷ currency per EUR, using the same source date. EUR is
-              direct; JPY is per 100 yen. The week ending 25 Dec uses 24 Dec,
-              the last ECB publication day that week. These are dated reference
-              observations, not live or transaction rates.
-            </p>
-            <Sources
-              rows={fxWeekly.flat()}
-              title="Derived weekly quotes & sources"
+            <QuarterValues
+              rows={realEstate}
+              title="Commercial real-estate credit · monthly YoY observations"
+              metrics={["market_re_nbfc_credit_yoy"]}
+              unit="% year-on-year"
             />
-            <Sources
-              rows={rows.filter((row) =>
-                row.metric.startsWith("market_ecb_weekly_"),
-              )}
-              title="Original weekly ECB observations"
-            />
-          </Panel>
-        </div>
+          </Subsection>
+          <Pending>
+            City-level HPI, housing launches/inventory, REIT metrics and RERA
+            project indicators remain pending. These could be added later from
+            RBI city tables, stock-exchange filings and state RERA publications
+            after display rights and comparable definitions are confirmed.
+          </Pending>
+          <Sources rows={realEstate} />
+        </Panel>
       </div>
       <div className="grid sm:grid-cols-2 gap-5 mt-7">
         <section className="rounded-lg border border-border p-5">
@@ -1025,12 +1389,12 @@ export function MarketsDashboard() {
         </section>
       </div>
       <p className="text-xs text-muted-foreground leading-relaxed mt-7 border-t border-border pt-5">
-        Four-week review: cash indices, Nifty December futures, F&O activity,
-        debt, Brent and currency cross-rates show four weekly observations;
-        gold, silver and the crude composite retain monthly references.
-        Histories are limited to verified observations—not complete long-term
-        trends. Missing data is never replaced with zero. For investor education
-        only, not investment advice.
+        Quarter review: weekly market series show 01 Oct–24 Dec observations
+        where published; debt and commodity monthly series, OIS and real-estate
+        indicators retain their actual release frequencies. Histories are
+        limited to verified observations—not complete long-term trends. Missing
+        data is never replaced with zero. For investor education only, not
+        investment advice.
       </p>
     </>
   );

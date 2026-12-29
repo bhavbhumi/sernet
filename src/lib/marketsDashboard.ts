@@ -44,7 +44,57 @@ export function currencyHistory(
     .sort((a, b) => a.period_end.localeCompare(b.period_end));
 }
 
-/** Keep the latest four observations per indicator, without mixing frequencies. */
+/** Cross pairs use the same ECB date and currency-units-per-euro basis. */
+export function crossRateHistory(
+  rows: MacroObservation[],
+  base: MarketCurrency,
+  quote: MarketCurrency,
+  sourcePrefix = "market_ecb_weekly",
+): MacroObservation[] {
+  if (base === quote) return [];
+  return rows
+    .filter((row) => row.metric === `${sourcePrefix}_inr`)
+    .flatMap((anchor) => {
+      const baseRow =
+        base === "EUR"
+          ? { ...anchor, value: 1 }
+          : rows.find(
+              (row) =>
+                row.metric === `${sourcePrefix}_${base.toLowerCase()}` &&
+                row.period_end === anchor.period_end,
+            );
+      const quoteRow =
+        quote === "EUR"
+          ? { ...anchor, value: 1 }
+          : rows.find(
+              (row) =>
+                row.metric === `${sourcePrefix}_${quote.toLowerCase()}` &&
+                row.period_end === anchor.period_end,
+            );
+      if (
+        !baseRow ||
+        !quoteRow ||
+        baseRow.value <= 0 ||
+        quoteRow.value <= 0 ||
+        baseRow.unit !== quoteRow.unit
+      )
+        return [];
+      return [
+        {
+          ...anchor,
+          metric: `fx_cross_${base}_${quote}`,
+          period_label: `${anchor.period_end} derived cross`,
+          value: quoteRow.value / baseRow.value,
+          unit: `${quote} / ${base}`,
+          source_name: "SERNET calculation using ECB reference rates",
+          note: "Quote units per EUR divided by base units per EUR on the same date. Not a transaction rate or an independently sourced quote.",
+        },
+      ];
+    })
+    .sort((a, b) => a.period_end.localeCompare(b.period_end));
+}
+
+/** Keep the requested number of observations per indicator, without mixing frequencies. */
 export function recentHistory(rows: MacroObservation[], count = 4) {
   if (!Number.isInteger(count) || count < 1) return [];
   return [...new Set(rows.map((row) => row.metric))].flatMap((metric) =>
@@ -56,7 +106,7 @@ export function recentHistory(rows: MacroObservation[], count = 4) {
   );
 }
 
-/** Rates move in basis points; prices move in percent. Unknown history stays unknown. */
+/** Rates move in basis points; prices in percent; net flows in absolute ₹ crore. */
 export function marketChange(rows: MacroObservation[], metric: string) {
   const history = rows
     .filter((row) => row.metric === metric)
@@ -70,16 +120,44 @@ export function marketChange(rows: MacroObservation[], metric: string) {
     !Number.isFinite(previous.value)
   )
     return null;
-  if (current.unit !== "%" && previous.value === 0) return null;
-  const value =
-    current.unit === "%"
-      ? (current.value - previous.value) * 100
+  const isRate = current.unit === "%";
+  const isFlow = current.unit === "₹ crore";
+  if (!isRate && !isFlow && previous.value === 0) return null;
+  const value = isRate
+    ? (current.value - previous.value) * 100
+    : isFlow
+      ? current.value - previous.value
       : (current.value / previous.value - 1) * 100;
   return {
     value,
-    unit: current.unit === "%" ? "bp" : "%",
+    unit: isRate ? "bp" : isFlow ? "₹ crore" : "%",
     previous: previous.period_label,
     direction: value > 0 ? "Up" : value < 0 ? "Down" : "Unchanged",
+  };
+}
+
+/** First-to-last change for a quarter or other displayed period. */
+export function periodChange(rows: MacroObservation[], metric: string) {
+  const history = rows
+    .filter((row) => row.metric === metric)
+    .sort((a, b) => a.period_end.localeCompare(b.period_end));
+  const first = history[0];
+  const last = history[history.length - 1];
+  if (
+    !first ||
+    !last ||
+    first.period_end === last.period_end ||
+    first.unit !== last.unit ||
+    !Number.isFinite(first.value) ||
+    !Number.isFinite(last.value) ||
+    first.value === 0
+  )
+    return null;
+  return {
+    value: (last.value / first.value - 1) * 100,
+    unit: "%",
+    from: first.period_label,
+    to: last.period_label,
   };
 }
 
@@ -134,7 +212,7 @@ export function yieldSnapshot(rows: MacroObservation[]) {
 }
 
 export const marketsDashboardQuery = queryOptions({
-  queryKey: ["markets-dashboard-v2"],
+  queryKey: ["markets-dashboard-v3"],
   staleTime: 5 * 60_000,
   queryFn: () => getMarketsDashboard(),
 });
