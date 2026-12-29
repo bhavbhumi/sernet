@@ -7,7 +7,9 @@
 - [x] Management selected the first 12: six IPO records plus Daily Market News, Weekly Triggers, FPI flows, RBI MPC communication, mutual-fund portfolio churn and SP Group ownership
 - [x] Generate and visually inspect 12 original 1280×720 illustrations with topic-only titles; non-AI WebP compression produces 50–98 KB covers
 - [x] Attach all 12 covers; verify every cover in authorized desktop/phone staff previews using a temporary test account, and verify all 37 remain Draft with non-cover fields unchanged
-- [ ] Generate the remaining 25 covers; waiting for additional generation-budget approval
+- [x] Fill all remaining 25 missing covers with 14 new topic/signature illustrations and approved recurring-series artwork; compressed new covers are 41–83 KB
+- [x] Management confirmed preserving existing covers; no already-covered article changed
+- [x] Verify all 25 updated records in desktop/phone staff previews using a temporary test account; whole-table non-cover preservation hash matches and all 1,399 articles have a cover reference
 
 ## Secure Your Wealth article and video
 
