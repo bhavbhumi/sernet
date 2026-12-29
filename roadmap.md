@@ -1,5 +1,11 @@
 # Roadmap
 
+## Macro V2 presentation pilot
+
+- [x] Compact navigable overview and URL-backed focused workspace; preserve all 67 existing indicators and evidence
+- [x] Purposeful selectable charts, contextual explanations and expandable sources; Markets/Funds remain unchanged
+- [x] Seven requested widths (320–1920px), browser history, legacy links, keyboard/touch controls, all 67 indicators, 29 tests, lint and build pass; Markets/Funds opening checks pass
+
 ## Funds systematic plans
 
 - [x] Group SIP, SWP and STP within Mutual Funds; retain verified SIP history and show flow diagrams for all three

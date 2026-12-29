@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link, useLocation } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,7 +11,9 @@ import {
   Factory,
   Globe2,
   TrendingUp,
-  CircleHelp,
+  ArrowLeft,
+  CalendarDays,
+  Maximize2,
 } from "lucide-react";
 import {
   macroDashboardQuery,
@@ -23,6 +25,21 @@ import {
   lineDomain,
   type MacroObservation,
 } from "@/lib/macroDashboard";
+
+import { useEffect, useState } from "react";
+import {
+  macroDimensions,
+  macroDimension,
+  chartIndex,
+  type MacroDimension,
+} from "@/lib/macroWorkspace";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 const sections = [
   {
@@ -154,7 +171,7 @@ const labels: Record<string, string> = {
 function format(row?: MacroObservation) {
   if (!row) return "—";
   if (row.unit === "₹ crore")
-    return `₹${(row.value / 100000).toFixed(2)} lakh cr`;
+    return `${row.value < 0 ? "−" : ""}₹${(Math.abs(row.value) / 100000).toFixed(2)} lakh cr`;
   if (row.unit === "%") return `${row.value.toFixed(2)}%`;
   return `${row.value.toFixed(2)} ${row.unit}`;
 }
@@ -175,7 +192,7 @@ function Source({ row }: { row: MacroObservation }) {
 function DataTable({ rows }: { rows: MacroObservation[] }) {
   if (!rows.length) return null;
   return (
-    <details className="mt-5 border-t border-border pt-3">
+    <details open className="mt-5 border-t border-border pt-3">
       <summary className="cursor-pointer text-xs font-medium text-primary min-h-8">
         View figures & source notes
       </summary>
@@ -268,6 +285,7 @@ function HistoryChart({
   title: string;
   stepped?: boolean;
 }) {
+  const [active, setActive] = useState<MacroObservation | null>(null);
   const history = rows
     .filter((row) => metrics.includes(row.metric))
     .sort((a, b) => a.period_end.localeCompare(b.period_end));
@@ -356,8 +374,21 @@ function HistoryChart({
                   key={row.period_end}
                   cx={x(row.period_end)}
                   cy={y(row.value)}
-                  r="3.5"
+                  r="5"
                   fill="currentColor"
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${labels[metric]} · ${row.period_label}: ${format(row)}`}
+                  onFocus={() => setActive(row)}
+                  onMouseEnter={() => setActive(row)}
+                  onClick={() => setActive(row)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setActive(row);
+                    }
+                  }}
+                  className="cursor-pointer focus:outline-primary focus:outline-2"
                 >
                   <title>{`${labels[metric]} · ${row.period_label}: ${format(row)}`}</title>
                 </circle>
@@ -383,6 +414,14 @@ function HistoryChart({
           {dateLabel(dates.at(-1) ?? "")}
         </text>
       </svg>
+      <p
+        aria-live="polite"
+        className="min-h-10 text-xs text-foreground bg-muted/40 rounded-md p-2 mb-3"
+      >
+        {active
+          ? `${labels[active.metric]} · ${active.period_label}: ${format(active)} · released ${active.release_date}`
+          : "Tap or focus a chart point to inspect its dated value."}
+      </p>
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
         {metrics.map((metric, i) => (
           <span key={metric} className="inline-flex items-center gap-1.5">
@@ -473,135 +512,542 @@ function ComparisonBars({
     </figure>
   );
 }
-function Panel({
-  id,
-  number,
-  title,
-  cadence,
-  summary,
-  children,
-  wide = false,
-}: {
-  id: string;
-  number: string;
+
+type Visual = {
   title: string;
+  metrics: string[];
+  bars?: boolean;
+  stepped?: boolean;
+};
+type DimensionContent = {
   cadence: string;
-  summary: string;
-  children: React.ReactNode;
-  wide?: boolean;
+  notes: string[];
+  visuals: Visual[];
+  highlights: string[];
+  connected: MacroDimension[];
+};
+const content: Record<MacroDimension, DimensionContent> = {
+  policy: {
+    cadence:
+      "RBI decisions · normally every two months; reserve ratios on notification",
+    highlights: ["repo", "sdf", "msf", "crr", "slr"],
+    connected: ["inflation", "growth", "global"],
+    notes: [
+      "SDF is the corridor floor; MSF is the ceiling. Effective decision dates are not assumed monthly observations.",
+      "CRR is the cash reserve ratio; SLR is the statutory liquidity ratio. These are reserve requirements, not policy rates. Observed reserve-ratio dates do not necessarily indicate a new notification.",
+    ],
+    visuals: [
+      {
+        title: "Policy-rate corridor & decision history",
+        metrics: ["repo", "sdf", "msf"],
+        stepped: true,
+      },
+      {
+        title: "Reserve requirements · observed history",
+        metrics: ["crr", "slr"],
+        stepped: true,
+      },
+    ],
+  },
+  finances: {
+    cadence: "CGA monthly · financial-year-to-date; annual Union Budget target",
+    highlights: [
+      "revenue_receipts",
+      "capital_expenditure",
+      "interest_payments",
+    ],
+    connected: ["growth", "policy"],
+    notes: [
+      "Fiscal utilisation compares actual cumulative deficit with the annual budget amount. Uneven cash flows mean this is not a year-end forecast.",
+      "Interest payments are included within revenue expenditure—not an additional total. Compare prior-year constituents over the same elapsed April–October period; receipt and expenditure categories are not interchangeable.",
+    ],
+    visuals: [
+      {
+        title: "Fiscal deficit · cumulative comparison",
+        metrics: ["fiscal_deficit"],
+      },
+      {
+        title: "Non-debt receipt constituents",
+        metrics: ["tax_receipts", "nontax_receipts", "nondebt_receipts"],
+        bars: true,
+      },
+      {
+        title: "Expenditure constituents",
+        metrics: ["revenue_expenditure", "capital_expenditure"],
+        bars: true,
+      },
+      {
+        title: "Revenue receipts & expenditure · annual comparison",
+        metrics: ["revenue_receipts", "revenue_expenditure"],
+      },
+      {
+        title: "Capital expenditure · annual comparison",
+        metrics: ["capital_expenditure"],
+      },
+    ],
+  },
+  inflation: {
+    cadence:
+      "CPI: MoSPI monthly · WPI: OEA monthly; provisional figures may be revised",
+    highlights: ["cpi", "wpi", "food"],
+    connected: ["policy", "activity"],
+    notes: [
+      "Retail and wholesale indices measure different price baskets. Rates shown are year-on-year inflation; movements compare explicitly labelled stored periods.",
+      "Division inflation rates are not weighted contributions. Food & beverages is broader than CFPI; rural/urban are population lenses, not additive divisions. Division history remains to be verified.",
+    ],
+    visuals: [
+      {
+        title: "Retail & wholesale inflation history",
+        metrics: ["cpi", "wpi"],
+      },
+      { title: "CPI & food inflation history", metrics: ["cpi", "food"] },
+      {
+        title: "Retail price lenses",
+        metrics: ["food", "rural_cpi", "urban_cpi"],
+        bars: true,
+      },
+      {
+        title: "Wholesale price constituents",
+        metrics: ["wpi_primary", "wpi_fuel", "wpi_manufactured"],
+        bars: true,
+      },
+      {
+        title: "CPI basket · division inflation rates",
+        metrics: [...macroDimensions.inflation].filter((m) =>
+          m.startsWith("cpi_"),
+        ),
+        bars: true,
+      },
+    ],
+  },
+  activity: {
+    cadence: "IIP: MoSPI monthly · Core industries: OEA monthly",
+    highlights: ["core", "manufacturing_iip"],
+    connected: ["growth", "inflation"],
+    notes: [
+      "Monthly industrial output differs from quarterly services GVA. A freely redistributable monthly services series and longer manufacturing component history remain pending.",
+      "The current base-2022–23 release includes iron ore as a ninth constituent. Do not splice it into an older eight-industry series. Component growth rates are not contributions; quarterly services GVA appears in Growth Monitor, not as monthly output.",
+    ],
+    visuals: [
+      { title: "Core-industry growth history", metrics: ["core"] },
+      { title: "Industrial production history", metrics: ["iip"] },
+      {
+        title: "Core-industry component comparison",
+        metrics: [...macroDimensions.activity].filter((m) =>
+          m.startsWith("core_"),
+        ),
+        bars: true,
+      },
+      {
+        title: "Industrial production components",
+        metrics: [
+          "manufacturing_iip",
+          "mining_iip",
+          "electricity_iip",
+          "water_iip",
+        ],
+        bars: true,
+      },
+    ],
+  },
+  external: {
+    cadence:
+      "Trade: monthly · BoP/current account: quarterly · forex reserves: weekly source",
+    highlights: ["trade_balance", "current_account", "forex"],
+    connected: ["growth", "global"],
+    notes: [
+      "A trade deficit is not the current-account deficit. Goods means all merchandise, not only manufacturing. November 2026 services figures are Department of Commerce estimates; RBI services data was available through October in that release.",
+      "Current account includes goods, services, income and transfers; BoP is the wider framework. Quarterly reserve accretion on a BoP transaction basis is not weekly reserve-stock change, which also includes valuation effects.",
+      "Consecutive-month trade history and a fuller BoP breakdown remain pending. Monthly, quarterly and weekly balances are plotted separately; the dashboard refresh target remains monthly, including reserves.",
+    ],
+    visuals: [
+      {
+        title: "Trade balance · same-month annual comparison",
+        metrics: ["trade_balance"],
+      },
+      {
+        title: "Merchandise trade",
+        metrics: ["goods_exports", "goods_imports"],
+        bars: true,
+      },
+      {
+        title: "Services trade · estimates",
+        metrics: ["services_exports", "services_imports"],
+        bars: true,
+      },
+      {
+        title: "Current account · same-quarter annual comparison",
+        metrics: ["current_account"],
+      },
+      { title: "Forex reserves · weekly stock history", metrics: ["forex"] },
+    ],
+  },
+  growth: {
+    cadence:
+      "MoSPI quarterly GDP/GVA · annual and advance estimates on official release",
+    highlights: ["gdp", "nominal_gdp", "real_gva", "nominal_gva"],
+    connected: ["activity", "finances"],
+    notes: [
+      "Current-price growth includes price changes, not only output. GDP and GVA measure related but distinct aggregates.",
+      "Consecutive-quarter GDP/GVA history and longer sector series remain pending. The two GDP points compare Q2 across financial years, not quarter-on-quarter growth. Sectoral real GVA rates are not weighted contributions.",
+    ],
+    visuals: [
+      {
+        title: "GDP growth · same-quarter annual comparison",
+        metrics: ["gdp", "nominal_gdp"],
+      },
+      {
+        title: "Real GVA by broad sector",
+        metrics: ["primary_gva", "secondary_gva", "tertiary_gva"],
+        bars: true,
+      },
+    ],
+  },
+  global: {
+    cadence:
+      "US Federal Reserve · eight scheduled FOMC meetings a year; effective decision dates",
+    highlights: ["us_lower", "us_upper"],
+    connected: ["policy", "external"],
+    notes: [
+      "The federal funds target range is a policy target, not the traded overnight rate. Both boundaries are shown; no midpoint is presented as an official policy rate.",
+      "Longer decision history and additional comparable country indicators remain to be verified. No country comparisons or predictions are inferred from missing observations.",
+    ],
+    visuals: [
+      {
+        title: "US policy-rate range history",
+        metrics: ["us_upper", "us_lower"],
+        stepped: true,
+      },
+    ],
+  },
+};
+const route = getRouteApi("/dashboards");
+const perspectives: Record<MacroDimension, string> = {
+  policy:
+    "The policy corridor frames overnight liquidity. CRR and SLR are separate reserve requirements.",
+  finances:
+    "Budget utilisation tracks cumulative fiscal discipline; uneven cash flows prevent treating it as a year-end forecast.",
+  inflation:
+    "CPI and WPI track different price baskets. Component rates are not weighted contributions.",
+  activity:
+    "Monthly industrial output and quarterly services GVA describe different activity windows.",
+  external:
+    "Trade balance is only part of the current account. Reserve stocks also reflect valuation effects.",
+  growth:
+    "Real growth measures output; nominal growth also includes price changes. Sector rates are not contributions.",
+  global:
+    "The US target range is policy guidance, not the traded overnight rate or an investment signal.",
+};
+const control =
+  "min-h-11 inline-flex items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors";
+function VisualChart({
+  visual,
+  rows,
+}: {
+  visual: Visual;
+  rows: MacroObservation[];
 }) {
+  return visual.bars ? (
+    <ComparisonBars rows={rows} metrics={visual.metrics} title={visual.title} />
+  ) : (
+    <HistoryChart
+      rows={rows}
+      metrics={visual.metrics}
+      title={visual.title}
+      stepped={visual.stepped ?? false}
+    />
+  );
+}
+function Budget({ rows }: { rows: MacroObservation[] }) {
+  const fiscal = fiscalProgress(rows);
+  if (!fiscal)
+    return (
+      <p className="text-xs text-muted-foreground">
+        Annual budget comparison awaiting matching verified figures.
+      </p>
+    );
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className={`min-w-0 scroll-mt-40 rounded-lg border border-border bg-card text-card-foreground surface-elevated flex flex-col ${wide ? "lg:col-span-2" : ""}`}
+    <div className="rounded-md bg-muted/30 p-4">
+      <p className="text-3xl font-semibold tabular-nums">
+        {fiscal.percent.toFixed(1)}%{" "}
+        <span className="text-xs text-muted-foreground font-normal">
+          of annual budget
+        </span>
+      </p>
+      <div
+        className="h-3 rounded-sm bg-muted mt-3 overflow-hidden"
+        role="meter"
+        aria-label="Fiscal deficit as share of annual budget estimate"
+        aria-valuenow={Number(fiscal.percent.toFixed(1))}
+        aria-valuemin={0}
+        aria-valuemax={Math.max(100, fiscal.percent)}
+      >
+        <div
+          className="h-full bg-primary"
+          style={{ width: `${Math.max(0, Math.min(100, fiscal.percent))}%` }}
+        />
+      </div>
+      <p className="text-xs text-muted-foreground mt-2">
+        {fiscal.actual.period_label} · actual {format(fiscal.actual)} / annual
+        estimate {format(fiscal.target)}
+      </p>
+    </div>
+  );
+}
+function Workspace({
+  dimension,
+  rows,
+}: {
+  dimension: MacroDimension;
+  rows: MacroObservation[];
+}) {
+  const search = route.useSearch();
+  const section = sections.find((s) => s.id === dimension);
+  const config = content[dimension];
+  const histories = config.visuals.filter((v) => !v.bars);
+  const breakdowns = config.visuals.filter((v) => v.bars);
+  const comparisons = histories.filter(
+    (visual) =>
+      new Set(
+        rows
+          .filter((row) => visual.metrics.includes(row.metric))
+          .map((row) => row.period_end),
+      ).size === 2,
+  );
+  const views = [
+    "Overview",
+    ...(histories.length ? ["Trend"] : []),
+    ...(breakdowns.length ? ["Breakdown"] : []),
+    ...(comparisons.length ? ["Comparison"] : []),
+    "Context",
+    "Data & Sources",
+  ];
+  const view = views.find((v) => v === search.view) ?? "Overview";
+  const candidates =
+    view === "Breakdown"
+      ? breakdowns
+      : view === "Comparison"
+        ? comparisons
+        : histories;
+  const visual = candidates[chartIndex(search.chart, candidates.length)];
+  const sectionRows = rows.filter((r) =>
+    (macroDimensions[dimension] as readonly string[]).includes(r.metric),
+  );
+  if (!section) return null;
+  return (
+    <div
+      className="grid lg:grid-cols-[190px_minmax(0,1fr)] gap-5"
+      aria-label="Macro analytical workspace"
     >
-      <div className="p-5 md:p-6 pb-0 md:pb-0">
+      <aside className="hidden lg:block">
+        <nav
+          aria-label="Economic dimensions"
+          className="sticky top-36 space-y-1"
+        >
+          <Link
+            to="/dashboards"
+            search={{ tab: "macro" }}
+            className={`${control} w-full justify-start border-transparent text-muted-foreground`}
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Overview
+          </Link>
+          {sections.map((s) => (
+            <Link
+              key={s.id}
+              to="/dashboards"
+              search={{ tab: "macro", dimension: s.id }}
+              aria-current={s.id === dimension ? "page" : undefined}
+              className={`${control} w-full justify-start ${s.id === dimension ? "bg-primary/10 border-primary/20 text-primary" : "border-transparent text-muted-foreground hover:bg-muted"}`}
+            >
+              <s.icon className="h-4 w-4 shrink-0" />
+              {s.title}
+            </Link>
+          ))}
+        </nav>
+      </aside>
+      <section
+        className="min-w-0 rounded-lg border border-border bg-card p-4 sm:p-6"
+        aria-label={section.title}
+      >
+        <Link
+          to="/dashboards"
+          search={{ tab: "macro" }}
+          className={`${control} lg:hidden border-border mb-4`}
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to overview
+        </Link>
         <div className="flex gap-3 items-start">
-          <span className="text-xs font-semibold text-primary bg-primary/10 rounded px-2 py-1">
-            {number}
-          </span>
+          <section.icon className="h-5 w-5 text-primary mt-1 shrink-0" />
           <div className="min-w-0">
-            <h3 id={`${id}-title`} className="text-lg font-semibold">
-              {title}
-            </h3>
-            <p className="inline-flex gap-1.5 items-start text-[11px] text-muted-foreground mt-1">
-              <Clock3 className="h-3 w-3 shrink-0 mt-0.5" />
-              {cadence}
+            <h2 className="text-xl sm:text-2xl font-semibold">
+              {section.title}
+            </h2>
+            <p className="text-xs text-muted-foreground mt-2 flex gap-2">
+              <Clock3 className="h-3.5 w-3.5 shrink-0" />
+              {config.cadence}
             </p>
           </div>
         </div>
-      </div>
-      <div className="p-5 md:p-6 pt-4 md:pt-4 flex-1">{children}</div>
-      <div className="border-t border-border bg-primary/5 rounded-b-lg px-5 md:px-6 py-4">
-        <p className="text-[10px] font-semibold tracking-widest uppercase text-primary mb-1">
-          In perspective
-        </p>
-        <p className="text-xs leading-relaxed">{summary}</p>
-      </div>
-    </section>
-  );
-}
-function Pending({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mt-4 text-xs text-muted-foreground rounded-md border border-dashed border-border p-3">
-      <span className="font-medium text-foreground">
-        Coverage still to verify:{" "}
-      </span>
-      {children}
-    </p>
+        <nav
+          aria-label="Analytical views"
+          className="flex flex-wrap gap-2 border-b border-border py-4 mb-5"
+        >
+          {views.map((v) => (
+            <Link
+              key={v}
+              to="/dashboards"
+              search={{ tab: "macro", dimension, view: v }}
+              aria-current={view === v ? "page" : undefined}
+              className={`${control} ${view === v ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:text-primary"}`}
+            >
+              {v}
+            </Link>
+          ))}
+        </nav>
+        {view === "Overview" && (
+          <>
+            {dimension === "finances" && <Budget rows={rows} />}
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3">
+              {config.highlights.map((metric) => (
+                <Metric key={metric} rows={rows} metric={metric} />
+              ))}
+            </div>
+            {visual && <VisualChart visual={visual} rows={rows} />}
+            <div className="mt-5 border-t border-border pt-4">
+              <h3 className="text-xs font-semibold">What changed?</h3>
+              <p className="text-xs text-muted-foreground mt-2">
+                {changeLabel(rows, section.metric)}. Comparisons use the
+                labelled preceding stored period, not assumed consecutive
+                releases.
+              </p>
+            </div>
+          </>
+        )}
+        {(view === "Trend" || view === "Breakdown" || view === "Comparison") &&
+          visual && (
+            <>
+              <nav
+                aria-label="Chart selection"
+                className="flex flex-wrap gap-2"
+              >
+                {candidates.map((v, i) => (
+                  <Link
+                    key={v.title}
+                    to="/dashboards"
+                    search={{ tab: "macro", dimension, view, chart: String(i) }}
+                    aria-current={v === visual ? "page" : undefined}
+                    className={`${control} ${v === visual ? "border-primary text-primary bg-primary/5" : "border-border text-muted-foreground"}`}
+                  >
+                    {v.title}
+                  </Link>
+                ))}
+              </nav>
+              <VisualChart key={visual.title} visual={visual} rows={rows} />
+              <Dialog>
+                <DialogTrigger className={`${control} border-border mt-4`}>
+                  <Maximize2 className="h-4 w-4" />
+                  Expand chart
+                </DialogTrigger>
+                <DialogContent className="max-w-5xl max-h-[90dvh] overflow-y-auto w-[calc(100%-2rem)]">
+                  <DialogTitle>{visual.title}</DialogTitle>
+                  <DialogDescription>
+                    Verified dated observations. Focus or tap a point to inspect
+                    values; full evidence remains available under Data &
+                    Sources.
+                  </DialogDescription>
+                  <VisualChart visual={visual} rows={rows} />
+                </DialogContent>
+              </Dialog>
+            </>
+          )}
+        {view === "Context" && (
+          <div className="space-y-4">
+            {config.notes.map((note) => (
+              <p
+                key={note}
+                className="text-sm leading-relaxed text-muted-foreground"
+              >
+                {note}
+              </p>
+            ))}
+            <p className="text-xs text-muted-foreground">
+              These connected indicators provide complementary context, not
+              proof of causation or investment signals.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {config.connected.map((id) => (
+                <Link
+                  key={id}
+                  to="/dashboards"
+                  search={{ tab: "macro", dimension: id }}
+                  className={`${control} border-border text-primary`}
+                >
+                  {sections.find((s) => s.id === id)?.title}
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              ))}
+            </div>
+            <Link
+              to="/insights/collections/$slug"
+              params={{
+                slug:
+                  dimension === "policy"
+                    ? "rbi-monetary-policy-and-mpc-minutes"
+                    : "understanding-india-s-macro-indicators",
+              }}
+              className={`${control} border-border text-primary`}
+            >
+              Explore related Insights
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        )}
+        {view === "Data & Sources" && (
+          <>
+            <p className="text-xs text-muted-foreground">
+              {sectionRows.length} stored observations ·{" "}
+              {macroDimensions[dimension].length} indicators accessible. Source
+              notes identify definitions, provisional estimates and base
+              changes. Missing histories are not inferred.
+            </p>
+            <div className="mt-4 space-y-2">
+              {config.notes.map((note) => (
+                <p key={note} className="text-xs text-muted-foreground">
+                  {note}
+                </p>
+              ))}
+            </div>
+            <DataTable rows={sectionRows} />
+          </>
+        )}
+        <div className="mt-6 border-t border-border pt-4">
+          <h3 className="text-xs font-semibold text-primary">In Perspective</h3>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {perspectives[dimension]}
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }
 export function MacroDashboard() {
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
   const { data: rows } = useSuspenseQuery(macroDashboardQuery);
-  const latest = (metric: string) => latestObservation(rows, metric);
-  const selected = (metrics: string[]) =>
-    rows.filter((row) => metrics.includes(row.metric));
+  const { dimension: rawDimension } = route.useSearch();
+  const legacyHash = useLocation({ select: (location) => location.hash });
+  // Hash fragments never reach SSR; apply legacy links only after hydration.
+  const dimension = macroDimension(
+    rawDimension ?? (interactive ? legacyHash.replace(/^#/, "") : undefined),
+  );
   const fiscal = fiscalProgress(rows),
     us = usPolicyRange(rows);
   const verified = rows
     .map((row) => row.verified_on)
     .sort()
     .at(-1);
-  const policyMetrics = ["repo", "sdf", "msf", "crr", "slr"];
-  const fiscalMetrics = [
-    "fiscal_deficit",
-    "fiscal_target",
-    "revenue_receipts",
-    "tax_receipts",
-    "nontax_receipts",
-    "nondebt_receipts",
-    "revenue_expenditure",
-    "capital_expenditure",
-    "interest_payments",
-  ];
-  const cpiDivisions = [
-    "cpi_food_beverages",
-    "cpi_tobacco",
-    "cpi_clothing",
-    "cpi_housing",
-    "cpi_furnishings",
-    "cpi_health",
-    "cpi_transport",
-    "cpi_information",
-    "cpi_recreation",
-    "cpi_education",
-    "cpi_restaurants",
-    "cpi_personal",
-  ];
-  const inflationMetrics = [
-    ...cpiDivisions,
-    "cpi",
-    "food",
-    "rural_cpi",
-    "urban_cpi",
-    "wpi",
-    "wpi_primary",
-    "wpi_fuel",
-    "wpi_manufactured",
-  ];
-  const coreMetrics = [
-    "core_coal",
-    "core_crude",
-    "core_gas",
-    "core_refinery",
-    "core_fertilizers",
-    "core_steel",
-    "core_cement",
-    "core_electricity",
-    "core_iron",
-  ];
-  const tradeMetrics = [
-    "goods_exports",
-    "goods_imports",
-    "services_exports",
-    "services_imports",
-    "trade_balance",
-    "forex",
-    "current_account",
-    "current_account_gdp",
-    "bop_reserve_change",
-  ];
   if (!rows.length)
     return (
       <div className="py-12 text-center">
@@ -614,535 +1060,113 @@ export function MacroDashboard() {
       </div>
     );
   return (
-    <>
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div data-testid="macro-dashboard" aria-busy={!interactive}>
+      <div className="flex flex-wrap justify-between gap-3 mb-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-            India · Macro snapshot
-          </p>
-          <h2 className="text-2xl font-semibold mt-1">
-            The economy, in perspective
+          <h2 className="text-lg font-semibold">
+            {dimension
+              ? "Explore the economy"
+              : "Economic conditions at a glance"}
           </h2>
-          <p className="text-xs text-muted-foreground mt-2">
-            Seven connected lenses. Each on its own reporting clock.
+          <p className="text-xs text-muted-foreground mt-1">
+            {dimension
+              ? "One dimension. Its trends, context and evidence."
+              : "Select a dimension to explore its trends and evidence."}
           </p>
         </div>
-        <span className="inline-flex gap-2 items-center text-xs text-muted-foreground">
+        <p className="flex gap-2 items-center text-xs text-muted-foreground">
           <CheckCircle2 className="h-4 w-4 text-primary" />
           Verified {verified} · official sources
-        </span>
-      </div>
-      <div
-        className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"
-        aria-label="Macro overview"
-      >
-        {sections.map((section, index) => {
-          const row = latest(section.metric);
-          const display =
-            section.id === "finances"
-              ? fiscal
-                ? `${fiscal.percent.toFixed(1)}%`
-                : "—"
-              : section.id === "global"
-                ? us
-                  ? `${us.lower.value.toFixed(2)}–${us.upper.value.toFixed(2)}%`
-                  : "—"
-                : format(row);
-          return (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className="min-w-0 rounded-lg border border-border bg-card text-card-foreground p-4 surface-elevated hover:border-primary/50 transition-colors"
-              style={{
-                backgroundColor: "hsl(var(--card))",
-                color: "hsl(var(--card-foreground))",
-              }}
-            >
-              <div className="flex justify-between gap-2">
-                <span className="text-[11px] font-semibold text-primary">
-                  0{index + 1} · {section.title}
-                </span>
-                <section.icon className="h-4 w-4 text-primary shrink-0" />
-              </div>
-              <p className="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums mt-4 break-words">
-                {display}
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-2">
-                {section.label}
-              </p>
-              <p className="text-[11px] font-medium mt-2">
-                {row?.period_label ?? "Awaiting verification"}
-              </p>
-              <p className="border-t border-border mt-3 pt-3 text-[11px] text-muted-foreground">
-                {section.id === "finances"
-                  ? fiscal
-                    ? `${format(fiscal.actual)} of ${format(fiscal.target)}`
-                    : "Annual target awaiting verification"
-                  : changeLabel(rows, section.metric)}
-              </p>
-            </a>
-          );
-        })}
-      </div>
-      <nav aria-label="Macro indicators" className="flex flex-wrap gap-2 mb-6">
-        {sections.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className="text-xs border border-border rounded-md px-3 py-2 text-muted-foreground hover:text-primary hover:border-primary/40"
-          >
-            {section.title}
-          </a>
-        ))}
-      </nav>
-      <div className="mb-6 rounded-lg bg-primary/5 border border-primary/15 p-4 flex gap-3">
-        <CircleHelp className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          <span className="font-semibold text-foreground">
-            Different clocks. Consistent comparisons.
-          </span>{" "}
-          Rates compare in percentage points; amounts retain their own units.
-          Fiscal accounts are financial-year-to-date, trade is monthly, and
-          GDP/GVA is quarterly. Charts show available verified history, not
-          estimated missing periods.
         </p>
       </div>
-      <div className="grid lg:grid-cols-2 gap-5">
-        <Panel
-          id="policy"
-          number="01"
-          title="Monetary Policy"
-          cadence="RBI MPC decisions · normally every two months; reserve ratios on notification, checked against weekly RBI statistics"
-          wide
-          summary={`Repo ${format(latest("repo"))}: ${changeLabel(rows, "repo")}. CRR/SLR are reserve requirements, not policy rates.`}
+      {dimension ? (
+        <Workspace dimension={dimension} rows={rows} />
+      ) : (
+        <div
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3"
+          aria-label="Macro overview"
         >
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {policyMetrics.map((metric) => (
-              <Metric key={metric} rows={rows} metric={metric} />
-            ))}
-          </div>
-          <div className="grid lg:grid-cols-2 gap-6">
-            <div>
-              <HistoryChart
-                rows={rows}
-                metrics={["repo", "sdf", "msf"]}
-                title="Policy-rate change history"
-                stepped
-              />
-              <p className="text-xs text-muted-foreground mt-3">
-                SDF is the corridor floor; MSF is the ceiling. The chart uses
-                effective decision dates, not assumed monthly observations.
-              </p>
-            </div>
-            <div>
-              <HistoryChart
-                rows={rows}
-                metrics={["crr", "slr"]}
-                title="Reserve requirements · observed history"
-                stepped
-              />
-              <p className="text-xs text-muted-foreground mt-3">
-                CRR: cash reserve ratio. SLR: statutory liquidity ratio. These
-                are separately dated observations, not evidence of a new
-                notification.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/insights/collections/$slug"
-            params={{ slug: "rbi-monetary-policy-and-mpc-minutes" }}
-            className="inline-flex gap-2 items-center text-xs text-primary mt-4"
-          >
-            Explore decisions & MPC minutes <ArrowRight className="h-3 w-3" />
-          </Link>
-          <DataTable rows={selected(policyMetrics)} />
-        </Panel>
-        <Panel
-          id="finances"
-          number="02"
-          title="Government Finances"
-          cadence="CGA monthly · cumulative April–March accounts; annual target from the Union Budget"
-          summary={
-            fiscal
-              ? `Fiscal deficit uses ${fiscal.percent.toFixed(1)}% of the annual budget. Uneven cash flows mean this is not a year-end forecast.`
-              : "Fiscal utilisation awaits comparable actuals and annual budget figures. Missing fiscal data is never treated as zero."
-          }
-        >
-          {fiscal && (
-            <>
-              <div className="flex flex-wrap justify-between gap-2 items-baseline">
-                <p className="text-3xl font-semibold tabular-nums">
-                  {fiscal.percent.toFixed(1)}%{" "}
-                  <span className="text-xs font-normal text-muted-foreground">
-                    of annual budget
-                  </span>
-                </p>
-                <span className="text-xs text-muted-foreground">
-                  {fiscal.actual.period_label}
-                </span>
-              </div>
-              <div
-                className="h-3 bg-muted rounded-sm mt-3 overflow-hidden"
-                role="meter"
-                aria-label="Fiscal deficit as share of annual budget estimate"
-                aria-valuenow={Number(fiscal.percent.toFixed(1))}
-                aria-valuemin={0}
-                aria-valuemax={Math.max(100, fiscal.percent)}
+          {sections.map((section) => {
+            const row = latestObservation(rows, section.metric);
+            const display =
+              section.id === "finances"
+                ? fiscal
+                  ? `${fiscal.percent.toFixed(1)}%`
+                  : "—"
+                : section.id === "global"
+                  ? us
+                    ? `${us.lower.value.toFixed(2)}–${us.upper.value.toFixed(2)}%`
+                    : "—"
+                  : format(row);
+            return (
+              <Link
+                key={section.id}
+                to="/dashboards"
+                search={{ tab: "macro", dimension: section.id }}
+                aria-label={`Explore ${section.title}`}
+                className="min-w-0 rounded-lg border border-border bg-card p-3 sm:p-4 hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors"
               >
-                <div
-                  className="h-full bg-primary"
-                  style={{
-                    width: `${Math.min(100, Math.max(0, fiscal.percent))}%`,
-                  }}
-                />
-              </div>
-              <p className="text-xs text-muted-foreground mt-2">
-                Actual {format(fiscal.actual)} / annual estimate{" "}
-                {format(fiscal.target)}
-              </p>
-            </>
-          )}
-          <HistoryChart
-            rows={rows.filter((row) => row.period_end.startsWith("2026"))}
-            metrics={["fiscal_deficit"]}
-            title="Fiscal deficit · cumulative history"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={["tax_receipts", "nontax_receipts", "nondebt_receipts"]}
-            title="Non-debt receipt constituents"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={["revenue_expenditure", "capital_expenditure"]}
-            title="Expenditure constituents"
-          />
-          <p className="text-xs text-muted-foreground mt-3">
-            Interest payments: {format(latest("interest_payments"))}, included
-            within revenue expenditure—not an additional total.
-          </p>
-          <div className="grid grid-cols-2 gap-3 mt-4">
-            <Metric rows={rows} metric="revenue_receipts" />
-            <Metric rows={rows} metric="capital_expenditure" />
-          </div>
-          <p className="text-[11px] text-muted-foreground mt-3">
-            Prior-year April–October figures for every constituent are in the
-            table below; compare the same elapsed period.
-          </p>
-          <HistoryChart
-            rows={rows}
-            metrics={["revenue_receipts", "revenue_expenditure"]}
-            title="Revenue receipts & expenditure · annual comparison"
-          />
-          <HistoryChart
-            rows={rows}
-            metrics={["capital_expenditure"]}
-            title="Capital expenditure · annual comparison"
-          />
-          <DataTable rows={selected(fiscalMetrics)} />
-        </Panel>
-        <Panel
-          id="inflation"
-          number="03"
-          title="Inflation"
-          cadence="CPI: MoSPI monthly · WPI: Office of Economic Adviser monthly; provisional data may be revised"
-          summary={`CPI ${format(latest("cpi"))}; WPI ${format(latest("wpi"))}. Retail and wholesale indices measure different price baskets.`}
-        >
-          <div className="grid grid-cols-2 gap-3">
-            <Metric rows={rows} metric="cpi" />
-            <Metric rows={rows} metric="wpi" />
-          </div>
-          <HistoryChart
-            rows={rows}
-            metrics={["cpi", "wpi"]}
-            title="Retail & wholesale inflation history"
-          />
-          <HistoryChart
-            rows={rows}
-            metrics={["cpi", "food"]}
-            title="CPI & food inflation history"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={["food", "rural_cpi", "urban_cpi"]}
-            title="Retail price lenses"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={["wpi_primary", "wpi_fuel", "wpi_manufactured"]}
-            title="Wholesale price constituents"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={cpiDivisions}
-            title="CPI basket · division inflation rates"
-          />
-          <p className="text-xs text-muted-foreground mt-4">
-            Division inflation rates are not weighted contributions. Food &
-            beverages is broader than CFPI; rural/urban are population lenses,
-            not additive divisions. Division history remains to be verified.
-          </p>
-          <DataTable rows={selected(inflationMetrics)} />
-        </Panel>
-        <Panel
-          id="activity"
-          number="04"
-          title="Economic Activity"
-          cadence="IIP: MoSPI monthly · Core industries: OEA monthly · services GVA: quarterly in Growth Monitor"
-          summary={`Core growth ${format(latest("core"))}; manufacturing IIP ${format(latest("manufacturing_iip"))}. Monthly output differs from quarterly services GVA.`}
-        >
-          <div className="grid grid-cols-2 gap-3">
-            <Metric rows={rows} metric="core" />
-            <Metric rows={rows} metric="manufacturing_iip" />
-          </div>
-          <HistoryChart
-            rows={rows}
-            metrics={["core"]}
-            title="Core-industry growth history"
-          />
-          <HistoryChart
-            rows={rows}
-            metrics={["iip"]}
-            title="Industrial production history"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={coreMetrics}
-            title="Core-industry component comparison"
-          />
-          <p className="text-[11px] text-muted-foreground mt-3">
-            The current base-2022–23 official release includes iron ore as a
-            ninth constituent. Do not splice it into an older eight-industry
-            series.
-          </p>
-          <ComparisonBars
-            rows={rows}
-            metrics={[
-              "manufacturing_iip",
-              "mining_iip",
-              "electricity_iip",
-              "water_iip",
-            ]}
-            title="Industrial production components"
-          />
-          <Pending>
-            A freely redistributable monthly services activity series and longer
-            manufacturing component history. Quarterly services GVA is shown
-            once in Growth Monitor, not relabelled as monthly output.
-          </Pending>
-          <DataTable
-            rows={selected([
-              "core",
-              "iip",
-              ...coreMetrics,
-              "manufacturing_iip",
-              "mining_iip",
-              "electricity_iip",
-              "water_iip",
-            ])}
-          />
-        </Panel>
-        <Panel
-          id="external"
-          number="05"
-          title="External Position"
-          cadence="Goods/services trade: monthly · RBI BoP/current account: quarterly · forex reserves: weekly"
-          summary={`Trade balance ${format(latest("trade_balance"))}. A trade deficit is not the current-account deficit; services trade is estimated.`}
-        >
-          <Metric
-            rows={rows}
-            metric="trade_balance"
-            title="Total goods + services trade balance*"
-          />
-          <HistoryChart
-            rows={rows}
-            metrics={["trade_balance"]}
-            title="Trade balance · same-month annual comparison"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={["goods_exports", "goods_imports"]}
-            title="Merchandise trade"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={["services_exports", "services_imports"]}
-            title="Services trade*"
-          />
-          <p className="text-xs text-muted-foreground mt-3">
-            * November 2026 services figures are Department of Commerce
-            estimates; the release says RBI services data was available through
-            October. Goods means all merchandise, not only manufacturing.
-          </p>
-          <div className="grid grid-cols-2 gap-3 mt-5">
-            <Metric rows={rows} metric="current_account" />
-            <Metric rows={rows} metric="forex" />
-          </div>
-          <HistoryChart
-            rows={rows}
-            metrics={["current_account"]}
-            title="Current account · same-quarter annual comparison"
-          />
-          <p className="text-xs text-muted-foreground mt-3">
-            Current account: {format(latest("current_account_gdp"))} of GDP. It
-            includes goods, services, income and transfers; BoP is the wider
-            framework.
-          </p>
-          <HistoryChart
-            rows={rows}
-            metrics={["forex"]}
-            title="Forex reserves · weekly stock history"
-          />
-          <p className="text-xs text-muted-foreground mt-3">
-            Quarterly reserve accretion on a BoP transaction basis:{" "}
-            {format(latest("bop_reserve_change"))} (
-            {latest("bop_reserve_change")?.period_label}). This is not the
-            weekly reserve-stock change, which also includes valuation effects.
-          </p>
-          <Pending>
-            Consecutive-month trade history and a fuller BoP breakdown. Monthly,
-            quarterly and weekly balances are deliberately plotted separately.
-          </Pending>
-          <div className="flex flex-wrap gap-4 mt-4">
-            <a
-              href="https://data.rbi.org.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-primary underline underline-offset-4"
-            >
-              RBI external-sector datasets{" "}
-              <ArrowUpRight className="inline h-3 w-3" />
-            </a>
-          </div>
-          <DataTable rows={selected(tradeMetrics)} />
-        </Panel>
-        <Panel
-          id="growth"
-          number="06"
-          title="Growth Monitor"
-          cadence="MoSPI quarterly GDP/GVA · annual and advance estimates follow the official release calendar"
-          summary={`Real GDP ${format(latest("gdp"))}; nominal GDP ${format(latest("nominal_gdp"))}. Current-price growth includes price changes, not only output.`}
-        >
-          <div className="grid grid-cols-2 gap-3">
-            {["gdp", "nominal_gdp", "real_gva", "nominal_gva"].map((metric) => (
-              <Metric key={metric} rows={rows} metric={metric} />
-            ))}
-          </div>
-          <HistoryChart
-            rows={rows}
-            metrics={["gdp", "nominal_gdp"]}
-            title="GDP growth · same-quarter annual comparison"
-          />
-          <ComparisonBars
-            rows={rows}
-            metrics={["primary_gva", "secondary_gva", "tertiary_gva"]}
-            title="Real GVA by broad sector"
-          />
-          <Pending>
-            Consecutive-quarter GDP/GVA history and longer sector series. The
-            two GDP points compare Q2 across financial years, not
-            quarter-on-quarter growth.
-          </Pending>
-          <DataTable
-            rows={selected([
-              "gdp",
-              "nominal_gdp",
-              "real_gva",
-              "nominal_gva",
-              "primary_gva",
-              "secondary_gva",
-              "tertiary_gva",
-            ])}
-          />
-        </Panel>
-        <Panel
-          id="global"
-          number="07"
-          title="Global Context"
-          cadence="US Federal Reserve · eight scheduled FOMC meetings a year; update on effective decision dates"
-          summary={
-            us
-              ? `US target ${us.lower.value.toFixed(2)}–${us.upper.value.toFixed(2)}%, effective ${us.lower.period_label}. A policy target range, not the traded overnight rate.`
-              : "The US policy range awaits matching official boundaries and an effective date; no midpoint or direction is invented."
-          }
-        >
-          <p className="text-xs text-muted-foreground">
-            US federal funds target range
-          </p>
-          <p className="text-3xl font-semibold tabular-nums mt-2">
-            {us
-              ? `${us.lower.value.toFixed(2)}–${us.upper.value.toFixed(2)}%`
-              : "—"}
-          </p>
-          <p className="text-xs text-primary mt-2">
-            {changeLabel(rows, "us_upper")}
-          </p>
-          <HistoryChart
-            rows={rows}
-            metrics={["us_upper", "us_lower"]}
-            title="US policy-rate range history"
-            stepped
-          />
-          <p className="text-xs text-muted-foreground mt-4">
-            Both boundaries are shown; no midpoint is presented as an official
-            policy rate. Longer decision history is still to be verified.
-          </p>
-          <DataTable rows={selected(["us_lower", "us_upper"])} />
-        </Panel>
-      </div>
-      <div className="grid lg:grid-cols-2 gap-5 mt-8">
-        <section className="rounded-lg border border-border p-5">
-          <h3 className="font-semibold">Understand the numbers</h3>
-          <p className="text-xs text-muted-foreground mt-2">
-            Keep analysis and education beside the dashboard, rather than
-            repeating each statistical release.
-          </p>
-          <Link
-            to="/insights/collections/$slug"
-            params={{ slug: "understanding-india-s-macro-indicators" }}
-            className="inline-flex gap-2 items-center text-xs text-primary mt-4"
-          >
-            Understanding India’s Macro Indicators{" "}
-            <ArrowRight className="h-3 w-3" />
-          </Link>
-        </section>
-        <section className="rounded-lg border border-border p-5">
-          <h3 className="font-semibold">Follow the release calendar</h3>
-          <p className="text-xs text-muted-foreground mt-2">
-            December CPI is scheduled for 12 January 2027; December core
-            industries for 20 January. Dates remain subject to official changes.
-          </p>
+                <div className="flex justify-between gap-2">
+                  <h3 className="text-xs font-semibold">{section.title}</h3>
+                  <section.icon className="h-4 w-4 text-primary shrink-0" />
+                </div>
+                <p className="text-xl sm:text-2xl font-semibold tracking-tight tabular-nums mt-3 break-words">
+                  {display}
+                </p>
+                <p className="text-[11px] text-muted-foreground mt-2">
+                  {section.label}
+                </p>
+                <p className="text-[11px] mt-2">
+                  {row?.period_label ?? "Awaiting verification"}
+                </p>
+                <p className="text-[11px] text-muted-foreground border-t border-border mt-3 pt-2">
+                  {section.id === "finances"
+                    ? fiscal
+                      ? `${format(fiscal.actual)} of ${format(fiscal.target)} · matching annual target`
+                      : "Annual target awaiting verification"
+                    : changeLabel(rows, section.metric)}
+                </p>
+              </Link>
+            );
+          })}
           <Link
             to="/calendars"
             search={{ tab: "economic" }}
-            className="inline-flex gap-2 items-center text-xs text-primary mt-4"
+            className="rounded-lg border border-border bg-muted/30 p-3 sm:p-4 min-w-0 focus-visible:outline-2 focus-visible:outline-primary"
           >
-            Economic events calendar <ArrowRight className="h-3 w-3" />
+            <CalendarDays className="h-5 w-5 text-primary mb-3" />
+            <h3 className="text-sm font-semibold">Economic releases</h3>
+            <p className="text-xs text-muted-foreground mt-2">
+              Check published event dates and release details in the calendar.
+              No next-release date is inferred.
+            </p>
+            <span className="inline-flex items-center gap-2 text-xs text-primary mt-3">
+              Open calendar
+              <ArrowRight className="h-3 w-3" />
+            </span>
           </Link>
-        </section>
-      </div>
-      <section className="mt-8 border-t border-border pt-6">
-        <h3 className="text-sm font-semibold">Coverage & update policy</h3>
-        <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-          Macro refresh target: once a month, including forex reserves even
-          though RBI publishes them weekly. Quarterly and half-yearly indicators
-          refresh with their respective releases; annual indicators retain their
-          annual cycle. Source release frequencies are shown beside each section
-          and are distinct from this dashboard refresh target. Automatic
-          collection is not enabled yet. Figures are stored in Lovable Cloud,
-          dated and verified against official releases. Some indicators have
-          only two comparable points; they are not complete long-term trends.
-          Source revisions and base-year changes must be checked before
-          extending history.
+        </div>
+      )}
+      <details className="mt-6 border-t border-border pt-4">
+        <summary className="text-xs font-semibold cursor-pointer min-h-11 flex items-center">
+          Coverage & update policy
+        </summary>
+        <p className="text-xs text-muted-foreground leading-relaxed mt-2">
+          Macro refresh target: once a month, including forex reserves despite
+          weekly source publication. Quarterly, half-yearly and annual
+          indicators follow their release cycles. Automatic collection is not
+          enabled. All numerical visuals use stored verified observations, not
+          article summaries. Some indicators have only two comparable periods,
+          not complete long-term trends; source revisions and base-year changes
+          must be checked before extending history.
         </p>
         <p className="text-xs text-muted-foreground mt-3">
-          A monthly services activity indicator, fuller BoP breakdown and
-          further component/decision history remain to be verified. No missing
-          values are replaced with zero. For investor education only—not
-          investment advice or a forecast. Existing articles have not been
-          archived during this pilot.
+          Monthly services activity, fuller BoP and further component/decision
+          histories remain pending. No missing values are replaced with zero.
+          For investor education only—not investment advice or a forecast.
+          Existing articles remain preserved.
         </p>
-      </section>
-    </>
+      </details>
+    </div>
   );
 }

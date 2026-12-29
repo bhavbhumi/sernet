@@ -1,6 +1,7 @@
 import { useTheme } from "next-themes";
 import { Sun, Moon, Monitor } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import { useHydrated } from "@tanstack/react-router";
 
 const themeOptions = [
   { value: "light", icon: Sun, label: "Light" },
@@ -9,6 +10,7 @@ const themeOptions = [
 ] as const;
 
 export const ThemeToggle = () => {
+  const hydrated = useHydrated();
   const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -23,8 +25,13 @@ export const ThemeToggle = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const CurrentIcon =
-    theme === "dark" ? Moon : theme === "light" ? Sun : Monitor;
+  const CurrentIcon = !hydrated
+    ? Monitor
+    : theme === "dark"
+      ? Moon
+      : theme === "light"
+        ? Sun
+        : Monitor;
 
   return (
     <div ref={ref} className="relative">
@@ -42,7 +49,7 @@ export const ThemeToggle = () => {
             <button
               key={value}
               className={`flex items-center gap-2 w-full text-left px-4 py-2 text-[14px] hover:bg-muted transition-colors ${
-                theme === value
+                hydrated && theme === value
                   ? "text-primary font-medium"
                   : "text-muted-foreground"
               }`}
