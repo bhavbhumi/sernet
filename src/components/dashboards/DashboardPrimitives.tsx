@@ -50,6 +50,36 @@ export function DashboardTileContent({
   );
 }
 
+/**
+ * A solid triangle reads at a glance where a thin arrow glyph does not.
+ * Colour comes from the parent's direction class; the shape carries the
+ * meaning, so the icon stays decorative for screen readers.
+ */
+export function DashboardTrendIcon({
+  value,
+  className = "h-3 w-3",
+}: {
+  value: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      className={`${className} shrink-0 self-center fill-current`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      {value > 0 ? (
+        <path d="M6 1.5 11 10.5H1Z" />
+      ) : value < 0 ? (
+        <path d="M6 10.5 1 1.5h10Z" />
+      ) : (
+        <path d="M2 5h8v2H2Z" />
+      )}
+    </svg>
+  );
+}
+
 /** A factual interpretation belongs here; the KPI already carries the number. */
 export function DashboardChangeNote({ children }: { children: ReactNode }) {
   return (

@@ -16,7 +16,7 @@ import {
   signed,
   formatSignedMetric,
 } from "@/lib/fundsPresentation";
-import { DashboardChangeNote } from "./DashboardPrimitives";
+import { DashboardChangeNote, DashboardTrendIcon } from "./DashboardPrimitives";
 import {
   dashboardTileClass,
   dashboardDirectionClass,
@@ -79,11 +79,14 @@ function Trend({ rows, metric }: { rows: MacroObservation[]; metric: string }) {
   const change = fundsChange(rows, metric);
   return (
     <p
-      className={`text-xs mt-2 ${dashboardDirectionClass(change?.value ?? 0)}`}
+      className={`mt-2 inline-flex items-start gap-1.5 text-xs ${dashboardDirectionClass(change?.value ?? 0)}`}
     >
-      {change
-        ? `${change.value > 0 ? "↑" : change.value < 0 ? "↓" : "→"} ${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${number(Math.abs(change.value), change.unit)} ${change.unit}` : ""} vs ${change.previous}`
-        : "Comparison awaiting verified history"}
+      {change && <DashboardTrendIcon value={change.value} />}
+      <span>
+        {change
+          ? `${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${number(Math.abs(change.value), change.unit)} ${change.unit}` : ""} vs ${change.previous}`
+          : "Comparison awaiting verified history"}
+      </span>
     </p>
   );
 }

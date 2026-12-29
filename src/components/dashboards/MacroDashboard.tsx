@@ -51,6 +51,7 @@ import {
   DashboardExpandTrigger,
   DashboardSeriesLegend,
   DashboardTileContent,
+  DashboardTrendIcon,
 } from "@/components/dashboards/DashboardPrimitives";
 import {
   dashboardSeriesStyle,
@@ -236,16 +237,12 @@ function MacroOverviewValues({
       {visibleMetrics.map((metric, index) => {
         const row = latestObservation(rows, metric);
         const change = changeLabel(rows, metric);
-        const arrow = change.startsWith("Up")
-          ? "↑"
+        const direction = change.startsWith("Up")
+          ? 1
           : change.startsWith("Down")
-            ? "↓"
-            : change.startsWith("Unchanged")
-              ? "→"
-              : "";
-        const tone = dashboardDirectionClass(
-          change.startsWith("Up") ? 1 : change.startsWith("Down") ? -1 : 0,
-        );
+            ? -1
+            : 0;
+        const tone = dashboardDirectionClass(direction);
         return (
           <div
             key={metric}
@@ -281,13 +278,13 @@ function MacroOverviewValues({
               )}
               <span
                 data-testid="macro-overview-trend"
-                className={`mt-0.5 inline-flex items-start gap-1 text-[10px] font-normal leading-snug ${tone}`}
+                className={`mt-0.5 inline-flex items-start gap-1.5 text-[10px] font-normal leading-snug ${tone}`}
               >
-                {arrow && (
-                  <span aria-hidden="true" className="text-sm leading-none">
-                    {arrow}
-                  </span>
-                )}
+                {change.startsWith("Unchanged") ||
+                change.startsWith("Up") ||
+                change.startsWith("Down") ? (
+                  <DashboardTrendIcon value={direction} />
+                ) : null}
                 <span>{change}</span>
               </span>
             </dd>
@@ -405,8 +402,11 @@ function Metric({
       <p className="text-[11px] text-muted-foreground mt-1">
         {row?.period_label ?? "Awaiting verified source"}
       </p>
-      <p className={`text-[11px] mt-2 ${dashboardDirectionClass(direction)}`}>
-        {change}
+      <p
+        className={`mt-2 inline-flex items-start gap-1.5 text-[11px] ${dashboardDirectionClass(direction)}`}
+      >
+        <DashboardTrendIcon value={direction} />
+        <span>{change}</span>
       </p>
     </div>
   );

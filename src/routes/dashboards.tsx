@@ -9,6 +9,7 @@ import { SEOHead } from "@/components/shared/SEOHead";
 import { MacroDashboard } from "@/components/dashboards/MacroDashboard";
 import { MarketsDashboard } from "@/components/dashboards/MarketsDashboard";
 import { FundsDashboard } from "@/components/dashboards/FundsDashboard";
+import { DashboardTrendIcon } from "@/components/dashboards/DashboardPrimitives";
 import { macroDashboardQuery } from "@/lib/macroDashboard";
 import { marketAsset } from "@/lib/marketsWorkspace";
 import { macroDimension } from "@/lib/macroWorkspace";
@@ -210,10 +211,26 @@ function DashboardsPage() {
         </div>
       </nav>
       <div className="container-sernet py-5 md:py-6">
-        <p className="text-[11px] text-muted-foreground mb-4">
-          Direction key: ↑ increase (green) · ↓ decrease (red) · → unchanged
-          (grey). Colours indicate numerical direction, not favourable or
-          unfavourable outcomes.
+        <p className="mb-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-muted-foreground">
+          <span>Direction key:</span>
+          <span className="inline-flex items-center gap-1 text-dashboard-positive">
+            <DashboardTrendIcon value={1} className="h-2.5 w-2.5" />
+            increase
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="inline-flex items-center gap-1 text-dashboard-negative">
+            <DashboardTrendIcon value={-1} className="h-2.5 w-2.5" />
+            decrease
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="inline-flex items-center gap-1">
+            <DashboardTrendIcon value={0} className="h-2.5 w-2.5" />
+            unchanged
+          </span>
+          <span>
+            (grey). Colours indicate numerical direction, not favourable or
+            unfavourable outcomes.
+          </span>
         </p>
         {tab === "macro" ? (
           <MacroDashboard />

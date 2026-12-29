@@ -9,6 +9,7 @@ import {
 import {
   DashboardExpandTrigger,
   DashboardSeriesLegend,
+  DashboardTrendIcon,
 } from "./DashboardPrimitives";
 import {
   dashboardDirectionClass,
@@ -52,11 +53,14 @@ export function Trend({
   const change = marketChange(rows, metric);
   return (
     <p
-      className={`text-xs mt-2 ${dashboardDirectionClass(change?.value ?? 0)}`}
+      className={`mt-2 inline-flex items-start gap-1.5 text-xs ${dashboardDirectionClass(change?.value ?? 0)}`}
     >
-      {change
-        ? `${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${dashboardValue(Math.abs(change.value), change.unit)}` : ""} vs ${dashboardPeriodLabel(change.previous)}`
-        : "Verified comparison pending"}
+      {change && <DashboardTrendIcon value={change.value} />}
+      <span>
+        {change
+          ? `${change.direction}${Math.abs(change.value) > 0.000001 ? ` ${dashboardValue(Math.abs(change.value), change.unit)}` : ""} vs ${dashboardPeriodLabel(change.previous)}`
+          : "Verified comparison pending"}
+      </span>
     </p>
   );
 }
@@ -77,16 +81,13 @@ function OverviewTrend({
         Comparison pending
       </span>
     );
-  const arrow = change.value > 0 ? "↑" : change.value < 0 ? "↓" : "→";
   const tone = dashboardDirectionClass(change.value);
   return (
     <span
       data-testid="market-overview-trend"
-      className={`mt-1 inline-flex items-start gap-1 text-[10px] leading-snug ${tone}`}
+      className={`mt-1 inline-flex items-start gap-1.5 text-[10px] leading-snug ${tone}`}
     >
-      <span aria-hidden="true" className="text-sm leading-none">
-        {arrow}
-      </span>
+      <DashboardTrendIcon value={change.value} />
       <span>
         {change.direction}{" "}
         {Math.abs(change.value) > 0.000001
