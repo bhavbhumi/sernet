@@ -224,6 +224,11 @@ function MacroOverviewValues({
             : change.startsWith("Unchanged")
               ? "→"
               : "";
+        const tone = change.startsWith("Up")
+          ? "text-success"
+          : change.startsWith("Down")
+            ? "text-destructive"
+            : "text-muted-foreground";
         return (
           <div
             key={metric}
@@ -242,7 +247,7 @@ function MacroOverviewValues({
               </span>
               <span
                 data-testid="macro-overview-trend"
-                className="mt-1 inline-flex items-start gap-1 text-[10px] font-normal leading-snug text-muted-foreground"
+                className={`mt-1 inline-flex items-start gap-1 text-[10px] font-normal leading-snug ${tone}`}
               >
                 {arrow && (
                   <span aria-hidden="true" className="text-sm leading-none">
