@@ -5,7 +5,7 @@
 - [x] Reshape Markets into Equity, Debt, Commodity, Currency and Real Estate; show Q4 2026 observations through 24 Dec with 13 weekly observations where official sources support them
 - [x] Add quarter histories for cash indices, same-expiry Nifty futures, F&O volume/open interest, FII/DII flows, eight sector indices, RBI debt rates, OIS swaps, commodity groups, five currencies and real-estate indicators
 - [x] Add the sector-rotation heat map, same-date cross-pair calculations, real-estate HPI/credit panel, quarter tables, mobile dated cards, source tables and explicit pending coverage
-- [x] Reconcile public-view counts and units against source files; 21 Macro/Markets tests, changed-file lint, four viewport checks and the latest platform build pass
+- [x] Reconcile public-view counts and units against source files; 26 Macro/Markets/Funds tests, changed-file lint, four viewport checks and the latest platform build pass
 - [ ] Turnover, market breadth, participant-wise positioning, intermediate yield tenors, weather derivatives, currency F&O and city-level real-estate indicators await verified reusable sources and display permission
 - [ ] One coordinated collection policy/task remains deferred until all dashboard scopes are identified
 
@@ -17,14 +17,15 @@
 - [x] Ten numerical/date tests and changed-file lint pass; platform build clean; four viewport checks, source tables, section navigation, ≤3-line summaries and light/dark themes pass; independent review clean; verified-only RLS and bounded history preserved
 - [ ] Automatic release-specific ingestion remains separate from this UI review; requires validated official-source importers
 
-## Resources Dashboards — Macro pilot
+## Resources Dashboards — Macro, Markets and Funds
 
 - [x] Record Macro-first scope, MF/SIF-only Funds phase and deferred article archiving
 - [x] Verify and store official MoSPI/RBI figures with dates, units and sources; add verified-only public reads and bounded history
 - [x] Add Resources → Dashboards, Macro/Markets/Funds navigation, metric cards, comparison charts, source tables and explanatory links
 - [x] Desktop/tablet/phone checks at 1280, 951, 390 and 360px pass; tabs/reload/navigation/source tables, dark theme, reading links and failure/retry pass; four numerical tests and changed-file lint pass; independent review clean; public reads work and anonymous updates cannot match verified rows
 - [x] Markets first review presentation with populated reference histories and explicit equity/derivatives gaps
-- [ ] Funds (MF/SIF); awaits agreed indicator scope
+- [x] Funds (MF/SIF) first version: AMFI monthly Mutual Fund industry/category data, Apr–Nov SIP participation and Dec 2025–Nov 2026 SIF totals/strategy mix; 352 observations across 34 indicators, with shorter comparable index/ETF history explicitly labelled
+- [x] Funds cards, category/strategy comparisons, dated tables, mobile cards, source panels and pending coverage; five Funds calculation tests and four viewport checks pass
 - [x] Extend Macro coverage to the approved seven-section review with verified official figures and available histories
 - [ ] Establish source-specific scheduled updates; automatic ingestion is not enabled in this UI review and requires validated source importers
 - [ ] Further consecutive-period/component histories and monthly services activity; waiting for comparable, verified official series and display-rights confirmation

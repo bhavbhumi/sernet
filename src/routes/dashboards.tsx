@@ -8,10 +8,12 @@ import { Layout } from "@/components/layout/Layout";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { MacroDashboard } from "@/components/dashboards/MacroDashboard";
 import { MarketsDashboard } from "@/components/dashboards/MarketsDashboard";
+import { FundsDashboard } from "@/components/dashboards/FundsDashboard";
 import { macroDashboardQuery } from "@/lib/macroDashboard";
 import { marketsDashboardQuery } from "@/lib/marketsDashboard";
+import { fundsDashboardQuery } from "@/lib/fundsDashboard";
 import { pageHead } from "@/lib/routeHead";
-import { ArrowRight, BarChart3, ChevronRight } from "lucide-react";
+import { BarChart3, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/dashboards")({
   validateSearch: (search: Record<string, unknown>): { tab?: string } => ({
@@ -20,7 +22,7 @@ export const Route = createFileRoute("/dashboards")({
   loaderDeps: ({ search }) => ({ tab: search.tab }),
   loader: ({ context, deps }) =>
     deps.tab === "funds"
-      ? undefined
+      ? context.queryClient.ensureQueryData(fundsDashboardQuery)
       : deps.tab === "markets"
         ? context.queryClient.ensureQueryData(marketsDashboardQuery)
         : context.queryClient.ensureQueryData(macroDashboardQuery),
@@ -28,7 +30,7 @@ export const Route = createFileRoute("/dashboards")({
     const head = pageHead({
       title: "Dashboards — Macro, Markets & Funds",
       description:
-        "Dated economic and market indicators with charts, reporting periods and sources. Explore SERNET’s Macro and Markets dashboards.",
+        "Dated economic and market indicators with charts, reporting periods and sources. Explore SERNET’s Macro, Markets and Funds dashboards.",
       path: "/dashboards",
     });
     return {
@@ -73,6 +75,9 @@ function DashboardError({ reset }: ErrorComponentProps) {
             await router.options.context.queryClient.invalidateQueries({
               queryKey: marketsDashboardQuery.queryKey,
             });
+            await router.options.context.queryClient.invalidateQueries({
+              queryKey: fundsDashboardQuery.queryKey,
+            });
             await router.invalidate();
             reset();
           }}
@@ -90,7 +95,7 @@ function DashboardsPage() {
     <Layout>
       <SEOHead
         title="Dashboards — Macro, Markets & Funds"
-        description="Dated economic and market indicators with charts, reporting periods and sources. Explore SERNET’s Macro and Markets dashboards."
+        description="Dated economic and market indicators with charts, reporting periods and sources. Explore SERNET’s Macro, Markets and Funds dashboards."
         path="/dashboards"
       />
       <header className="border-b border-border bg-hero">
@@ -134,11 +139,6 @@ function DashboardsPage() {
               className={`min-h-14 flex items-center gap-2 text-sm border-b-2 ${tab === item.key ? "border-primary text-primary font-semibold" : "border-transparent text-muted-foreground hover:text-foreground"}`}
             >
               {item.label}
-              {item.key === "funds" && (
-                <span className="text-[10px] rounded bg-muted px-1.5 py-0.5 hidden sm:inline">
-                  Next
-                </span>
-              )}
             </Link>
           ))}
         </div>
@@ -149,30 +149,7 @@ function DashboardsPage() {
         ) : tab === "markets" ? (
           <MarketsDashboard />
         ) : (
-          <section className="rounded-lg border border-border bg-card p-6 md:p-10 max-w-3xl">
-            <p className="text-xs uppercase tracking-widest text-primary font-semibold">
-              Next phase · not yet active
-            </p>
-            <h2 className="text-2xl font-semibold mt-3">
-              Funds — Mutual Funds & SIF
-            </h2>
-            <p className="text-muted-foreground mt-3">
-              The initial Funds dashboard will focus on industry AUM, net flows,
-              SIP contributions, folios and available SIF statistics. PMS and
-              AIF are outside the first phase.
-            </p>
-            <p className="text-sm text-muted-foreground mt-3">
-              Macro and Markets are available for review. No sample or
-              unverified figures are displayed here.
-            </p>
-            <Link
-              to="/dashboards"
-              search={{ tab: "macro" }}
-              className="inline-flex items-center gap-2 text-primary mt-6"
-            >
-              Explore the Macro dashboard <ArrowRight className="h-4 w-4" />
-            </Link>
-          </section>
+          <FundsDashboard />
         )}
       </div>
     </Layout>

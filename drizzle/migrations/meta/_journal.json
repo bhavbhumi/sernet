@@ -456,6 +456,13 @@
       "when": 1798537621908,
       "tag": "0064_expand_markets_quarter_dashboard",
       "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1798539232083,
+      "tag": "0065_add_funds_dashboard_history",
+      "breakpoints": true
     }
   ]
 }

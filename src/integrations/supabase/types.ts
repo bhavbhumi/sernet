@@ -5498,6 +5498,23 @@ export type Database = {
         }
         Relationships: []
       }
+      funds_dashboard_history: {
+        Row: {
+          id: string | null
+          metric: string | null
+          note: string | null
+          period_end: string | null
+          period_label: string | null
+          release_date: string | null
+          source_name: string | null
+          source_url: string | null
+          unit: string | null
+          value: number | null
+          verified_on: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       insights_story_posts: {
         Row: {
           category: string | null
