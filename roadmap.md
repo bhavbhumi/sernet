@@ -1,5 +1,13 @@
 # Roadmap
 
+## Macro & Markets editorial grouping — 29 December 2026
+
+- [x] Record approved exact scope and identify flagged candidates to hold
+- [x] Prepare nine compressed parent covers using existing artwork
+- [x] Save eight Series and one Collection with 84 articles; add four editions to existing weekly Series and fill nine missing subject labels
+- [x] Whole-library preservation hash matches; all nine counts/covers and desktop/phone discovery, article return links and Collection Start with Part 01 pass; 33 grouping/navigation/companion tests pass
+- [x] Record excluded overlaps, duplicate CPI records, four monthly current-account-labelled reports and one differently classified FPI candidate for separate editorial review
+
 ## Mutual Funds editorial grouping — 29 December 2026
 
 - [x] Review explicit membership for five Series and one Collection; preserve existing groups
