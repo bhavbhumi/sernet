@@ -123,7 +123,9 @@ export function MarketOverviewValues({
             key={metric}
             className="min-w-0 border-b border-border/60 pb-2 last:border-b-0 last:pb-0"
           >
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
+            {/* The value column is capped so a long quoted unit can never
+                squeeze the metric name down to one letter per line. */}
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,58%)] gap-x-3">
               <dt className="min-w-0">
                 <span className="block text-xs font-medium leading-tight">
                   {name(metric)}
@@ -134,7 +136,7 @@ export function MarketOverviewValues({
                   </span>
                 )}
               </dt>
-              <dd className="text-right">
+              <dd className="min-w-0 text-right">
                 <span
                   className={`block font-semibold tabular-nums ${index === 0 && items === primaryMetrics ? "text-2xl" : "text-sm"}`}
                 >
