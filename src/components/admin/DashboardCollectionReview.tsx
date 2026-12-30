@@ -36,7 +36,7 @@ export function DashboardCollectionReview() {
   const query = useQuery({
     queryKey: ["dashboard-collection-review"],
     queryFn: async () => {
-      const [sources, runs, candidates] = await Promise.all([
+      const [sources, runs, candidates, portfolios] = await Promise.all([
         supabase
           .from("dashboard_collection_sources")
           .select("id,title,dashboard,status,detail,checked_at")
@@ -55,13 +55,21 @@ export function DashboardCollectionReview() {
           .eq("status", "pending")
           .order("created_at", { ascending: false })
           .limit(20),
+        supabase
+          .from("dashboard_fund_portfolio_candidates")
+          .select(
+            "id,scheme_key,period_end,source_url,checked_at,old_snapshot,proposed_snapshot",
+          )
+          .order("checked_at", { ascending: false })
+          .limit(10),
       ]);
-      for (const result of [sources, runs, candidates])
+      for (const result of [sources, runs, candidates, portfolios])
         if (result.error) throw result.error;
       return {
         sources: sources.data ?? [],
         runs: runs.data ?? [],
         candidates: candidates.data ?? [],
+        portfolios: portfolios.data ?? [],
       };
     },
   });
@@ -244,6 +252,55 @@ export function DashboardCollectionReview() {
               </Card>
             );
           })
+        )}
+      </section>
+      <section aria-labelledby="portfolio-revisions">
+        <h2 id="portfolio-revisions" className="text-lg font-semibold mb-3">
+          Portfolio revisions held for reconciliation
+        </h2>
+        <p className="text-sm text-muted-foreground mb-3">
+          Latest ten official portfolio changes. Published snapshots remain
+          unchanged. Reconcile the complete equity section and corporate actions
+          before requesting a correction; these are not approved by the
+          numeric-observation controls above.
+        </p>
+        {data.portfolios.length === 0 ? (
+          <p className="text-sm">
+            No portfolio revisions awaiting reconciliation.
+          </p>
+        ) : (
+          data.portfolios.map((p) => (
+            <Card key={p.id} className="mb-3">
+              <CardContent className="pt-5 space-y-3">
+                <h3 className="font-medium">
+                  {p.scheme_key} · {p.period_end}
+                </h3>
+                <a
+                  href={p.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline break-all"
+                >
+                  Open official portfolio source
+                </a>
+                <details>
+                  <summary className="cursor-pointer text-sm">
+                    Inspect published and proposed snapshots
+                  </summary>
+                  <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words text-xs">
+                    {JSON.stringify(
+                      {
+                        published: p.old_snapshot,
+                        proposed: p.proposed_snapshot,
+                      },
+                      null,
+                      2,
+                    )}
+                  </pre>
+                </details>
+              </CardContent>
+            </Card>
+          ))
         )}
       </section>
       <Card>

@@ -1,5 +1,13 @@
 # Roadmap
 
+## Funds portfolio extension and approved retirement
+
+- [x] Verify original DSP/PPFAS disclosures and publish 18 reconciled snapshots: six schemes × September–November 2026, 1,145 domestic-equity holding observations; sample scope explicit
+- [x] Add Funds → Mutual Funds → Portfolio Changes & Sectors, scheme/month deep links, quantity changes, sector history and source evidence
+- [ ] Retirement waits for management’s open decision: no article meets the strict full-history/detail replacement gate; preserve analysis/education and no Series retired yet
+- [x] Check 1280/905/390/320px, month/reload/scheme navigation, evidence, 399 tests, changed-file lint and build; independent review clean
+- [ ] Publish the portfolio section and v2 weekly collector; same Monday 09:00–09:05 UTC schedule; engine run not yet exercised
+
 ## Dashboard article archiving
 
 - [ ] Wait until the Macro, Markets and Funds dashboards carry the same latest reporting periods as the 167 routine statistical posts, then archive those posts and retire their eleven Series; nothing archived yet

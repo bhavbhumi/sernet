@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.dashboard_portfolio_import_staging IS 'DEPRECATED: completed one-time verified portfolio import; application never reads or writes this table';

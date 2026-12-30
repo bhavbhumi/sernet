@@ -1,0 +1,2 @@
+CREATE VIEW public.dashboard_fund_portfolio_catalog WITH (security_invoker=true) AS SELECT scheme_key,amc,scheme_name,min(period_end) AS first_period,max(period_end) AS latest_period,count(*)::integer AS observations FROM public.dashboard_fund_portfolios GROUP BY scheme_key,amc,scheme_name;
+GRANT SELECT ON public.dashboard_fund_portfolio_catalog TO anon,authenticated,service_role;

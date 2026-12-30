@@ -16,6 +16,7 @@ import { macroDimension } from "@/lib/macroWorkspace";
 import { upcomingEconomicReleasesQuery } from "@/lib/economicReleases";
 import { marketsDashboardQuery } from "@/lib/marketsDashboard";
 import { fundsDashboardQuery } from "@/lib/fundsDashboard";
+import { fundPortfolioQuery } from "@/lib/fundPortfolios";
 import { pageHead } from "@/lib/routeHead";
 import { BarChart3, ChevronRight } from "lucide-react";
 
@@ -41,10 +42,23 @@ export const Route = createFileRoute("/dashboards")({
       : {}),
     ...(typeof search["month"] === "string" ? { month: search["month"] } : {}),
   }),
-  loaderDeps: ({ search }) => ({ tab: search.tab }),
+  loaderDeps: ({ search }) => ({
+    tab: search.tab,
+    view: search.view,
+    chart: search.chart,
+  }),
   loader: ({ context, deps }) => {
     if (deps.tab === "funds")
-      return context.queryClient.ensureQueryData(fundsDashboardQuery);
+      return Promise.all([
+        context.queryClient.ensureQueryData(fundsDashboardQuery),
+        ...(deps.view === "Portfolio Changes & Sectors"
+          ? [
+              context.queryClient.ensureQueryData(
+                fundPortfolioQuery(deps.chart),
+              ),
+            ]
+          : []),
+      ]);
     if (deps.tab === "markets")
       return context.queryClient.ensureQueryData(marketsDashboardQuery);
     return Promise.all([

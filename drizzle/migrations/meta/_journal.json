@@ -505,6 +505,55 @@
       "when": 1798617420399,
       "tag": "0071_dashboard_metadata_revision_review",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1798618933934,
+      "tag": "0072_fund_portfolio_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1798618956653,
+      "tag": "0073_fund_portfolio_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1798619133587,
+      "tag": "0074_certify_dsp_ppfas_portfolio_sources",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1798619191461,
+      "tag": "0075_fund_portfolio_import_staging",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1798619287073,
+      "tag": "0076_fund_portfolio_revision_holds",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1798619352784,
+      "tag": "0077_portfolio_review_policy_efficiency",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1798619548849,
+      "tag": "0078_retire_portfolio_import_staging",
+      "breakpoints": true
     }
   ]
 }

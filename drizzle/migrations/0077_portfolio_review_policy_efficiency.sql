@@ -1,0 +1,1 @@
+ALTER POLICY "Administrators inspect portfolio revisions" ON public.dashboard_fund_portfolio_candidates USING ((select public.is_admin((select auth.uid()))));

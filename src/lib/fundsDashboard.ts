@@ -92,6 +92,7 @@ export const fundViews = {
     "Category Intelligence",
     "Investor Participation",
     "Systematic Plans",
+    "Portfolio Changes & Sectors",
     "Data & Sources",
   ],
   sif: [

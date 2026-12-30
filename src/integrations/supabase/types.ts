@@ -1824,6 +1824,80 @@ export type Database = {
         }
         Relationships: []
       }
+      dashboard_fund_portfolio_candidates: {
+        Row: {
+          checked_at: string
+          id: string
+          old_snapshot: NonNullable<Json>
+          period_end: string
+          proposed_snapshot: NonNullable<Json>
+          scheme_key: string
+          source_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string
+          id?: string
+          old_snapshot: NonNullable<Json>
+          period_end: string
+          proposed_snapshot: NonNullable<Json>
+          scheme_key: string
+          source_url: string
+        }
+        Update: {
+          checked_at?: string
+          id?: string
+          old_snapshot?: NonNullable<Json>
+          period_end?: string
+          proposed_snapshot?: NonNullable<Json>
+          scheme_key?: string
+          source_url?: string
+        }
+        Relationships: []
+      }
+      dashboard_fund_portfolios: {
+        Row: {
+          amc: string
+          holdings: NonNullable<Json>
+          id: string
+          note: string
+          period_end: string
+          published_on: string | null
+          scheme_key: string
+          scheme_name: string
+          source_name: string
+          source_url: string
+          verified_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          amc: string
+          holdings: NonNullable<Json>
+          id?: string
+          note: string
+          period_end: string
+          published_on?: string | null
+          scheme_key: string
+          scheme_name: string
+          source_name: string
+          source_url: string
+          verified_on: string
+        }
+        Update: {
+          amc?: string
+          holdings?: NonNullable<Json>
+          id?: string
+          note?: string
+          period_end?: string
+          published_on?: string | null
+          scheme_key?: string
+          scheme_name?: string
+          source_name?: string
+          source_url?: string
+          verified_on?: string
+        }
+        Relationships: []
+      }
       dashboard_initial_collection_staging: {
         Row: {
           payload: NonNullable<Json>
@@ -1919,6 +1993,19 @@ export type Database = {
           unit?: string
           value?: number
           verified_on?: string | null
+        }
+        Relationships: []
+      }
+      dashboard_portfolio_import_staging: {
+        Row: {
+          payload: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          payload: NonNullable<Json>
+        }
+        Update: {
+          payload?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -5729,6 +5816,18 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      dashboard_fund_portfolio_catalog: {
+        Row: {
+          amc: string | null
+          first_period: string | null
+          latest_period: string | null
+          observations: number | null
+          scheme_key: string | null
+          scheme_name: string | null
+        }
+        ComputedFields: never
+        Relationships: []
       }
       employee_payroll_periods: {
         Row: {

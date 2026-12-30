@@ -128,6 +128,7 @@ function Metric({
 }
 
 const History = lazy(() => import("./FundsHistory"));
+const Portfolios = lazy(() => import("./FundPortfolioWorkspace"));
 
 function DataTable({
   rows,
@@ -1035,6 +1036,23 @@ export function FundsDashboard() {
             </DashboardChangeNote>
             <Link
               to="/dashboards"
+              search={link("mutual-funds", "Portfolio Changes & Sectors")}
+              className={`${dashboardTileClass} mt-4 block`}
+            >
+              <h3 className="text-sm font-semibold">
+                Portfolio changes & sector allocation
+              </h3>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Explore independently sourced scheme holdings, monthly quantity
+                changes and sector weights. Covered schemes only—not
+                industry-wide buying or selling.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs text-primary">
+                Explore verified portfolios <ChevronRight className="h-4 w-4" />
+              </span>
+            </Link>
+            <Link
+              to="/dashboards"
               search={link("developments")}
               className="inline-flex items-center gap-2 text-sm text-primary mt-5"
             >
@@ -1192,6 +1210,7 @@ export function FundsDashboard() {
                   <h3 className="text-sm font-semibold">{view}</h3>
                   {view !== "Overview" &&
                     view !== "Data & Sources" &&
+                    view !== "Portfolio Changes & Sectors" &&
                     !(view === "Systematic Plans" && plan !== "SIP") && (
                       <nav
                         aria-label="Funds history period"
@@ -1336,6 +1355,7 @@ export function FundsDashboard() {
                       )}
                     </>
                   )}
+                  {view === "Portfolio Changes & Sectors" && <Portfolios />}
                   {view === "Strategy Intelligence" && (
                     <>
                       <Composition
