@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "run_id": "01a2c636-03b9-7124-b49e-fd0eec0ee516",
+  "refreshed_at": "2026-12-30T09:12:08.194786327Z",
+  "nudged_at": "2026-12-30T08:40:17.832Z",
+  "title": "Next steps toward more investors opening accounts",
+  "period": "23–30 December 2026",
+  "window": {
+    "from": "2026-12-23",
+    "to": "2026-12-30",
+    "visits": 1181
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "invite-readers-to-open-account",
+      "lane": "drop-off",
+      "title": "Invite readers to open an account from articles and dashboards",
+      "status": "open",
+      "why": "0 of 464 visits that read an article went on to an account, partner or contact page; 5 of 703 visits opened the Open an account page.",
+      "problem": "Readers of articles and dashboards never reach account opening",
+      "cause": "Articles end with a link to a partner page or Contact, and the Dashboards page has none, so readers are never shown how to open an account.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "People who open an account through the site each month",
+        "window_days": 30
+      },
+      "cta": "Add an open-account invite",
+      "change": "Add an Open an account box to every article and to Dashboards, so readers can start in one click.",
+      "message": "Add an \"Open an account\" box at the end of every Insights article and on the Dashboards page that takes readers to the Open an account page and its interest form. Last week 0 of 464 visits that read an article went on to any account, partner or contact page. Step invite-readers-to-open-account in .lovable/north-star/next-steps.json.",
+      "journey_step": "Read an article or dashboard",
+      "context": "Visits 2026-12-23 to 2026-12-30, leaving out 478 likely automated or old-address visits: 703 visits, 525 opened Insights or Dashboards, 13 opened an account, partner, contact or call page, 5 opened /open-account, 1 clicked a link in its steps. Of 464 visits that opened an article page, 0 opened /open-account, /tickfunds, /tushil, /choicefinx, /contact, /schedule-call or /signup. Today PostFooter in src/components/insights/PostContext.tsx links each article type to a partner page or /contact (Macro & Markets goes to /contact); src/routes/dashboards.tsx and src/components/dashboards have no link to account opening. Keep the article disclaimers. 293 of the 703 visits came from India, 198 of them read Insights."
+    },
+    {
+      "id": "faster-pages-on-phones",
+      "lane": "speed",
+      "title": "Make the site load faster on phones",
+      "status": "open",
+      "why": "26 of 87 main-content loads on phones were rated slow last week, with a typical slow load at about 4.2 seconds.",
+      "problem": "Phone visitors wait over 4 seconds for pages to show",
+      "cause": "On phones the main content of a page often takes more than 4 seconds to appear, so readers may leave before they see an article.",
+      "kind": "change",
+      "source": "user-behavior",
+      "cta": "Speed up pages on phones",
+      "change": "Make Insights articles and the home page show their main content sooner on phones, so readers stay.",
+      "message": "Make the site load faster on phones, starting with Insights articles and the home page. Last week 26 of 87 main-content loads on phones were rated slow (about 4.2 seconds at the 75th percentile). Step faster-pages-on-phones in .lovable/north-star/next-steps.json.",
+      "context": "Web vitals 2026-12-23 to 2026-12-30, phones: LCP p75 4164 ms, 26 of 87 readings poor; FCP p75 3425 ms, 51 of 152 poor; TTFB p75 1927 ms, 47 of 168 poor. No single page had enough phone readings to rate. Computers: LCP p75 3496 ms, 49 of 239 poor; /insights TTFB p75 1848 ms, 20 of 74 poor. Most readers land on /insights and article pages."
+    },
+    {
+      "id": "fix-insights-page-error",
+      "lane": "polish",
+      "title": "Stop the page error on Insights pages",
+      "status": "open",
+      "why": "89 visits on Insights pages hit the same page error last week, 101 across the site.",
+      "problem": "Insights readers hit a page error while the page loads",
+      "cause": "The likely cause is that the page drawn on the server differs from the one the browser draws, so the page redraws and can flicker or reset.",
+      "kind": "change",
+      "source": "user-behavior",
+      "cta": "Fix the Insights page error",
+      "change": "Make Insights pages and the Calendars page load the same in the browser as on the server.",
+      "message": "Fix the page error that shows up while Insights pages load (React error 418, a server and browser mismatch). Last week 89 visits on Insights pages and 8 on Calendars hit it. Step fix-insights-page-error in .lovable/north-star/next-steps.json.",
+      "context": "Browser errors 2026-12-23 to 2026-12-30: \"Minified React error #418\" in 101 visits, 89 of them on /insights pages, 8 on /calendars, 3 on the home page. #418 is a hydration mismatch; a browser extension can also raise it, so confirm in the code, for example dates or times formatted differently on server and browser."
+    },
+    {
+      "id": "fix-dashboard-colour-key",
+      "lane": "polish",
+      "title": "Show green and red in the Dashboards colour key",
+      "status": "open",
+      "problem": "Dashboard readers have no working key for rises and falls",
+      "cause": "The \"Direction key\" at the top of Dashboards shows its up and down triangles in grey, so readers can't tell what the card colours mean.",
+      "kind": "change",
+      "source": "project-monitoring",
+      "cta": "Fix the colour key",
+      "change": "Colour the Direction key triangles green and red, and the enlarged Macro \"Breakdown\" bars too.",
+      "message": "Fix the Dashboards page so the \"Direction key\" shows its increase and decrease triangles in green and red, and check the enlarged Macro \"Breakdown\" chart bars keep their colours. 53 visits opened Dashboards last week. Step fix-dashboard-colour-key in .lovable/north-star/next-steps.json.",
+      "finding_id": "bddad5ff-56a4-565a-a011-443a3b4f493d",
+      "context": "Review finding bddad5ff-56a4-565a-a011-443a3b4f493d (medium) in src/styles.css, src/routes/dashboards.tsx, src/components/dashboards/MacroDashboard.tsx, src/lib/dashboardPresentation.ts. /dashboards had 53 visits 2026-12-23 to 2026-12-30, all from India among the 293 Indian visits."
+    },
+    {
+      "id": "count-account-interest",
+      "lane": "measurement",
+      "title": "See how many visitors ask to open an account each week",
+      "status": "open",
+      "problem": "You can't see what share of visits start opening an account",
+      "cause": "Sending the interest form or leaving for a partner sign-up isn't marked in the visit, so you can't tell which pages lead to new accounts.",
+      "kind": "instrumentation",
+      "source": "code",
+      "target": {
+        "metric": "People who open an account through the site each month",
+        "window_days": 30
+      },
+      "cta": "Track account requests",
+      "change": "Mark each sent interest form and partner sign-up click, with the page the visit came from.",
+      "message": "Let me see how many visits ask to open an account: mark each sent \"Submit interest\" form and each click on a partner sign-up link on the Open an account page, with the page the visit came from. Step count-account-interest in .lovable/north-star/next-steps.json.",
+      "context": "No custom events were recorded 2026-12-23 to 2026-12-30. The interest form in src/pages/OpenAccount.tsx saves a lead with source open_account; partner sign-ups (Tick Funds, Choice FinX, Tushil, Altifi) happen on other sites, so the click out is the last moment the site sees. Use the user-app-events-instrumentation skill."
+    }
+  ]
+}
