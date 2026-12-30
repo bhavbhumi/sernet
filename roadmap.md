@@ -882,3 +882,10 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 
 - [x] Management approved broader 2026 review/2027 outlook framing; updated both headings, cover and infographic, expanded structural themes, wealth destruction and three scenarios; checked all 25 sensitivity cells
 - [x] Restore all six industry-wise groups and 18 company examples, with 2027 business-review context and the supplied 18-stock historical-return table; verify all transcribed returns and matching saved/review-copy hashes, retain Draft status and explicit source-verification limits
+
+## Senior care and forgotten-assets visual revisions
+
+- [x] Add sourced scale charts, original situation illustrations and action-to-benefit maps to both existing Draft articles; preserve covers/status
+- [ ] Correct Hindi UDGAM and unclaimed-money wording; revise both portrait videos with story illustrations and exact five-second opening-logo/dedicated-outro treatment
+- [ ] Prepare two distinct instrumental tracks as requested; present samples before mixing, with speech dominant and further music ducking during narration
+- [ ] Inspect video scenes, narration alignment and branding; deliver revised Drafts without publishing. Articles verified at 320/390/905/1280px with all eight inline images decoded, preserved covers, anonymous 404s and 11 renderer tests passing
