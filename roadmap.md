@@ -916,3 +916,11 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Management reviewed both illustrated videos and approved them; both articles published
 - [x] Publish both v2 videos as Watch companions of their articles, with chapter lists, embedded-caption markers, covers and educational disclaimers
 - [x] Verify Read article / Watch video tabs on both articles in preview and on sernetindia.com, with each video playing to its full duration and no duplicate caption track
+
+## Reverse mortgage decision guide
+
+- [x] Verify the Claude draft against primary sources: Income-tax Act 2025 (s.70(1)(zh), Schedule III Sl. No. 35, s.22, s.99(3)(c), capital-gains cost table, withholding schedule), NHB operational guidelines, Government of India *Elderly in India* (28 Oct 2025)
+- [x] Write the illustrated decision guide with a dedicated taxation section, worked payout illustration, payment-stop timeline, inheritance scenarios and lender checklist; 5 inline visuals, cover, SEO metadata
+- [x] Insert as Draft with cover and inline images verified HTTP 200; editor review at desktop width confirms title, format, subject, category, author, status and body
+- [ ] Render the Hindi-narrated, English-subtitled explainer with five-second logo opening, dedicated five-second branded ending and ducked music; review draft only, not published
+- [ ] Publish article and video only on separate management approval
