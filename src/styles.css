@@ -241,9 +241,9 @@
 }
 
 .public-site .editorial-card:is(:focus-visible, :has(:focus-visible)) {
-  border-color: hsl(var(--editorial-card-accent) / 0.6);
-  background-color: hsl(var(--editorial-card-accent) / 0.05);
-  box-shadow: var(--shadow-interaction);
+  border-color: hsl(var(--editorial-card-accent) / 0.85);
+  background-color: hsl(var(--editorial-card-accent) / 0.08);
+  box-shadow: inset 3px 0 0 hsl(var(--editorial-card-accent)), var(--shadow-interaction);
   outline: 2px solid hsl(var(--editorial-card-accent));
   outline-offset: 3px;
 }
@@ -252,11 +252,11 @@
   color: hsl(var(--editorial-card-accent));
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .public-site .editorial-card:hover {
-    border-color: hsl(var(--editorial-card-accent) / 0.6);
-    background-color: hsl(var(--editorial-card-accent) / 0.05);
-    box-shadow: var(--shadow-interaction);
+    border-color: hsl(var(--editorial-card-accent) / 0.85);
+    background-color: hsl(var(--editorial-card-accent) / 0.08);
+    box-shadow: inset 3px 0 0 hsl(var(--editorial-card-accent)), var(--shadow-interaction);
   }
 
   .public-site .editorial-card:hover .editorial-card-title {
