@@ -926,3 +926,6 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [ ] Publish article and video only on separate management approval
 - [ ] Revise for portrait phones, quicker narration/transitions and small opening logo overlay; retain dedicated full-screen outro and review-only status
 - [x] Verify mobile direct staff-review link at 402×725 using temporary administrator: Draft badge, taxation section, six decoded images, no dialog overflow, close and reload pass; public article access remains published-only
+- [x] Replace the rejected cover with painted Indian senior-couple artwork and insert three contextual family/consultation illustrations alongside existing charts; preserve Draft and article wording
+- [x] Revised article checked at 402×725: new cover and eight inline images decode, tax section retained, no dialog overflow, close/reload pass; shared private review link
+- [ ] Share revised portrait video for review when rendering finishes; no publication approved
