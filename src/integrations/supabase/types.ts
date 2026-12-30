@@ -6038,6 +6038,10 @@ export type Database = {
         }
         Returns: string
       }
+      dashboard_fund_amc_history: {
+        Args: { requested_amc?: string }
+        Returns: Json
+      }
       get_article_share_count: { Args: { _article: string }; Returns: number }
       get_employee_id_for_user: { Args: { _user_id: string }; Returns: string }
       get_like_state: {

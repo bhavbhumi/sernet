@@ -2,6 +2,10 @@ import { describe, it, expect } from "vitest";
 import {
   portfolioChanges,
   portfolioSectors,
+  amcQuantityChanges,
+  amcSectorBreadth,
+  amcHistorySchema,
+  type AmcSnapshot,
   type FundPortfolio,
 } from "./fundPortfolios";
 
@@ -19,6 +23,67 @@ const snap = (
   verified_on: "2026-12-30",
   note: "Equity holdings only",
   holdings,
+});
+
+const amc = (period_end: string, schemes = ["a", "b"]): AmcSnapshot => ({
+  period_end,
+  verified_on: "2026-12-30",
+  schemes: schemes.map((key) => ({ key, name: key })),
+  sources: [],
+  holdings: [{ isin: "A", name: "A", sector: "Banks", quantity: 30 }],
+});
+describe("AMC sample rules", () => {
+  it("refuses comparisons when scheme coverage changes", () => {
+    expect(
+      amcQuantityChanges(amc("2026-11-30"), amc("2026-10-31", ["a"])),
+    ).toBeNull();
+  });
+  it("accepts the same schemes in another order and compares aggregate quantities", () => {
+    const old = {
+      ...amc("2026-10-31", ["b", "a"]),
+      holdings: [{ isin: "A", name: "A", sector: "Banks", quantity: 20 }],
+    };
+    expect(amcQuantityChanges(amc("2026-11-30"), old)?.[0]).toMatchObject({
+      change: 10,
+      status: "Increased",
+    });
+  });
+  it("does not turn missing months into changes", () => {
+    expect(amcQuantityChanges(amc("2026-11-30"), amc("2026-09-30"))).toBeNull();
+    expect(amcQuantityChanges(amc("2026-11-30"))).toBeNull();
+  });
+  it("counts distinct positive-quantity stocks, not scheme percentages", () => {
+    const s = amc("2026-11-30");
+    s.holdings.push(
+      { isin: "A", name: "A", sector: "Banks", quantity: 10 },
+      { isin: "B", name: "B", sector: "IT", quantity: 0 },
+    );
+    expect(amcSectorBreadth(s)).toEqual([{ sector: "Banks", count: 1 }]);
+  });
+  it("retains new and exited securities without invented trade values", () => {
+    const now = {
+      ...amc("2026-11-30"),
+      holdings: [{ isin: "B", name: "B", sector: "IT", quantity: 5 }],
+    };
+    expect(amcQuantityChanges(now, amc("2026-10-31"))).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ isin: "A", status: "Exited", change: -30 }),
+        expect.objectContaining({
+          isin: "B",
+          status: "New holding",
+          change: 5,
+        }),
+      ]),
+    );
+  });
+  it("rejects unsafe share totals before presentation", () => {
+    const s = amc("2026-11-30");
+    s.holdings[0]!.quantity = Number.MAX_SAFE_INTEGER + 1;
+    expect(
+      amcHistorySchema.safeParse({ amcs: [], selected: "DSP", snapshots: [s] })
+        .success,
+    ).toBe(false);
+  });
 });
 const h = (
   isin: string,

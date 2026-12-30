@@ -1039,16 +1039,14 @@ export function FundsDashboard() {
               search={link("mutual-funds", "Portfolio Changes & Sectors")}
               className={`${dashboardTileClass} mt-4 block`}
             >
-              <h3 className="text-sm font-semibold">
-                Portfolio changes & sector allocation
-              </h3>
+              <h3 className="text-sm font-semibold">AMC portfolio insights</h3>
               <p className="mt-2 text-xs text-muted-foreground">
-                Explore independently sourced scheme holdings, monthly quantity
-                changes and sector weights. Covered schemes only—not
-                industry-wide buying or selling.
+                Fund-house summaries, monthly holding changes and sector stock
+                counts from official disclosures. Covered samples only—not
+                complete AMC portfolios or industry-wide buying and selling.
               </p>
               <span className="mt-3 inline-flex items-center gap-1 text-xs text-primary">
-                Explore verified portfolios <ChevronRight className="h-4 w-4" />
+                Explore AMC summaries <ChevronRight className="h-4 w-4" />
               </span>
             </Link>
             <Link

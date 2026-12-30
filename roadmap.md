@@ -1,5 +1,11 @@
 # Roadmap
 
+## AMC-first Funds summaries
+
+- [x] Replace scheme browsing with DSP/PPFAS AMC summaries, three-month stock-count charts, compact source evidence and legacy scheme-to-AMC links
+- [x] Use like-for-like samples for monthly consolidated quantities; defer unavailable AMC AUM/flows and asset-weighted allocation, never average scheme NAV weights
+- [x] Keep collector scope and schedule unchanged; one public SQL summary query, 30-minute page-data reuse and three months only. Public DSP/PPFAS reconciliation, 16 tests, lint, build, independent review and 1280/951/390/320px switching/month/reload/chart/source checks pass; preview only
+
 ## Funds portfolio extension and approved retirement
 
 - [x] Verify original DSP/PPFAS disclosures and publish 18 reconciled snapshots: six schemes × September–November 2026, 1,145 domestic-equity holding observations; sample scope explicit
