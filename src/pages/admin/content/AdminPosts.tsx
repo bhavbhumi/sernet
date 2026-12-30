@@ -215,6 +215,8 @@ export default function AdminPosts({
   );
   const [editItem, setEditItem] = useState<Post | null>(null);
   const [previewItem, setPreviewItem] = useState<Post | null>(null);
+  const openedPreviewId = useRef<string | null>(null);
+  const requestedPreviewId = searchParams.get("preview");
   const [form, setForm] = useState(freshForm);
   const [saving, setSaving] = useState(false);
   const [uploadingMedia, setUploadingMedia] = useState(false);
@@ -326,6 +328,17 @@ export default function AdminPosts({
     void fetchItems(true);
   }, [fetchItems]);
   useMISAutoRefresh(fetchItems);
+
+  // Resolve only from the staff-authorised list; public routes remain published-only.
+  useEffect(() => {
+    if (!requestedPreviewId || openedPreviewId.current === requestedPreviewId)
+      return;
+    const requestedPost = items.find((item) => item.id === requestedPreviewId);
+    if (requestedPost) {
+      openedPreviewId.current = requestedPreviewId;
+      setPreviewItem(requestedPost);
+    }
+  }, [items, requestedPreviewId]);
 
   const openNew = () => {
     setEditItem(null);

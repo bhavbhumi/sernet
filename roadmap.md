@@ -924,3 +924,5 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Insert as Draft with cover and inline images verified HTTP 200; editor review at desktop width confirms title, format, subject, category, author, status and body
 - [x] Render the 5:30 Hindi-narrated, English-subtitled v2 review with five-second logo opening, dedicated five-second branded ending and ducked music; corrected spoken ₹11,467, clearer inheritance headline and Beat 4 opening; full decode and frame review pass. Native-speaker listening and specialist tax review remain unverified; not published
 - [ ] Publish article and video only on separate management approval
+- [ ] Revise for portrait phones, quicker narration/transitions and small opening logo overlay; retain dedicated full-screen outro and review-only status
+- [x] Verify mobile direct staff-review link at 402×725 using temporary administrator: Draft badge, taxation section, six decoded images, no dialog overflow, close and reload pass; public article access remains published-only
