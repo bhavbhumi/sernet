@@ -1,5 +1,16 @@
 # Roadmap
 
+## Public listings and relevant backlinks
+
+- [x] Connect Google Business Profile for one-off review; account discovery works but the connected account has no managed locations
+- [x] Owner confirmed another Google account manages the existing profile; attempted correct-account connection was declined, so no duplicate was created
+- [x] Recheck Financial1000/WikiStock, Justdial discovery and official Bing/Apple listing options; save accurate listing copy and correction instructions
+- [x] Send WikiStock correction through Outlook; Sent Items confirms non-draft message sent 30 December 2026 at 19:11:55 UTC
+- [ ] Google field/category/verification review waits for access through the managing account
+- [ ] WikiStock public correction waits for publisher action; sending is not confirmation of correction or delivery
+- [ ] Justdial/Financial1000 edits and Bing/Apple claiming wait for owner access and confirmed address/hours; no submissions made
+- [ ] Relevant editorial backlink outreach waits for a confirmed recipient and approval of the final pitch; no bulk links or disavow
+
 ## Approved Insights SEO corrections
 
 - [x] Correct article metadata fallbacks, companion titles, author schema and unsupported image dimensions
