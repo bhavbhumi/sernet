@@ -163,12 +163,14 @@
   --shadow-interaction: 0 2px 4px hsl(var(--background) / 0.4), 0 8px 16px -8px hsl(var(--background) / 0.6), 0 22px 36px -20px hsl(var(--background) / 0.9);
 }
 
-/* Direction colours apply only to dashboards, not the site's status palette. */
-.public-site :is([data-testid="macro-dashboard"], [data-testid="markets-dashboard"], [data-testid="funds-dashboard"]) {
+/* Direction colours are used only by dashboard classes, not the site's status
+   palette. They are defined at the root so the page-level direction key and
+   enlarged charts in dialogs (mounted outside the dashboard) keep their colour. */
+:root {
   --dashboard-positive: 142 76% 29%;
   --dashboard-negative: 0 74% 42%;
 }
-.dark .public-site :is([data-testid="macro-dashboard"], [data-testid="markets-dashboard"], [data-testid="funds-dashboard"]) {
+.dark {
   --dashboard-positive: 142 65% 60%;
   --dashboard-negative: 0 85% 70%;
 }
@@ -234,6 +236,20 @@
   color: hsl(var(--card-foreground));
   box-shadow: var(--shadow-elevated);
   transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  position: relative;
+}
+
+/* The accent edge sits above the card's content so cover images cannot hide it. */
+.public-site .editorial-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 3px 0 0 hsl(var(--editorial-card-accent));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
 }
 
 .public-site .editorial-card-title {
@@ -244,9 +260,13 @@
 .public-site .editorial-card:is(:focus-visible, :has(:focus-visible)) {
   border-color: hsl(var(--editorial-card-accent) / 0.85);
   background-color: hsl(var(--editorial-card-accent) / 0.08);
-  box-shadow: inset 3px 0 0 hsl(var(--editorial-card-accent)), var(--shadow-interaction);
+  box-shadow: var(--shadow-interaction);
   outline: 2px solid hsl(var(--editorial-card-accent));
   outline-offset: 3px;
+}
+
+.public-site .editorial-card:is(:focus-visible, :has(:focus-visible))::after {
+  opacity: 1;
 }
 
 .public-site .editorial-card:is(:focus-visible, :has(:focus-visible)) .editorial-card-title {
@@ -257,7 +277,11 @@
   .public-site .editorial-card:hover {
     border-color: hsl(var(--editorial-card-accent) / 0.85);
     background-color: hsl(var(--editorial-card-accent) / 0.08);
-    box-shadow: inset 3px 0 0 hsl(var(--editorial-card-accent)), var(--shadow-interaction);
+    box-shadow: var(--shadow-interaction);
+  }
+
+  .public-site .editorial-card:hover::after {
+    opacity: 1;
   }
 
   .public-site .editorial-card:hover .editorial-card-title {
