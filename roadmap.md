@@ -4,14 +4,14 @@
 
 - [x] Verify original DSP/PPFAS disclosures and publish 18 reconciled snapshots: six schemes × September–November 2026, 1,145 domestic-equity holding observations; sample scope explicit
 - [x] Add Funds → Mutual Funds → Portfolio Changes & Sectors, scheme/month deep links, quantity changes, sector history and source evidence
-- [ ] Retirement waits for management’s open decision: no article meets the strict full-history/detail replacement gate; preserve analysis/education and no Series retired yet
+- [x] Management approved editorial retirement despite coverage gaps: 140 routine posts archived, 27 analytical/educational posts preserved as standalone articles, eleven Series archived; text/covers/publication-date fingerprint unchanged
 - [x] Check 1280/905/390/320px, month/reload/scheme navigation, evidence, 399 tests, changed-file lint and build; independent review clean
-- [ ] Publish the portfolio section and v2 weekly collector; same Monday 09:00–09:05 UTC schedule; engine run not yet exercised
+- [x] Confirm live portfolio section on sernetindia.com, including sample-scope disclosure; v2 collector engine run remains a separate verification task
 
 ## Dashboard article archiving
 
-- [ ] Wait until the Macro, Markets and Funds dashboards carry the same latest reporting periods as the 167 routine statistical posts, then archive those posts and retire their eleven Series; nothing archived yet
-- [ ] Keep RBI Monetary Policy & MPC Minutes, US Federal Reserve — Policy & Minutes, Weekly Market Impact, Weekly Market Triggers and all analytical/educational content published regardless
+- [x] One-off editorial retirement approved and applied on 30 December: Macro 44, Markets 10, Funds 86 archived; 27 interpretation/education posts stay published; dashboard gaps remain disclosed
+- [x] RBI Monetary Policy & MPC Minutes, US Federal Reserve — Policy & Minutes, Weekly Market Impact and Weekly Market Triggers remain published with all members unchanged
 
 ## Dashboard data collection and gap fill
 
@@ -29,7 +29,7 @@
 - [ ] First workflow-engine test waits for the initial workflow save; supervised source reconciliation was direct, not an engine run
 - [x] Save the implementation/source-holds report and exact 167-article inventory; full-text equivalence remains unverified
 - [ ] Uncertified OEA/CGA, complete FPI/F&O/BSE/OIS/portfolio/SWP-STP coverage and deployed source access remain pending official evidence or access; preserve current verified data
-- [ ] Produce a post-by-post replacement report for the 167 statistical articles and request separate archiving approval only after the dashboards match their latest periods
+- [x] Save exact post-by-post editorial retirement manifest; management explicitly waived full replacement coverage for this one-off retirement
 
 ## Dashboard label review
 
@@ -118,7 +118,7 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Extend Macro coverage to the approved seven-section review with verified official figures and available histories
 - [ ] Establish source-specific scheduled updates; automatic ingestion is not enabled in this UI review and requires validated source importers
 - [ ] Further consecutive-period/component histories and monthly services activity; waiting for comparable, verified official series and display-rights confirmation
-- [ ] Archive replaced routine statistical articles only once dashboards are complete and verified
+- [x] Approved one-off editorial retirement completed on 30 December despite disclosed dashboard gaps; ongoing collection never archives articles automatically
 
 ## Macro & Markets editorial grouping — 29 December 2026
 
