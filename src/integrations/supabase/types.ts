@@ -1625,6 +1625,208 @@ export type Database = {
         }
         Relationships: []
       }
+      dashboard_collection_batches: {
+        Row: {
+          detail: string
+          held: number
+          inserted: number
+          run_id: string
+          skipped: number
+          source_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          detail?: string
+          held?: number
+          inserted?: number
+          run_id: string
+          skipped?: number
+          source_id: string
+          status: string
+        }
+        Update: {
+          detail?: string
+          held?: number
+          inserted?: number
+          run_id?: string
+          skipped?: number
+          source_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dashboard_collection_batches_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_collection_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dashboard_collection_batches_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_collection_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dashboard_collection_candidates: {
+        Row: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          observation: NonNullable<Json>
+          previous_observation: Json | null
+          reason: string
+          run_id: string
+          source_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          observation: NonNullable<Json>
+          previous_observation?: Json | null
+          reason: string
+          run_id: string
+          source_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          observation?: NonNullable<Json>
+          previous_observation?: Json | null
+          reason?: string
+          run_id?: string
+          source_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dashboard_collection_candidates_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_collection_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dashboard_collection_candidates_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_collection_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dashboard_collection_runs: {
+        Row: {
+          completed_at: string | null
+          id: string
+          started_at: string
+          summary: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          id: string
+          started_at?: string
+          summary?: NonNullable<Json>
+        }
+        Update: {
+          completed_at?: string | null
+          id?: string
+          started_at?: string
+          summary?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      dashboard_collection_sources: {
+        Row: {
+          checked_at: string | null
+          content_hash: string | null
+          dashboard: string
+          detail: string
+          etag: string | null
+          id: string
+          last_modified: string | null
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string | null
+          content_hash?: string | null
+          dashboard: string
+          detail?: string
+          etag?: string | null
+          id: string
+          last_modified?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          checked_at?: string | null
+          content_hash?: string | null
+          dashboard?: string
+          detail?: string
+          etag?: string | null
+          id?: string
+          last_modified?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      dashboard_observation_revisions: {
+        Row: {
+          candidate_id: string
+          created_at: string
+          id: string
+          previous_observation: NonNullable<Json>
+          replacement_observation: NonNullable<Json>
+          review_note: string
+          reviewed_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          candidate_id: string
+          created_at?: string
+          id?: string
+          previous_observation: NonNullable<Json>
+          replacement_observation: NonNullable<Json>
+          review_note: string
+          reviewed_by: string
+        }
+        Update: {
+          candidate_id?: string
+          created_at?: string
+          id?: string
+          previous_observation?: NonNullable<Json>
+          replacement_observation?: NonNullable<Json>
+          review_note?: string
+          reviewed_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dashboard_observation_revisions_candidate_id_fkey"
+            columns: ["candidate_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_collection_candidates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       dashboard_observations: {
         Row: {
           id: string
@@ -5744,6 +5946,10 @@ export type Database = {
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       portal_access_status: { Args: Record<PropertyKey, never>; Returns: Json }
+      reconcile_dashboard_batch: {
+        Args: { _rows: Json; _run: string; _source: string }
+        Returns: Json
+      }
       remove_like: {
         Args: { _fp: string; _kind: string; _target: string }
         Returns: undefined
@@ -5754,6 +5960,10 @@ export type Database = {
       }
       reorder_content_collection: {
         Args: { _article_ids: string[]; _collection_id: string }
+        Returns: undefined
+      }
+      review_dashboard_candidate: {
+        Args: { _approve: boolean; _id: string; _note: string }
         Returns: undefined
       }
       search_content: {

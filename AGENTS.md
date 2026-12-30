@@ -71,3 +71,5 @@
 - Prefetch published parent navigation: Courses/numbered Collections use ascending links; Series link to their parent, preserving URLs.
 - Calendar counts use a security-invoker monthly aggregate with shared filters; related IDs resolve only published parents to exclude drafts.
 - Course lessons store `topic_number`/`topic_title`; a trigger derives `lesson_number` in the topic; label only via `topicLabel`/`lessonLabel`/`courseTopics` so Course → Topic → Lesson numbering never drifts.
+
+- Dashboard collection runs only through the SDK-secured weekly workflow; deterministic official-source parsers publish complete reconciled rows, hold corrections for admin review and never archive articles, so data maintenance stays distinct from editorial retirement.

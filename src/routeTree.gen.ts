@@ -159,6 +159,7 @@ import { Route as AdminSalesCrmPipelineConfigRouteImport } from './routes/admin/
 import { Route as AdminSupportTicketsIndexRouteImport } from './routes/admin/support/tickets/index'
 import { Route as AdminSupportTicketsIdRouteImport } from './routes/admin/support/tickets/$id'
 import { Route as ApiPublicSupportDocumentsIdRouteImport } from './routes/api/public/support-documents/$id'
+import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -955,6 +956,12 @@ const ApiPublicSupportDocumentsIdRoute =
     path: '/api/public/support-documents/$id',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiWorkflowsWorkflowIdStepsRoute =
+  ApiWorkflowsWorkflowIdStepsRouteImport.update({
+    id: '/api/workflows/$workflowId/steps',
+    path: '/api/workflows/$workflowId/steps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -1110,6 +1117,7 @@ export interface FileRoutesByFullPath {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/admin/hr/attendance/': typeof AdminHrAttendanceIndexRoute
   '/admin/hr/leave/': typeof AdminHrLeaveIndexRoute
@@ -1263,6 +1271,7 @@ export interface FileRoutesByTo {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/admin/hr/attendance': typeof AdminHrAttendanceIndexRoute
   '/admin/hr/leave': typeof AdminHrLeaveIndexRoute
@@ -1417,6 +1426,7 @@ export interface FileRoutesById {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/admin/hr/attendance/': typeof AdminHrAttendanceIndexRoute
   '/admin/hr/leave/': typeof AdminHrLeaveIndexRoute
@@ -1572,6 +1582,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
     | '/admin/hr/attendance/'
     | '/admin/hr/leave/'
@@ -1725,6 +1736,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
     | '/admin/hr/attendance'
     | '/admin/hr/leave'
@@ -1878,6 +1890,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
     | '/admin/hr/attendance/'
     | '/admin/hr/leave/'
@@ -2032,6 +2045,7 @@ export interface RootRouteChildren {
   AdminSalesCrmPipelineConfigRoute: typeof AdminSalesCrmPipelineConfigRoute
   AdminSupportTicketsIdRoute: typeof AdminSupportTicketsIdRoute
   ApiPublicSupportDocumentsIdRoute: typeof ApiPublicSupportDocumentsIdRoute
+  ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   AdminHrAttendanceIndexRoute: typeof AdminHrAttendanceIndexRoute
   AdminHrLeaveIndexRoute: typeof AdminHrLeaveIndexRoute
@@ -3090,6 +3104,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSupportDocumentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/workflows/$workflowId/steps': {
+      id: '/api/workflows/$workflowId/steps'
+      path: '/api/workflows/$workflowId/steps'
+      fullPath: '/api/workflows/$workflowId/steps'
+      preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -3255,6 +3276,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSalesCrmPipelineConfigRoute: AdminSalesCrmPipelineConfigRoute,
   AdminSupportTicketsIdRoute: AdminSupportTicketsIdRoute,
   ApiPublicSupportDocumentsIdRoute: ApiPublicSupportDocumentsIdRoute,
+  ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   AdminHrAttendanceIndexRoute: AdminHrAttendanceIndexRoute,
   AdminHrLeaveIndexRoute: AdminHrLeaveIndexRoute,

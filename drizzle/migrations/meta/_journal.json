@@ -470,6 +470,13 @@
       "when": 1798557294819,
       "tag": "0066_add_funds_subcategory_dashboard_history",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1798616549932,
+      "tag": "0067_dashboard_collection_reconciliation",
+      "breakpoints": true
     }
   ]
 }
