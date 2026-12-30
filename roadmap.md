@@ -15,7 +15,9 @@
 - [x] Supervised initial reconciliation: 412 observations checked, 74 new verified history rows public, 300 unchanged, 38 source/precision revisions held; no articles archived
 - [x] Verify 388 full-suite tests plus the future-year comparison test, rollback-only permissions/reconciliation tests, admin desktop/phone review and source parsers; independent review clean
 - [x] Declare one Monday 09:00 UTC workflow (starts by 09:05 UTC); manifests generated
-- [ ] Publish the workflow and confirm its registered live schedule
+- [x] Publish the committed workflow; live schedule inspection confirms one schedule and zero paused schedules
+- [x] Confirm live Monday schedule registration
+- [ ] First workflow-engine run remains untested; start only in a subsequent turn after the initial save
 - [ ] First workflow-engine test waits for the initial workflow save; supervised source reconciliation was direct, not an engine run
 - [x] Save the implementation/source-holds report and exact 167-article inventory; full-text equivalence remains unverified
 - [ ] Uncertified OEA/CGA, complete FPI/F&O/BSE/OIS/portfolio/SWP-STP coverage and deployed source access remain pending official evidence or access; preserve current verified data
