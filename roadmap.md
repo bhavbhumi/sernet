@@ -923,9 +923,10 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Write the illustrated decision guide with a dedicated taxation section, worked payout illustration, payment-stop timeline, inheritance scenarios and lender checklist; 5 inline visuals, cover, SEO metadata
 - [x] Insert as Draft with cover and inline images verified HTTP 200; editor review at desktop width confirms title, format, subject, category, author, status and body
 - [x] Render the 5:30 Hindi-narrated, English-subtitled v2 review with five-second logo opening, dedicated five-second branded ending and ducked music; corrected spoken ₹11,467, clearer inheritance headline and Beat 4 opening; full decode and frame review pass. Native-speaker listening and specialist tax review remain unverified; not published
-- [ ] Publish article and video only on separate management approval
+- [x] Publish article and video on management approval (30 Dec 2026): article set to published with its painted cover, and the vertical video added as a published Watch companion with chapter timings measured from the finished film
 - [x] Portrait v3 completed: 1080×1920, 4:14.8, pitch-preserving faster narration, retimed subtitles, painted family scenes, first-five-second logo overlay and separate five-second outro; full decode and scene/transition review pass. Native-Hindi listening and specialist release review remain outstanding
 - [x] Verify mobile direct staff-review link at 402×725 using temporary administrator: Draft badge, taxation section, six decoded images, no dialog overflow, close and reload pass; public article access remains published-only
 - [x] Replace the rejected cover with painted Indian senior-couple artwork and insert three contextual family/consultation illustrations alongside existing charts; preserve Draft and article wording
 - [x] Revised article checked at 402×725: new cover and eight inline images decode, tax section retained, no dialog overflow, close/reload pass; shared private review link
 - [x] Share revised portrait video for review; no publication approved
+- [x] Live check on sernetindia.com at 1280x900 and 402x725: Read article / Watch video tabs present, video plays to 254.8 s at 1080x1920, no console errors, no horizontal overflow
