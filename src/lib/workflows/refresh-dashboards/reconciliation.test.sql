@@ -1,4 +1,5 @@
 DO $$
+-- Before running: set sernet.test_admin_id to the current temporary test administrator UUID.
 DECLARE run uuid:=gen_random_uuid(); original jsonb; proposed jsonb; result jsonb; candidate uuid; denied boolean;
 BEGIN
  BEGIN
@@ -15,7 +16,8 @@ BEGIN
   denied:=false;
   BEGIN PERFORM review_dashboard_candidate(candidate,true,'A genuine source review note'); EXCEPTION WHEN OTHERS THEN denied:=SQLERRM='Administrator required'; END;
   IF NOT denied THEN RAISE EXCEPTION 'Non-administrator review was not rejected'; END IF;
-  PERFORM set_config('request.jwt.claims','{"sub":"dfccf888-180a-4157-bcd7-2b18f490c3fe","role":"authenticated"}',true);
+  IF current_setting('sernet.test_admin_id',true) IS NULL THEN RAISE EXCEPTION 'Set sernet.test_admin_id to a temporary test administrator'; END IF;
+  PERFORM set_config('request.jwt.claims',jsonb_build_object('sub',current_setting('sernet.test_admin_id'),'role','authenticated')::text,true);
   denied:=false;
   BEGIN PERFORM review_dashboard_candidate(candidate,true,''); EXCEPTION WHEN OTHERS THEN denied:=SQLERRM='Provide a genuine reconciliation note'; END;
   IF NOT denied THEN RAISE EXCEPTION 'Empty approval note was accepted'; END IF;
