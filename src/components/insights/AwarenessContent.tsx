@@ -141,7 +141,7 @@ function AwarenessCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: Math.min(0.06 * index, 0.4) }}
-      className="bg-muted/30 rounded-lg overflow-hidden hover:shadow-lg transition-shadow border border-border/50 flex flex-col"
+      className="editorial-card flex flex-col overflow-hidden rounded-lg"
     >
       {imageUrl && (
         <Link to={`/insights/articles/${article.id}`} className="block">
@@ -170,7 +170,7 @@ function AwarenessCard({
         </div>
 
         <Link to={`/insights/articles/${article.id}`}>
-          <h3 className="text-lg font-semibold text-foreground mb-2 break-words hover:text-primary transition-colors">
+          <h3 className="editorial-card-title mb-2 break-words text-lg font-semibold">
             {article.title}
           </h3>
         </Link>

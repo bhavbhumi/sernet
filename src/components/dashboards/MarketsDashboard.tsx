@@ -653,7 +653,7 @@ export function MarketsDashboard() {
                                 key={c}
                                 to="/dashboards"
                                 search={link(asset, view, `fx_weekly_${c}`)}
-                                className="min-h-11 border border-border rounded-md p-3 hover:border-primary"
+                                className="editorial-card min-h-11 rounded-md p-3"
                               >
                                 <span className="text-sm">
                                   {["🇺🇸", "🇪🇺", "🇬🇧", "🇯🇵", "🇨🇭"][i]} {c}

@@ -179,7 +179,7 @@ export const BulletinContent = () => {
                       initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.4, delay: 0.06 * index }}
-                      className="flex gap-4 p-5 bg-muted/30 rounded-lg border border-border/50 hover:shadow-md transition-shadow"
+                      className="editorial-card flex gap-4 rounded-lg p-5"
                     >
                       <div
                         className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${config.color}`}
@@ -188,7 +188,7 @@ export const BulletinContent = () => {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start gap-3 mb-1 flex-wrap">
-                          <h3 className="text-base font-semibold text-foreground">
+                          <h3 className="editorial-card-title text-base font-semibold">
                             {item.title}
                           </h3>
                           <span
