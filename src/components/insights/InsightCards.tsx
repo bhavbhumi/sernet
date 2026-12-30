@@ -51,12 +51,12 @@ export function InsightCollectionCard({
   const label = publicationLabel(collection.kind);
   const isCourse = collection.kind === "course";
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-primary/30 bg-primary/5 transition-shadow hover:shadow-lg">
+    <article className="editorial-card flex flex-col overflow-hidden rounded-lg">
       {collection.cover_url && (
         <Link
           to={href}
           aria-label={`View ${collection.title} ${label.toLowerCase()}`}
-          className="relative block aspect-video w-full shrink-0 overflow-hidden border-b border-primary/20 bg-muted/30"
+          className="relative block aspect-video w-full shrink-0 overflow-hidden border-b border-border bg-muted/30"
         >
           <img
             src={collection.cover_url}
@@ -101,7 +101,7 @@ export function InsightCollectionCard({
           })}
         </div>
         <Link to={href}>
-          <h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">
+          <h3 className="editorial-card-title mb-2 break-words text-lg font-semibold leading-snug">
             {collection.title}
           </h3>
         </Link>
@@ -114,7 +114,7 @@ export function InsightCollectionCard({
             {collection.matchingTitle}
           </p>
         )}
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-primary/20 pt-3 text-xs text-muted-foreground">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-3 text-xs text-muted-foreground">
           <span>
             {isCourse
               ? "Guided learning"
@@ -162,7 +162,7 @@ export function InsightArticleCard({
     ? String(post.collection_part).padStart(2, "0")
     : null;
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-border/60 bg-card transition-shadow hover:shadow-lg">
+    <article className="editorial-card flex flex-col overflow-hidden rounded-lg">
       {img && (
         <Link
           to={href}
@@ -226,7 +226,7 @@ export function InsightArticleCard({
           </p>
         )}
         <Link to={href}>
-          <h3 className="mb-2 break-words text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary">
+          <h3 className="editorial-card-title mb-2 break-words text-lg font-semibold leading-snug">
             {post.lesson_title || post.title}
           </h3>
         </Link>

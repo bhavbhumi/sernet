@@ -23,7 +23,9 @@ export function DashboardTileContent({
   return (
     <>
       <div className="flex items-start justify-between gap-2">
-        <h3 className="min-w-0 text-xs font-semibold">{title}</h3>
+        <h3 className="editorial-card-title min-w-0 text-xs font-semibold">
+          {title}
+        </h3>
         <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
       </div>
       <div

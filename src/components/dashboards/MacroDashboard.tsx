@@ -1077,7 +1077,9 @@ function EconomicReleasesTile({ releases }: { releases: EconomicRelease[] }) {
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-xs font-semibold">Economic releases</h3>
+          <h3 className="editorial-card-title text-xs font-semibold">
+            Economic releases
+          </h3>
           <p className="mt-1 text-[11px] text-muted-foreground">
             Next published dates
           </p>

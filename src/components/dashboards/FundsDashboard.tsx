@@ -953,7 +953,9 @@ export function FundsDashboard() {
                     aria-label={`Explore ${group.title}`}
                   >
                     <div className="flex justify-between gap-3">
-                      <h3 className="text-sm font-semibold">{group.title}</h3>
+                      <h3 className="editorial-card-title text-sm font-semibold">
+                        {group.title}
+                      </h3>
                       <group.icon className="h-5 w-5 text-primary shrink-0" />
                     </div>
                     <p className="text-xs text-muted-foreground mt-4">
@@ -1009,7 +1011,7 @@ export function FundsDashboard() {
               aria-label="Explore SIP, SWP & STP"
             >
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-sm font-semibold">
+                <h3 className="editorial-card-title text-sm font-semibold">
                   Systematic investing · within Mutual Funds
                 </h3>
                 <ChevronRight className="h-4 w-4 text-primary" />
@@ -1039,7 +1041,9 @@ export function FundsDashboard() {
               search={link("mutual-funds", "Portfolio Changes & Sectors")}
               className={`${dashboardTileClass} mt-4 block`}
             >
-              <h3 className="text-sm font-semibold">AMC portfolio insights</h3>
+              <h3 className="editorial-card-title text-sm font-semibold">
+                AMC portfolio insights
+              </h3>
               <p className="mt-2 text-xs text-muted-foreground">
                 Fund-house summaries, monthly holding changes and sector stock
                 counts from official disclosures. Covered samples only—not

@@ -217,6 +217,53 @@
   color-scheme: dark;
 }
 
+/* Shared editorial interactions: the entire card, not only its title, responds.
+   Keyboard focus is visible; touch taps do not leave a sticky hover highlight. */
+.public-site {
+  --editorial-card-accent: 219 77% 44%;
+}
+
+.dark .public-site {
+  --editorial-card-accent: var(--primary);
+}
+
+.public-site .editorial-card {
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  box-shadow: var(--shadow-elevated);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.public-site .editorial-card-title {
+  color: hsl(var(--foreground));
+  transition: color 200ms ease;
+}
+
+.public-site .editorial-card:is(:focus-visible, :has(:focus-visible)) {
+  border-color: hsl(var(--editorial-card-accent) / 0.6);
+  background-color: hsl(var(--editorial-card-accent) / 0.05);
+  box-shadow: var(--shadow-interaction);
+  outline: 2px solid hsl(var(--editorial-card-accent));
+  outline-offset: 3px;
+}
+
+.public-site .editorial-card:is(:focus-visible, :has(:focus-visible)) .editorial-card-title {
+  color: hsl(var(--editorial-card-accent));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public-site .editorial-card:hover {
+    border-color: hsl(var(--editorial-card-accent) / 0.6);
+    background-color: hsl(var(--editorial-card-accent) / 0.05);
+    box-shadow: var(--shadow-interaction);
+  }
+
+  .public-site .editorial-card:hover .editorial-card-title {
+    color: hsl(var(--editorial-card-accent));
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

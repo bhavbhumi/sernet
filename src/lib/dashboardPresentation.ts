@@ -1,6 +1,6 @@
 /** Shared visual tokens keep related dashboard series distinguishable. */
 export const dashboardTileClass =
-  "group min-w-0 rounded-lg border border-border bg-card p-3 sm:p-4 hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors";
+  "editorial-card group min-w-0 rounded-lg p-3 sm:p-4";
 
 export type DashboardSeriesStyle = {
   color: string;

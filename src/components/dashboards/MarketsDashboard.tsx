@@ -291,7 +291,7 @@ export function MarketsDashboard() {
                 search={link(item.key)}
                 className={dashboardTileClass}
               >
-                <h3 className="text-sm font-semibold flex justify-between">
+                <h3 className="editorial-card-title text-sm font-semibold flex justify-between">
                   {item.title}
                   <ArrowUpRight className="w-4 h-4 text-primary" />
                 </h3>
