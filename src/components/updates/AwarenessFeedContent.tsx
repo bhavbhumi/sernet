@@ -252,7 +252,7 @@ export const AwarenessFeedContent = () => {
                   duration: 0.3,
                   delay: Math.min(0.04 * index, 0.6),
                 }}
-                className="flex gap-4 p-5 bg-muted/30 rounded-lg border border-border/50 hover:shadow-md hover:border-primary/20 transition-all group"
+                className="editorial-card flex gap-4 rounded-lg p-5"
               >
                 <SourceLogo feedUrl={item.feedUrl} source={item.source} />
                 <div className="flex-1 min-w-0">
@@ -260,7 +260,7 @@ export const AwarenessFeedContent = () => {
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-base font-semibold text-foreground hover:text-primary transition-colors group-hover:text-primary"
+                    className="editorial-card-title text-base font-semibold"
                   >
                     {item.title}
                   </a>

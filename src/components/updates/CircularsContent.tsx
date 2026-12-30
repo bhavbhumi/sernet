@@ -264,7 +264,7 @@ export const CircularsContent = () => {
                   duration: 0.3,
                   delay: Math.min(0.04 * index, 0.6),
                 }}
-                className="flex gap-4 p-5 bg-muted/30 rounded-lg border border-border/50 hover:shadow-md hover:border-primary/20 transition-all group"
+                className="editorial-card flex gap-4 rounded-lg p-5"
               >
                 {item.internalId ? (
                   <div className="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center shrink-0">
@@ -277,7 +277,7 @@ export const CircularsContent = () => {
                   {item.internalId ? (
                     <Link
                       to={`/updates/circulars/${item.internalId}`}
-                      className="text-base font-semibold text-foreground hover:text-primary transition-colors group-hover:text-primary"
+                      className="editorial-card-title text-base font-semibold"
                     >
                       {item.title}
                     </Link>
@@ -286,7 +286,7 @@ export const CircularsContent = () => {
                       href={item.link ?? "#"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-base font-semibold text-foreground hover:text-primary transition-colors group-hover:text-primary"
+                      className="editorial-card-title text-base font-semibold"
                     >
                       {item.title}
                     </a>

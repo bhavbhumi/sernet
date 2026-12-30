@@ -218,7 +218,8 @@
 }
 
 /* Shared editorial interactions: the entire card, not only its title, responds.
-   Keyboard focus is visible; touch taps do not leave a sticky hover highlight. */
+   Keyboard focus is visible. Every device except a mobile phone shows the pointer
+   highlight: any screen from tablet width up, or any device with a mouse/trackpad. */
 .public-site {
   --editorial-card-accent: 219 77% 44%;
 }
@@ -252,7 +253,7 @@
   color: hsl(var(--editorial-card-accent));
 }
 
-@media (any-hover: hover) {
+@media (min-width: 768px), (any-hover: hover) {
   .public-site .editorial-card:hover {
     border-color: hsl(var(--editorial-card-accent) / 0.85);
     background-color: hsl(var(--editorial-card-accent) / 0.08);
