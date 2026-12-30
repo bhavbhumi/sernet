@@ -233,13 +233,14 @@ function ArticleCard({
         <div className="flex items-center justify-between pt-3 border-t border-border/40">
           <Link
             to={`/insights/articles/${article.id}`}
+            aria-label={`${article.format === "Audio" ? "Listen to audio" : article.format === "Video" ? "Watch video" : "Read article"}: ${article.title}`}
             className="flex items-center gap-1 text-primary text-sm font-medium hover:underline"
           >
             {article.format === "Audio"
               ? "Listen now"
               : article.format === "Video"
                 ? "Watch now"
-                : "Read more"}
+                : "Read article"}
             <ArrowRight className="h-4 w-4" />
           </Link>
 

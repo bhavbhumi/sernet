@@ -100,8 +100,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           property: "og:image",
           content: "https://sernetindia.com/og-image.jpg",
         },
-        { property: "og:image:width", content: "1200" },
-        { property: "og:image:height", content: "630" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:site", content: "@sernetindia" },
         { name: "twitter:title", content: SITE_TITLE },

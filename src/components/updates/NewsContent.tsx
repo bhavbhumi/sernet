@@ -320,7 +320,7 @@ export const NewsContent = () => {
                   <Link
                     to={`/updates/news/${item.internalId}`}
                     className="self-center shrink-0 p-2 rounded-full hover:bg-muted transition-colors"
-                    aria-label="Read more"
+                    aria-label={`Read news: ${item.title}`}
                   >
                     <ArrowRight className="w-4 h-4 text-muted-foreground" />
                   </Link>
@@ -330,7 +330,7 @@ export const NewsContent = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="self-center shrink-0 p-2 rounded-full hover:bg-muted transition-colors"
-                    aria-label="Open article"
+                    aria-label={`Open news: ${item.title}`}
                   >
                     <ExternalLink className="w-4 h-4 text-muted-foreground" />
                   </a>

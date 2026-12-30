@@ -6,7 +6,7 @@ import {
 } from "@/components/shared/ContentRouteStates";
 import { insightsCollectionQueryOptions } from "@/lib/insightsPosts";
 import { pageHead } from "@/lib/routeHead";
-import { articlePath } from "@/lib/articleMetadata";
+import { articlePath, articleShareImage } from "@/lib/articleMetadata";
 
 export const Route = createFileRoute("/insights/collections/$slug")({
   loader: ({ context, params }) =>
@@ -29,9 +29,7 @@ export const Route = createFileRoute("/insights/collections/$slug")({
       exactTitle: Boolean(collection.meta_title),
       path,
     });
-    const image = collection.cover_url
-      ? new URL(collection.cover_url, "https://sernetindia.com").href
-      : null;
+    const image = articleShareImage(collection.cover_url);
     const itemList = {
       "@context": "https://schema.org",
       "@type": collection.kind === "course" ? "Course" : "CollectionPage",
@@ -61,8 +59,6 @@ export const Route = createFileRoute("/insights/collections/$slug")({
         ...(image
           ? [
               { property: "og:image", content: image },
-              { property: "og:image:width", content: "1792" },
-              { property: "og:image:height", content: "1008" },
               { name: "twitter:image", content: image },
             ]
           : []),

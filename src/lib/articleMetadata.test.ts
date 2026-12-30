@@ -4,6 +4,8 @@ import {
   articleShareImage,
   articleSeo,
   articleStructuredData,
+  shortenSeoText,
+  articleSeoTitle,
 } from "./articleMetadata";
 import { articleHead } from "./articleRoute";
 
@@ -84,8 +86,72 @@ describe("article sharing metadata", () => {
       meta_title: " ",
       meta_description: " ",
     });
-    expect(seo.title).toHaveLength(58);
-    expect(seo.description).toBe("B".repeat(160));
+    expect(seo.title).toHaveLength(60);
+    expect(seo.description).toBe("B".repeat(159) + "…");
+  });
+  it("preserves words at snippet boundaries", () => {
+    expect(shortenSeoText("Retirement income planning", 20)).toBe(
+      "Retirement income…",
+    );
+  });
+  it("keeps companion formats distinct before truncating long titles", () => {
+    const title =
+      "Reverse Mortgage in India: Can Your Home Support Your Retirement Without Selling It?";
+    expect(articleSeoTitle(title)).not.toBe(
+      articleSeoTitle(title + " — SERNET Video", "video"),
+    );
+    expect(articleSeoTitle(title, "video")).toMatch(/^Video: /);
+    expect(articleSeoTitle(articleSeoTitle(title, "video"), "video")).toBe(
+      articleSeoTitle(title, "video"),
+    );
+    expect(articleSeoTitle(title, "image")).toMatch(/^Infographic: /);
+    expect(articleSeoTitle(title, "audio")).toMatch(/^Audio: /);
+    expect(articleSeoTitle(title, "video").length).toBeLessThanOrEqual(60);
+  });
+  it("ignores malformed and non-HTTPS share images", () => {
+    expect(articleShareImage("https://[broken")).toBeUndefined();
+    expect(articleShareImage("javascript:alert(1)")).toBeUndefined();
+    expect(articleShareImage("http://example.com/cover.png")).toBeUndefined();
+  });
+  it("does not claim dimensions for an unmeasured cover", () => {
+    const head = articleHead({
+      id: "a",
+      title: "Report",
+      excerpt: "Original",
+      thumbnail_url: "/cover.webp",
+      media_url: null,
+      content_type: "article",
+    });
+    expect(
+      head.meta.some(
+        (m) =>
+          m["property"] === "og:image:width" ||
+          m["property"] === "og:image:height",
+      ),
+    ).toBe(false);
+  });
+  it("classifies editorial bylines as organisations and named writers as people", () => {
+    const row = {
+      id: "a",
+      title: "Report",
+      excerpt: "Original",
+      thumbnail_url: null,
+      media_url: null,
+      content_type: "article",
+    };
+    for (const author of [
+      "Research Desk",
+      "SERNET Insights",
+      "SERNET Editorial",
+      "Indistock Securities Ltd (Research)",
+    ]) {
+      expect(articleStructuredData({ ...row, author }).author["@type"]).toBe(
+        "Organization",
+      );
+    }
+    expect(
+      articleStructuredData({ ...row, author: "Bhavesh Shah" }).author["@type"],
+    ).toBe("Person");
   });
   it("adds a playable VideoObject for Watch posts", () => {
     const schema = articleStructuredData({

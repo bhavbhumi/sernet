@@ -88,8 +88,6 @@ export function articleHead(article: ArticleMetadataRow | null | undefined): {
   if (image) {
     meta.push(
       { property: "og:image", content: image },
-      { property: "og:image:width", content: "600" },
-      { property: "og:image:height", content: "315" },
       { name: "twitter:image", content: image },
     );
   }

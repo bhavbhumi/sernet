@@ -1,5 +1,15 @@
 # Roadmap
 
+## Approved Insights SEO corrections
+
+- [x] Correct article metadata fallbacks, companion titles, author schema and unsupported image dimensions
+- [x] Backfill missing/oversized published metadata without changing article content, covers, URLs or publication dates
+- [x] Correct generic public link names and reconcile both stale SEO findings
+- [x] Run regression tests and preview/initial-HTML checks; source corrections need publication
+
+
+Completion: 351 published metadata records corrected; all 1,086 published posts have saved, bounded titles and descriptions, with no duplicate saved titles. Protected content fingerprint unchanged. Two stale findings marked fixed awaiting scanner verification; 410 tests, changed-file lint, desktop/phone and initial-HTML checks passed. Source corrections are saved in preview and require the next publication.
+
 ## AMC-first Funds summaries
 
 - [x] Replace scheme browsing with DSP/PPFAS AMC summaries, three-month stock-count charts, compact source evidence and legacy scheme-to-AMC links

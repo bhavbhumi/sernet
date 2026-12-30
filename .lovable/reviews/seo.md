@@ -2,12 +2,15 @@
 
 Reviewed 30 December 2026 against the published website, current article records and Bhavesh's Google Search Console.
 
-**2 stored findings are failing.** All stored scanners are stale; their states below are not fresh verdicts. Live checks confirm that the homepage title has already been corrected. Generic link labels remain in the listed source files.
+**0 stored findings are failing.** The two approved failures are now marked fixed, awaiting scanner verification. All stored scanners remain stale, so these states are not fresh scanner verdicts.
 
 | Finding | Level | State |
 | --- | --- | --- |
-| Links use generic "Learn more" or "Read more" text | mid | failing |
-| Homepage title is too generic | low | failing |
+| Links use generic "Learn more" or "Read more" text | mid | fixed |
+| Homepage title is too generic | low | fixed |
+| Social preview titles are generic | low | fixed |
+| Structured data is missing on content pages | low | fixed |
+| Google Search Console isn't fully set up | mid | fixed |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
 | Search engines see your fully-rendered pages | low | passing |
@@ -18,7 +21,7 @@ Reviewed 30 December 2026 against the published website, current article records
 | Home page search metadata is set | low | passing |
 | Social preview basics are set | low | passing |
 
-## Current Insights metadata coverage
+## Insights metadata coverage before correction
 
 There are **1,086 published** and **319 archived** posts. Every published post has an excerpt and cover reference. Assigned cover references are not proof that all images load.
 
@@ -29,7 +32,7 @@ There are **1,086 published** and **319 archived** posts. Every published post h
 - The helper currently labels every named author as a Person, including organisational bylines such as Research Desk and SERNET Insights.
 - It declares 600×315 social-image dimensions even for unchanged CDN images; the reverse-mortgage image is actually 1792×1008.
 
-## Recommended correction scope
+## Approved correction scope
 
 Preserve article wording, covers, URLs, dates and publication statuses.
 
@@ -64,4 +67,15 @@ Google's stored homepage inspection says **Submitted and indexed**, with success
 - This was not an exhaustive crawl of all 1,086 published posts, all external citations or every image.
 - Individual AI-model citations, model training inclusion, every article's indexing and the causal effect of any one SEO change remain unverified.
 
-No app code or article records have been changed in this review. The approval below covers the correction scope above.
+## Corrections completed after approval
+
+- Updated SEO fields on **351 published posts**. All **1,086 published posts** now have nonblank saved titles/descriptions, within the 60/160-character editorial bounds, with no exact duplicate saved titles. Archived records were left unchanged.
+- The pre/post protected-content fingerprint is identical: `4c5ac32794b740d28cdec190e647d39f`. Article bodies, covers, publication dates, item dates and publication states were preserved. Normal record modification timestamps may change when metadata is saved.
+- Video/audio/infographic/animation labels survive shortening. Four fund-flow SEO titles retain August/September 2026 to avoid collisions; full display titles are unchanged.
+- Named editorial desks and company bylines are organisations, while individual writers remain people. Invalid share-image URLs are omitted safely. Unsupported dimensions were removed from article, collection and inherited root tags.
+- Network action labels are descriptive; legacy Insights and internal/external News and Circular links have content-specific accessible names.
+- The live homepage already has the descriptive SERNET title; its stale finding is reconciled without inventing wealth-management claims.
+- **410 tests pass**, changed-file lint passes, and current platform validation reports build OK. Desktop 1280×1800 and phone 402×725 preview checks pass for article/video metadata, distinct titles, self-canonicals, author schema, inherited image tags and Network links. Article/video initial HTML also contains the corrected metadata before JavaScript.
+- Stored metadata changes reach shared live content immediately. App-source corrections remain in preview until the next publication. Marked-fixed findings await scanner verification.
+
+The measured search figures above are the previously verified snapshot, not evidence of a ranking change caused by this correction. ChatGPT/Claude/Perplexity citations and individual-post indexing remain unverified.

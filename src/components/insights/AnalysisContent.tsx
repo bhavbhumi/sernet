@@ -140,9 +140,10 @@ function AnalysisCard({
         <div className="flex items-center justify-between pt-3 border-t border-border/40">
           <Link
             to={`/insights/analysis/${item.id}`}
+            aria-label={`Read analysis: ${item.title}`}
             className="flex items-center gap-1 text-primary text-sm font-medium hover:underline"
           >
-            Read more <ArrowRight className="h-4 w-4" />
+            Read analysis <ArrowRight className="h-4 w-4" />
           </Link>
           <div className="flex items-center gap-3">
             <button

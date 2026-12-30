@@ -8,7 +8,12 @@ export function articlePath(id: string, contentType?: string | null): string {
 
 export function articleShareImage(image?: string | null): string | undefined {
   if (!image) return undefined;
-  const url = new URL(image, ARTICLE_SITE);
+  let url: URL;
+  try {
+    url = new URL(image, ARTICLE_SITE);
+  } catch {
+    return undefined;
+  }
   if (url.protocol !== "https:") return undefined;
   if (url.pathname.includes("/storage/v1/object/public/")) {
     url.pathname = url.pathname.replace(
@@ -45,15 +50,44 @@ const plainText = (value: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+/** Bound search snippets without splitting a word when a boundary is available. */
+export function shortenSeoText(value: string, limit: number): string {
+  const text = plainText(value);
+  if (text.length <= limit) return text;
+  const slice = text.slice(0, limit - 1);
+  const boundary = slice.lastIndexOf(" ");
+  return `${(boundary > 0 ? slice.slice(0, boundary) : slice).trimEnd()}…`;
+}
+
+export function articleSeoTitle(value: string, mediaKind?: string | null) {
+  const label =
+    mediaKind === "video"
+      ? "Video"
+      : mediaKind === "audio"
+        ? "Audio"
+        : mediaKind === "image"
+          ? "Infographic"
+          : mediaKind === "gif"
+            ? "Animation"
+            : null;
+  const text = plainText(value);
+  if (!label) return shortenSeoText(text, 60);
+  const base = text
+    .replace(/^(Video|Audio|Infographic|Animation):\s*/i, "")
+    .replace(/\s*[—–-]\s*SERNET (Video|Audio|Infographic|Animation)$/i, "");
+  return `${label}: ${shortenSeoText(base, 60 - label.length - 2)}`;
+}
+
 export function articleSeo(article: ArticleMetadataRow) {
   const rawTitle = plainText(
     article.meta_title?.trim() ||
       `${article.title} | SERNET Financial Services`,
   );
-  const title = rawTitle.length > 60 ? `${rawTitle.slice(0, 57)}…` : rawTitle;
-  const description = plainText(
+  const title = articleSeoTitle(rawTitle, article.media_kind);
+  const description = shortenSeoText(
     article.meta_description?.trim() || article.excerpt || article.title,
-  ).slice(0, 160);
+    160,
+  );
   const url = `${ARTICLE_SITE}${articlePath(article.id, article.content_type)}`;
   const rawImage =
     article.thumbnail_url ||
@@ -82,7 +116,15 @@ export function articleStructuredData(article: ArticleMetadataRow) {
       ? { dateModified: isoDate(article.updated_at) || published }
       : {}),
     author: article.author
-      ? { "@type": "Person", name: article.author }
+      ? {
+          "@type":
+            /sernet|research desk|editorial|\bteam\b|\bltd\b|\blimited\b/i.test(
+              article.author,
+            )
+              ? "Organization"
+              : "Person",
+          name: article.author,
+        }
       : { "@type": "Organization", name: "SERNET Financial Services" },
     publisher: {
       "@type": "Organization",

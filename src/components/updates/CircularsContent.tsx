@@ -320,7 +320,7 @@ export const CircularsContent = () => {
                   <Link
                     to={`/updates/circulars/${item.internalId}`}
                     className="self-center shrink-0 p-2 rounded-full hover:bg-muted transition-colors"
-                    aria-label="Read more"
+                    aria-label={`Read circular: ${item.title}`}
                   >
                     <ArrowRight className="w-4 h-4 text-muted-foreground" />
                   </Link>
@@ -330,7 +330,7 @@ export const CircularsContent = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="self-center shrink-0 p-2 rounded-full hover:bg-muted transition-colors"
-                    aria-label="Open circular"
+                    aria-label={`Open circular: ${item.title}`}
                   >
                     <ExternalLink className="w-4 h-4 text-muted-foreground" />
                   </a>

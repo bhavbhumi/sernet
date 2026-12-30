@@ -197,9 +197,10 @@ function AwarenessCard({
         <div className="flex items-center justify-between pt-3 border-t border-border/40">
           <Link
             to={`/insights/articles/${article.id}`}
+            aria-label={`Read article: ${article.title}`}
             className="flex items-center gap-1 text-primary text-sm font-medium hover:underline"
           >
-            Read more <ArrowRight className="h-4 w-4" />
+            Read article <ArrowRight className="h-4 w-4" />
           </Link>
           <div className="flex items-center gap-3">
             <button

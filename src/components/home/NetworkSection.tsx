@@ -247,7 +247,7 @@ export const NetworkSection = () => {
                     to={`/network?tab=${card.tab}`}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-primary mt-3"
                   >
-                    Learn more
+                    Explore {card.title.toLowerCase()}
                     <ArrowRight className="w-3 h-3" />
                   </Link>
                 </motion.div>
