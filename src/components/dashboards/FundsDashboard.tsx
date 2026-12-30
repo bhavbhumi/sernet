@@ -847,8 +847,8 @@ function DevelopmentCard({
   search: { tab: string; dimension?: string; view?: string; chart?: string };
 }) {
   return (
-    <article className="rounded-md border border-border bg-muted/20 p-4">
-      <h3 className="text-sm font-semibold">{title}</h3>
+    <article className="editorial-card rounded-md p-4">
+      <h3 className="editorial-card-title text-sm font-semibold">{title}</h3>
       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
         {children}
       </p>
