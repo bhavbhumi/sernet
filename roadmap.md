@@ -11,9 +11,14 @@
 - [x] Import 456 verified observations: 432 AMFI subcategory rows, 14 GDP/GVA rows and 10 October 2026 trade rows, preserving metric/period uniqueness and source evidence
 - [x] Add Funds subcategory AUM/net-flow/folios history, responsive desktop/mobile presentation and calculation coverage; leave SWP/STP and unsupported measures pending
 - [x] Management approved the single weekly App Workflow on 30 December 2026
-- [ ] Implement source registry, deterministic collectors, private reconciliation/audit and admin review
-- [ ] Schedule Mondays 09:00 UTC, verify supported collectors, publish and confirm scheduling
-- [ ] Produce an exact coverage/replacement report; retain unsupported sources as pending
+- [x] Implement the source registry, deterministic official collectors, private reconciliation/audit and administrator review
+- [x] Supervised initial reconciliation: 412 observations checked, 74 new verified history rows public, 300 unchanged, 38 source/precision revisions held; no articles archived
+- [x] Verify 388 full-suite tests plus the future-year comparison test, rollback-only permissions/reconciliation tests, admin desktop/phone review and source parsers; independent review clean
+- [x] Declare one Monday 09:00 UTC workflow (starts by 09:05 UTC); manifests generated
+- [ ] Publish the workflow and confirm its registered live schedule
+- [ ] First workflow-engine test waits for the initial workflow save; supervised source reconciliation was direct, not an engine run
+- [x] Save the implementation/source-holds report and exact 167-article inventory; full-text equivalence remains unverified
+- [ ] Uncertified OEA/CGA, complete FPI/F&O/BSE/OIS/portfolio/SWP-STP coverage and deployed source access remain pending official evidence or access; preserve current verified data
 - [ ] Produce a post-by-post replacement report for the 167 statistical articles and request separate archiving approval only after the dashboards match their latest periods
 
 ## Dashboard label review

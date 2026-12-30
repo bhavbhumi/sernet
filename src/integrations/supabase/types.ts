@@ -1729,6 +1729,42 @@ export type Database = {
           },
         ]
       }
+      dashboard_collection_release_dates: {
+        Row: {
+          evidence_url: string
+          period_end: string
+          release_date: string
+          review_note: string
+          reviewed_by: string
+          source_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          evidence_url: string
+          period_end: string
+          release_date: string
+          review_note: string
+          reviewed_by?: string
+          source_id: string
+        }
+        Update: {
+          evidence_url?: string
+          period_end?: string
+          release_date?: string
+          review_note?: string
+          reviewed_by?: string
+          source_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dashboard_collection_release_dates_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_collection_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       dashboard_collection_runs: {
         Row: {
           completed_at: string | null
@@ -1785,6 +1821,22 @@ export type Database = {
           last_modified?: string | null
           status?: string
           title?: string
+        }
+        Relationships: []
+      }
+      dashboard_initial_collection_staging: {
+        Row: {
+          payload: NonNullable<Json>
+          source_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          payload: NonNullable<Json>
+          source_id: string
+        }
+        Update: {
+          payload?: NonNullable<Json>
+          source_id?: string
         }
         Relationships: []
       }
@@ -5946,6 +5998,10 @@ export type Database = {
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       portal_access_status: { Args: Record<PropertyKey, never>; Returns: Json }
+      prune_dashboard_collection_audits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       reconcile_dashboard_batch: {
         Args: { _rows: Json; _run: string; _source: string }
         Returns: Json

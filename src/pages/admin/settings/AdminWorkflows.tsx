@@ -1,3 +1,4 @@
+import { DashboardCollectionReview } from "@/components/admin/DashboardCollectionReview";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -242,6 +243,9 @@ export const WorkflowsContent = () => {
           <TabsTrigger value="rules">
             <Zap className="h-4 w-4 mr-1" />
             Rules
+          </TabsTrigger>
+          <TabsTrigger value="dashboard-collection">
+            Dashboard collection
           </TabsTrigger>
           <TabsTrigger value="logs">
             <History className="h-4 w-4 mr-1" />
@@ -684,6 +688,9 @@ export const WorkflowsContent = () => {
           </Card>
         </TabsContent>
 
+        <TabsContent value="dashboard-collection">
+          <DashboardCollectionReview />
+        </TabsContent>
         <TabsContent value="logs">
           <Card>
             <CardHeader>

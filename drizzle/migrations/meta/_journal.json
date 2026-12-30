@@ -477,6 +477,34 @@
       "when": 1798616549932,
       "tag": "0067_dashboard_collection_reconciliation",
       "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1798616911737,
+      "tag": "0068_dashboard_collection_source_dates",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1798617166790,
+      "tag": "0069_dashboard_pdf_source_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1798617307779,
+      "tag": "0070_dashboard_initial_collection_staging",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1798617420399,
+      "tag": "0071_dashboard_metadata_revision_review",
+      "breakpoints": true
     }
   ]
 }

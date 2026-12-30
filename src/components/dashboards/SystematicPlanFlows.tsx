@@ -16,7 +16,7 @@ const plans = [
     description:
       "Periodic contributions buy units at the applicable NAV. SIP is an investing method, not a separate fund category or a guaranteed return.",
     status:
-      "Verified monthly data below: contributions, AUM and account activity · Apr–Nov 2026.",
+      "Verified monthly data below: contributions, AUM and account activity. Reporting periods appear with each chart and source table.",
     source: "https://www.amfiindia.com/mutual-fund",
     sourceLabel: "AMFI · SIP data",
   },

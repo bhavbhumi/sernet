@@ -5,6 +5,7 @@ import {
   marketView,
   marketViews,
   marketComparison,
+  comparisonMonthStart,
 } from "./marketsWorkspace";
 import type { MacroObservation } from "./macroDashboard";
 const row = (
@@ -25,6 +26,17 @@ const row = (
   note: "",
 });
 describe("Markets V2 workspace safeguards", () => {
+  it("rolls the month comparison into a new year without using unrelated asset dates", () => {
+    const rows = [
+      row("market_nifty50", 100, "2027-01-29"),
+      row("market_sensex", 200, "2027-01-29"),
+      row("market_gold", 300, "2027-02-28"),
+    ];
+    expect(
+      comparisonMonthStart(rows, ["market_nifty50", "market_sensex"]),
+    ).toBe("2027-01-01");
+    expect(comparisonMonthStart([], ["market_nifty50"])).toBe("");
+  });
   it("validates asset and nested view without affecting legacy asset links", () => {
     expect(marketAsset("equity-markets")).toBe("equity");
     expect(marketAsset("other")).toBeNull();

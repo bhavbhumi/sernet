@@ -45,6 +45,18 @@ export const marketViews = {
   ],
 } as const;
 export type MarketAsset = keyof typeof marketViews;
+/** Use the selected verified series, not a fixed calendar month or unrelated asset. */
+export function comparisonMonthStart(
+  rows: MacroObservation[],
+  metrics: string[],
+) {
+  const latest = rows
+    .filter((row) => metrics.includes(row.metric))
+    .map((row) => row.period_end)
+    .sort()
+    .at(-1);
+  return latest ? `${latest.slice(0, 7)}-01` : "";
+}
 export function marketAsset(value: string | undefined): MarketAsset | null {
   const legacy: Record<string, MarketAsset> = {
     "equity-markets": "equity",

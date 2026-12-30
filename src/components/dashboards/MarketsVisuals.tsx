@@ -724,6 +724,12 @@ export function YieldCurve({ rows }: { rows: MacroObservation[] }) {
   );
 }
 export function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
+  const dates = rows
+    .filter((row) => sectorMetrics.some((metric) => metric === row.metric))
+    .map((row) => row.period_end)
+    .sort();
+  const first = dates[0];
+  const last = dates.at(-1);
   return (
     <div className="mt-4">
       <div className="flex flex-wrap justify-between gap-2">
@@ -731,7 +737,9 @@ export function SectorHeatmap({ rows }: { rows: MacroObservation[] }) {
           Sector performance · quarter heat map
         </h4>
         <span className="text-[11px] text-muted-foreground">
-          01 Oct → 24 Dec 2026
+          {first && last
+            ? `${dashboardFullDate(first)} → ${dashboardFullDate(last)}`
+            : "Verified history pending"}
         </span>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">

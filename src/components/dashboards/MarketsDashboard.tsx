@@ -14,6 +14,7 @@ import {
   marketContext,
   marketComparison,
   comparisonGroups,
+  comparisonMonthStart,
   type MarketAsset,
 } from "@/lib/marketsWorkspace";
 import {
@@ -173,7 +174,8 @@ export function MarketsDashboard() {
     .filter((m) =>
       (comparisonGroups[mode] as readonly string[]).includes(m),
     ) ?? [...comparisonGroups[mode]];
-  const since = search.period === "month" ? "2026-12-01" : "";
+  const since =
+    search.period === "month" ? comparisonMonthStart(rows, compareMetrics) : "";
   const compared = marketComparison(rows, mode, compareMetrics, since);
   const link = (dimension: string, view = "Overview", chart?: string) => ({
     tab: "markets",
