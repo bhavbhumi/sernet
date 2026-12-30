@@ -889,4 +889,6 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Correct Hindi UDGAM and unclaimed-money wording; deliver both illustrated portrait v2 videos with exact five-second opening-logo/dedicated-outro treatment
 - [x] Prepare and present two distinct instrumental tracks; mix piano for senior care and plucked tones for forgotten assets, with speech dominant and music lowered during narration
 - [x] Video agents inspected sampled scenes, measured captions, branding and automated pronunciation transcriptions; both MP4 durations verified locally. Articles verified at 320/390/905/1280px with all eight inline images decoded, preserved covers, anonymous 404s and 11 renderer tests passing
-- [ ] Management listening/review remains pending, especially senior-care “वय” near 34 seconds and natural voice/music balance; keep articles Draft and videos unpublished until explicit approval
+- [x] Management reviewed both illustrated videos and approved them; both articles published
+- [x] Publish both v2 videos as Watch companions of their articles, with chapter lists, embedded-caption markers, covers and educational disclaimers
+- [x] Verify Read article / Watch video tabs on both articles in preview and on sernetindia.com, with each video playing to its full duration and no duplicate caption track
