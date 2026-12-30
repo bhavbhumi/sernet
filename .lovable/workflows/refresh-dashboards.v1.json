@@ -9,27 +9,7 @@
     "properties": {},
     "type": "object"
   },
-  "triggers": [
-    {
-      "id": "refresh-dashboards-weekly",
-      "schedule": {
-        "cadence": {
-          "weekly": {
-            "days": [
-              "WORKFLOW_MANIFEST_WEEKDAY_V1_MONDAY"
-            ],
-            "hours": [
-              9
-            ]
-          }
-        },
-        "timeZone": "UTC",
-        "enabled": true,
-        "overlapPolicy": "skip",
-        "input": {}
-      }
-    }
-  ],
+  "triggers": [],
   "graph": {
     "source": "inferred",
     "scope": "handler",
@@ -109,6 +89,6 @@
     ],
     "diagnostics": []
   },
-  "current": true,
+  "current": false,
   "routePath": "/api/workflows"
 }

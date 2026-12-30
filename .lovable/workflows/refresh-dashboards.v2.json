@@ -1,0 +1,114 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.1",
+  "workflowId": "refresh-dashboards",
+  "description": "Collects official Macro, Markets and Funds releases, publishes reconciled observations and holds conflicting or uncertified data for administrator review. Never archives articles.",
+  "workflowVersion": "v2",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {},
+    "type": "object"
+  },
+  "triggers": [
+    {
+      "id": "refresh-dashboards-weekly",
+      "schedule": {
+        "cadence": {
+          "weekly": {
+            "days": [
+              "WORKFLOW_MANIFEST_WEEKDAY_V1_MONDAY"
+            ],
+            "hours": [
+              9
+            ]
+          }
+        },
+        "timeZone": "UTC",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "collection-id",
+        "uuid": {
+          "stepId": "collection-id",
+          "description": "Assigns one stable identifier to this collection and its audit."
+        }
+      },
+      {
+        "id": "node-1",
+        "label": "Load official sources",
+        "step": {
+          "stepId": "load-sources",
+          "description": "Loads the approved Macro, Markets and Funds source registry and starts a private collection audit.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false
+          }
+        }
+      },
+      {
+        "id": "node-2",
+        "label": "Official dashboard sources",
+        "loop": {
+          "groupId": "official-sources",
+          "step": {
+            "stepIdTemplate": "collect-{sourceId}",
+            "description": "Checks one approved official source and reconciles its dated figures.\n- Publishes only complete, source-backed observations with verified units and dates.\n- Holds conflicting stored values for administrator review and preserves the published original.\n- Never guesses missing values, publication dates, incomplete weekly totals or unavailable SWP/STP statistics.\n- Checks six DSP/PPFAS schemes using original monthly disclosures; stores domestic equity quantities and NAV weights, never whole-industry trade claims.\n- Holds changed portfolio snapshots privately without overwriting published history.\n- Retains source failures in the private audit; does not archive articles.",
+            "executionPolicy": {
+              "maxAttempts": 2,
+              "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+              "retryBaseMs": 1000,
+              "hasCustomShouldRetry": false,
+              "timeoutMs": 120000
+            }
+          }
+        }
+      },
+      {
+        "id": "node-3",
+        "label": "Verify public dashboards",
+        "step": {
+          "stepId": "verify-and-report",
+          "description": "Checks the public dashboard views and records inserted, unchanged, held, pending and failed counts.\n- Keeps source and revision evidence private to administrators.\n- Retains ninety days of routine run audits and preserves audits associated with review candidates.\n- Publishes no articles and archives nothing.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "node-0",
+        "target": "node-1",
+        "order": {}
+      },
+      {
+        "source": "node-1",
+        "target": "node-2",
+        "order": {}
+      },
+      {
+        "source": "node-2",
+        "target": "node-3",
+        "order": {}
+      }
+    ],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
