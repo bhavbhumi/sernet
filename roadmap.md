@@ -924,8 +924,8 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Insert as Draft with cover and inline images verified HTTP 200; editor review at desktop width confirms title, format, subject, category, author, status and body
 - [x] Render the 5:30 Hindi-narrated, English-subtitled v2 review with five-second logo opening, dedicated five-second branded ending and ducked music; corrected spoken ₹11,467, clearer inheritance headline and Beat 4 opening; full decode and frame review pass. Native-speaker listening and specialist tax review remain unverified; not published
 - [ ] Publish article and video only on separate management approval
-- [ ] Revise for portrait phones, quicker narration/transitions and small opening logo overlay; retain dedicated full-screen outro and review-only status
+- [x] Portrait v3 completed: 1080×1920, 4:14.8, pitch-preserving faster narration, retimed subtitles, painted family scenes, first-five-second logo overlay and separate five-second outro; full decode and scene/transition review pass. Native-Hindi listening and specialist release review remain outstanding
 - [x] Verify mobile direct staff-review link at 402×725 using temporary administrator: Draft badge, taxation section, six decoded images, no dialog overflow, close and reload pass; public article access remains published-only
 - [x] Replace the rejected cover with painted Indian senior-couple artwork and insert three contextual family/consultation illustrations alongside existing charts; preserve Draft and article wording
 - [x] Revised article checked at 402×725: new cover and eight inline images decode, tax section retained, no dialog overflow, close/reload pass; shared private review link
-- [ ] Share revised portrait video for review when rendering finishes; no publication approved
+- [x] Share revised portrait video for review; no publication approved
