@@ -10,7 +10,10 @@
 - [x] Save the source-led data-collection plan for management approval; no scheduled workflow enabled
 - [x] Import 456 verified observations: 432 AMFI subcategory rows, 14 GDP/GVA rows and 10 October 2026 trade rows, preserving metric/period uniqueness and source evidence
 - [x] Add Funds subcategory AUM/net-flow/folios history, responsive desktop/mobile presentation and calculation coverage; leave SWP/STP and unsupported measures pending
-- [ ] Await management approval before implementing the proposed single weekly App Workflow
+- [x] Management approved the single weekly App Workflow on 30 December 2026
+- [ ] Implement source registry, deterministic collectors, private reconciliation/audit and admin review
+- [ ] Schedule Mondays 09:00 UTC, verify supported collectors, publish and confirm scheduling
+- [ ] Produce an exact coverage/replacement report; retain unsupported sources as pending
 - [ ] Produce a post-by-post replacement report for the 167 statistical articles and request separate archiving approval only after the dashboards match their latest periods
 
 ## Dashboard label review
