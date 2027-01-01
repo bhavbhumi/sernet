@@ -1,5 +1,11 @@
 # Roadmap
 
+## REITs and InvITs approved publication
+
+- [x] Publish the approved illustrated article without changing its text, cover or quadrant SWOT
+- [x] Upload the approved portrait Hindi video and English caption download; publish as an explicit companion with embedded-subtitle protection
+- [x] Verify anonymous article/image access and 1080×1920 video playback on preview desktop and published phone-sized screens; real-device audio listening remains outside this check
+
 ## Investor safety: stock stories, manipulation and recovery
 
 - [x] Verify the linked public post and select historical regulatory findings versus current Cupid risk signals
