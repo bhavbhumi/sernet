@@ -1,5 +1,13 @@
 # Roadmap
 
+## Investor safety: stock stories, manipulation and recovery
+
+- [x] Verify the linked public post and select historical regulatory findings versus current Cupid risk signals
+- [ ] Create a detailed original illustrated article with checked charts, source links, regulation and recovery safeguards
+- [ ] Save as an unpublished Insights draft and provide a mobile-readable review copy
+- [ ] Check images, calculations, mobile/desktop reading and draft exclusion
+- [ ] Publication and any video production wait for management review and separate approval
+
 ## Public listings and relevant backlinks
 
 - [x] Connect Google Business Profile for one-off review; account discovery works but the connected account has no managed locations
