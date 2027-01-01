@@ -3,9 +3,9 @@
 ## Investor safety: stock stories, manipulation and recovery
 
 - [x] Verify the linked public post and select historical regulatory findings versus current Cupid risk signals
-- [ ] Create a detailed original illustrated article with checked charts, source links, regulation and recovery safeguards
-- [ ] Save as an unpublished Insights draft and provide a mobile-readable review copy
-- [ ] Check images, calculations, mobile/desktop reading and draft exclusion
+- [x] Create a 4,062-word original story with painted cover, three contextual illustrations and seven evidence/decision charts; qualified current Cupid prices and claims
+- [x] Save Draft 0bd83b82-2d0b-4838-be7c-7d8ee9305987 with metadata and In review editorial state; save Markdown and mobile-readable HTML review copies
+- [x] Check six arithmetic relationships, all eleven images, authorized 1280×1800 / 402×874 reading and anonymous article exclusion; no overflow or runtime errors; temporary admin permission removed
 - [ ] Publication and any video production wait for management review and separate approval
 
 ## Public listings and relevant backlinks
