@@ -59,15 +59,21 @@ const menuSections: { titleKey: string; links: MenuLink[] }[] = [
   {
     titleKey: "menu.resources",
     links: [
-      { name: "Dashboards", href: "/dashboards", external: false, isNew: true },
       { nameKey: "menu.calculators", href: "/calculators", external: false },
       { nameKey: "menu.calendars", href: "/calendars", external: false },
+      { nameKey: "menu.toolkits", href: "/toolkits", external: false },
       { nameKey: "menu.downloads", href: "/downloads", external: false },
     ],
   },
   {
     titleKey: "menu.updates",
     links: [
+      {
+        nameKey: "menu.dataSense",
+        href: "/dashboards",
+        external: false,
+        isNew: true,
+      },
       { nameKey: "menu.news", href: "/updates?tab=News", external: false },
       {
         nameKey: "menu.circulars",

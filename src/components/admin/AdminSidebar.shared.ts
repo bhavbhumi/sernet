@@ -246,6 +246,11 @@ export const departmentGroups: DepartmentGroup[] = [
             href: R.marketing.resources.calculators,
           },
           {
+            label: "Toolkits",
+            icon: BookMarked,
+            href: R.marketing.resources.toolkits,
+          },
+          {
             label: "Downloads",
             icon: Download,
             href: R.marketing.resources.downloads,

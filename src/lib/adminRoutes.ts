@@ -17,6 +17,7 @@ export const ADMIN_ROUTES = {
     resources: {
       downloads: "/admin/marketing/resources/downloads",
       calculators: "/admin/marketing/resources/calculators",
+      toolkits: "/admin/marketing/resources/toolkits",
     },
     content: {
       posts: "/admin/marketing/content/posts",

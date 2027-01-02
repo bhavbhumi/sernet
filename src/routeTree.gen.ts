@@ -65,6 +65,8 @@ import { Route as TickFundsIndexRouteImport } from './routes/tick-funds/index'
 import { Route as TickFundsSplatRouteImport } from './routes/tick-funds/$'
 import { Route as TickfundsIndexRouteImport } from './routes/tickfunds/index'
 import { Route as TickfundsSplatRouteImport } from './routes/tickfunds/$'
+import { Route as ToolkitsIndexRouteImport } from './routes/toolkits/index'
+import { Route as ToolkitsSlugRouteImport } from './routes/toolkits/$slug'
 import { Route as UpdatesIndexRouteImport } from './routes/updates/index'
 import { Route as AdminAccountsBankAccountsRouteImport } from './routes/admin/accounts/bank-accounts'
 import { Route as AdminAccountsCommissionClaimsRouteImport } from './routes/admin/accounts/commission-claims'
@@ -145,6 +147,7 @@ import { Route as AdminMarketingEngagementSurveysRouteImport } from './routes/ad
 import { Route as AdminMarketingEngagementTicketFeedbackRouteImport } from './routes/admin/marketing/engagement/ticket-feedback'
 import { Route as AdminMarketingResourcesCalculatorsRouteImport } from './routes/admin/marketing/resources/calculators'
 import { Route as AdminMarketingResourcesDownloadsRouteImport } from './routes/admin/marketing/resources/downloads'
+import { Route as AdminMarketingResourcesToolkitsRouteImport } from './routes/admin/marketing/resources/toolkits'
 import { Route as AdminMarketingSiteMediaRouteImport } from './routes/admin/marketing/site/media'
 import { Route as AdminMarketingSitePagesRouteImport } from './routes/admin/marketing/site/pages'
 import { Route as AdminMarketingSiteSeoRouteImport } from './routes/admin/marketing/site/seo'
@@ -159,6 +162,7 @@ import { Route as AdminSalesCrmPipelineConfigRouteImport } from './routes/admin/
 import { Route as AdminSupportTicketsIndexRouteImport } from './routes/admin/support/tickets/index'
 import { Route as AdminSupportTicketsIdRouteImport } from './routes/admin/support/tickets/$id'
 import { Route as ApiPublicSupportDocumentsIdRouteImport } from './routes/api/public/support-documents/$id'
+import { Route as ApiToolkitsSlugFileRouteImport } from './routes/api/toolkits/$slug/file'
 import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -440,6 +444,16 @@ const TickfundsIndexRoute = TickfundsIndexRouteImport.update({
 const TickfundsSplatRoute = TickfundsSplatRouteImport.update({
   id: '/tickfunds/$',
   path: '/tickfunds/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolkitsIndexRoute = ToolkitsIndexRouteImport.update({
+  id: '/toolkits/',
+  path: '/toolkits/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolkitsSlugRoute = ToolkitsSlugRouteImport.update({
+  id: '/toolkits/$slug',
+  path: '/toolkits/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UpdatesIndexRoute = UpdatesIndexRouteImport.update({
@@ -880,6 +894,12 @@ const AdminMarketingResourcesDownloadsRoute =
     path: '/admin/marketing/resources/downloads',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AdminMarketingResourcesToolkitsRoute =
+  AdminMarketingResourcesToolkitsRouteImport.update({
+    id: '/admin/marketing/resources/toolkits',
+    path: '/admin/marketing/resources/toolkits',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminMarketingSiteMediaRoute = AdminMarketingSiteMediaRouteImport.update({
   id: '/admin/marketing/site/media',
   path: '/admin/marketing/site/media',
@@ -956,6 +976,11 @@ const ApiPublicSupportDocumentsIdRoute =
     path: '/api/public/support-documents/$id',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiToolkitsSlugFileRoute = ApiToolkitsSlugFileRouteImport.update({
+  id: '/api/toolkits/$slug/file',
+  path: '/api/toolkits/$slug/file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWorkflowsWorkflowIdStepsRoute =
   ApiWorkflowsWorkflowIdStepsRouteImport.update({
     id: '/api/workflows/$workflowId/steps',
@@ -1017,6 +1042,7 @@ export interface FileRoutesByFullPath {
   '/support/$productSlug': typeof SupportProductSlugRoute
   '/tick-funds/$': typeof TickFundsSplatRoute
   '/tickfunds/$': typeof TickfundsSplatRoute
+  '/toolkits/$slug': typeof ToolkitsSlugRoute
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/calculators/': typeof CalculatorsIndexRoute
@@ -1026,6 +1052,7 @@ export interface FileRoutesByFullPath {
   '/support/': typeof SupportIndexRoute
   '/tick-funds/': typeof TickFundsIndexRoute
   '/tickfunds/': typeof TickfundsIndexRoute
+  '/toolkits/': typeof ToolkitsIndexRoute
   '/updates/': typeof UpdatesIndexRoute
   '/admin/accounts/bank-accounts': typeof AdminAccountsBankAccountsRoute
   '/admin/accounts/commission-claims': typeof AdminAccountsCommissionClaimsRoute
@@ -1104,6 +1131,7 @@ export interface FileRoutesByFullPath {
   '/admin/marketing/engagement/ticket-feedback': typeof AdminMarketingEngagementTicketFeedbackRoute
   '/admin/marketing/resources/calculators': typeof AdminMarketingResourcesCalculatorsRoute
   '/admin/marketing/resources/downloads': typeof AdminMarketingResourcesDownloadsRoute
+  '/admin/marketing/resources/toolkits': typeof AdminMarketingResourcesToolkitsRoute
   '/admin/marketing/site/media': typeof AdminMarketingSiteMediaRoute
   '/admin/marketing/site/pages': typeof AdminMarketingSitePagesRoute
   '/admin/marketing/site/seo': typeof AdminMarketingSiteSeoRoute
@@ -1117,6 +1145,7 @@ export interface FileRoutesByFullPath {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/admin/hr/attendance/': typeof AdminHrAttendanceIndexRoute
@@ -1171,6 +1200,7 @@ export interface FileRoutesByTo {
   '/support/$productSlug': typeof SupportProductSlugRoute
   '/tick-funds/$': typeof TickFundsSplatRoute
   '/tickfunds/$': typeof TickfundsSplatRoute
+  '/toolkits/$slug': typeof ToolkitsSlugRoute
   '/about': typeof AboutIndexRoute
   '/admin': typeof AdminIndexRoute
   '/calculators': typeof CalculatorsIndexRoute
@@ -1180,6 +1210,7 @@ export interface FileRoutesByTo {
   '/support': typeof SupportIndexRoute
   '/tick-funds': typeof TickFundsIndexRoute
   '/tickfunds': typeof TickfundsIndexRoute
+  '/toolkits': typeof ToolkitsIndexRoute
   '/updates': typeof UpdatesIndexRoute
   '/admin/accounts/bank-accounts': typeof AdminAccountsBankAccountsRoute
   '/admin/accounts/commission-claims': typeof AdminAccountsCommissionClaimsRoute
@@ -1258,6 +1289,7 @@ export interface FileRoutesByTo {
   '/admin/marketing/engagement/ticket-feedback': typeof AdminMarketingEngagementTicketFeedbackRoute
   '/admin/marketing/resources/calculators': typeof AdminMarketingResourcesCalculatorsRoute
   '/admin/marketing/resources/downloads': typeof AdminMarketingResourcesDownloadsRoute
+  '/admin/marketing/resources/toolkits': typeof AdminMarketingResourcesToolkitsRoute
   '/admin/marketing/site/media': typeof AdminMarketingSiteMediaRoute
   '/admin/marketing/site/pages': typeof AdminMarketingSitePagesRoute
   '/admin/marketing/site/seo': typeof AdminMarketingSiteSeoRoute
@@ -1271,6 +1303,7 @@ export interface FileRoutesByTo {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/admin/hr/attendance': typeof AdminHrAttendanceIndexRoute
@@ -1326,6 +1359,7 @@ export interface FileRoutesById {
   '/support/$productSlug': typeof SupportProductSlugRoute
   '/tick-funds/$': typeof TickFundsSplatRoute
   '/tickfunds/$': typeof TickfundsSplatRoute
+  '/toolkits/$slug': typeof ToolkitsSlugRoute
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/calculators/': typeof CalculatorsIndexRoute
@@ -1335,6 +1369,7 @@ export interface FileRoutesById {
   '/support/': typeof SupportIndexRoute
   '/tick-funds/': typeof TickFundsIndexRoute
   '/tickfunds/': typeof TickfundsIndexRoute
+  '/toolkits/': typeof ToolkitsIndexRoute
   '/updates/': typeof UpdatesIndexRoute
   '/admin/accounts/bank-accounts': typeof AdminAccountsBankAccountsRoute
   '/admin/accounts/commission-claims': typeof AdminAccountsCommissionClaimsRoute
@@ -1413,6 +1448,7 @@ export interface FileRoutesById {
   '/admin/marketing/engagement/ticket-feedback': typeof AdminMarketingEngagementTicketFeedbackRoute
   '/admin/marketing/resources/calculators': typeof AdminMarketingResourcesCalculatorsRoute
   '/admin/marketing/resources/downloads': typeof AdminMarketingResourcesDownloadsRoute
+  '/admin/marketing/resources/toolkits': typeof AdminMarketingResourcesToolkitsRoute
   '/admin/marketing/site/media': typeof AdminMarketingSiteMediaRoute
   '/admin/marketing/site/pages': typeof AdminMarketingSitePagesRoute
   '/admin/marketing/site/seo': typeof AdminMarketingSiteSeoRoute
@@ -1426,6 +1462,7 @@ export interface FileRoutesById {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/admin/hr/attendance/': typeof AdminHrAttendanceIndexRoute
@@ -1482,6 +1519,7 @@ export interface FileRouteTypes {
     | '/support/$productSlug'
     | '/tick-funds/$'
     | '/tickfunds/$'
+    | '/toolkits/$slug'
     | '/about/'
     | '/admin/'
     | '/calculators/'
@@ -1491,6 +1529,7 @@ export interface FileRouteTypes {
     | '/support/'
     | '/tick-funds/'
     | '/tickfunds/'
+    | '/toolkits/'
     | '/updates/'
     | '/admin/accounts/bank-accounts'
     | '/admin/accounts/commission-claims'
@@ -1569,6 +1608,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/engagement/ticket-feedback'
     | '/admin/marketing/resources/calculators'
     | '/admin/marketing/resources/downloads'
+    | '/admin/marketing/resources/toolkits'
     | '/admin/marketing/site/media'
     | '/admin/marketing/site/pages'
     | '/admin/marketing/site/seo'
@@ -1582,6 +1622,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/toolkits/$slug/file'
     | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
     | '/admin/hr/attendance/'
@@ -1636,6 +1677,7 @@ export interface FileRouteTypes {
     | '/support/$productSlug'
     | '/tick-funds/$'
     | '/tickfunds/$'
+    | '/toolkits/$slug'
     | '/about'
     | '/admin'
     | '/calculators'
@@ -1645,6 +1687,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/tick-funds'
     | '/tickfunds'
+    | '/toolkits'
     | '/updates'
     | '/admin/accounts/bank-accounts'
     | '/admin/accounts/commission-claims'
@@ -1723,6 +1766,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/engagement/ticket-feedback'
     | '/admin/marketing/resources/calculators'
     | '/admin/marketing/resources/downloads'
+    | '/admin/marketing/resources/toolkits'
     | '/admin/marketing/site/media'
     | '/admin/marketing/site/pages'
     | '/admin/marketing/site/seo'
@@ -1736,6 +1780,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/toolkits/$slug/file'
     | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
     | '/admin/hr/attendance'
@@ -1790,6 +1835,7 @@ export interface FileRouteTypes {
     | '/support/$productSlug'
     | '/tick-funds/$'
     | '/tickfunds/$'
+    | '/toolkits/$slug'
     | '/about/'
     | '/admin/'
     | '/calculators/'
@@ -1799,6 +1845,7 @@ export interface FileRouteTypes {
     | '/support/'
     | '/tick-funds/'
     | '/tickfunds/'
+    | '/toolkits/'
     | '/updates/'
     | '/admin/accounts/bank-accounts'
     | '/admin/accounts/commission-claims'
@@ -1877,6 +1924,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/engagement/ticket-feedback'
     | '/admin/marketing/resources/calculators'
     | '/admin/marketing/resources/downloads'
+    | '/admin/marketing/resources/toolkits'
     | '/admin/marketing/site/media'
     | '/admin/marketing/site/pages'
     | '/admin/marketing/site/seo'
@@ -1890,6 +1938,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/toolkits/$slug/file'
     | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
     | '/admin/hr/attendance/'
@@ -1945,6 +1994,7 @@ export interface RootRouteChildren {
   SupportProductSlugRoute: typeof SupportProductSlugRoute
   TickFundsSplatRoute: typeof TickFundsSplatRoute
   TickfundsSplatRoute: typeof TickfundsSplatRoute
+  ToolkitsSlugRoute: typeof ToolkitsSlugRoute
   AboutIndexRoute: typeof AboutIndexRoute
   AdminIndexRoute: typeof AdminIndexRoute
   CalculatorsIndexRoute: typeof CalculatorsIndexRoute
@@ -1954,6 +2004,7 @@ export interface RootRouteChildren {
   SupportIndexRoute: typeof SupportIndexRoute
   TickFundsIndexRoute: typeof TickFundsIndexRoute
   TickfundsIndexRoute: typeof TickfundsIndexRoute
+  ToolkitsIndexRoute: typeof ToolkitsIndexRoute
   UpdatesIndexRoute: typeof UpdatesIndexRoute
   AdminAccountsBankAccountsRoute: typeof AdminAccountsBankAccountsRoute
   AdminAccountsCommissionClaimsRoute: typeof AdminAccountsCommissionClaimsRoute
@@ -2032,6 +2083,7 @@ export interface RootRouteChildren {
   AdminMarketingEngagementTicketFeedbackRoute: typeof AdminMarketingEngagementTicketFeedbackRoute
   AdminMarketingResourcesCalculatorsRoute: typeof AdminMarketingResourcesCalculatorsRoute
   AdminMarketingResourcesDownloadsRoute: typeof AdminMarketingResourcesDownloadsRoute
+  AdminMarketingResourcesToolkitsRoute: typeof AdminMarketingResourcesToolkitsRoute
   AdminMarketingSiteMediaRoute: typeof AdminMarketingSiteMediaRoute
   AdminMarketingSitePagesRoute: typeof AdminMarketingSitePagesRoute
   AdminMarketingSiteSeoRoute: typeof AdminMarketingSiteSeoRoute
@@ -2045,6 +2097,7 @@ export interface RootRouteChildren {
   AdminSalesCrmPipelineConfigRoute: typeof AdminSalesCrmPipelineConfigRoute
   AdminSupportTicketsIdRoute: typeof AdminSupportTicketsIdRoute
   ApiPublicSupportDocumentsIdRoute: typeof ApiPublicSupportDocumentsIdRoute
+  ApiToolkitsSlugFileRoute: typeof ApiToolkitsSlugFileRoute
   ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   AdminHrAttendanceIndexRoute: typeof AdminHrAttendanceIndexRoute
@@ -2444,6 +2497,20 @@ declare module '@tanstack/react-router' {
       path: '/tickfunds/$'
       fullPath: '/tickfunds/$'
       preLoaderRoute: typeof TickfundsSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/toolkits/': {
+      id: '/toolkits/'
+      path: '/toolkits'
+      fullPath: '/toolkits/'
+      preLoaderRoute: typeof ToolkitsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/toolkits/$slug': {
+      id: '/toolkits/$slug'
+      path: '/toolkits/$slug'
+      fullPath: '/toolkits/$slug'
+      preLoaderRoute: typeof ToolkitsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/updates/': {
@@ -3006,6 +3073,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminMarketingResourcesDownloadsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/marketing/resources/toolkits': {
+      id: '/admin/marketing/resources/toolkits'
+      path: '/admin/marketing/resources/toolkits'
+      fullPath: '/admin/marketing/resources/toolkits'
+      preLoaderRoute: typeof AdminMarketingResourcesToolkitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/marketing/site/media': {
       id: '/admin/marketing/site/media'
       path: '/admin/marketing/site/media'
@@ -3104,6 +3178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSupportDocumentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/toolkits/$slug/file': {
+      id: '/api/toolkits/$slug/file'
+      path: '/api/toolkits/$slug/file'
+      fullPath: '/api/toolkits/$slug/file'
+      preLoaderRoute: typeof ApiToolkitsSlugFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/workflows/$workflowId/steps': {
       id: '/api/workflows/$workflowId/steps'
       path: '/api/workflows/$workflowId/steps'
@@ -3169,6 +3250,7 @@ const rootRouteChildren: RootRouteChildren = {
   SupportProductSlugRoute: SupportProductSlugRoute,
   TickFundsSplatRoute: TickFundsSplatRoute,
   TickfundsSplatRoute: TickfundsSplatRoute,
+  ToolkitsSlugRoute: ToolkitsSlugRoute,
   AboutIndexRoute: AboutIndexRoute,
   AdminIndexRoute: AdminIndexRoute,
   CalculatorsIndexRoute: CalculatorsIndexRoute,
@@ -3178,6 +3260,7 @@ const rootRouteChildren: RootRouteChildren = {
   SupportIndexRoute: SupportIndexRoute,
   TickFundsIndexRoute: TickFundsIndexRoute,
   TickfundsIndexRoute: TickfundsIndexRoute,
+  ToolkitsIndexRoute: ToolkitsIndexRoute,
   UpdatesIndexRoute: UpdatesIndexRoute,
   AdminAccountsBankAccountsRoute: AdminAccountsBankAccountsRoute,
   AdminAccountsCommissionClaimsRoute: AdminAccountsCommissionClaimsRoute,
@@ -3263,6 +3346,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminMarketingResourcesCalculatorsRoute:
     AdminMarketingResourcesCalculatorsRoute,
   AdminMarketingResourcesDownloadsRoute: AdminMarketingResourcesDownloadsRoute,
+  AdminMarketingResourcesToolkitsRoute: AdminMarketingResourcesToolkitsRoute,
   AdminMarketingSiteMediaRoute: AdminMarketingSiteMediaRoute,
   AdminMarketingSitePagesRoute: AdminMarketingSitePagesRoute,
   AdminMarketingSiteSeoRoute: AdminMarketingSiteSeoRoute,
@@ -3276,6 +3360,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSalesCrmPipelineConfigRoute: AdminSalesCrmPipelineConfigRoute,
   AdminSupportTicketsIdRoute: AdminSupportTicketsIdRoute,
   ApiPublicSupportDocumentsIdRoute: ApiPublicSupportDocumentsIdRoute,
+  ApiToolkitsSlugFileRoute: ApiToolkitsSlugFileRoute,
   ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   AdminHrAttendanceIndexRoute: AdminHrAttendanceIndexRoute,

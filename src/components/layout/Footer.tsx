@@ -29,6 +29,8 @@ const footerLinks = {
     { nameKey: "common.knowMore", label: "Choice FinX", href: "/choicefinx" },
     { nameKey: "common.knowMore", label: "Awareness", href: "/awareness" },
     { nameKey: "nav.insights", href: "/insights" },
+    { nameKey: "menu.dataSense", href: "/dashboards" },
+    { nameKey: "menu.toolkits", href: "/toolkits" },
   ],
   support: [
     { nameKey: "footer.contactUs", href: "/contact" },

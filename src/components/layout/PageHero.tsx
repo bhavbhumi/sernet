@@ -23,6 +23,7 @@ const routeLabels: Record<string, string> = {
   "/calculators": "Calculators",
   "/calendars": "Calendars",
   "/downloads": "Downloads",
+  "/toolkits": "Financial Toolkits",
   "/legal": "Legal",
   "/support": "Support",
 };

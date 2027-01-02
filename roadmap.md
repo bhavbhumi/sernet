@@ -965,3 +965,13 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Revised article checked at 402×725: new cover and eight inline images decode, tax section retained, no dialog overflow, close/reload pass; shared private review link
 - [x] Share revised portrait video for review; no publication approved
 - [x] Live check on sernetindia.com at 1280x900 and 402x725: Read article / Watch video tabs present, video plays to 254.8 s at 1080x1920, no console errors, no horizontal overflow
+
+## DataSense and Financial Toolkits
+
+- [x] Move Dashboards to Updates as DataSense while preserving `/dashboards`, all tabs, deep links, datasets and refresh workflows
+- [x] Add Financial Toolkits navigation, localized labels, footer links and sitemap entries
+- [x] Build the published-only Toolkit library, detail pages, preview, download, sharing and voluntary assistance
+- [x] Build Toolkit category, draft, publishing, featuring, archive and version-history administration
+- [x] Register and verify Toolkit analytics events and existing CRM conversion links
+- [x] Verify desktop/mobile, accessibility, downloads, permissions and all existing dashboard deep links
+- [ ] Deploy to production only after your review and explicit approval

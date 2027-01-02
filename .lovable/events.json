@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.toolkit_assistance_requested": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully submitted a voluntary Toolkit assistance request.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "file_type": {
+            "type": "string"
+          },
+          "toolkit_slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "toolkit_slug",
+          "category",
+          "file_type"
+        ],
+        "type": "object"
+      }
+    },
+    "project.toolkit_download_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked a Toolkit download link.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "file_type": {
+            "type": "string"
+          },
+          "toolkit_slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "toolkit_slug",
+          "category",
+          "file_type"
+        ],
+        "type": "object"
+      }
+    },
+    "project.toolkit_link_copied": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully copied a Toolkit link.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "file_type": {
+            "type": "string"
+          },
+          "toolkit_slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "toolkit_slug",
+          "category",
+          "file_type"
+        ],
+        "type": "object"
+      }
+    },
+    "project.toolkit_preview_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor opened a Toolkit preview.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "file_type": {
+            "type": "string"
+          },
+          "toolkit_slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "toolkit_slug",
+          "category",
+          "file_type"
+        ],
+        "type": "object"
+      }
+    },
+    "project.toolkit_whatsapp_share_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked the Toolkit WhatsApp share link.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "file_type": {
+            "type": "string"
+          },
+          "toolkit_slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "toolkit_slug",
+          "category",
+          "file_type"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

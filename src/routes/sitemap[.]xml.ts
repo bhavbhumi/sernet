@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { articlePath } from "@/lib/articleMetadata";
 import { PUBLIC_ARTICLE_STATUS } from "@/lib/publicArticles";
+import { toolkitPath } from "@/lib/toolkits";
 
 const BASE_URL = "https://sernetindia.com";
 
@@ -24,6 +25,7 @@ const STATIC_PATHS = [
   "/calculators/margin",
   "/calendars",
   "/dashboards",
+  "/toolkits",
   "/market-holidays",
   "/economic-calendar",
   "/tickfunds",
@@ -80,6 +82,17 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
         for (const collection of collections ?? [])
           paths.add(`/insights/collections/${collection.slug}`);
+        try {
+          const { readPublicToolkits } = await import("@/lib/toolkits.server");
+          const toolkits = await readPublicToolkits();
+          for (const toolkit of toolkits) paths.add(toolkitPath(toolkit.slug));
+        } catch (error) {
+          console.error("Sitemap toolkit query failed", error);
+          return new Response("Sitemap temporarily unavailable", {
+            status: 503,
+            headers: { "Cache-Control": "no-store" },
+          });
+        }
         const pageSize = 1000;
         for (let offset = 0; ;) {
           const { data, error } = await supabase

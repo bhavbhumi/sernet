@@ -561,6 +561,20 @@
       "when": 1798620455673,
       "tag": "0079_fund_amc_public_summaries",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1798847317905,
+      "tag": "0080_create_financial_toolkits",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1798847898387,
+      "tag": "0081_secure_toolkit_version_trigger",
+      "breakpoints": true
     }
   ]
 }

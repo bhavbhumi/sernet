@@ -68,9 +68,8 @@ export const Route = createFileRoute("/dashboards")({
   },
   head: () => {
     const head = pageHead({
-      title: "Dashboards — Macro, Markets & Funds",
-      description:
-        "Dated economic and market indicators with charts, reporting periods and sources. Explore SERNET’s Macro, Markets and Funds dashboards.",
+      title: "DataSense — Financial Dashboards",
+      description: "Making Sense of Money, Markets & the Economy.",
       path: "/dashboards",
     });
     return {
@@ -87,9 +86,9 @@ export const Route = createFileRoute("/dashboards")({
   notFoundComponent: () => (
     <Layout>
       <div className="container-sernet py-16">
-        <h1 className="text-2xl">Dashboard not found</h1>
+        <h1 className="text-2xl">DataSense section not found</h1>
         <Link to="/dashboards" className="text-primary underline">
-          Back to Dashboards
+          Back to DataSense
         </Link>
       </div>
     </Layout>
@@ -101,7 +100,7 @@ function DashboardError({ reset }: ErrorComponentProps) {
     <Layout>
       <div className="container-sernet py-20 text-center">
         <h1 className="text-2xl font-semibold">
-          Dashboard figures temporarily unavailable
+          DataSense figures temporarily unavailable
         </h1>
         <p className="text-muted-foreground mt-3">
           No missing figures have been replaced with zero. Please try again.
@@ -145,8 +144,8 @@ function DashboardsPage() {
   return (
     <Layout>
       <SEOHead
-        title="Dashboards — Macro, Markets & Funds"
-        description="Dated economic and market indicators with charts, reporting periods and sources. Explore SERNET’s Macro, Markets and Funds dashboards."
+        title="DataSense — Financial Dashboards"
+        description="Making Sense of Money, Markets & the Economy."
         path="/dashboards"
       />
       <header className="border-b border-border bg-hero">
@@ -162,9 +161,9 @@ function DashboardsPage() {
           >
             <Link to="/">Home</Link>
             <ChevronRight className="h-3 w-3" />
-            <span>Resources</span>
+            <span>Updates</span>
             <ChevronRight className="h-3 w-3" />
-            <span className="text-foreground">Dashboards</span>
+            <span className="text-foreground">DataSense</span>
           </div>
           {!analyticalWorkspace && (
             <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-widest">
@@ -181,12 +180,17 @@ function DashboardsPage() {
                 : "text-4xl md:text-5xl font-semibold tracking-tight mt-3"
             }
           >
-            {tab === "macro"
-              ? "India Macro"
-              : tab === "markets"
-                ? "India Markets"
-                : "India Funds"}
+            DataSense — Financial Dashboards
           </h1>
+          {analyticalWorkspace && (
+            <p className="mt-1 text-sm font-medium text-primary">
+              {tab === "macro"
+                ? "India Macro"
+                : tab === "markets"
+                  ? "India Markets"
+                  : "India Funds"}
+            </p>
+          )}
           {!analyticalWorkspace && (
             <p
               className={
@@ -195,15 +199,13 @@ function DashboardsPage() {
                   : "text-muted-foreground mt-3 max-w-2xl"
               }
             >
-              {tab === "funds"
-                ? "Capital flows, industry growth and investor participation."
-                : "The numbers that matter. The context to understand them. Explore India’s economy and markets—dated and sourced."}
+              Making Sense of Money, Markets & the Economy.
             </p>
           )}
         </div>
       </header>
       <nav
-        aria-label="Dashboard sections"
+        aria-label="DataSense sections"
         className="sticky top-16 z-20 bg-background/95 backdrop-blur-sm border-b border-border"
       >
         <div className="container-sernet flex gap-6 md:gap-10">

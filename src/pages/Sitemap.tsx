@@ -31,18 +31,22 @@ const sitemapSections = [
       { label: "Tick Funds", href: "/tickfunds" },
       { label: "Tushil", href: "/tushil" },
       { label: "Choice FinX", href: "/choicefinx" },
-      { label: "Awareness", href: "/awareness" },
     ],
   },
   {
     title: "Insights",
+    links: [{ label: "Insights Hub", href: "/insights" }],
+  },
+  {
+    title: "Updates",
     links: [
-      { label: "Insights Hub", href: "/insights" },
+      { label: "DataSense", href: "/dashboards" },
       { label: "Updates (News & Circulars)", href: "/updates" },
+      { label: "Awareness", href: "/awareness" },
     ],
   },
   {
-    title: "Tools & Calculators",
+    title: "Resources",
     links: [
       { label: "All Calculators", href: "/calculators" },
       { label: "SIP Calculator", href: "/calculators/sip" },
@@ -50,7 +54,8 @@ const sitemapSections = [
       { label: "Brokerage Calculator", href: "/calculators/brokerage" },
       { label: "Margin Calculator", href: "/calculators/margin" },
       { label: "Calendars", href: "/calendars" },
-      { label: "Dashboards", href: "/dashboards" },
+      { label: "Toolkits", href: "/toolkits" },
+      { label: "Downloads", href: "/downloads" },
       { label: "Market Holidays", href: "/market-holidays" },
       { label: "Economic Calendar", href: "/economic-calendar" },
     ],
@@ -60,7 +65,6 @@ const sitemapSections = [
     links: [
       { label: "Opinions (Surveys)", href: "/opinions" },
       { label: "Reviews", href: "/reviews" },
-      { label: "Downloads", href: "/downloads" },
     ],
   },
   {
