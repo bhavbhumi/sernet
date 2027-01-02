@@ -4,11 +4,8 @@ import { PageHero } from "@/components/layout/PageHero";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { CalendarTabs } from "@/components/calendars/CalendarTabs";
 import { MoneyCalendarListing } from "@/components/calendars/MoneyCalendarListing";
-import {
-  moneyCalendarImageUrl,
-  moneyCalendars,
-  moneyCalendarsHead,
-} from "@/lib/moneyCalendars";
+import { moneyCalendars, moneyCalendarsHead } from "@/lib/moneyCalendars";
+import { collectionSocialImage } from "@/lib/resourceSocial";
 
 export const Route = createFileRoute("/calendars/money/")({
   head: () => moneyCalendarsHead(),
@@ -16,15 +13,18 @@ export const Route = createFileRoute("/calendars/money/")({
 });
 
 function MoneyCalendarsRoute() {
-  const cover = moneyCalendars[0]!;
-
   return (
     <Layout>
       <SEOHead
         title="Money Calendars"
         description="Free SERNET annual and monthly money calendars with market holidays, economic releases and financial planning dates."
         path="/calendars/money"
-        image={moneyCalendarImageUrl(cover)}
+        image={
+          collectionSocialImage(
+            "money-calendars",
+            moneyCalendars[0]?.sha256.slice(0, 16) ?? "v1",
+          ).url
+        }
         type="website"
       />
       <PageHero

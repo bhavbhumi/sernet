@@ -10,6 +10,11 @@ import {
 } from "@/components/toolkits/ToolkitRouteStates";
 import { Link } from "@/lib/router-compat";
 import { pageHead } from "@/lib/routeHead";
+import {
+  toolkitSocialDocumentType,
+  toolkitSocialImage,
+  withResourceSocialImage,
+} from "@/lib/resourceSocial";
 import { toolkitDetailQueryOptions, toolkitPath } from "@/lib/toolkits";
 
 export const Route = createFileRoute("/toolkits/$slug")({
@@ -35,24 +40,23 @@ export const Route = createFileRoute("/toolkits/$slug")({
         ],
       };
     }
+    const documentType = toolkitSocialDocumentType(
+      loaderData.slug,
+      loaderData.version.file_type,
+    );
+    const socialImage = toolkitSocialImage({
+      slug: loaderData.slug,
+      title: loaderData.title,
+      documentType,
+      versionId: loaderData.version.id,
+      updatedAt: loaderData.updated_at,
+    });
     const base = pageHead({
       title: loaderData.title,
       description: loaderData.short_description,
       path: toolkitPath(loaderData.slug),
     });
-    return {
-      ...base,
-      meta: [
-        ...base.meta,
-        ...(loaderData.cover_url?.startsWith("https://")
-          ? [
-              { property: "og:image", content: loaderData.cover_url },
-              { name: "twitter:image", content: loaderData.cover_url },
-            ]
-          : []),
-        { property: "og:type", content: "article" },
-      ],
-    };
+    return withResourceSocialImage(base, socialImage, "article");
   },
   component: ToolkitDetailRoute,
   errorComponent: ToolkitRouteError,
@@ -63,6 +67,13 @@ function ToolkitDetailRoute() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(toolkitDetailQueryOptions(slug));
   if (!data) throw notFound();
+  const socialImage = toolkitSocialImage({
+    slug: data.slug,
+    title: data.title,
+    documentType: toolkitSocialDocumentType(data.slug, data.version.file_type),
+    versionId: data.version.id,
+    updatedAt: data.updated_at,
+  });
   return (
     <Layout>
       <SEOHead
@@ -70,9 +81,7 @@ function ToolkitDetailRoute() {
         description={data.short_description}
         path={toolkitPath(data.slug)}
         type="article"
-        image={
-          data.cover_url?.startsWith("https://") ? data.cover_url : undefined
-        }
+        image={socialImage.url}
       />
       <main className="container-sernet section-padding">
         <nav

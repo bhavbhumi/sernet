@@ -40,7 +40,7 @@ describe("Money Calendars manifest", () => {
     expect(moneyCalendarFromSplat(undefined)).toBeUndefined();
   });
 
-  it("sets canonical and original-image share metadata", () => {
+  it("sets canonical and landscape social-card metadata", () => {
     const calendar = moneyCalendars[0]!;
     const head = moneyCalendarHead(calendar);
     expect(head.links).toContainEqual({
@@ -49,15 +49,30 @@ describe("Money Calendars manifest", () => {
     });
     expect(head.meta).toContainEqual({
       property: "og:image",
-      content: `https://sernetindia.com${calendar.imageUrl}`,
+      content:
+        "https://sernetindia.com/api/public/social/money-calendars/2027/2d58dd467c1d4c56.jpg",
+    });
+    expect(head.meta).toContainEqual({
+      property: "og:image:width",
+      content: "1200",
+    });
+    expect(head.meta).toContainEqual({
+      property: "og:image:height",
+      content: "630",
     });
     expect(head.meta).toContainEqual({
       name: "twitter:card",
       content: "summary_large_image",
     });
-    expect(moneyCalendarsHead().links).toContainEqual({
+    const collectionHead = moneyCalendarsHead();
+    expect(collectionHead.links).toContainEqual({
       rel: "canonical",
       href: "https://sernetindia.com/calendars/money",
+    });
+    expect(collectionHead.meta).toContainEqual({
+      property: "og:image",
+      content:
+        "https://sernetindia.com/api/public/social/collections/money-calendars/2d58dd467c1d4c56.jpg",
     });
   });
 });

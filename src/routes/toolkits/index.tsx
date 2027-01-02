@@ -19,8 +19,14 @@ import {
 } from "@/components/toolkits/ToolkitRouteStates";
 import { filterToolkits, toolkitsQueryOptions } from "@/lib/toolkits";
 import { pageHead } from "@/lib/routeHead";
+import {
+  collectionSocialImage,
+  withResourceSocialImage,
+} from "@/lib/resourceSocial";
 
 type ToolkitSearch = { q?: string; category?: string };
+
+const toolkitsSocialImage = collectionSocialImage("toolkits");
 
 export const Route = createFileRoute("/toolkits/")({
   validateSearch: (search: Record<string, unknown>): ToolkitSearch => ({
@@ -31,11 +37,14 @@ export const Route = createFileRoute("/toolkits/")({
   loader: ({ context }) =>
     context.queryClient.ensureQueryData(toolkitsQueryOptions()),
   head: () =>
-    pageHead({
-      title: "Financial Toolkits",
-      description: "Practical tools for everyday financial decisions.",
-      path: "/toolkits",
-    }),
+    withResourceSocialImage(
+      pageHead({
+        title: "Financial Toolkits",
+        description: "Practical tools for everyday financial decisions.",
+        path: "/toolkits",
+      }),
+      toolkitsSocialImage,
+    ),
   component: ToolkitsRoute,
   errorComponent: ToolkitRouteError,
   notFoundComponent: ToolkitNotFound,
@@ -83,6 +92,7 @@ function ToolkitsRoute() {
         title="Financial Toolkits"
         description="Practical tools for everyday financial decisions."
         path="/toolkits"
+        image={toolkitsSocialImage.url}
         type="website"
       />
       <PageHero

@@ -1,6 +1,11 @@
 import annual2027Asset from "@/assets/money-calendars/SERNET-2027-Annual-Money-Calendar.png.asset.json";
 import january2027Asset from "@/assets/money-calendars/SERNET-January-2027-Money-Calendar.png.asset.json";
 import { pageHead } from "./routeHead";
+import {
+  collectionSocialImage,
+  moneyCalendarSocialImage,
+  withResourceSocialImage,
+} from "./resourceSocial";
 
 const SITE_URL = "https://sernetindia.com";
 
@@ -89,37 +94,20 @@ export function moneyCalendarImageUrl(calendar: MoneyCalendar) {
   return `${SITE_URL}${calendar.imageUrl}`;
 }
 
-function withCalendarShareMetadata(
-  base: ReturnType<typeof pageHead>,
-  calendar: MoneyCalendar,
-) {
-  const image = moneyCalendarImageUrl(calendar);
-  return {
-    ...base,
-    meta: [
-      ...base.meta,
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "SERNET Financial Services" },
-      { property: "og:image", content: image },
-      { property: "og:image:width", content: String(calendar.width) },
-      { property: "og:image:height", content: String(calendar.height) },
-      { property: "og:image:alt", content: calendar.alt },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: image },
-      { name: "twitter:image:alt", content: calendar.alt },
-    ],
-  };
-}
-
 export function moneyCalendarsHead() {
-  const cover = moneyCalendars[0];
   const base = pageHead({
     title: "Money Calendars",
     description:
       "Free SERNET annual and monthly money calendars with market holidays, economic releases and financial planning dates.",
     path: MONEY_CALENDARS_PATH,
   });
-  return cover ? withCalendarShareMetadata(base, cover) : base;
+  return withResourceSocialImage(
+    base,
+    collectionSocialImage(
+      "money-calendars",
+      moneyCalendars[0]?.sha256.slice(0, 16) ?? "v1",
+    ),
+  );
 }
 
 export function moneyCalendarHead(calendar: MoneyCalendar | undefined) {
@@ -139,5 +127,5 @@ export function moneyCalendarHead(calendar: MoneyCalendar | undefined) {
     description: calendar.description,
     path: calendar.path,
   });
-  return withCalendarShareMetadata(base, calendar);
+  return withResourceSocialImage(base, moneyCalendarSocialImage(calendar));
 }

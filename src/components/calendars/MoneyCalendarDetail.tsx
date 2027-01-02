@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/router-compat";
 import {
   MONEY_CALENDAR_DISCLAIMER,
-  moneyCalendarImageUrl,
   moneyCalendarUrl,
   type MoneyCalendar,
 } from "@/lib/moneyCalendars";
+import { moneyCalendarSocialImage } from "@/lib/resourceSocial";
 import { MoneyCalendarPreview } from "./MoneyCalendarPreview";
 
 export function MoneyCalendarDetail({ calendar }: { calendar: MoneyCalendar }) {
@@ -41,7 +41,7 @@ export function MoneyCalendarDetail({ calendar }: { calendar: MoneyCalendar }) {
         title={calendar.title}
         description={calendar.description}
         path={calendar.path}
-        image={moneyCalendarImageUrl(calendar)}
+        image={moneyCalendarSocialImage(calendar).url}
         type="website"
       />
       <PageHero

@@ -10,8 +10,14 @@ import MarketHolidaysContent from "@/components/calendars/MarketHolidaysContent"
 import EconomicCalendarContent from "@/components/calendars/EconomicCalendarContent";
 import MarketTradingHours from "@/components/calendars/MarketTradingHours";
 import { pageHead } from "@/lib/routeHead";
+import {
+  collectionSocialImage,
+  withResourceSocialImage,
+} from "@/lib/resourceSocial";
 
 const routeApi = getRouteApi("/calendars");
+
+const calendarsSocialImage = collectionSocialImage("calendars");
 
 const tabContent: Record<CalendarTab, React.ReactNode> = {
   money: (
@@ -34,12 +40,15 @@ const tabContent: Record<CalendarTab, React.ReactNode> = {
 
 export const Route = createFileRoute("/calendars/")({
   head: () =>
-    pageHead({
-      title: "Market Calendars",
-      description:
-        "Money calendars, market holidays, trading hours, economic events and data release calendars for Indian markets.",
-      path: "/calendars",
-    }),
+    withResourceSocialImage(
+      pageHead({
+        title: "Market Calendars",
+        description:
+          "Money calendars, market holidays, trading hours, economic events and data release calendars for Indian markets.",
+        path: "/calendars",
+      }),
+      calendarsSocialImage,
+    ),
   component: CalendarsRoute,
 });
 
@@ -54,6 +63,7 @@ function CalendarsRoute() {
         title="Market Calendars"
         description="Money calendars, market holidays, trading hours, economic events and data release calendars for Indian markets."
         path="/calendars"
+        image={calendarsSocialImage.url}
       />
       <PageHero
         title="Important dates and"
