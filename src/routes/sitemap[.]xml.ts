@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { articlePath } from "@/lib/articleMetadata";
 import { PUBLIC_ARTICLE_STATUS } from "@/lib/publicArticles";
 import { toolkitPath } from "@/lib/toolkits";
+import { moneyCalendars } from "@/lib/moneyCalendars";
 
 const BASE_URL = "https://sernetindia.com";
 
@@ -24,6 +25,7 @@ const STATIC_PATHS = [
   "/calculators/brokerage",
   "/calculators/margin",
   "/calendars",
+  "/calendars/money",
   "/dashboards",
   "/toolkits",
   "/market-holidays",
@@ -68,6 +70,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           auth: { persistSession: false, autoRefreshToken: false },
         });
         const paths = new Set<string>(STATIC_PATHS);
+        for (const calendar of moneyCalendars) paths.add(calendar.path);
         const { data: collections, error: collectionsError } = await supabase
           .from("content_collections")
           .select("slug")

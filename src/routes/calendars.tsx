@@ -1,17 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/lib/routeHead";
-import Calendars from "@/pages/Calendars";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/calendars")({
   validateSearch: (search: Record<string, unknown>): { tab?: string } => ({
     ...(typeof search["tab"] === "string" ? { tab: search["tab"] } : {}),
   }),
-  head: () =>
-    pageHead({
-      title: "Market Calendars",
-      description:
-        "Market holidays, trading hours, economic events and data release calendars for Indian markets.",
-      path: "/calendars",
-    }),
-  component: Calendars,
+  beforeLoad: ({ search }) => {
+    if (search.tab === "money") {
+      throw redirect({ to: "/calendars/money", replace: true });
+    }
+  },
+  component: CalendarsLayout,
 });
+
+function CalendarsLayout() {
+  return <Outlet />;
+}

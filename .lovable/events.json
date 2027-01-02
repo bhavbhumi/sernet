@@ -1,6 +1,106 @@
 {
   "schema_version": 1,
   "events": {
+    "project.money_calendar_download_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked an original Money Calendar PNG download.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "calendar_slug": {
+            "type": "string"
+          },
+          "calendar_type": {
+            "enum": ["annual", "monthly"],
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          }
+        },
+        "required": ["calendar_slug", "year", "calendar_type"],
+        "type": "object"
+      }
+    },
+    "project.money_calendar_link_copied": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully copied an individual Money Calendar page link.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "calendar_slug": {
+            "type": "string"
+          },
+          "calendar_type": {
+            "enum": ["annual", "monthly"],
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          }
+        },
+        "required": ["calendar_slug", "year", "calendar_type"],
+        "type": "object"
+      }
+    },
+    "project.money_calendar_preview_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor opened the zoomable Money Calendar preview.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "calendar_slug": {
+            "type": "string"
+          },
+          "calendar_type": {
+            "enum": ["annual", "monthly"],
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          }
+        },
+        "required": ["calendar_slug", "year", "calendar_type"],
+        "type": "object"
+      }
+    },
+    "project.money_calendar_whatsapp_share_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked the WhatsApp share link for an individual Money Calendar.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "calendar_slug": {
+            "type": "string"
+          },
+          "calendar_type": {
+            "enum": ["annual", "monthly"],
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          }
+        },
+        "required": ["calendar_slug", "year", "calendar_type"],
+        "type": "object"
+      }
+    },
     "project.toolkit_assistance_requested": {
       "event_schema_version": 1,
       "description": "A visitor successfully submitted a voluntary Toolkit assistance request.",
@@ -21,11 +121,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "toolkit_slug",
-          "category",
-          "file_type"
-        ],
+        "required": ["toolkit_slug", "category", "file_type"],
         "type": "object"
       }
     },
@@ -49,11 +145,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "toolkit_slug",
-          "category",
-          "file_type"
-        ],
+        "required": ["toolkit_slug", "category", "file_type"],
         "type": "object"
       }
     },
@@ -77,11 +169,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "toolkit_slug",
-          "category",
-          "file_type"
-        ],
+        "required": ["toolkit_slug", "category", "file_type"],
         "type": "object"
       }
     },
@@ -105,11 +193,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "toolkit_slug",
-          "category",
-          "file_type"
-        ],
+        "required": ["toolkit_slug", "category", "file_type"],
         "type": "object"
       }
     },
@@ -133,11 +217,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "toolkit_slug",
-          "category",
-          "file_type"
-        ],
+        "required": ["toolkit_slug", "category", "file_type"],
         "type": "object"
       }
     }

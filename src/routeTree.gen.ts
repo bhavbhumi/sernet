@@ -52,6 +52,7 @@ import { Route as CalculatorsBrokerageRouteImport } from './routes/calculators/b
 import { Route as CalculatorsLumpsumRouteImport } from './routes/calculators/lumpsum'
 import { Route as CalculatorsMarginRouteImport } from './routes/calculators/margin'
 import { Route as CalculatorsSipRouteImport } from './routes/calculators/sip'
+import { Route as CalendarsIndexRouteImport } from './routes/calendars.index'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as PortalIndexRouteImport } from './routes/portal/index'
 import { Route as PortalLoginRouteImport } from './routes/portal/login'
@@ -109,6 +110,8 @@ import { Route as AdminSupportDocumentsRouteImport } from './routes/admin/suppor
 import { Route as AdminSupportEscalationRouteImport } from './routes/admin/support/escalation'
 import { Route as AdminSupportIssueTypesRouteImport } from './routes/admin/support/issue-types'
 import { Route as AdminSupportKnowledgeBaseRouteImport } from './routes/admin/support/knowledge-base'
+import { Route as CalendarsMoneyIndexRouteImport } from './routes/calendars.money.index'
+import { Route as CalendarsMoneySplatRouteImport } from './routes/calendars.money.$'
 import { Route as InsightsAnalysisIdRouteImport } from './routes/insights/analysis/$id'
 import { Route as InsightsArticlesIdRouteImport } from './routes/insights/articles/$id'
 import { Route as InsightsCollectionsSlugRouteImport } from './routes/insights/collections/$slug'
@@ -381,6 +384,11 @@ const CalculatorsSipRoute = CalculatorsSipRouteImport.update({
   id: '/calculators/sip',
   path: '/calculators/sip',
   getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarsIndexRoute = CalendarsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CalendarsRoute,
 } as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
@@ -679,6 +687,16 @@ const AdminSupportKnowledgeBaseRoute =
     path: '/admin/support/knowledge-base',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CalendarsMoneyIndexRoute = CalendarsMoneyIndexRouteImport.update({
+  id: '/money/',
+  path: '/money/',
+  getParentRoute: () => CalendarsRoute,
+} as any)
+const CalendarsMoneySplatRoute = CalendarsMoneySplatRouteImport.update({
+  id: '/money/$',
+  path: '/money/$',
+  getParentRoute: () => CalendarsRoute,
+} as any)
 const InsightsAnalysisIdRoute = InsightsAnalysisIdRouteImport.update({
   id: '/insights/analysis/$id',
   path: '/insights/analysis/$id',
@@ -1004,7 +1022,7 @@ const LovableEmailTransactionalPreviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/awareness': typeof AwarenessRoute
-  '/calendars': typeof CalendarsRoute
+  '/calendars': typeof CalendarsRouteWithChildren
   '/choicefinx': typeof ChoicefinxRoute
   '/complaints': typeof ComplaintsRoute
   '/contact': typeof ContactRoute
@@ -1053,6 +1071,7 @@ export interface FileRoutesByFullPath {
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/calculators/': typeof CalculatorsIndexRoute
+  '/calendars/': typeof CalendarsIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/portal/': typeof PortalIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -1102,10 +1121,12 @@ export interface FileRoutesByFullPath {
   '/admin/support/escalation': typeof AdminSupportEscalationRoute
   '/admin/support/issue-types': typeof AdminSupportIssueTypesRoute
   '/admin/support/knowledge-base': typeof AdminSupportKnowledgeBaseRoute
+  '/calendars/money/$': typeof CalendarsMoneySplatRoute
   '/insights/analysis/$id': typeof InsightsAnalysisIdRoute
   '/insights/articles/$id': typeof InsightsArticlesIdRoute
   '/insights/collections/$slug': typeof InsightsCollectionsSlugRoute
   '/updates/$mode/$id': typeof UpdatesModeIdRoute
+  '/calendars/money/': typeof CalendarsMoneyIndexRoute
   '/admin/hr/attendance/policies': typeof AdminHrAttendancePoliciesRoute
   '/admin/hr/attendance/report': typeof AdminHrAttendanceReportRoute
   '/admin/hr/careers/applications': typeof AdminHrCareersApplicationsRoute
@@ -1163,7 +1184,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/awareness': typeof AwarenessRoute
-  '/calendars': typeof CalendarsRoute
   '/choicefinx': typeof ChoicefinxRoute
   '/complaints': typeof ComplaintsRoute
   '/contact': typeof ContactRoute
@@ -1212,6 +1232,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutIndexRoute
   '/admin': typeof AdminIndexRoute
   '/calculators': typeof CalculatorsIndexRoute
+  '/calendars': typeof CalendarsIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/portal': typeof PortalIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -1261,10 +1282,12 @@ export interface FileRoutesByTo {
   '/admin/support/escalation': typeof AdminSupportEscalationRoute
   '/admin/support/issue-types': typeof AdminSupportIssueTypesRoute
   '/admin/support/knowledge-base': typeof AdminSupportKnowledgeBaseRoute
+  '/calendars/money/$': typeof CalendarsMoneySplatRoute
   '/insights/analysis/$id': typeof InsightsAnalysisIdRoute
   '/insights/articles/$id': typeof InsightsArticlesIdRoute
   '/insights/collections/$slug': typeof InsightsCollectionsSlugRoute
   '/updates/$mode/$id': typeof UpdatesModeIdRoute
+  '/calendars/money': typeof CalendarsMoneyIndexRoute
   '/admin/hr/attendance/policies': typeof AdminHrAttendancePoliciesRoute
   '/admin/hr/attendance/report': typeof AdminHrAttendanceReportRoute
   '/admin/hr/careers/applications': typeof AdminHrCareersApplicationsRoute
@@ -1323,7 +1346,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/awareness': typeof AwarenessRoute
-  '/calendars': typeof CalendarsRoute
+  '/calendars': typeof CalendarsRouteWithChildren
   '/choicefinx': typeof ChoicefinxRoute
   '/complaints': typeof ComplaintsRoute
   '/contact': typeof ContactRoute
@@ -1372,6 +1395,7 @@ export interface FileRoutesById {
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/calculators/': typeof CalculatorsIndexRoute
+  '/calendars/': typeof CalendarsIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/portal/': typeof PortalIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -1421,10 +1445,12 @@ export interface FileRoutesById {
   '/admin/support/escalation': typeof AdminSupportEscalationRoute
   '/admin/support/issue-types': typeof AdminSupportIssueTypesRoute
   '/admin/support/knowledge-base': typeof AdminSupportKnowledgeBaseRoute
+  '/calendars/money/$': typeof CalendarsMoneySplatRoute
   '/insights/analysis/$id': typeof InsightsAnalysisIdRoute
   '/insights/articles/$id': typeof InsightsArticlesIdRoute
   '/insights/collections/$slug': typeof InsightsCollectionsSlugRoute
   '/updates/$mode/$id': typeof UpdatesModeIdRoute
+  '/calendars/money/': typeof CalendarsMoneyIndexRoute
   '/admin/hr/attendance/policies': typeof AdminHrAttendancePoliciesRoute
   '/admin/hr/attendance/report': typeof AdminHrAttendanceReportRoute
   '/admin/hr/careers/applications': typeof AdminHrCareersApplicationsRoute
@@ -1533,6 +1559,7 @@ export interface FileRouteTypes {
     | '/about/'
     | '/admin/'
     | '/calculators/'
+    | '/calendars/'
     | '/insights/'
     | '/portal/'
     | '/services/'
@@ -1582,10 +1609,12 @@ export interface FileRouteTypes {
     | '/admin/support/escalation'
     | '/admin/support/issue-types'
     | '/admin/support/knowledge-base'
+    | '/calendars/money/$'
     | '/insights/analysis/$id'
     | '/insights/articles/$id'
     | '/insights/collections/$slug'
     | '/updates/$mode/$id'
+    | '/calendars/money/'
     | '/admin/hr/attendance/policies'
     | '/admin/hr/attendance/report'
     | '/admin/hr/careers/applications'
@@ -1643,7 +1672,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/awareness'
-    | '/calendars'
     | '/choicefinx'
     | '/complaints'
     | '/contact'
@@ -1692,6 +1720,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/calculators'
+    | '/calendars'
     | '/insights'
     | '/portal'
     | '/services'
@@ -1741,10 +1770,12 @@ export interface FileRouteTypes {
     | '/admin/support/escalation'
     | '/admin/support/issue-types'
     | '/admin/support/knowledge-base'
+    | '/calendars/money/$'
     | '/insights/analysis/$id'
     | '/insights/articles/$id'
     | '/insights/collections/$slug'
     | '/updates/$mode/$id'
+    | '/calendars/money'
     | '/admin/hr/attendance/policies'
     | '/admin/hr/attendance/report'
     | '/admin/hr/careers/applications'
@@ -1851,6 +1882,7 @@ export interface FileRouteTypes {
     | '/about/'
     | '/admin/'
     | '/calculators/'
+    | '/calendars/'
     | '/insights/'
     | '/portal/'
     | '/services/'
@@ -1900,10 +1932,12 @@ export interface FileRouteTypes {
     | '/admin/support/escalation'
     | '/admin/support/issue-types'
     | '/admin/support/knowledge-base'
+    | '/calendars/money/$'
     | '/insights/analysis/$id'
     | '/insights/articles/$id'
     | '/insights/collections/$slug'
     | '/updates/$mode/$id'
+    | '/calendars/money/'
     | '/admin/hr/attendance/policies'
     | '/admin/hr/attendance/report'
     | '/admin/hr/careers/applications'
@@ -1962,7 +1996,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AwarenessRoute: typeof AwarenessRoute
-  CalendarsRoute: typeof CalendarsRoute
+  CalendarsRoute: typeof CalendarsRouteWithChildren
   ChoicefinxRoute: typeof ChoicefinxRoute
   ComplaintsRoute: typeof ComplaintsRoute
   ContactRoute: typeof ContactRoute
@@ -2422,6 +2456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalculatorsSipRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendars/': {
+      id: '/calendars/'
+      path: '/'
+      fullPath: '/calendars/'
+      preLoaderRoute: typeof CalendarsIndexRouteImport
+      parentRoute: typeof CalendarsRoute
+    }
     '/insights/': {
       id: '/insights/'
       path: '/insights'
@@ -2820,6 +2861,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/support/knowledge-base'
       preLoaderRoute: typeof AdminSupportKnowledgeBaseRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/calendars/money/': {
+      id: '/calendars/money/'
+      path: '/money'
+      fullPath: '/calendars/money/'
+      preLoaderRoute: typeof CalendarsMoneyIndexRouteImport
+      parentRoute: typeof CalendarsRoute
+    }
+    '/calendars/money/$': {
+      id: '/calendars/money/$'
+      path: '/money/$'
+      fullPath: '/calendars/money/$'
+      preLoaderRoute: typeof CalendarsMoneySplatRouteImport
+      parentRoute: typeof CalendarsRoute
     }
     '/insights/analysis/$id': {
       id: '/insights/analysis/$id'
@@ -3223,10 +3278,26 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface CalendarsRouteChildren {
+  CalendarsIndexRoute: typeof CalendarsIndexRoute
+  CalendarsMoneySplatRoute: typeof CalendarsMoneySplatRoute
+  CalendarsMoneyIndexRoute: typeof CalendarsMoneyIndexRoute
+}
+
+const CalendarsRouteChildren: CalendarsRouteChildren = {
+  CalendarsIndexRoute: CalendarsIndexRoute,
+  CalendarsMoneySplatRoute: CalendarsMoneySplatRoute,
+  CalendarsMoneyIndexRoute: CalendarsMoneyIndexRoute,
+}
+
+const CalendarsRouteWithChildren = CalendarsRoute._addFileChildren(
+  CalendarsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AwarenessRoute: AwarenessRoute,
-  CalendarsRoute: CalendarsRoute,
+  CalendarsRoute: CalendarsRouteWithChildren,
   ChoicefinxRoute: ChoicefinxRoute,
   ComplaintsRoute: ComplaintsRoute,
   ContactRoute: ContactRoute,
