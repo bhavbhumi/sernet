@@ -980,6 +980,8 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Route all new Toolkit original/cover uploads to private storage; add authorized unpublished/version preview and original downloads
 - [x] Verify 429 tests, lint and build; live anonymous endpoints deny access; local original-PDF delivery preserves the expected SHA256
 - [x] Prepare private-bucket access controls and setup instructions for review without applying them
-- [ ] Apply private storage setup and create Family Financial Emergency Kit v1.1 after isolated backend and an authorized admin session are available; duplicate check found no match, and precise manual steps are prepared
+- [x] Owner explicitly authorised the scoped shared-backend setup: create private toolkit-private storage, apply prepared access controls and create one unpublished Family Financial Emergency Kit v1.1 draft after duplicate and byte checks
+- [x] Verify exact storage roundtrip, actual inline preview/original download using existing internal administrator authorization, anonymous object/list/record/file denial and browser library/detail exclusion; 17 Toolkit tests pass
+- [ ] Human signed-in admin dialog review waits for an existing authorised administrator to sign in; no account/role created. Live published-current delivery remains untested because publication is prohibited
 
-Private Toolkit verification: independent review identified renamed-slug file access and existing editor-role parity; both corrected. Actual signed-in preview/download and private-bucket policy checks await isolated setup. No production data/schema, CRM, legacy records or shared media changes.
+Private Toolkit verification: draft 5da88b6d-1b71-42f9-856a-7d69128db949, version f915efb2-97ea-47da-9141-cae90ae13262, status Draft, publication date empty. SHA256 matches the approved original; six pages, 219 blank controls and six links preserved. Shared-backend changes were limited to the approved dedicated private storage, Toolkit guards and one category/draft/version. No deployment, publication, CRM, role, legacy-record or shared public-bucket changes.
