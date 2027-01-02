@@ -6,6 +6,10 @@ import {
   moneyCalendarsByYear,
   moneyCalendarsHead,
 } from "./moneyCalendars";
+import {
+  collectionSocialImage,
+  moneyCalendarSocialImage,
+} from "./resourceSocial";
 
 describe("Money Calendars manifest", () => {
   it("keeps the approved original file details and durable paths", () => {
@@ -49,8 +53,7 @@ describe("Money Calendars manifest", () => {
     });
     expect(head.meta).toContainEqual({
       property: "og:image",
-      content:
-        "https://sernetindia.com/api/public/social/money-calendars/2027/2d58dd467c1d4c56.jpg",
+      content: moneyCalendarSocialImage(calendar).url,
     });
     expect(head.meta).toContainEqual({
       property: "og:image:width",
@@ -71,8 +74,7 @@ describe("Money Calendars manifest", () => {
     });
     expect(collectionHead.meta).toContainEqual({
       property: "og:image",
-      content:
-        "https://sernetindia.com/api/public/social/collections/money-calendars/2d58dd467c1d4c56.jpg",
+      content: collectionSocialImage("money-calendars").url,
     });
   });
 });

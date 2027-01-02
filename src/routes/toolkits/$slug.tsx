@@ -48,8 +48,7 @@ export const Route = createFileRoute("/toolkits/$slug")({
       slug: loaderData.slug,
       title: loaderData.title,
       documentType,
-      versionId: loaderData.version.id,
-      updatedAt: loaderData.updated_at,
+      coverUrl: loaderData.cover_url,
     });
     const base = pageHead({
       title: loaderData.title,
@@ -71,8 +70,7 @@ function ToolkitDetailRoute() {
     slug: data.slug,
     title: data.title,
     documentType: toolkitSocialDocumentType(data.slug, data.version.file_type),
-    versionId: data.version.id,
-    updatedAt: data.updated_at,
+    coverUrl: data.cover_url,
   });
   return (
     <Layout>

@@ -103,10 +103,7 @@ export function moneyCalendarsHead() {
   });
   return withResourceSocialImage(
     base,
-    collectionSocialImage(
-      "money-calendars",
-      moneyCalendars[0]?.sha256.slice(0, 16) ?? "v1",
-    ),
+    collectionSocialImage("money-calendars"),
   );
 }
 

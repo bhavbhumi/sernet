@@ -164,7 +164,6 @@ import { Route as AdminSalesCrmPipelineRouteImport } from './routes/admin/sales/
 import { Route as AdminSalesCrmPipelineConfigRouteImport } from './routes/admin/sales/crm/pipeline-config'
 import { Route as AdminSupportTicketsIndexRouteImport } from './routes/admin/support/tickets/index'
 import { Route as AdminSupportTicketsIdRouteImport } from './routes/admin/support/tickets/$id'
-import { Route as ApiPublicSocialSplatRouteImport } from './routes/api/public/social/$'
 import { Route as ApiPublicSupportDocumentsIdRouteImport } from './routes/api/public/support-documents/$id'
 import { Route as ApiToolkitsSlugAdminFileRouteImport } from './routes/api/toolkits/$slug/admin-file'
 import { Route as ApiToolkitsSlugFileRouteImport } from './routes/api/toolkits/$slug/file'
@@ -990,11 +989,6 @@ const AdminSupportTicketsIdRoute = AdminSupportTicketsIdRouteImport.update({
   path: '/admin/support/tickets/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicSocialSplatRoute = ApiPublicSocialSplatRouteImport.update({
-  id: '/api/public/social/$',
-  path: '/api/public/social/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicSupportDocumentsIdRoute =
   ApiPublicSupportDocumentsIdRouteImport.update({
     id: '/api/public/support-documents/$id',
@@ -1178,7 +1172,6 @@ export interface FileRoutesByFullPath {
   '/admin/sales/crm/pipeline': typeof AdminSalesCrmPipelineRoute
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
-  '/api/public/social/$': typeof ApiPublicSocialSplatRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
   '/api/toolkits/$slug/admin-file': typeof ApiToolkitsSlugAdminFileRoute
   '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
@@ -1340,7 +1333,6 @@ export interface FileRoutesByTo {
   '/admin/sales/crm/pipeline': typeof AdminSalesCrmPipelineRoute
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
-  '/api/public/social/$': typeof ApiPublicSocialSplatRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
   '/api/toolkits/$slug/admin-file': typeof ApiToolkitsSlugAdminFileRoute
   '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
@@ -1504,7 +1496,6 @@ export interface FileRoutesById {
   '/admin/sales/crm/pipeline': typeof AdminSalesCrmPipelineRoute
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
-  '/api/public/social/$': typeof ApiPublicSocialSplatRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
   '/api/toolkits/$slug/admin-file': typeof ApiToolkitsSlugAdminFileRoute
   '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
@@ -1669,7 +1660,6 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline'
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
-    | '/api/public/social/$'
     | '/api/public/support-documents/$id'
     | '/api/toolkits/$slug/admin-file'
     | '/api/toolkits/$slug/file'
@@ -1831,7 +1821,6 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline'
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
-    | '/api/public/social/$'
     | '/api/public/support-documents/$id'
     | '/api/toolkits/$slug/admin-file'
     | '/api/toolkits/$slug/file'
@@ -1994,7 +1983,6 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline'
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
-    | '/api/public/social/$'
     | '/api/public/support-documents/$id'
     | '/api/toolkits/$slug/admin-file'
     | '/api/toolkits/$slug/file'
@@ -2155,7 +2143,6 @@ export interface RootRouteChildren {
   AdminSalesCrmPipelineRoute: typeof AdminSalesCrmPipelineRoute
   AdminSalesCrmPipelineConfigRoute: typeof AdminSalesCrmPipelineConfigRoute
   AdminSupportTicketsIdRoute: typeof AdminSupportTicketsIdRoute
-  ApiPublicSocialSplatRoute: typeof ApiPublicSocialSplatRoute
   ApiPublicSupportDocumentsIdRoute: typeof ApiPublicSupportDocumentsIdRoute
   ApiToolkitsSlugAdminFileRoute: typeof ApiToolkitsSlugAdminFileRoute
   ApiToolkitsSlugFileRoute: typeof ApiToolkitsSlugFileRoute
@@ -3253,13 +3240,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSupportTicketsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/social/$': {
-      id: '/api/public/social/$'
-      path: '/api/public/social/$'
-      fullPath: '/api/public/social/$'
-      preLoaderRoute: typeof ApiPublicSocialSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/support-documents/$id': {
       id: '/api/public/support-documents/$id'
       path: '/api/public/support-documents/$id'
@@ -3471,7 +3451,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSalesCrmPipelineRoute: AdminSalesCrmPipelineRoute,
   AdminSalesCrmPipelineConfigRoute: AdminSalesCrmPipelineConfigRoute,
   AdminSupportTicketsIdRoute: AdminSupportTicketsIdRoute,
-  ApiPublicSocialSplatRoute: ApiPublicSocialSplatRoute,
   ApiPublicSupportDocumentsIdRoute: ApiPublicSupportDocumentsIdRoute,
   ApiToolkitsSlugAdminFileRoute: ApiToolkitsSlugAdminFileRoute,
   ApiToolkitsSlugFileRoute: ApiToolkitsSlugFileRoute,
