@@ -13,7 +13,7 @@ import { useTranslation } from "react-i18next";
 import { languageOptions } from "@/i18n";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { SearchCommandPalette } from "@/components/shared/SearchCommandPalette";
-import { APP_LINKS, TICKFUNDS_LINKS, TUSHIL_LINKS } from "@/lib/appLinks";
+import { menuSections } from "./headerNavigation";
 
 import sernetLogo from "@/assets/sernet-logo.webp";
 
@@ -25,64 +25,6 @@ const navLinks: NavItem[] = [
   { nameKey: "nav.network", href: "/network" },
   { nameKey: "nav.insights", href: "/insights", newTab: true },
   { nameKey: "nav.contact", href: "/contact" },
-];
-
-type MenuLink = {
-  name?: string;
-  nameKey?: string;
-  href: string;
-  external: boolean;
-  newTab?: boolean;
-  note?: string;
-  isNew?: boolean;
-};
-
-const menuSections: { titleKey: string; links: MenuLink[] }[] = [
-  {
-    titleKey: "menu.signupLogin",
-    links: [
-      { name: "Hub", href: "/login", external: false, newTab: true },
-      {
-        name: "Tick Funds",
-        href: TICKFUNDS_LINKS.START_INVESTING,
-        external: true,
-      },
-      { name: "Tushil", href: TUSHIL_LINKS.WEB, external: true },
-      {
-        name: "Choice FinX Login",
-        href: APP_LINKS.LOGIN,
-        external: true,
-        note: "Choice's site",
-      },
-    ],
-  },
-  {
-    titleKey: "menu.resources",
-    links: [
-      { nameKey: "menu.calculators", href: "/calculators", external: false },
-      { nameKey: "menu.calendars", href: "/calendars", external: false },
-      { nameKey: "menu.toolkits", href: "/toolkits", external: false },
-      { nameKey: "menu.downloads", href: "/downloads", external: false },
-    ],
-  },
-  {
-    titleKey: "menu.updates",
-    links: [
-      {
-        nameKey: "menu.dataSense",
-        href: "/dashboards",
-        external: false,
-        isNew: true,
-      },
-      { nameKey: "menu.news", href: "/updates?tab=News", external: false },
-      {
-        nameKey: "menu.circulars",
-        href: "/updates?tab=Circulars",
-        external: false,
-      },
-      { name: "Awareness", href: "/updates?tab=Awareness", external: false },
-    ],
-  },
 ];
 
 export const Header = () => {
@@ -135,7 +77,7 @@ export const Header = () => {
       role="banner"
     >
       <nav
-        className="container-sernet flex items-center justify-between h-16"
+        className="container-sernet relative z-50 flex items-center justify-between h-16"
         aria-label="Main navigation"
       >
         {/* Logo */}

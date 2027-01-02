@@ -10,6 +10,7 @@
     "contact": "संपर्क"
   },
   "menu": {
+    "awareness": "जागरूकता",
     "signupLogin": "लॉगिन",
     "resources": "संसाधने",
     "updates": "अपडेट्स",
@@ -28,6 +29,11 @@
     "sitemap": "साइटमॅप"
   },
   "footer": {
+    "experience": "अनुभव",
+    "understand": "मला समजून घेण्यास मदत करा.",
+    "do": "मला कृती करण्यास मदत करा.",
+    "informed": "मला माहिती देत राहा.",
+    "awarenessHub": "जागरूकता केंद्र",
     "company": "कंपनी",
     "explore": "एक्सप्लोर",
     "support": "सहाय्य",

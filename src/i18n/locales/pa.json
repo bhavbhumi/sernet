@@ -10,6 +10,7 @@
     "contact": "ਸੰਪਰਕ"
   },
   "menu": {
+    "awareness": "ਜਾਗਰੂਕਤਾ",
     "signupLogin": "ਲੌਗਇਨ",
     "resources": "ਸਰੋਤ",
     "updates": "ਅੱਪਡੇਟ",
@@ -28,6 +29,11 @@
     "sitemap": "ਸਾਈਟਮੈਪ"
   },
   "footer": {
+    "experience": "ਅਨੁਭਵ",
+    "understand": "ਸਮਝਣ ਵਿੱਚ ਮੇਰੀ ਮਦਦ ਕਰੋ।",
+    "do": "ਕਰਨ ਵਿੱਚ ਮੇਰੀ ਮਦਦ ਕਰੋ।",
+    "informed": "ਮੈਨੂੰ ਜਾਣਕਾਰੀ ਦਿੰਦੇ ਰਹੋ।",
+    "awarenessHub": "ਜਾਗਰੂਕਤਾ ਕੇਂਦਰ",
     "company": "ਕੰਪਨੀ",
     "explore": "ਖੋਜੋ",
     "support": "ਸਹਾਇਤਾ",

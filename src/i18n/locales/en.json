@@ -10,6 +10,7 @@
     "contact": "Contact"
   },
   "menu": {
+    "awareness": "Awareness",
     "signupLogin": "Login",
     "resources": "Resources",
     "updates": "Updates",
@@ -28,6 +29,11 @@
     "sitemap": "Sitemap"
   },
   "footer": {
+    "experience": "Experience",
+    "understand": "Help me understand.",
+    "do": "Help me do.",
+    "informed": "Keep me informed.",
+    "awarenessHub": "Awareness hub",
     "company": "Company",
     "explore": "Explore",
     "support": "Support",

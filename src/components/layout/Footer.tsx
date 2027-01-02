@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 
+import { FooterExperience } from "./FooterExperience";
+
 import sernetLogo from "@/assets/sernet-logo.webp";
 import {
   useSiteSettings,
@@ -27,10 +29,6 @@ const footerLinks = {
     { nameKey: "common.knowMore", label: "Tick Funds", href: "/tickfunds" },
     { nameKey: "common.knowMore", label: "Tushil", href: "/tushil" },
     { nameKey: "common.knowMore", label: "Choice FinX", href: "/choicefinx" },
-    { nameKey: "common.knowMore", label: "Awareness", href: "/awareness" },
-    { nameKey: "nav.insights", href: "/insights" },
-    { nameKey: "menu.dataSense", href: "/dashboards" },
-    { nameKey: "menu.toolkits", href: "/toolkits" },
   ],
   support: [
     { nameKey: "footer.contactUs", href: "/contact" },
@@ -392,9 +390,9 @@ export const Footer = () => {
     >
       <div className="container-sernet py-8 md:py-10">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,4fr)] gap-8">
           {/* Brand & Contact Column */}
-          <div className="lg:col-span-1">
+          <div className="min-w-0">
             <Link to="/" className="inline-block mb-4">
               <img
                 src={sernetLogo}
@@ -434,61 +432,65 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Company Column */}
-          <div>
-            <h3 className="text-[15px] font-medium text-foreground mb-4">
-              {t("footer.company")}
-            </h3>
-            <ul className="space-y-2.5">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-[14px] text-muted-foreground hover:text-primary active:text-primary visited:text-muted-foreground transition-colors"
-                  >
-                    {t(link.nameKey)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="grid min-w-0 grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-6">
+            {/* Company Column */}
+            <div className="min-w-0">
+              <h3 className="text-[15px] font-medium text-foreground mb-2">
+                {t("footer.company")}
+              </h3>
+              <ul className="space-y-0">
+                {footerLinks.company.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="block min-w-0 min-h-11 content-center py-2 text-[14px] leading-snug [overflow-wrap:anywhere] text-muted-foreground hover:text-primary active:text-primary visited:text-muted-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {t(link.nameKey)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Explore Column */}
-          <div>
-            <h3 className="text-[15px] font-medium text-foreground mb-4">
-              {t("footer.explore")}
-            </h3>
-            <ul className="space-y-2.5">
-              {footerLinks.explore.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-[14px] text-muted-foreground hover:text-primary active:text-primary visited:text-muted-foreground transition-colors"
-                  >
-                    {link.label || t(link.nameKey)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {/* Explore Column */}
+            <div className="min-w-0">
+              <h3 className="text-[15px] font-medium text-foreground mb-2">
+                {t("footer.explore")}
+              </h3>
+              <ul className="space-y-0">
+                {footerLinks.explore.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="block min-w-0 min-h-11 content-center py-2 text-[14px] leading-snug [overflow-wrap:anywhere] text-muted-foreground hover:text-primary active:text-primary visited:text-muted-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {link.label || t(link.nameKey)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Support Column */}
-          <div>
-            <h3 className="text-[15px] font-medium text-foreground mb-4">
-              {t("footer.support")}
-            </h3>
-            <ul className="space-y-2.5">
-              {footerLinks.support.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-[14px] text-muted-foreground hover:text-primary active:text-primary visited:text-muted-foreground transition-colors"
-                  >
-                    {t(link.nameKey)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <FooterExperience />
+
+            {/* Support Column */}
+            <div className="min-w-0">
+              <h3 className="text-[15px] font-medium text-foreground mb-2">
+                {t("footer.support")}
+              </h3>
+              <ul className="space-y-0">
+                {footerLinks.support.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="block min-w-0 min-h-11 content-center py-2 text-[14px] leading-snug [overflow-wrap:anywhere] text-muted-foreground hover:text-primary active:text-primary visited:text-muted-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {t(link.nameKey)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 

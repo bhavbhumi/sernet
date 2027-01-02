@@ -985,3 +985,9 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [ ] Human signed-in admin dialog review waits for an existing authorised administrator to sign in; no account/role created. Live published-current delivery remains untested because publication is prohibited
 
 Private Toolkit verification: draft 5da88b6d-1b71-42f9-856a-7d69128db949, version f915efb2-97ea-47da-9141-cae90ae13262, status Draft, publication date empty. SHA256 matches the approved original; six pages, 219 blank controls and six links preserved. Shared-backend changes were limited to the approved dedicated private storage, Toolkit guards and one category/draft/version. No deployment, publication, CRM, role, legacy-record or shared public-bucket changes.
+
+
+## Preview navigation refinement
+
+- [x] Reorganise footer brands and Experience groups; share header destinations and Toolkits ribbon, localise all new labels
+- [x] Verify desktop/320/360/390/430px layouts, keyboard Enter/Space disclosures, all ten Experience destination clicks, all 30 internal destination responses, eight locales, footer heights, 453 tests, full lint and platform build; commit without deployment
