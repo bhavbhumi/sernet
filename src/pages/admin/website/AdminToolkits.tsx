@@ -28,7 +28,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { logAudit } from "@/lib/auditLog";
 import { readAllMISRows } from "@/lib/misRefresh";
 import { prepareMediaUpload } from "@/lib/prepareMediaUpload";
-import { ToolkitDetailContent } from "@/components/toolkits/ToolkitDetailContent";
+import { ToolkitAdminPreview } from "@/components/toolkits/ToolkitAdminPreview";
+import {
+  privateToolkitCover,
+  TOOLKIT_PRIVATE_BUCKET,
+} from "@/lib/toolkitStorage";
 import { canPublishToolkit, type Toolkit } from "@/lib/toolkits";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -95,11 +99,14 @@ function safeFileName(value: string) {
 async function uploadToolkitFile(file: File, path: string) {
   const { file: prepared, error } = await prepareMediaUpload(file);
   if (error) throw new Error(error);
+  const storedPath =
+    path.slice(0, path.lastIndexOf("/") + 1) +
+    `${Date.now()}-${safeFileName(prepared.name)}`;
   const { error: uploadError } = await supabase.storage
-    .from("cms-media")
-    .upload(path, prepared, { upsert: false });
+    .from(TOOLKIT_PRIVATE_BUCKET)
+    .upload(storedPath, prepared, { upsert: false });
   if (uploadError) throw new Error(uploadError.message);
-  return { file: prepared, path };
+  return { file: prepared, path: storedPath };
 }
 
 export function AdminToolkits() {
@@ -291,6 +298,18 @@ export function AdminToolkits() {
     }
     setSaving(true);
     try {
+      if (!editing) {
+        const { data: duplicate, error } = await supabase
+          .from("toolkits")
+          .select("id")
+          .eq("slug", form.slug.trim())
+          .maybeSingle();
+        if (error) throw new Error(error.message);
+        if (duplicate)
+          throw new Error(
+            "A toolkit with this slug already exists. Edit that toolkit instead.",
+          );
+      }
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -300,14 +319,17 @@ export function AdminToolkits() {
         );
       const now = new Date().toISOString();
       let coverUrl = form.cover_url.trim() || null;
+      if (!coverFile && coverUrl && coverUrl !== editing?.cover_url) {
+        throw new Error(
+          "Upload a cover to private Toolkit storage instead of entering a public cover URL.",
+        );
+      }
       if (coverFile) {
         const uploaded = await uploadToolkitFile(
           coverFile,
           `toolkits/${form.slug}/cover/${Date.now()}-${safeFileName(coverFile.name)}`,
         );
-        coverUrl = supabase.storage
-          .from("cms-media")
-          .getPublicUrl(uploaded.path).data.publicUrl;
+        coverUrl = privateToolkitCover(uploaded.path);
       }
       let uploadedResource: { file: File; path: string } | null = null;
       if (resourceFile) {
@@ -361,7 +383,7 @@ export function AdminToolkits() {
           .insert({
             toolkit_id: toolkitId,
             version_number: form.version_number.trim(),
-            storage_bucket: "cms-media",
+            storage_bucket: TOOLKIT_PRIVATE_BUCKET,
             file_path: uploadedResource.path,
             file_name: uploadedResource.file.name,
             file_type: uploadedResource.file.type,
@@ -981,7 +1003,12 @@ export function AdminToolkits() {
             (() => {
               const toolkit = toolkitForPreview(preview);
               return toolkit ? (
-                <ToolkitDetailContent toolkit={toolkit} showActions={false} />
+                <ToolkitAdminPreview
+                  toolkit={toolkit}
+                  versions={versions.filter(
+                    (version) => version.toolkit_id === preview.id,
+                  )}
+                />
               ) : (
                 <div className="rounded-md border p-6 text-muted-foreground">
                   Add a current file version and category before previewing this

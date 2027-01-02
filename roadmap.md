@@ -975,3 +975,11 @@ Completion evidence: 363 tests, full-repository lint and production build pass; 
 - [x] Register and verify Toolkit analytics events and existing CRM conversion links
 - [x] Verify desktop/mobile, accessibility, downloads, permissions and all existing dashboard deep links
 - [ ] Deploy to production only after your review and explicit approval
+
+## Private Toolkit originals and draft review
+- [x] Route all new Toolkit original/cover uploads to private storage; add authorized unpublished/version preview and original downloads
+- [x] Verify 429 tests, lint and build; live anonymous endpoints deny access; local original-PDF delivery preserves the expected SHA256
+- [x] Prepare private-bucket access controls and setup instructions for review without applying them
+- [ ] Apply private storage setup and create Family Financial Emergency Kit v1.1 after isolated backend and an authorized admin session are available; duplicate check found no match, and precise manual steps are prepared
+
+Private Toolkit verification: independent review identified renamed-slug file access and existing editor-role parity; both corrected. Actual signed-in preview/download and private-bucket policy checks await isolated setup. No production data/schema, CRM, legacy records or shared media changes.

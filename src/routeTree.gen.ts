@@ -162,6 +162,7 @@ import { Route as AdminSalesCrmPipelineConfigRouteImport } from './routes/admin/
 import { Route as AdminSupportTicketsIndexRouteImport } from './routes/admin/support/tickets/index'
 import { Route as AdminSupportTicketsIdRouteImport } from './routes/admin/support/tickets/$id'
 import { Route as ApiPublicSupportDocumentsIdRouteImport } from './routes/api/public/support-documents/$id'
+import { Route as ApiToolkitsSlugAdminFileRouteImport } from './routes/api/toolkits/$slug/admin-file'
 import { Route as ApiToolkitsSlugFileRouteImport } from './routes/api/toolkits/$slug/file'
 import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -976,6 +977,12 @@ const ApiPublicSupportDocumentsIdRoute =
     path: '/api/public/support-documents/$id',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiToolkitsSlugAdminFileRoute =
+  ApiToolkitsSlugAdminFileRouteImport.update({
+    id: '/api/toolkits/$slug/admin-file',
+    path: '/api/toolkits/$slug/admin-file',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiToolkitsSlugFileRoute = ApiToolkitsSlugFileRouteImport.update({
   id: '/api/toolkits/$slug/file',
   path: '/api/toolkits/$slug/file',
@@ -1145,6 +1152,7 @@ export interface FileRoutesByFullPath {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/toolkits/$slug/admin-file': typeof ApiToolkitsSlugAdminFileRoute
   '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -1303,6 +1311,7 @@ export interface FileRoutesByTo {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/toolkits/$slug/admin-file': typeof ApiToolkitsSlugAdminFileRoute
   '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -1462,6 +1471,7 @@ export interface FileRoutesById {
   '/admin/sales/crm/pipeline-config': typeof AdminSalesCrmPipelineConfigRoute
   '/admin/support/tickets/$id': typeof AdminSupportTicketsIdRoute
   '/api/public/support-documents/$id': typeof ApiPublicSupportDocumentsIdRoute
+  '/api/toolkits/$slug/admin-file': typeof ApiToolkitsSlugAdminFileRoute
   '/api/toolkits/$slug/file': typeof ApiToolkitsSlugFileRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -1622,6 +1632,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/toolkits/$slug/admin-file'
     | '/api/toolkits/$slug/file'
     | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
@@ -1780,6 +1791,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/toolkits/$slug/admin-file'
     | '/api/toolkits/$slug/file'
     | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
@@ -1938,6 +1950,7 @@ export interface FileRouteTypes {
     | '/admin/sales/crm/pipeline-config'
     | '/admin/support/tickets/$id'
     | '/api/public/support-documents/$id'
+    | '/api/toolkits/$slug/admin-file'
     | '/api/toolkits/$slug/file'
     | '/api/workflows/$workflowId/steps'
     | '/lovable/email/transactional/preview'
@@ -2097,6 +2110,7 @@ export interface RootRouteChildren {
   AdminSalesCrmPipelineConfigRoute: typeof AdminSalesCrmPipelineConfigRoute
   AdminSupportTicketsIdRoute: typeof AdminSupportTicketsIdRoute
   ApiPublicSupportDocumentsIdRoute: typeof ApiPublicSupportDocumentsIdRoute
+  ApiToolkitsSlugAdminFileRoute: typeof ApiToolkitsSlugAdminFileRoute
   ApiToolkitsSlugFileRoute: typeof ApiToolkitsSlugFileRoute
   ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -3178,6 +3192,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSupportDocumentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/toolkits/$slug/admin-file': {
+      id: '/api/toolkits/$slug/admin-file'
+      path: '/api/toolkits/$slug/admin-file'
+      fullPath: '/api/toolkits/$slug/admin-file'
+      preLoaderRoute: typeof ApiToolkitsSlugAdminFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/toolkits/$slug/file': {
       id: '/api/toolkits/$slug/file'
       path: '/api/toolkits/$slug/file'
@@ -3360,6 +3381,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSalesCrmPipelineConfigRoute: AdminSalesCrmPipelineConfigRoute,
   AdminSupportTicketsIdRoute: AdminSupportTicketsIdRoute,
   ApiPublicSupportDocumentsIdRoute: ApiPublicSupportDocumentsIdRoute,
+  ApiToolkitsSlugAdminFileRoute: ApiToolkitsSlugAdminFileRoute,
   ApiToolkitsSlugFileRoute: ApiToolkitsSlugFileRoute,
   ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
